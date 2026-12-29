@@ -35,7 +35,7 @@ fn local(text: &str, voice: &str, rate: f64, out: &Path) -> Result<()> {
     let mut c = Command::new(&bin);
     // The bundled libraries sit next to the program.
     if let Some(lib) = bin.parent().and_then(Path::parent).map(|p| p.join("lib")).filter(|p| p.is_dir()) {
-        c.env("LD_LIBRARY_PATH", lib);
+        c.env("LD_LIBRARY_PATH", &lib).env("DYLD_LIBRARY_PATH", lib);
     }
     c.arg(format!("--kokoro-model={}", f("model.onnx"))).arg(format!("--kokoro-voices={}", f("voices.bin"))).arg(format!("--kokoro-tokens={}", f("tokens.txt"))).arg(format!("--kokoro-data-dir={}", f("espeak-ng-data")));
     let lang = match &voice[..1] { "e" => "es", "f" => "fr", "h" => "hi", "i" => "it", "j" => "ja", "p" => "pt-br", _ => "" };

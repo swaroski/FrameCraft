@@ -126,7 +126,7 @@ impl Loaded {
             bail!("{} is larger than {} MB", file.display(), MAX_BYTES >> 20);
         }
         let raw: Value = serde_json::from_slice(&std::fs::read(&file)?).with_context(|| format!("{} is not valid JSON", file.display()))?;
-        let dir = file.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).canonicalize()?;
+        let dir = file.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).canonicalize().map(plain)?;
         Ok(Loaded { dir, raw: migrate(raw)? })
     }
     pub fn new(dir: PathBuf, raw: Value) -> Result<Self> {
@@ -200,6 +200,11 @@ impl Loaded {
     }
 }
 
+/// Windows answers `canonicalize` with `\\?\C:\films`, which people cannot read and many programs refuse.
+pub fn plain(p: PathBuf) -> PathBuf {
+    match p.to_str().and_then(|s| s.strip_prefix(r"\\?\")) { Some(s) if s.as_bytes().get(1) == Some(&b':') => s.into(), _ => p }
+}
+
 pub fn safe_join(dir: &Path, rel: &str) -> Result<PathBuf> {
     let r = Path::new(rel);
     if rel.is_empty() || r.is_absolute() || r.components().any(|c| !matches!(c, PathPart::Normal(_) | PathPart::CurDir)) {
@@ -261,6 +266,11 @@ fn apply_style(root: &mut JMap<String, Value>) -> Result<()> {
     let m = b["colors"].as_object_mut().unwrap();
     for (i, c) in st.series.iter().enumerate() {
         m.entry(format!("series{}", i + 1)).or_insert_with(|| json!(c));
+    }
+    if !st.finish.is_empty() {
+        for s in root.get_mut("scenes").and_then(Value::as_array_mut).into_iter().flatten().filter_map(Value::as_object_mut) {
+            s.entry("effects").or_insert_with(|| json!(st.finish));
+        }
     }
     Ok(())
 }
@@ -677,6 +687,9 @@ fn validate(l: &Loaded, p: &Project, out: &mut Vec<Issue>) {
                 Ok(_) => push(Error, "asset.missing", lp.clone(), format!("\"{src}\" is neither an asset id nor a file in the project")),
                 Err(e) => push(Error, "asset.path", lp.clone(), e.to_string()),
             };
+            if let Kind::World(w) | Kind::Blender(Blender { world: Some(w), .. }) = &ly.kind {
+                w.models().into_iter().for_each(&mut need);
+            }
             match &ly.kind {
                 Kind::Image(i) => need(&i.src),
                 Kind::Video(v) => need(&v.src),
@@ -716,6 +729,9 @@ fn validate(l: &Loaded, p: &Project, out: &mut Vec<Issue>) {
                         }
                         if o.shape == Solid::Extrude && o.text.is_none() && o.d.is_none() {
                             f(format!("extrude \"{}\" needs `text` or `d`", o.id));
+                        }
+                        if o.shape == Solid::Mesh && o.src.is_none() {
+                            f(format!("mesh \"{}\" needs `src`, a .glb, .obj or .stl file", o.id));
                         }
                         o.children.iter().for_each(|c| go(c, w, f));
                     }
@@ -785,7 +801,22 @@ mod tests {
         assert!(format!("{:#}", rec.project().unwrap_err()).contains("nested too deeply"));
     }
     #[test]
+    fn worlds_name_missing_models() {
+        let v = |o: Value| load(json!({"scenes":[{"id":"a","duration":1,"layers":[{"id":"w","type":"world","objects":[{"id":"g","shape":"group","children":[o]}]}]}]})).check();
+        assert!(v(json!({"id":"m","shape":"mesh"})).iter().any(|i| i.message.contains("needs `src`")));
+        assert!(v(json!({"id":"m","shape":"mesh","src":"none.glb"})).iter().any(|i| i.code == "asset.missing"));
+        assert!(v(json!({"id":"m","shape":"mesh","src":"../x.glb"})).iter().any(|i| i.code == "asset.path"));
+    }
+    #[test]
+    fn a_style_finishes_scenes_that_have_no_effects() {
+        let p = load(json!({"style":"newsreel","scenes":[{"id":"a","duration":1},{"id":"b","duration":1,"effects":[]}]})).project().unwrap();
+        assert!(p.scenes[0].effects.iter().any(|e| matches!(e, Effect::Grain(_))));
+        assert!(p.scenes[1].effects.is_empty());
+    }
+    #[test]
     fn paths_and_csv() {
+        assert_eq!(plain(r"\\?\C:\my films".into()), PathBuf::from(r"C:\my films"));
+        assert_eq!(plain(r"\\?\UNC\pc\films".into()), PathBuf::from(r"\\?\UNC\pc\films"));
         for bad in ["../x", "/etc/passwd", "a/../../b", ""] {
             assert!(safe_join(Path::new("/tmp"), bad).is_err(), "{bad}");
         }

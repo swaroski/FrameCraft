@@ -506,7 +506,7 @@ fn render(cx: &Cx, a: Render) -> Result<Out> {
     Ok(v.into())
 }
 
-const TYPES: [&str; 26] = ["png", "jpg", "jpeg", "webp", "svg", "gif", "mp4", "mov", "webm", "mkv", "wav", "mp3", "m4a", "ogg", "flac", "glb", "gltf", "blend", "ttf", "otf", "json", "csv", "lottie", "hdr", "tsx", "html"];
+const TYPES: [&str; 28] = ["png", "jpg", "jpeg", "webp", "svg", "gif", "mp4", "mov", "webm", "mkv", "wav", "mp3", "m4a", "ogg", "flac", "glb", "gltf", "obj", "stl", "blend", "ttf", "otf", "json", "csv", "lottie", "hdr", "tsx", "html"];
 fn add_asset(cx: &Cx, a: AddAsset) -> Result<Out> {
     if a.id.is_empty() || !a.id.chars().all(|c| c.is_ascii_alphanumeric() || "-_".contains(c)) { bail!("the asset id may only use letters, digits, - and _") }
     if a.license.trim().is_empty() { bail!("say under which licence the file may be used, for example CC0-1.0, or \"own work\"") }

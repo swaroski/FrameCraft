@@ -41,7 +41,7 @@ pub fn render(l: &Loaded, p: &Project, j: &Job, out: &Path, log: Log) -> Result<
     } else {
         let w = j.b.world.as_ref().context("a blender layer needs `world`, `file` or `script`")?;
         let info = t.0.join("job.json");
-        std::fs::write(&info, describe(p, w, j, samples, &t.0, out)?.to_string())?;
+        std::fs::write(&info, describe(l, p, w, j, samples, &t.0, out)?.to_string())?;
         let py = t.0.join("world.py");
         std::fs::write(&py, include_str!("blender.py"))?;
         c.arg("--python-exit-code").arg("3").arg("--python").arg(py).arg("--").arg(info);
@@ -59,7 +59,7 @@ pub fn render(l: &Loaded, p: &Project, j: &Job, out: &Path, log: Log) -> Result<
     Ok(())
 }
 
-fn describe(p: &Project, w: &vf_core::World, j: &Job, samples: u32, tmp: &Path, out: &Path) -> Result<Value> {
+fn describe(l: &Loaded, p: &Project, w: &vf_core::World, j: &Job, samples: u32, tmp: &Path, out: &Path) -> Result<Value> {
     let lin = |c: Rgba| -> [f32; 3] { std::array::from_fn(|i| if c[i] <= 0.04045 { c[i] / 12.92 } else { ((c[i] + 0.055) / 1.055).powf(2.4) }) };
     let c0 = j.ctx;
     let col = |c: &vf_core::Col| lin(c.get(&c0, &|s| p.color(s).unwrap_or([1.0, 0.0, 1.0, 1.0])));
@@ -80,7 +80,16 @@ fn describe(p: &Project, w: &vf_core::World, j: &Job, samples: u32, tmp: &Path, 
                 font = Some(f);
             }
         }
-        objects.push(json!({"shape": o.shape, "size": v(&o.size, &c0), "round": o.round, "material": o.material, "profile": o.profile, "text": o.text, "font": font}));
+        let mut mesh = None;
+        if let (Solid::Mesh, Some(src)) = (o.shape, &o.src) {
+            let m = vf_render::mesh::load(&l.file(p, src)?).with_context(|| format!("model {src}"))?;
+            let k = m.fit(v(&o.size, &c0).map(|s| s as f32));
+            let f = tmp.join(format!("mesh{i}.bin"));
+            // Blender is Z-up.
+            std::fs::write(&f, m.tris.iter().flatten().flat_map(|q| [q[0] * k, -q[2] * k, q[1] * k]).flat_map(f32::to_le_bytes).collect::<Vec<u8>>())?;
+            mesh = Some(f);
+        }
+        objects.push(json!({"mesh": mesh, "shape": o.shape, "size": v(&o.size, &c0), "round": o.round, "material": o.material, "profile": o.profile, "text": o.text, "font": font}));
     }
     let frames: Vec<Value> = (0..j.frames).map(|f| {
         let c = c0.at(c0.t + f as f64 / j.fps);

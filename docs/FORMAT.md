@@ -19,6 +19,12 @@ A project is a folder with a `project.json`. The other files are media, data, sc
 | `components` | your own reusable groups of layers |
 | `scenes` | the film, in order |
 
+## Styles
+
+`video catalog styles` lists 118 looks with their colours, fonts and descriptions. Some also have a `finish`, such as film grain or scan lines, which goes on every scene that has no `effects` of its own. Write `"effects": []` on a scene to leave it off.
+
+A style sets the palette, the type and the finish. The layers still have to draw the picture, so `stained-glass` gives you ruby, gold and black, and you add the panes.
+
 ## Scenes
 
 A scene has an `id`, `layers` and optionally `duration`, `narration`, `speech`, `sfx`, `transition`, `camera` and `effects`. Layers are drawn first to last. A scene without a duration lasts as long as its speech plus `pad`.

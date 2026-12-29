@@ -22,7 +22,7 @@ fn tools() -> Vec<Value> {
 }
 fn text(v: &Value) -> Value {
     // Plain text reads better than escaped JSON.
-    match v.as_object().filter(|o| o.len() == 1).and_then(|o| o["text"].as_str().or(None)) { Some(t) => json!({"type": "text", "text": t}), None => json!({"type": "text", "text": v.to_string()}) }
+    match v.as_object().filter(|o| o.len() == 1).and_then(|o| o.get("text")?.as_str()) { Some(t) => json!({"type": "text", "text": t}), None => json!({"type": "text", "text": v.to_string()}) }
 }
 fn job(i: Info) -> Value {
     match i.status.as_str() {

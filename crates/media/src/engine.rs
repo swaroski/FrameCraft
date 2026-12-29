@@ -189,7 +189,7 @@ impl Bake<'_> {
             Kind::Blender(b) => {
                 let c = Ctx { t: l.common.start, dur, gt: l.common.start, w: o.width as f64, h: o.height as f64, i: 0.0, n: 1.0, seed: p.seed, audio: None };
                 base.extend([serde_json::to_string(b)?, serde_json::to_string(&p.brand)?, self.samples.to_string(), l.common.start.to_string(), dur.to_string(), vf_core::hash(&[include_bytes!("blender.py")])]);
-                for f in b.script.iter().chain(&b.file) { base.push(file_hash(&self.loaded.file(p, f)?)?) }
+                for f in b.script.iter().chain(&b.file).map(|f| f.as_str()).chain(b.world.iter().flat_map(|w| w.models())) { base.push(file_hash(&self.loaded.file(p, f)?)?) }
                 self.cached(&base, "png", |out| blender::render(self.loaded, p, &blender::Job { b, ctx: c, width: px(o.width as f64), height: px(o.height as f64), fps, frames: n, samples: self.samples, allow_exec: self.allow_exec }, out, self.log))?
             }
             Kind::Command(k) => {
@@ -232,6 +232,7 @@ pub fn describe(l: &Loaded, p: &Project, s: &Scene) -> Result<Vec<String>> {
     let mut err = None;
     s.walk(&mut |y| {
         let mut add = |r: &str| match l.file(p, r).and_then(|f| file_hash(&f)) { Ok(h) => out.push(h), Err(e) => err = Some(e) };
+        if let Kind::World(w) | Kind::Blender(vf_core::Blender { world: Some(w), .. }) = &y.kind { w.models().into_iter().for_each(&mut add) }
         match &y.kind {
             Kind::Image(i) => add(&i.src),
             Kind::Video(v) => add(&v.src),

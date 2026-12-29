@@ -8,15 +8,27 @@ Voices, music and sound effects are generated on your computer. No account or pa
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.94 or newer and a graphics driver for Vulkan, Metal or DirectX 12.
+On macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/swaroski/FrameCraft/main/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/swaroski/FrameCraft/main/install.ps1 | iex
+```
+
+This downloads the `video` program, checks it, adds FFmpeg and connects Claude Code, Codex, Gemini CLI and OpenCode when they are installed. Set `FRAMECRAFT_NO_CONNECT=1` to leave your agents alone. You need a graphics driver for Vulkan, Metal or DirectX 12. `video install speech` adds the voices, and `video doctor` shows what is ready.
+
+To build it yourself with [Rust](https://rustup.rs) 1.94 or newer:
 
 ```sh
 git clone https://github.com/swaroski/FrameCraft
 cd FrameCraft
-cargo install --path crates/app
+cargo install --locked --path crates/app
 video install ffmpeg
-video install speech     # voices, optional
-video doctor
 ```
 
 `video install web` adds the browser engine for Three.js, D3 and React scenes. `video install blender` adds Blender 4.5.
@@ -87,4 +99,4 @@ The scene lasts as long as its narration, and the arrow appears when the voice r
 
 ## Licence
 
-Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies.
+Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies. The names and colours of 96 styles come from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), under [its MIT licence](library/styles.LICENSE.txt).

@@ -53,7 +53,7 @@ fn edits_are_checked_and_reversible() {
 fn rest_api_runs_jobs_and_keeps_strangers_out() {
     let d = folder("rest");
     project(&d);
-    let (_k, url) = start(&["serve", ".", "--listen", "127.0.0.1:0"], &d, "FRAMECRAFT_TOKEN");
+    let (k, url) = start(&["serve", ".", "--listen", "127.0.0.1:0"], &d, "FRAMECRAFT_TOKEN");
     let a = api();
     let post = |name: &str, q: &str, v: Value| { let mut r = a.post(format!("{url}/api/run/{name}{q}")).header("Authorization", "Bearer a-long-test-token").send_json(v).unwrap(); (r.status().as_u16(), r.body_mut().read_json::<Value>().unwrap()) };
     assert_eq!(a.get(format!("{url}/api/jobs")).call().unwrap().status(), 401);
@@ -77,6 +77,8 @@ fn rest_api_runs_jobs_and_keeps_strangers_out() {
     let g = post("get_project", "", json!({"project": "p"})).1;
     assert_eq!(post("edit_project", "", json!({"project": "p", "ops": [{"op": "set", "path": "title", "value": "New"}]})).0, 200);
     assert_eq!(post("write_project", "", json!({"project": "p", "content": g["content"], "base": g["stamp"]})).0, 400);
+    // Windows keeps a folder while a program runs in it.
+    drop(k);
     std::fs::remove_dir_all(d).unwrap();
 }
 
@@ -96,6 +98,8 @@ fn mcp_serves_tools_and_pictures() {
     assert_eq!(call("initialize", json!({"protocolVersion": "2025-06-18"}))["result"]["protocolVersion"], "2025-06-18");
     let t = call("tools/list", json!({}));
     assert!(t["result"]["tools"].as_array().unwrap().iter().all(|t| t["inputSchema"]["type"] == "object"), "every tool needs an object schema");
+    let r = call("tools/call", json!({"name": "list_projects", "arguments": {}}));
+    assert_eq!(r["result"]["structuredContent"]["projects"][0]["project"], "p", "{r}");
     let r = call("tools/call", json!({"name": "inspect_frame", "arguments": {"project": "p", "time": 0.7}}));
     assert_eq!(r["result"]["content"][1]["mimeType"], "image/png");
     assert_eq!(r["result"]["structuredContent"]["layers"][0]["path"], "scenes.a.layers.t");
@@ -103,6 +107,8 @@ fn mcp_serves_tools_and_pictures() {
     assert_eq!(r["result"]["structuredContent"]["frames"], 24, "{r}");
     assert_eq!(call("tools/call", json!({"name": "get_project", "arguments": {"project": "../x"}}))["result"]["isError"], true);
     assert_eq!(call("nonsense", json!({}))["error"]["code"], -32601);
+    // Windows keeps a folder while a program runs in it.
+    drop(c);
     std::fs::remove_dir_all(d).unwrap();
 }
 
@@ -111,7 +117,7 @@ fn a_worker_renders_the_same_film() {
     let d = folder("worker");
     project(&d);
     video(&d, &["edit", "p", r#"[{"op":"set","path":"scenes.a.duration","value":20}]"#]);
-    let (_k, url) = start(&["worker", "--listen", "127.0.0.1:0"], &d, "FRAMECRAFT_WORKER_TOKEN");
+    let (k, url) = start(&["worker", "--listen", "127.0.0.1:0"], &d, "FRAMECRAFT_WORKER_TOKEN");
     let run = |token: &str| { let o = Command::new(BIN).args(["--json", "render", "p", "--workers", &url]).env("FRAMECRAFT_WORKER_TOKEN", token).current_dir(&d).output().unwrap(); (o.status.success(), String::from_utf8_lossy(&o.stderr).to_string(), std::fs::read(d.join("p/renders/p.mp4")).unwrap()) };
     let (ok, log, with) = run("a-long-test-token");
     assert!(ok && log.contains("1 worker helping") && !log.contains("stopped helping"), "{log}");
@@ -120,6 +126,8 @@ fn a_worker_renders_the_same_film() {
     let (ok, log, alone) = run("wrong-token-here");
     assert!(ok && log.contains("401"), "{log}");
     assert!(with == alone, "the worker's part differs from a local render");
+    // Windows keeps a folder while a program runs in it.
+    drop(k);
     std::fs::remove_dir_all(d).unwrap();
 }
 
@@ -129,7 +137,7 @@ fn webhooks_are_signed_and_uploads_are_checked() {
     use std::io::Read;
     let d = folder("hook");
     project(&d);
-    let (_k, url) = start(&["serve", ".", "--listen", "127.0.0.1:0", "--allow-private-webhooks"], &d, "FRAMECRAFT_TOKEN");
+    let (k, url) = start(&["serve", ".", "--listen", "127.0.0.1:0", "--allow-private-webhooks"], &d, "FRAMECRAFT_TOKEN");
     let a = api();
     let auth = "Bearer a-long-test-token";
     let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -163,6 +171,8 @@ fn webhooks_are_signed_and_uploads_are_checked() {
     assert!(d.join("p").join(v["src"].as_str().unwrap()).is_file());
     let (_, v) = up("..%2F..%2Fescaped.csv");
     assert!(!d.join("escaped.csv").exists() && !d.join("../escaped.csv").exists(), "{v}");
+    // Windows keeps a folder while a program runs in it.
+    drop(k);
     std::fs::remove_dir_all(d).unwrap();
 }
 
@@ -192,5 +202,17 @@ fn translations_and_own_skills_work() {
     let (ok, m) = run(&["skills", "apply", "warm-hello", "q"]);
     assert!(ok, "{m}");
     assert!(std::fs::read_to_string(d.join("q/project.json")).unwrap().contains("Hello there"));
+    std::fs::remove_dir_all(d).unwrap();
+}
+
+#[test]
+fn servers_outlive_a_closed_pipe() {
+    let d = folder("pipe");
+    for a in [&["worker"][..], &["serve", "."]] {
+        let mut c = Kill(Command::new(BIN).args(a).args(["--listen", "127.0.0.1:0"]).current_dir(&d).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().unwrap());
+        drop(c.0.stdout.take());
+        std::thread::sleep(Duration::from_secs(1));
+        assert!(c.0.try_wait().unwrap().is_none(), "{a:?} stopped");
+    }
     std::fs::remove_dir_all(d).unwrap();
 }

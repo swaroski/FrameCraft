@@ -17,6 +17,7 @@ struct U {
 @group(0) @binding(0) var<uniform> u: U;
 @group(0) @binding(1) var atlas: texture_2d<f32>;
 @group(0) @binding(2) var smp: sampler;
+@group(0) @binding(3) var vol: texture_3d<f32>;
 
 const PI = 3.14159265;
 var<private> g_px: vec2u;
@@ -25,6 +26,7 @@ var<private> g_rd: vec3f;
 var<private> g_edge: f32;
 var<private> l_q: vec3f;
 var<private> l_c: vec2f;
+var<private> l_e: f32;
 
 fn pcg(v: vec3u) -> vec3u {
   var x = v * 1664525u + 1013904223u;
@@ -134,6 +136,12 @@ fn sExtrude(p: vec3f, s: vec3f, r: f32, o: u32) -> f32 {
   return min(max(w.x, w.y), 0.0) + length(max(w, vec2f(0.0))) - r;
 }
 fn sLathe(p: vec3f, o: u32) -> f32 { return tile(vec2f(length(p.xz), p.y), o); }
+// A model's distance volume. Outside its box, the way to the box and on to the surface is a safe step.
+fn sMesh(p0: vec3f, o: u32) -> f32 {
+  let e = u.d[o]; let n = u.d[o + 1u]; let p = p0 / n.y; let c = clamp(p, -e.xyz, e.xyz); let r = p - c;
+  let d = textureSampleLevel(vol, smp, ((c + e.xyz) / e.w + 0.5 + vec3f(0.0, 0.0, n.x)) / vec3f(textureDimensions(vol)), 0.0).x;
+  return select(d, sqrt(dot(r, r) + d * d), dot(r, r) > 0.0) * n.y * 0.9;
+}
 fn smin(a: f32, b: f32, k: f32) -> f32 { let h = max(k - abs(a - b), 0.0) / max(k, 1e-4); return min(a, b) - h * h * k * 0.25; }
 fn xf(p: vec3f, o: u32) -> vec3f { let q = vec4f(p, 1.0); return vec3f(dot(u.d[o], q), dot(u.d[o + 1u], q), dot(u.d[o + 2u], q)); }
 fn rotY(p: vec3f, a: f32) -> vec3f { let c = cos(a); let s = sin(a); return vec3f(p.x * c - p.z * s, p.y, p.x * s + p.z * c); }
@@ -449,7 +457,8 @@ fn trace(ro0: vec3f, rd0: vec3f) -> vec4f {
       c += cap(th * s, b); break;
     }
     var p = ro + rd * t; let hit = mapi(p); let q = l_q; let cl = l_c;
-    var n = normal(p, 0.0005 + t * 0.0004);
+    // Models are sampled on a grid, so their slope is measured across one voxel.
+    let ne = l_e; var n = normal(p, max(0.0005 + t * 0.0004, ne));
     let m = material(u32(hit.y), q, n, cl, t); n = m.n;
     if (dot(n, rd) > 0.0) { n = normalize(n - rd * dot(n, rd) * 1.02); }
     let f = fogAmt(ro, rd, t); if (u.b.w > 0.0) { c += th * f * fogCol(rd); th *= 1.0 - f; }
@@ -463,7 +472,7 @@ fn trace(ro0: vec3f, rd0: vec3f) -> vec4f {
       for (var k = 0; k < 3; k++) {
         var s = 0.0; g_rd = d;
         for (var i = 0; i < 60; i++) { let x = -map(o + d * s); if (x < 0.0006) { break; } s += max(x, 0.002); }
-        len += s; o += d * s; let ni = -normal(o, 0.0008); let e = refract(d, ni, m.ior);
+        len += s; o += d * s; let ni = -normal(o, max(0.0008, ne)); let e = refract(d, ni, m.ior);
         if (dot(e, e) > 0.1) { rd = e; ro = o - ni * 0.004; break; }
         d = reflect(d, ni); rd = d; o += ni * 0.004; ro = o;
       }

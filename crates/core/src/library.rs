@@ -17,6 +17,9 @@ pub struct Style {
     pub series: Vec<String>,
     #[serde(default)]
     pub tags: Vec<String>,
+    /// Scene effects that belong to the look. A scene with its own `effects`, even an empty list, keeps those.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub finish: Vec<crate::spec::Effect>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

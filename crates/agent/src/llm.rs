@@ -62,7 +62,7 @@ pub fn program(name: &str) -> Option<PathBuf> {
 }
 fn env(k: &str) -> Option<String> { std::env::var(k).ok().filter(|v| !v.is_empty()) }
 fn claude_ready() -> bool {
-    env("ANTHROPIC_API_KEY").or(env("ANTHROPIC_AUTH_TOKEN")).is_some() || std::env::var_os("HOME").is_some_and(|h| std::path::Path::new(&h).join(".config/anthropic").is_dir())
+    env("ANTHROPIC_API_KEY").or(env("ANTHROPIC_AUTH_TOKEN")).is_some() || if cfg!(windows) { std::env::var_os("APPDATA").map(|h| PathBuf::from(h).join("Anthropic")) } else { std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config/anthropic")) }.is_some_and(|p| p.is_dir())
 }
 
 /// `~/.config/framecraft/agent.json`

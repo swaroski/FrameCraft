@@ -1,7 +1,7 @@
 name: release
 on:
   push: { tags: ["v*"] }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   build:
     strategy:
@@ -10,17 +10,23 @@ jobs:
           - { os: ubuntu-22.04, name: linux-x64 }
           - { os: ubuntu-22.04-arm, name: linux-arm64 }
           - { os: macos-latest, name: macos-arm64 }
+          - { os: macos-15-intel, name: macos-x64 }
           - { os: windows-latest, name: windows-x64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo build --release --locked -p vf-app
       - shell: bash
-        run: |
-          d=framecraft-${{ matrix.name }}; mkdir $d
-          cp target/release/video* $d/ 2>/dev/null || true
-          rm -f $d/*.d $d/*.pdb; cp LICENSE THIRD_PARTY.md README.md $d/; cp -r assets/fonts/*.txt assets/fonts/LICENSES.md $d/
-          tar czf $d.tar.gz $d
-          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --generate-notes || true
-          gh release upload "$GITHUB_REF_NAME" $d.tar.gz
+        run: sh scripts/package.sh ${{ matrix.name }}
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.name }}", path: "framecraft-*.tar.gz*", if-no-files-found: error }
+  # One release with every system in it, so the installers never find half of one.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" framecraft-*.tar.gz* --repo "$GITHUB_REPOSITORY" --generate-notes
         env: { GH_TOKEN: "${{ github.token }}" }

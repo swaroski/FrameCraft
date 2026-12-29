@@ -328,12 +328,12 @@ fn go(cli: Cli) -> Result<bool> {
         Cmd::Worker { listen } => {
             let t = secret("FRAMECRAFT_WORKER_TOKEN");
             let r = worker::router(t.clone());
-            rt()?.block_on(server::listen(r, &listen, |a| println!("worker on http://{a}\nset FRAMECRAFT_WORKER_TOKEN={t} where you render, then: video render --workers http://{a}")))?;
+            rt()?.block_on(server::listen(r, &listen, |a| say(&format!("worker on http://{a}\nset FRAMECRAFT_WORKER_TOKEN={t} where you render, then: video render --workers http://{a}"))))?;
             return Ok(true);
         }
         Cmd::Connect { agents, folder } => return connect::connect(&agents, folder.as_deref()).map(|_| true),
         Cmd::Mcp { folder } => {
-            let j = jobs::Jobs::new(folder.canonicalize()?, true, cli.allow_scripts, vec![], server::token(), false, 1);
+            let j = jobs::Jobs::new(folder.canonicalize().map(vf_core::project::plain)?, true, cli.allow_scripts, vec![], server::token(), false, 1);
             mcp::serve(j)?;
             return Ok(true);
         }
@@ -363,15 +363,20 @@ fn go(cli: Cli) -> Result<bool> {
     Ok(!bad)
 }
 
+/// Prints for a program that keeps running. Whoever started it may have stopped reading, which must not end it.
+fn say(s: &str) {
+    let _ = writeln!(std::io::stdout(), "{s}");
+}
+
 fn host(folder: PathBuf, listen: &str, s: Serve, scripts: bool, studio: bool, rt: tokio::runtime::Runtime) -> Result<bool> {
-    let root = folder.canonicalize().with_context(|| format!("no folder {}", folder.display()))?;
+    let root = folder.canonicalize().map(vf_core::project::plain).with_context(|| format!("no folder {}", folder.display()))?;
     let token = secret("FRAMECRAFT_TOKEN");
     let j = jobs::Jobs::new(root, false, scripts, remotes(s.workers)?, token.clone(), s.allow_private_webhooks, s.jobs);
     let jobs = j.clone();
     let r = server::router(j, token.clone());
     rt.block_on(server::listen(r, listen, |a| {
         if !a.ip().is_loopback() { eprintln!("reachable from other computers; use a TLS proxy in front when the network is not yours") }
-        if studio { println!("http://{a}/?token={token}") } else { println!("API on http://{a}\ntoken {token}") }
+        say(&if studio { format!("http://{a}/?token={token}") } else { format!("API on http://{a}\ntoken {token}") })
     }))?;
     for i in jobs.list() { jobs.cancel(&i.id); }
     Ok(true)

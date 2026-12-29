@@ -16,6 +16,14 @@ video connect other           # prints settings to paste
 
 For the first four, the command calls the agent's own `mcp add` and copies a guide to its skills folder: `~/.claude/skills/framecraft` for Claude Code and `~/.agents/skills/framecraft` for the others. For Cursor and VS Code it adds one entry to the settings file and leaves the rest alone.
 
+Claude Code can also install the guide and tools as a plugin, once the `video` program is on your path:
+
+```
+/plugin install framecraft --marketplace swaroski/FrameCraft
+```
+
+[T3 Code](https://github.com/pingdotgg/t3code) runs the Claude Code and Codex you already have, with their settings, so `video connect claude codex` covers it too. You can then ask for a film from its desktop, web or phone app.
+
 The agent works in the folder where you start it. To always use one workspace, add `--folder ~/films`.
 
 Restart the agent and ask for a video. Some requests to try:

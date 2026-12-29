@@ -6,6 +6,7 @@ pub mod effects;
 pub mod geom;
 pub mod gpu;
 pub mod math;
+pub mod mesh;
 pub mod pattern;
 pub mod sim;
 pub mod text;
@@ -91,6 +92,7 @@ pub struct Renderer {
     pub(crate) images: Mutex<HashMap<(PathBuf, u32), Arc<Pixmap>>>,
     pub(crate) sims: Mutex<HashMap<usize, Arc<sim::Baked>>>,
     pub(crate) worlds: Mutex<HashMap<usize, String>>,
+    pub(crate) meshes: Mutex<HashMap<PathBuf, Arc<mesh::Mesh>>>,
 }
 
 /// State passed down while drawing.
@@ -162,7 +164,7 @@ impl Renderer {
                 text::add_font(b);
             }
         }
-        Renderer { loaded, project, env, images: Default::default(), sims: Default::default(), worlds: Default::default() }
+        Renderer { loaded, project, env, images: Default::default(), sims: Default::default(), worlds: Default::default(), meshes: Default::default() }
     }
 
     /// Output pixel size at a given scale.

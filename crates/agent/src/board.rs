@@ -86,8 +86,14 @@ pub fn size(aspect: &str) -> Result<(u32, u32)> {
 pub fn style(name: &str, text: &str) -> String {
     let st = library::styles();
     if st.contains_key(name) { return name.into() }
-    let q = words(&format!("{name} {text}"));
-    st.iter().map(|(k, s)| (words(&format!("{k} {} {}", s.tags.join(" "), s.description)).iter().filter(|w| q.contains(w)).count(), k)).max_by_key(|x| (x.0, std::cmp::Reverse(x.1.clone()))).filter(|x| x.0 > 0).map(|x| x.1.clone()).unwrap_or("midnight".into())
+    let (n, q) = (words(name), words(text));
+    // A style's description is only compared with the asked-for name. In a whole brief, words such as "light" or "small" match by accident.
+    let score = |k: &str, s: &library::Style| {
+        let hits = |v: &[String], of: &str| words(of).iter().filter(|w| v.contains(w)).count();
+        let tags = s.tags.join(" ");
+        8 * hits(&n, k) + 4 * hits(&n, &tags) + 2 * hits(&n, &s.description) + 2 * hits(&q, k) + hits(&q, &tags.replace("light", "").replace("dark", ""))
+    };
+    st.iter().map(|(k, s)| (score(k, s), std::cmp::Reverse(k))).max().filter(|x| x.0 > 0).map(|x| x.1.0.clone()).unwrap_or("midnight".into())
 }
 /// The recipe whose words fit best.
 pub fn kind(b: &Brief) -> Result<(&'static str, &'static Recipe)> {
@@ -226,4 +232,14 @@ pub fn assemble(dir: PathBuf, brief: &Brief, b: &Board, reg: &Registry) -> Resul
 }
 fn find(l: &Loaded, p: &str) -> bool {
     vf_core::ops::find(&mut l.raw.clone(), p).is_ok_and(|v| !v.is_null())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn styles_are_found_by_loose_names() {
+        for (n, k) in [("stained glass", "stained-glass"), ("ukiyo-e", "ukiyoe"), ("art deco", "art-deco"), ("Japanese woodblock", "ukiyoe"), ("16-bit pixel", "pixel-rpg"), ("80s anime", "cel-anime-80s"), ("noir", "noir")] { assert_eq!(style(n, ""), k, "{n}") }
+        assert_eq!(style("", "How black holes bend light"), "midnight");
+    }
 }

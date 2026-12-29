@@ -45,7 +45,17 @@ GSAP's licence is not an open source licence. p5.js is LGPL-2.1. Remotion asks l
 
 A `world` layer describes solids, materials, lights, sky and a camera. FrameCraft turns it into a shader that marches rays through the scene, with soft shadows, reflections, refraction, depth of field, motion blur, fog and bloom. `samples` sets quality; `--samples 0.3` makes a quick look.
 
-It does not import mesh files. Use a `blender` or `web` layer for a model you already have.
+### Your own models
+
+Use the `mesh` shape for a `.glb`, `.obj` or `.stl` file:
+
+```json
+{ "id": "chair", "shape": "mesh", "src": "assets/chair.glb", "size": [1, 1.2, 1], "material": "oak" }
+```
+
+The model is centred and scaled to fit `size`. It takes one of the world's materials and works like any other solid: you can cut it, repeat it or turn it to glass. Colours and textures from the file are ignored, and a rigged model keeps its rest pose. `.stl` files often have Z pointing up; set `"rot": [-90, 0, 0]` to stand them upright.
+
+FrameCraft stores a model as a grid with 155 steps along its longest side, so finer detail is lost and sharp edges become slightly round. Use a `blender` or `web` layer when you need textures, bone animation or fine detail. If a model is an open surface such as a leaf or a sheet of paper, give it a `shell` thickness of at least 0.03 for a model 2 units long.
 
 ## Permission to run code
 

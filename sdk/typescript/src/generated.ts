@@ -996,6 +996,8 @@ export type Object = {
   text?: string | null
   font?: string
   d?: string | null
+  /** Model for `mesh`: a .glb, .obj or .stl file, as an asset id or path. It is centred and scaled to fit `size`. Give an open surface a `shell`. */
+  src?: string | null
   /** Repeat on a grid. Used for cities, forests and crowds. */
   repeat?: Repeat | null
   /** Surface displacement strength and size, for rocks, ice and terrain. */
@@ -1006,7 +1008,7 @@ export type Object = {
   hidden?: boolean
 }
 
-export type Solid = "sphere" | "box" | "cylinder" | "cone" | "torus" | "capsule" | "plane" | "lathe" | "extrude" | "group" | "ellipsoid" | "hexPrism" | "terrain" | "ocean" | "tower" | "gear" | "link" | "octahedron"
+export type Solid = "sphere" | "box" | "cylinder" | "cone" | "torus" | "capsule" | "plane" | "lathe" | "extrude" | "group" | "ellipsoid" | "hexPrism" | "terrain" | "ocean" | "tower" | "gear" | "link" | "octahedron" | "mesh"
 
 export type SolidOp = "union" | "subtract" | "intersect" | "smooth" | "smoothSubtract"
 

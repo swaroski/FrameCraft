@@ -4,7 +4,7 @@ FrameCraft can ask outside models for pictures, video, speech or sound. This is 
 
 ```sh
 video models
-video generate my-film openai-image --prompt "A lighthouse in fog" --asset lighthouse
+video generate openai-image "A lighthouse in fog" --project my-film --asset lighthouse
 ```
 
 `video models` lists what is ready and which key is missing. Results are saved in the project with the request that made them, and the same request is not paid for twice.
@@ -14,6 +14,7 @@ These come with FrameCraft:
 - `upscale`, `interpolate` and `key-background` run on your computer with ffmpeg.
 - `comfyui-image` uses a ComfyUI server on your computer.
 - `openai-image` and `openai-speech` use `OPENAI_API_KEY`.
+- `higgsfield-soul` makes pictures and `higgsfield-kling` makes video clips from text. Both use `HF_API_KEY_ID` and `HF_API_KEY_SECRET` from [Higgsfield's console](https://console.higgsfield.ai), and Higgsfield charges you for each one. They do not take a starting picture yet.
 - Replicate (`REPLICATE_API_TOKEN`) and fal (`FAL_KEY`) are set up as providers. You add the models you want.
 
 ## Add a model

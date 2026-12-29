@@ -33,7 +33,7 @@ fn guide(dir: &str) -> Result<PathBuf> {
 
 pub fn connect(agents: &[String], folder: Option<&Path>) -> Result<()> {
     let exe = std::env::current_exe()?.to_string_lossy().to_string();
-    let at = folder.map(|f| f.canonicalize().with_context(|| format!("no folder {}", f.display()))).transpose()?.map(|f| f.to_string_lossy().to_string());
+    let at = folder.map(|f| f.canonicalize().map(vf_core::project::plain).with_context(|| format!("no folder {}", f.display()))).transpose()?.map(|f| f.to_string_lossy().to_string());
     let mut run = vec![exe.clone(), "mcp".into()];
     run.extend(at.clone());
     // Editors start tools in a folder of their own, so they need to say which project is open.

@@ -1,0 +1,8 @@
+{
+  "name": "framecraft",
+  "description": "Make, edit, check and render videos. Needs the video program from github.com/swaroski/FrameCraft.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/swaroski/FrameCraft",
+  "skills": ["./framecraft"],
+  "mcpServers": { "framecraft": { "command": "video", "args": ["mcp"] } }
+}

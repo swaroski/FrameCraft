@@ -656,5 +656,3517 @@
    "education",
    "light"
   ]
+ },
+ "archive-lighttable": {
+  "description": "Old photographs on a light table, with thin captions and one orange mark. Pan slowly across black and white pictures.",
+  "colors": {
+   "bg": "#d6d5cf",
+   "fg": "#15171a",
+   "muted": "#55565a",
+   "accent": "#a52e04",
+   "accent2": "#3a5a78",
+   "surface": "#bebdb9"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a52e04",
+   "#3a5a78",
+   "#8a7a55",
+   "#6a6966",
+   "#55565a"
+  ],
+  "tags": [
+   "history",
+   "photo",
+   "documentary",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.5
+   },
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "art-deco": {
+  "description": "Black and gold with fans, stepped frames and strict symmetry. Draw lines outwards from the centre.",
+  "colors": {
+   "bg": "#0a0806",
+   "fg": "#f3d98b",
+   "muted": "#b09a63",
+   "accent": "#c9a24b",
+   "accent2": "#d4485c",
+   "surface": "#2a1d10"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c9a24b",
+   "#d4485c",
+   "#ffcf7a",
+   "#8e1b2e",
+   "#5f8a80"
+  ],
+  "tags": [
+   "luxury",
+   "event",
+   "vintage",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   },
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "ascii-crt": {
+  "description": "Amber characters on a curved black screen. Build pictures from typed symbols and reveal them line by line.",
+  "colors": {
+   "bg": "#0a0703",
+   "fg": "#ffc65c",
+   "muted": "#b08a45",
+   "accent": "#ffb020",
+   "accent2": "#8fd0c8",
+   "surface": "#231606"
+  },
+  "fonts": {
+   "display": "JetBrains Mono",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb020",
+   "#8fd0c8",
+   "#d8791e",
+   "#6a6040",
+   "#f3e2b0"
+  ],
+  "tags": [
+   "terminal",
+   "retro",
+   "computer",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "scanlines",
+    "amount": 0.6
+   },
+   {
+    "type": "bloom",
+    "amount": 0.5
+   },
+   {
+    "type": "vignette",
+    "amount": 0.5
+   }
+  ]
+ },
+ "assembly-line-diagram": {
+  "description": "A cutaway factory in cream, navy and coral. Parts ride belts from one labelled station to the next.",
+  "colors": {
+   "bg": "#f2ece0",
+   "fg": "#18233e",
+   "muted": "#5a5e70",
+   "accent": "#b2462f",
+   "accent2": "#2f4270",
+   "surface": "#dccfb8"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b2462f",
+   "#2f4270",
+   "#c99a5a",
+   "#3f8a86",
+   "#e0a83a"
+  ],
+  "tags": [
+   "process",
+   "industry",
+   "explainer",
+   "light"
+  ]
+ },
+ "backrooms": {
+  "description": "A home video of empty yellow corridors, with a date stamp and a low hum. Walk slowly and hold on doorways.",
+  "colors": {
+   "bg": "#3a321a",
+   "fg": "#f4f4ee",
+   "muted": "#cfc08a",
+   "accent": "#f3e6ad",
+   "accent2": "#b6cf8c",
+   "surface": "#5c5225"
+  },
+  "fonts": {
+   "display": "JetBrains Mono",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f3e6ad",
+   "#b6cf8c",
+   "#d5bd66",
+   "#8c763c",
+   "#9f986a"
+  ],
+  "tags": [
+   "horror",
+   "eerie",
+   "retro",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.9
+   },
+   {
+    "type": "scanlines",
+    "amount": 0.4
+   },
+   {
+    "type": "vignette",
+    "amount": 0.7
+   },
+   {
+    "type": "chromatic",
+    "amount": 0.6
+   }
+  ]
+ },
+ "bauhaus-shapes": {
+  "description": "Circles, bars and quarter arcs in blue, yellow and green on white. Let each shape carry one idea.",
+  "colors": {
+   "bg": "#f8f7f3",
+   "fg": "#161c3a",
+   "muted": "#555b75",
+   "accent": "#2138c8",
+   "accent2": "#c4305a",
+   "surface": "#f5e8e1"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2138c8",
+   "#c4305a",
+   "#0e9f7a",
+   "#f6b12f",
+   "#e9476b",
+   "#94d3bf"
+  ],
+  "tags": [
+   "design",
+   "geometry",
+   "education",
+   "light"
+  ]
+ },
+ "brick-toy": {
+  "description": "Studded plastic bricks on a tabletop in primary colours. Snap things together piece by piece.",
+  "colors": {
+   "bg": "#fff6ee",
+   "fg": "#0f2036",
+   "muted": "#56637a",
+   "accent": "#c91a09",
+   "accent2": "#1268b3",
+   "surface": "#cfeaff"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c91a09",
+   "#1268b3",
+   "#f2cd37",
+   "#2f8a3a",
+   "#ff8a3a"
+  ],
+  "tags": [
+   "toy",
+   "kids",
+   "playful",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "briefing-board": {
+  "description": "An engineer's pinboard with measured drawings, grey rules, blue lines and red pencil. Add dimensions as the argument grows.",
+  "colors": {
+   "bg": "#f3f1eb",
+   "fg": "#23272e",
+   "muted": "#5f666f",
+   "accent": "#c1341d",
+   "accent2": "#1f4fc8",
+   "surface": "#dedcd4"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c1341d",
+   "#1f4fc8",
+   "#8f8b83",
+   "#5f86da",
+   "#4a7a5a"
+  ],
+  "tags": [
+   "engineering",
+   "architecture",
+   "explainer",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.2
+   }
+  ]
+ },
+ "caption-news": {
+  "description": "Heavy captions over dark footage, with key figures in red and yellow. Put one number on screen at a time.",
+  "colors": {
+   "bg": "#0e0e0c",
+   "fg": "#f7f5ef",
+   "muted": "#a5a399",
+   "accent": "#ffc21a",
+   "accent2": "#ff4a3d",
+   "surface": "#23221e"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffc21a",
+   "#ff4a3d",
+   "#e0573f",
+   "#8fb8d8",
+   "#a9503d"
+  ],
+  "tags": [
+   "news",
+   "social",
+   "data",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "cel-anime-80s": {
+  "description": "Night city drawn on cels with hot pink, cyan and chrome lettering. Use speed lines, skylines and hard shadows.",
+  "colors": {
+   "bg": "#0f0a2f",
+   "fg": "#ffffff",
+   "muted": "#b7a6d8",
+   "accent": "#ff3fa4",
+   "accent2": "#35e7ff",
+   "surface": "#241447"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff3fa4",
+   "#35e7ff",
+   "#ffd28a",
+   "#ff2a40",
+   "#ff6ab0"
+  ],
+  "tags": [
+   "anime",
+   "retro",
+   "music",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.5
+   },
+   {
+    "type": "grain",
+    "amount": 0.4
+   },
+   {
+    "type": "chromatic",
+    "amount": 0.3
+   }
+  ]
+ },
+ "chalkboard": {
+  "description": "A school blackboard in a wooden frame with cream and soft coloured chalk. Write, underline and rub out in lesson order.",
+  "colors": {
+   "bg": "#14241c",
+   "fg": "#f6f3ea",
+   "muted": "#b3b5a4",
+   "accent": "#f2d377",
+   "accent2": "#9fc7d9",
+   "surface": "#1f3529"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f2d377",
+   "#9fc7d9",
+   "#e79a8b",
+   "#a9c98f",
+   "#d9d4c6"
+  ],
+  "tags": [
+   "education",
+   "maths",
+   "lesson",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.2
+   },
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "circuit-board": {
+  "description": "Green solder mask, copper traces and pale printed labels. Send light along the traces to show flow.",
+  "colors": {
+   "bg": "#0f3a26",
+   "fg": "#f7f4ea",
+   "muted": "#a8c9b4",
+   "accent": "#e6c068",
+   "accent2": "#7fe0b0",
+   "surface": "#1c6a44"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#e6c068",
+   "#7fe0b0",
+   "#d9b25b",
+   "#4aa977",
+   "#f08a5a"
+  ],
+  "tags": [
+   "electronics",
+   "technology",
+   "process",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.3
+   }
+  ]
+ },
+ "city-symphony": {
+  "description": "Documentary streets in grey dusk with small figures on the picture. Cut the city to the music.",
+  "colors": {
+   "bg": "#0e0c0e",
+   "fg": "#f1f2f2",
+   "muted": "#a3aaaf",
+   "accent": "#d8c4a0",
+   "accent2": "#8fb0c4",
+   "surface": "#2e292b"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#d8c4a0",
+   "#8fb0c4",
+   "#6d757c",
+   "#b0aaa0",
+   "#c98a5a"
+  ],
+  "tags": [
+   "city",
+   "documentary",
+   "music",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.5
+   },
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "colored-pencil": {
+  "description": "A field guide page in layered pencil, with roots, leaves and strata in cross section. Colour areas in with short strokes.",
+  "colors": {
+   "bg": "#f8f4ea",
+   "fg": "#3a3426",
+   "muted": "#676149",
+   "accent": "#4f7a2c",
+   "accent2": "#a3562a",
+   "surface": "#e6e1cc"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#4f7a2c",
+   "#a3562a",
+   "#8b9564",
+   "#b29b81",
+   "#5f8aa6",
+   "#c9a23f"
+  ],
+  "tags": [
+   "nature",
+   "science",
+   "education",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.3
+   },
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "comic-history": {
+  "description": "Cartoon rulers and generals arguing over a parchment map. Use speech bubbles, border changes and quick gags.",
+  "colors": {
+   "bg": "#f3ead6",
+   "fg": "#1d1a17",
+   "muted": "#5a4a3a",
+   "accent": "#b8322a",
+   "accent2": "#3d5a92",
+   "surface": "#e2d3b0"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b8322a",
+   "#3d5a92",
+   "#b9a27e",
+   "#5a8a4a",
+   "#d9962a"
+  ],
+  "tags": [
+   "history",
+   "comedy",
+   "map",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.2
+   }
+  ]
+ },
+ "countdown": {
+  "description": "A split screen of live feeds, bars and a ticking clock in orange on near black. Every panel answers to the clock.",
+  "colors": {
+   "bg": "#0b0e11",
+   "fg": "#f2f5f7",
+   "muted": "#93a0a8",
+   "accent": "#ff5b1f",
+   "accent2": "#ffc04a",
+   "surface": "#1a2026"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff5b1f",
+   "#ffc04a",
+   "#ff3b30",
+   "#5fb0d8",
+   "#7c878d"
+  ],
+  "tags": [
+   "live",
+   "launch",
+   "data",
+   "dark"
+  ]
+ },
+ "crayon-book": {
+  "description": "A bedtime page in waxy crayon with a purple night, a yellow moon and red roofs. Leave the scribbles visible.",
+  "colors": {
+   "bg": "#2d3263",
+   "fg": "#fbfaf5",
+   "muted": "#b9bde0",
+   "accent": "#f6c945",
+   "accent2": "#ee8ea4",
+   "surface": "#3d4480"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f6c945",
+   "#ee8ea4",
+   "#ec8a3c",
+   "#8cc3a0",
+   "#d4483c"
+  ],
+  "tags": [
+   "kids",
+   "story",
+   "night",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.7
+   },
+   {
+    "type": "stepTime",
+    "amount": 8
+   },
+   {
+    "type": "grain",
+    "amount": 0.5
+   }
+  ]
+ },
+ "crayon-world": {
+  "description": "A child's crayon drawing you can walk through, with green fields, a red roof and blue scribbled sky. Keep every edge wobbly.",
+  "colors": {
+   "bg": "#eef6fb",
+   "fg": "#2b2f5e",
+   "muted": "#59608c",
+   "accent": "#c0422d",
+   "accent2": "#2f7a35",
+   "surface": "#cfe6f3"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c0422d",
+   "#2f7a35",
+   "#f2d43a",
+   "#d9932f",
+   "#8a5a35",
+   "#ec8a9a"
+  ],
+  "tags": [
+   "kids",
+   "playful",
+   "story",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.8
+   },
+   {
+    "type": "stepTime",
+    "amount": 8
+   },
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "dark-documentary": {
+  "description": "One light sweeping across a black scene, with grey type and long silences. Reveal the subject a little at a time.",
+  "colors": {
+   "bg": "#030405",
+   "fg": "#e6e6e6",
+   "muted": "#8a8a8a",
+   "accent": "#cfcfcf",
+   "accent2": "#8fa8c0",
+   "surface": "#161718"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#cfcfcf",
+   "#8fa8c0",
+   "#5e5e5e",
+   "#a9a9a9",
+   "#c9b48a"
+  ],
+  "tags": [
+   "space",
+   "mystery",
+   "documentary",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.5
+   },
+   {
+    "type": "vignette",
+    "amount": 0.6
+   }
+  ]
+ },
+ "dark-keynote": {
+  "description": "A product launch on near black with a lime accent and soft interface panels. One claim fills the stage at a time.",
+  "colors": {
+   "bg": "#0a0b0f",
+   "fg": "#ffffff",
+   "muted": "#8a90a0",
+   "accent": "#b7f34a",
+   "accent2": "#5b7cfa",
+   "surface": "#1a1e28"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b7f34a",
+   "#5b7cfa",
+   "#2fb6a6",
+   "#f2a65a",
+   "#4c9be8"
+  ],
+  "tags": [
+   "product",
+   "software",
+   "launch",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.2
+   }
+  ]
+ },
+ "data-physical": {
+  "description": "Figures made from card, wood and thread, photographed from above in warm light. Count objects where you would draw bars.",
+  "colors": {
+   "bg": "#efebe4",
+   "fg": "#1c1d20",
+   "muted": "#67625a",
+   "accent": "#ba3e0b",
+   "accent2": "#3f6f7d",
+   "surface": "#d8d0c4"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ba3e0b",
+   "#3f6f7d",
+   "#a88d78",
+   "#c9a24b",
+   "#6f8a6a"
+  ],
+  "tags": [
+   "data",
+   "craft",
+   "physical",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   },
+   {
+    "type": "vignette",
+    "amount": 0.2
+   }
+  ]
+ },
+ "dataviz": {
+  "description": "A calm chart page with a serif headline, thin axes and one red series. Draw the line, then say what it means.",
+  "colors": {
+   "bg": "#f6f3ec",
+   "fg": "#2b2723",
+   "muted": "#6e665c",
+   "accent": "#a8283a",
+   "accent2": "#2f5d8a",
+   "surface": "#e4ddcf"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a8283a",
+   "#2f5d8a",
+   "#c9a774",
+   "#5b8a6a",
+   "#7a5a8a"
+  ],
+  "tags": [
+   "data",
+   "charts",
+   "journalism",
+   "light"
+  ]
+ },
+ "desktop-flythrough": {
+  "description": "Phones, cards and stickers on a pastel desk under a low sun. Fly the camera from one screen to the next.",
+  "colors": {
+   "bg": "#e2e8f5",
+   "fg": "#171c2e",
+   "muted": "#58627c",
+   "accent": "#2b53ea",
+   "accent2": "#9e4b0b",
+   "surface": "#ffffff"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2b53ea",
+   "#9e4b0b",
+   "#f2c14e",
+   "#aab2c3",
+   "#e07a8a",
+   "#3fa98a"
+  ],
+  "tags": [
+   "app",
+   "product",
+   "software",
+   "light"
+  ]
+ },
+ "double-exposure": {
+  "description": "One silhouette filled with a second scene, in greys with warm city lights. Let the two pictures drift apart and meet.",
+  "colors": {
+   "bg": "#0b0d10",
+   "fg": "#ecebe6",
+   "muted": "#9a9a96",
+   "accent": "#e8c98a",
+   "accent2": "#8fa6b8",
+   "surface": "#28282a"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#e8c98a",
+   "#8fa6b8",
+   "#8c8981",
+   "#c98a5a",
+   "#5f6f7a"
+  ],
+  "tags": [
+   "poetic",
+   "portrait",
+   "cinematic",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.5
+   },
+   {
+    "type": "vignette",
+    "amount": 0.5
+   }
+  ]
+ },
+ "engraving": {
+  "description": "A natural history plate in fine brown line on aged paper, with numbered figures. Hatch the shadows and label the parts.",
+  "colors": {
+   "bg": "#efe6d0",
+   "fg": "#1c1510",
+   "muted": "#6b4a35",
+   "accent": "#93560f",
+   "accent2": "#2f5f6f",
+   "surface": "#dccfb0"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#93560f",
+   "#2f5f6f",
+   "#d9962a",
+   "#8a6242",
+   "#5f7a4a"
+  ],
+  "tags": [
+   "nature",
+   "history",
+   "science",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   },
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "firefly-pointillism": {
+  "description": "Thousands of small green and gold lights that gather into figures at night. Form a shape, hold it, scatter it.",
+  "colors": {
+   "bg": "#050708",
+   "fg": "#e9efd8",
+   "muted": "#8f9a80",
+   "accent": "#c8e86a",
+   "accent2": "#ffd98a",
+   "surface": "#141a12"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c8e86a",
+   "#ffd98a",
+   "#6fbf6a",
+   "#f0a85a",
+   "#7fb8b0"
+  ],
+  "tags": [
+   "night",
+   "nature",
+   "romance",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.6
+   }
+  ]
+ },
+ "flat-space-explainer": {
+  "description": "Flat planets, probes and galaxies in indigo with friendly round type. Zoom out by powers of ten.",
+  "colors": {
+   "bg": "#1d2052",
+   "fg": "#ffffff",
+   "muted": "#a9afe0",
+   "accent": "#ffb03a",
+   "accent2": "#7fa2ff",
+   "surface": "#30367c"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb03a",
+   "#7fa2ff",
+   "#3fd8ae",
+   "#ff7a6a",
+   "#e2c9a6"
+  ],
+  "tags": [
+   "space",
+   "science",
+   "explainer",
+   "dark"
+  ]
+ },
+ "flow-field": {
+  "description": "Fine contour lines on sand paper that move like wind, with a red marker for the event. Show strength by line density.",
+  "colors": {
+   "bg": "#efe3c6",
+   "fg": "#26221f",
+   "muted": "#5f5344",
+   "accent": "#a83d26",
+   "accent2": "#3d4a52",
+   "surface": "#dacbac"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a83d26",
+   "#3d4a52",
+   "#9c886a",
+   "#c98a2f",
+   "#5f8a86"
+  ],
+  "tags": [
+   "weather",
+   "map",
+   "data",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "game-show": {
+  "description": "A bouncing cartoon stage in violet and yellow with chunky lettering. Land every cheer, score and jump on the beat.",
+  "colors": {
+   "bg": "#2b1f55",
+   "fg": "#ffffff",
+   "muted": "#c3b8ec",
+   "accent": "#ffd23f",
+   "accent2": "#5cf2ff",
+   "surface": "#44318a"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd23f",
+   "#5cf2ff",
+   "#ff8fb1",
+   "#5bd68a",
+   "#ff8a3a"
+  ],
+  "tags": [
+   "game",
+   "music",
+   "comedy",
+   "dark"
+  ]
+ },
+ "gilded-illumination": {
+  "description": "A medieval manuscript with gold leaf, ultramarine and vine borders. Open on a large initial and let gold catch the light.",
+  "colors": {
+   "bg": "#132a6e",
+   "fg": "#f7ecd0",
+   "muted": "#b9bfdc",
+   "accent": "#e9b949",
+   "accent2": "#e58a6a",
+   "surface": "#1f3f9a"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#e9b949",
+   "#e58a6a",
+   "#3a7a44",
+   "#a83226",
+   "#eef0f8"
+  ],
+  "tags": [
+   "medieval",
+   "history",
+   "fantasy",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   },
+   {
+    "type": "bloom",
+    "amount": 0.3
+   }
+  ]
+ },
+ "glass-product": {
+  "description": "A clear object on black with thin cyan and violet rims of light. Turn it slowly and let the highlights travel.",
+  "colors": {
+   "bg": "#020409",
+   "fg": "#f3f8fb",
+   "muted": "#93a0ac",
+   "accent": "#62dcff",
+   "accent2": "#a98bff",
+   "surface": "#0e151e"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#62dcff",
+   "#a98bff",
+   "#cfd8e0",
+   "#c9a25a",
+   "#ff8fb8"
+  ],
+  "tags": [
+   "product",
+   "luxury",
+   "technology",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.4
+   },
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "halftone-dossier": {
+  "description": "A cut-out character file with dot screens, pink and yellow labels and thick navy outlines. Stamp facts beside the portrait.",
+  "colors": {
+   "bg": "#f4ecdd",
+   "fg": "#1d2340",
+   "muted": "#5a5f78",
+   "accent": "#cc2338",
+   "accent2": "#2e55d6",
+   "surface": "#ffe3a3"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#cc2338",
+   "#2e55d6",
+   "#ffc628",
+   "#ff5a87",
+   "#f58a34"
+  ],
+  "tags": [
+   "profile",
+   "playful",
+   "social",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   },
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "hardcore-info": {
+  "description": "A technical cutaway in grey line on white with one orange part. Dim everything else while you explain it.",
+  "colors": {
+   "bg": "#f6f5f0",
+   "fg": "#141414",
+   "muted": "#5a5955",
+   "accent": "#cd3709",
+   "accent2": "#4a4a49",
+   "surface": "#e0e0dc"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#cd3709",
+   "#4a4a49",
+   "#8f8e8a",
+   "#2f6f9f",
+   "#b08a3a"
+  ],
+  "tags": [
+   "engineering",
+   "product",
+   "technology",
+   "light"
+  ]
+ },
+ "hd-2d": {
+  "description": "Pixel figures lit by lanterns inside a deep miniature set. Blur the near and far planes and let the lights glow.",
+  "colors": {
+   "bg": "#0a0f1f",
+   "fg": "#fff0c8",
+   "muted": "#b8a88a",
+   "accent": "#ffb45a",
+   "accent2": "#6fb0e8",
+   "surface": "#2a1a18"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb45a",
+   "#6fb0e8",
+   "#e8907a",
+   "#591a0c",
+   "#7fae8a"
+  ],
+  "tags": [
+   "game",
+   "fantasy",
+   "night",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.6
+   },
+   {
+    "type": "vignette",
+    "amount": 0.5
+   }
+  ]
+ },
+ "hologram-hud": {
+  "description": "A cyan wireframe turning above a dark deck with thin readouts. Scan it, split it and measure each part.",
+  "colors": {
+   "bg": "#03090b",
+   "fg": "#dffaff",
+   "muted": "#7fb3ba",
+   "accent": "#4fe3f0",
+   "accent2": "#ffb35a",
+   "surface": "#0c1c1f"
+  },
+  "fonts": {
+   "display": "Orbitron",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#4fe3f0",
+   "#ffb35a",
+   "#43858d",
+   "#8ff0c0",
+   "#ff6f6f"
+  ],
+  "tags": [
+   "technology",
+   "sci-fi",
+   "product",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.5
+   },
+   {
+    "type": "scanlines",
+    "amount": 0.2
+   }
+  ]
+ },
+ "impasto": {
+  "description": "Thick oil paint with violet shadows and gold evening light. Lay the picture down in broad strokes, then find the figures.",
+  "colors": {
+   "bg": "#2f2835",
+   "fg": "#fdf0d8",
+   "muted": "#c4b3bd",
+   "accent": "#f8c850",
+   "accent2": "#e0905a",
+   "surface": "#403c4e"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f8c850",
+   "#e0905a",
+   "#777487",
+   "#a97e6c",
+   "#5f8ab0"
+  ],
+  "tags": [
+   "painting",
+   "art",
+   "story",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.4
+   },
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "ink-wash": {
+  "description": "Black ink and mist on rice paper with a single red seal. Leave most of the frame empty.",
+  "colors": {
+   "bg": "#f2ecde",
+   "fg": "#2f2b27",
+   "muted": "#6d6558",
+   "accent": "#b02e22",
+   "accent2": "#5a4634",
+   "surface": "#e2d9c4"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b02e22",
+   "#5a4634",
+   "#8f8a80",
+   "#a59a80",
+   "#4f6a6a"
+  ],
+  "tags": [
+   "asia",
+   "nature",
+   "poetry",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "instruction-manual": {
+  "description": "Black outline parts on white with step numbers, arrows and no spare words. Show one action in each panel.",
+  "colors": {
+   "bg": "#ffffff",
+   "fg": "#1e1d1b",
+   "muted": "#5f5c57",
+   "accent": "#996700",
+   "accent2": "#1f6fb0",
+   "surface": "#f1eee7"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#996700",
+   "#1f6fb0",
+   "#f2c230",
+   "#cfcbc2",
+   "#c8412f"
+  ],
+  "tags": [
+   "howto",
+   "product",
+   "process",
+   "light"
+  ]
+ },
+ "ipad-sketch": {
+  "description": "Loose tablet drawing on cream with handwriting, arrows and small swatches. Draw the thing while you talk about it.",
+  "colors": {
+   "bg": "#f8f1e2",
+   "fg": "#43362e",
+   "muted": "#75665a",
+   "accent": "#c0392b",
+   "accent2": "#617028",
+   "surface": "#f3eadb"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c0392b",
+   "#617028",
+   "#e9c85a",
+   "#c98a4b",
+   "#dc6a4c",
+   "#5f8a9a"
+  ],
+  "tags": [
+   "food",
+   "sketch",
+   "explainer",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.1
+   }
+  ]
+ },
+ "iso-infographic": {
+  "description": "A cut block of landscape in isometric view with tiny people and tidy labels. Follow one item across the block.",
+  "colors": {
+   "bg": "#f3ecdd",
+   "fg": "#3a3432",
+   "muted": "#6f675f",
+   "accent": "#b3352b",
+   "accent2": "#2f6d9e",
+   "surface": "#fbf4e6"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b3352b",
+   "#2f6d9e",
+   "#d9a53a",
+   "#5e8c4a",
+   "#9c6644",
+   "#9cc3dd"
+  ],
+  "tags": [
+   "process",
+   "map",
+   "business",
+   "light"
+  ]
+ },
+ "isometric-picture-book": {
+  "description": "Small crowds moving through a cutaway building or train on pale cream. Keep the camera fixed and let the people explain.",
+  "colors": {
+   "bg": "#f2e6d0",
+   "fg": "#231a2c",
+   "muted": "#5e6660",
+   "accent": "#a14e28",
+   "accent2": "#2b705f",
+   "surface": "#fff7e6"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a14e28",
+   "#2b705f",
+   "#e9c46a",
+   "#cfc2aa",
+   "#c86a6a",
+   "#5f86a8"
+  ],
+  "tags": [
+   "people",
+   "travel",
+   "story",
+   "light"
+  ]
+ },
+ "kino-montage": {
+  "description": "Red wedges, black bars and cut-out photographs set on a slant. Cut hard and make the numbers huge.",
+  "colors": {
+   "bg": "#ede4d0",
+   "fg": "#141210",
+   "muted": "#5a5348",
+   "accent": "#bb2518",
+   "accent2": "#3a4a52",
+   "surface": "#d8ccb0"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#bb2518",
+   "#3a4a52",
+   "#8a8272",
+   "#b08a3a",
+   "#141210"
+  ],
+  "tags": [
+   "history",
+   "politics",
+   "bold",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.6
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "lidar-survey": {
+  "description": "A landscape made of green points on black with amber measurements. Sweep the scan and let hidden shapes appear.",
+  "colors": {
+   "bg": "#05080a",
+   "fg": "#e2f3dc",
+   "muted": "#8fa89a",
+   "accent": "#83c495",
+   "accent2": "#ffb347",
+   "surface": "#17201e"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#83c495",
+   "#ffb347",
+   "#5c9a7a",
+   "#d4fff0",
+   "#c8b38c"
+  ],
+  "tags": [
+   "science",
+   "mapping",
+   "archaeology",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.3
+   }
+  ]
+ },
+ "living-screencast": {
+  "description": "A software window on warm white with a small guide who points and reacts. Keep the cursor slow and the clicks obvious.",
+  "colors": {
+   "bg": "#faf9f5",
+   "fg": "#1f1e1c",
+   "muted": "#6a665c",
+   "accent": "#a8573a",
+   "accent2": "#2f6f8f",
+   "surface": "#eeeae2"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a8573a",
+   "#2f6f8f",
+   "#f2c14e",
+   "#e0543a",
+   "#7a9a6a"
+  ],
+  "tags": [
+   "software",
+   "tutorial",
+   "product",
+   "light"
+  ]
+ },
+ "lowpoly-island": {
+  "description": "A small faceted island floating in a violet night with warm windows. Grow it one building at a time.",
+  "colors": {
+   "bg": "#120f45",
+   "fg": "#eef6fb",
+   "muted": "#aab2d8",
+   "accent": "#ffc676",
+   "accent2": "#86e0d2",
+   "surface": "#2a2768"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffc676",
+   "#86e0d2",
+   "#d9544a",
+   "#3aa3b8",
+   "#f5c2b0"
+  ],
+  "tags": [
+   "game",
+   "world",
+   "playful",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.4
+   }
+  ]
+ },
+ "manga-panels": {
+  "description": "Black ink, screentone and one orange red in slanted panels. Push in on eyes, hands and sound effects.",
+  "colors": {
+   "bg": "#f3f0e8",
+   "fg": "#121212",
+   "muted": "#55524c",
+   "accent": "#c72e0e",
+   "accent2": "#3a3a3a",
+   "surface": "#d9d5cc"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c72e0e",
+   "#3a3a3a",
+   "#f03c1e",
+   "#8a867c",
+   "#b89a6a"
+  ],
+  "tags": [
+   "comic",
+   "action",
+   "story",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.2
+   }
+  ]
+ },
+ "map-explainer": {
+  "description": "A dark satellite map with a glowing route and short place names. Fly along the route and stop where it matters.",
+  "colors": {
+   "bg": "#10171a",
+   "fg": "#fff1dc",
+   "muted": "#a9b6bc",
+   "accent": "#ffc36b",
+   "accent2": "#9fe3ea",
+   "surface": "#263034"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffc36b",
+   "#9fe3ea",
+   "#af986b",
+   "#ff8a4a",
+   "#5f8a72"
+  ],
+  "tags": [
+   "map",
+   "geography",
+   "logistics",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.3
+   },
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "marker-paper": {
+  "description": "Black marker figures on plain paper, with red and blue for emphasis. Draw one line for each sentence.",
+  "colors": {
+   "bg": "#faf9f5",
+   "fg": "#1b1c20",
+   "muted": "#5f6066",
+   "accent": "#c42f23",
+   "accent2": "#2456d6",
+   "surface": "#e8e6de"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c42f23",
+   "#2456d6",
+   "#e0a52a",
+   "#3f8a5a",
+   "#8a5a9a"
+  ],
+  "tags": [
+   "explainer",
+   "simple",
+   "science",
+   "light"
+  ]
+ },
+ "memphis-diorama": {
+  "description": "A paper town in loud pink, yellow and blue with squiggles and drop shadows. Pop each building up on a bounce.",
+  "colors": {
+   "bg": "#fff8ec",
+   "fg": "#22264a",
+   "muted": "#5d6080",
+   "accent": "#cd3067",
+   "accent2": "#2f5bff",
+   "surface": "#ffe9a8"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#cd3067",
+   "#2f5bff",
+   "#ffd234",
+   "#3cbe7e",
+   "#ff9c6b",
+   "#14b8a0"
+  ],
+  "tags": [
+   "playful",
+   "city",
+   "story",
+   "light"
+  ]
+ },
+ "microgame": {
+  "description": "Five-second challenges on a neon arcade stage with a timer and one-word orders. Flash the result and move on.",
+  "colors": {
+   "bg": "#2a0f63",
+   "fg": "#ffffff",
+   "muted": "#c9b5f5",
+   "accent": "#ffd23f",
+   "accent2": "#ff7a8a",
+   "surface": "#3d168f"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd23f",
+   "#ff7a8a",
+   "#ff7a1a",
+   "#5cf2a0",
+   "#5fc8ff"
+  ],
+  "tags": [
+   "game",
+   "fast",
+   "comedy",
+   "dark"
+  ]
+ },
+ "microscope": {
+  "description": "A stained sample on a pale stage with a scale bar and quiet labels. Zoom in and give the size at every stop.",
+  "colors": {
+   "bg": "#efece7",
+   "fg": "#15191c",
+   "muted": "#596066",
+   "accent": "#9a3560",
+   "accent2": "#2f5f9f",
+   "surface": "#dddad5"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#9a3560",
+   "#2f5f9f",
+   "#5d4254",
+   "#c98a4b",
+   "#5f8a7a"
+  ],
+  "tags": [
+   "science",
+   "medicine",
+   "biology",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "midcentury-toon": {
+  "description": "Flat 1950s shapes in mustard, salmon and teal with loose ink lines. Keep people simple and backgrounds bare.",
+  "colors": {
+   "bg": "#f4ead5",
+   "fg": "#2b2420",
+   "muted": "#665a50",
+   "accent": "#b23d26",
+   "accent2": "#1b706a",
+   "surface": "#fbf6ea"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b23d26",
+   "#1b706a",
+   "#e8b43a",
+   "#f0b4a8",
+   "#7f9cc0",
+   "#a7ae5b"
+  ],
+  "tags": [
+   "retro",
+   "advert",
+   "explainer",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "neon-tubes": {
+  "description": "Bent glass signs on a dark wall with visible wire and brackets. Light each tube in turn, with a flicker.",
+  "colors": {
+   "bg": "#07080b",
+   "fg": "#eafcff",
+   "muted": "#93a3ab",
+   "accent": "#5ff0e0",
+   "accent2": "#ff7a5c",
+   "surface": "#1a1f24"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#5ff0e0",
+   "#ff7a5c",
+   "#e8f06a",
+   "#ff6fc0",
+   "#7fa8ff"
+  ],
+  "tags": [
+   "night",
+   "city",
+   "music",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.8
+   }
+  ]
+ },
+ "news-package": {
+  "description": "Charcoal and yellow broadcast panels with numbered headlines. Slide each story in, state it and clear it.",
+  "colors": {
+   "bg": "#121417",
+   "fg": "#f4f1e8",
+   "muted": "#a9aeb5",
+   "accent": "#f2cf1d",
+   "accent2": "#6fb0e0",
+   "surface": "#22262c"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f2cf1d",
+   "#6fb0e0",
+   "#d8b30c",
+   "#e0573f",
+   "#8a929c"
+  ],
+  "tags": [
+   "news",
+   "weekly",
+   "business",
+   "dark"
+  ]
+ },
+ "newsreel": {
+  "description": "A scratched black and white cinema bulletin with dated captions. Use short shots, a brisk voice and iris endings.",
+  "colors": {
+   "bg": "#121110",
+   "fg": "#f3eee4",
+   "muted": "#a9a49a",
+   "accent": "#d8d0bf",
+   "accent2": "#b8a888",
+   "surface": "#2a2825"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#d8d0bf",
+   "#b8a888",
+   "#8a857a",
+   "#6a665e",
+   "#ece6da"
+  ],
+  "tags": [
+   "history",
+   "news",
+   "vintage",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 1.3
+   },
+   {
+    "type": "vignette",
+    "amount": 0.7
+   },
+   {
+    "type": "stepTime",
+    "amount": 18
+   }
+  ]
+ },
+ "one-bit-dither": {
+  "description": "Only black and white, with shade made from dots. Use hard silhouettes, strong light and square type.",
+  "colors": {
+   "bg": "#060606",
+   "fg": "#ffffff",
+   "muted": "#a8a8a8",
+   "accent": "#ffffff",
+   "accent2": "#c8c8c8",
+   "surface": "#1c1c1c"
+  },
+  "fonts": {
+   "display": "Press Start 2P",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffffff",
+   "#c8c8c8",
+   "#6e6e6e",
+   "#8f8f8f",
+   "#444444"
+  ],
+  "tags": [
+   "retro",
+   "game",
+   "space",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "one-line": {
+  "description": "A single thin line on cream that never lifts and turns from one picture into the next. Add one red touch.",
+  "colors": {
+   "bg": "#f3efe4",
+   "fg": "#26221e",
+   "muted": "#6f675c",
+   "accent": "#b8322a",
+   "accent2": "#55606a",
+   "surface": "#e4ded2"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b8322a",
+   "#55606a",
+   "#c9a36a",
+   "#8a8278",
+   "#7a8a6a"
+  ],
+  "tags": [
+   "poetic",
+   "minimal",
+   "art",
+   "light"
+  ]
+ },
+ "oscilloscope-math": {
+  "description": "Green beams tracing curves on a dark tube, with formulas beside them. Add one term at a time and watch the wave change.",
+  "colors": {
+   "bg": "#020a03",
+   "fg": "#e6ffec",
+   "muted": "#7fb890",
+   "accent": "#4dff88",
+   "accent2": "#ffb547",
+   "surface": "#0b2412"
+  },
+  "fonts": {
+   "display": "JetBrains Mono",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#4dff88",
+   "#ffb547",
+   "#8dffb0",
+   "#5fd0e0",
+   "#c8e86a"
+  ],
+  "tags": [
+   "maths",
+   "science",
+   "sound",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.7
+   },
+   {
+    "type": "scanlines",
+    "amount": 0.2
+   }
+  ]
+ },
+ "paper-lantern": {
+  "description": "Layers of cut paper in blue with lamps behind them. Slide the layers at different speeds and light the windows.",
+  "colors": {
+   "bg": "#00133b",
+   "fg": "#f3ead2",
+   "muted": "#a9b8e0",
+   "accent": "#ffc878",
+   "accent2": "#7f9be8",
+   "surface": "#162654"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffc878",
+   "#7f9be8",
+   "#d0584a",
+   "#536295",
+   "#c8a070"
+  ],
+  "tags": [
+   "night",
+   "craft",
+   "story",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.5
+   }
+  ]
+ },
+ "paper-popup": {
+  "description": "A pop-up book of card trees, clouds and houses with visible folds. Turn the page and let the scene stand up.",
+  "colors": {
+   "bg": "#fbefd3",
+   "fg": "#2d241e",
+   "muted": "#6b5a48",
+   "accent": "#c22f28",
+   "accent2": "#28782d",
+   "surface": "#fffaf0"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c22f28",
+   "#28782d",
+   "#ffd23f",
+   "#4aa3e0",
+   "#e8a33a",
+   "#9a6a3a"
+  ],
+  "tags": [
+   "kids",
+   "craft",
+   "story",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   },
+   {
+    "type": "grain",
+    "amount": 0.2
+   }
+  ]
+ },
+ "papercut-red": {
+  "description": "Red cut paper over a blue winter night with gold lamps and swirling clouds. Unfold patterns from the middle.",
+  "colors": {
+   "bg": "#0d1126",
+   "fg": "#fff1d6",
+   "muted": "#b3b2d6",
+   "accent": "#ff5a4a",
+   "accent2": "#ffcf7a",
+   "surface": "#303c74"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff5a4a",
+   "#ffcf7a",
+   "#b8191b",
+   "#6e74aa",
+   "#f2a65a"
+  ],
+  "tags": [
+   "festival",
+   "china",
+   "folklore",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.3
+   },
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "pen-plotter": {
+  "description": "Brown ink contours drawn by a machine on kraft paper, with the pen in view. Finish a layer before the next begins.",
+  "colors": {
+   "bg": "#e7dfcc",
+   "fg": "#2a2824",
+   "muted": "#655c4c",
+   "accent": "#a3341f",
+   "accent2": "#1a4c5f",
+   "surface": "#d3c6a6"
+  },
+  "fonts": {
+   "display": "JetBrains Mono",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a3341f",
+   "#1a4c5f",
+   "#937057",
+   "#c19a7c",
+   "#5f7a5a"
+  ],
+  "tags": [
+   "map",
+   "craft",
+   "process",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "pictogram-motion": {
+  "description": "White symbols on flat teal with bold sans headings and one yellow object. Make signs act out the story.",
+  "colors": {
+   "bg": "#00544c",
+   "fg": "#fbf6ec",
+   "muted": "#a9d6cb",
+   "accent": "#f2ba1d",
+   "accent2": "#9fe0cf",
+   "surface": "#0b7f70"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f2ba1d",
+   "#9fe0cf",
+   "#e9eee3",
+   "#ff8a6a",
+   "#5aa18a"
+  ],
+  "tags": [
+   "city",
+   "public",
+   "simple",
+   "dark"
+  ]
+ },
+ "pip-simulation": {
+  "description": "Crowds of soft round blobs that sort themselves into charts. Change one rule and run it again.",
+  "colors": {
+   "bg": "#ece6da",
+   "fg": "#262a3b",
+   "muted": "#62636e",
+   "accent": "#b8325a",
+   "accent2": "#3357cc",
+   "surface": "#ffffff"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b8325a",
+   "#3357cc",
+   "#8b67d6",
+   "#f2604a",
+   "#f6be45",
+   "#4fbf8f"
+  ],
+  "tags": [
+   "simulation",
+   "data",
+   "science",
+   "light"
+  ]
+ },
+ "pixel-rpg": {
+  "description": "A 16-bit role-playing game with tiled halls, dialogue boxes and a small hero. Move on the grid and print text letter by letter.",
+  "colors": {
+   "bg": "#181a30",
+   "fg": "#ffffff",
+   "muted": "#a3afd0",
+   "accent": "#2ce8f5",
+   "accent2": "#ffb06a",
+   "surface": "#3a4466"
+  },
+  "fonts": {
+   "display": "Press Start 2P",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2ce8f5",
+   "#ffb06a",
+   "#e43b44",
+   "#0099db",
+   "#ead4aa",
+   "#f6757a"
+  ],
+  "tags": [
+   "game",
+   "retro",
+   "fantasy",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "pop-art": {
+  "description": "Repeated objects in yellow, blue and red with fat outlines and price tags. Change the colours on each beat.",
+  "colors": {
+   "bg": "#ffd23a",
+   "fg": "#1d2330",
+   "muted": "#4a4632",
+   "accent": "#b0211a",
+   "accent2": "#14487c",
+   "surface": "#fff1c0"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#b0211a",
+   "#14487c",
+   "#19558d",
+   "#f3eedc",
+   "#de9f38"
+  ],
+  "tags": [
+   "advert",
+   "bold",
+   "food",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "precise-mechanism": {
+  "description": "Gears and linkages in ochre, teal and lilac on warm white. Colour each moving part and turn it slowly.",
+  "colors": {
+   "bg": "#f3f0ea",
+   "fg": "#25282d",
+   "muted": "#6a645b",
+   "accent": "#926000",
+   "accent2": "#2f7862",
+   "surface": "#e4dfd6"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#926000",
+   "#2f7862",
+   "#e6b94f",
+   "#8a97d4",
+   "#79b09f",
+   "#c8604a"
+  ],
+  "tags": [
+   "engineering",
+   "mechanics",
+   "explainer",
+   "light"
+  ]
+ },
+ "printed-long-take": {
+  "description": "White lines scratched from black with a low gold sun and red dots. Travel sideways in one unbroken shot.",
+  "colors": {
+   "bg": "#16171b",
+   "fg": "#ede5cd",
+   "muted": "#aaa58f",
+   "accent": "#dfa443",
+   "accent2": "#e8695c",
+   "surface": "#2b2c31"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#dfa443",
+   "#e8695c",
+   "#c4332b",
+   "#c9c3ab",
+   "#8a8a80"
+  ],
+  "tags": [
+   "nature",
+   "journey",
+   "print",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "rubber-hose": {
+  "description": "A 1930s black and white cartoon with noodle arms and dancing kitchenware. Bounce everything on the music.",
+  "colors": {
+   "bg": "#1a1917",
+   "fg": "#f4f1ea",
+   "muted": "#aba79d",
+   "accent": "#f1eee6",
+   "accent2": "#c4c1b8",
+   "surface": "#33312e"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f1eee6",
+   "#c4c1b8",
+   "#8a877f",
+   "#6e6b64",
+   "#dcd8cc"
+  ],
+  "tags": [
+   "cartoon",
+   "vintage",
+   "comedy",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.9
+   },
+   {
+    "type": "vignette",
+    "amount": 0.7
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "satellite-briefing": {
+  "description": "The Earth at night from orbit with thin white labels. Close in on one place and compare the years.",
+  "colors": {
+   "bg": "#030507",
+   "fg": "#f2f5f6",
+   "muted": "#96a3ac",
+   "accent": "#ffbe55",
+   "accent2": "#a9d2ff",
+   "surface": "#141a22"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffbe55",
+   "#a9d2ff",
+   "#625849",
+   "#6fb08a",
+   "#e0695a"
+  ],
+  "tags": [
+   "earth",
+   "climate",
+   "briefing",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.3
+   },
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "scifi-toon": {
+  "description": "A bright lab sitcom with thick outlines, green portals and odd aliens. Keep takes fast and faces blunt.",
+  "colors": {
+   "bg": "#103a34",
+   "fg": "#fffaf2",
+   "muted": "#a5cfc0",
+   "accent": "#7dff6a",
+   "accent2": "#ff7fd0",
+   "surface": "#1d574c"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#7dff6a",
+   "#ff7fd0",
+   "#52e0e0",
+   "#f2c9a0",
+   "#ff6a5a",
+   "#ffd84a"
+  ],
+  "tags": [
+   "cartoon",
+   "comedy",
+   "sci-fi",
+   "dark"
+  ]
+ },
+ "scratch-film": {
+  "description": "Pictures scraped into black film with teal, red and yellow dye. Let the marks jitter and the colour pulse with the sound.",
+  "colors": {
+   "bg": "#0a0908",
+   "fg": "#fff4dc",
+   "muted": "#b8a47a",
+   "accent": "#1fc3ab",
+   "accent2": "#ffc81c",
+   "surface": "#1c1917"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#1fc3ab",
+   "#ffc81c",
+   "#ff5a48",
+   "#46d65a",
+   "#5f9fff"
+  ],
+  "tags": [
+   "experimental",
+   "music",
+   "art",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.7
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   },
+   {
+    "type": "grain",
+    "amount": 0.8
+   }
+  ]
+ },
+ "security-xray": {
+  "description": "Bags and machines in false colour, with orange for organic, green for mixed and blue for metal. Box the item and give the verdict.",
+  "colors": {
+   "bg": "#070d17",
+   "fg": "#f2f6fa",
+   "muted": "#8fa0b0",
+   "accent": "#ff9a3a",
+   "accent2": "#6bdc2e",
+   "surface": "#141c25"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff9a3a",
+   "#6bdc2e",
+   "#4f93ff",
+   "#ffd84a",
+   "#e8574a"
+  ],
+  "tags": [
+   "safety",
+   "technology",
+   "investigation",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.2
+   }
+  ]
+ },
+ "shadow-puppet": {
+  "description": "Pierced leather figures against a glowing amber screen. Move them on rods, side on, with a crowd at the bottom.",
+  "colors": {
+   "bg": "#1a0806",
+   "fg": "#fdeec8",
+   "muted": "#c7a878",
+   "accent": "#ffb84a",
+   "accent2": "#e0604a",
+   "surface": "#3f1609"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb84a",
+   "#e0604a",
+   "#e7cd92",
+   "#7fae96",
+   "#a58150"
+  ],
+  "tags": [
+   "folklore",
+   "theatre",
+   "story",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.4
+   },
+   {
+    "type": "vignette",
+    "amount": 0.6
+   }
+  ]
+ },
+ "silent-film": {
+  "description": "A 1920s comedy in silver grey with framed title cards. Tell it with gesture and cut to a card for speech.",
+  "colors": {
+   "bg": "#12100e",
+   "fg": "#ece5d5",
+   "muted": "#a59e8e",
+   "accent": "#cfc7b6",
+   "accent2": "#b8b0a0",
+   "surface": "#2a2520"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#cfc7b6",
+   "#b8b0a0",
+   "#8f887a",
+   "#6a645a",
+   "#f6f0e2"
+  ],
+  "tags": [
+   "vintage",
+   "comedy",
+   "story",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 1
+   },
+   {
+    "type": "vignette",
+    "amount": 0.8
+   },
+   {
+    "type": "stepTime",
+    "amount": 18
+   }
+  ]
+ },
+ "silhouette-rhythm": {
+  "description": "Black figures against a wide sunset in pink and orange. Match wingbeats and footsteps to the tempo.",
+  "colors": {
+   "bg": "#2b0f26",
+   "fg": "#fff3e4",
+   "muted": "#e0b0b4",
+   "accent": "#fbb876",
+   "accent2": "#ff7f86",
+   "surface": "#5a1f42"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#fbb876",
+   "#ff7f86",
+   "#fdeba5",
+   "#ed5f6a",
+   "#9c3957"
+  ],
+  "tags": [
+   "nature",
+   "music",
+   "travel",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.4
+   }
+  ]
+ },
+ "silkscreen-poster": {
+  "description": "A night travel poster in navy, gold and cream with large flat shapes. Build it one ink at a time.",
+  "colors": {
+   "bg": "#1b1f34",
+   "fg": "#f3ead8",
+   "muted": "#b7b2a6",
+   "accent": "#f5c978",
+   "accent2": "#e8866a",
+   "surface": "#27325b"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f5c978",
+   "#e8866a",
+   "#3c6e9e",
+   "#9a88ae",
+   "#8e897e"
+  ],
+  "tags": [
+   "travel",
+   "poster",
+   "city",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "sketchnote": {
+  "description": "A notebook spread of doodles, banners and yellow highlighter. Add one small drawing for each point.",
+  "colors": {
+   "bg": "#fbfaf6",
+   "fg": "#23211d",
+   "muted": "#5b5852",
+   "accent": "#8f5f00",
+   "accent2": "#2f5f9a",
+   "surface": "#fff0b8"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#8f5f00",
+   "#2f5f9a",
+   "#f5c63c",
+   "#d9694a",
+   "#6f9a5a"
+  ],
+  "tags": [
+   "notes",
+   "education",
+   "summary",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.1
+   }
+  ]
+ },
+ "spreadsheet": {
+  "description": "A film drawn in coloured cells with headers and formulas in view. Fill ranges to make bars, people and skylines.",
+  "colors": {
+   "bg": "#ffffff",
+   "fg": "#2b2b27",
+   "muted": "#66665f",
+   "accent": "#1a7a43",
+   "accent2": "#2a2f9c",
+   "surface": "#ecebe6"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#1a7a43",
+   "#2a2f9c",
+   "#ffd98a",
+   "#c9d9f5",
+   "#d9534a",
+   "#8f6fc0"
+  ],
+  "tags": [
+   "office",
+   "data",
+   "comedy",
+   "light"
+  ]
+ },
+ "spy-titles": {
+  "description": "1960s title cards in brick red and black with cut-out runners. Slide thick type across and turn bars into scenery.",
+  "colors": {
+   "bg": "#8a2113",
+   "fg": "#fdf3dc",
+   "muted": "#f3c9b2",
+   "accent": "#ffd27a",
+   "accent2": "#ffb59a",
+   "surface": "#6a180d"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd27a",
+   "#ffb59a",
+   "#e2a52a",
+   "#d23a22",
+   "#d9ccae"
+  ],
+  "tags": [
+   "thriller",
+   "titles",
+   "retro",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
+ },
+ "stained-glass": {
+  "description": "Deep blue, ruby and gold panes in black lead inside a dark church. Let sunlight move across the window.",
+  "colors": {
+   "bg": "#0b0b10",
+   "fg": "#e9dcc0",
+   "muted": "#a39a88",
+   "accent": "#eab640",
+   "accent2": "#7fa2ff",
+   "surface": "#1c1c24"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#eab640",
+   "#7fa2ff",
+   "#2a52b0",
+   "#c22a36",
+   "#3f9a48"
+  ],
+  "tags": [
+   "history",
+   "faith",
+   "story",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.7
+   },
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "stick-explainer": {
+  "description": "Plain stick figures on warm white with one orange red. Ask a question, act it out, then answer it.",
+  "colors": {
+   "bg": "#f3f0ea",
+   "fg": "#24242c",
+   "muted": "#6a665e",
+   "accent": "#c0371a",
+   "accent2": "#3f5f8a",
+   "surface": "#e2ddd2"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c0371a",
+   "#3f5f8a",
+   "#f4c3b4",
+   "#9c978c",
+   "#d9a53a"
+  ],
+  "tags": [
+   "explainer",
+   "simple",
+   "social",
+   "light"
+  ]
+ },
+ "swiss-motion": {
+  "description": "Grey ground, red circle and tight black sans on a visible grid. Let type and blocks move along the same lines.",
+  "colors": {
+   "bg": "#eae9e5",
+   "fg": "#111111",
+   "muted": "#5c5b55",
+   "accent": "#c80510",
+   "accent2": "#111111",
+   "surface": "#cfcec9"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c80510",
+   "#111111",
+   "#e30613",
+   "#8a897f",
+   "#3f5f8a"
+  ],
+  "tags": [
+   "design",
+   "typography",
+   "poster",
+   "light"
+  ]
+ },
+ "teardown": {
+  "description": "A product pulled into floating layers on black with fine leader lines. Name each layer as it leaves.",
+  "colors": {
+   "bg": "#0d0e10",
+   "fg": "#fff1e2",
+   "muted": "#a2a5aa",
+   "accent": "#f0764a",
+   "accent2": "#d9b46a",
+   "surface": "#232528"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f0764a",
+   "#d9b46a",
+   "#c9d3e0",
+   "#5f9ab0",
+   "#8a8f98"
+  ],
+  "tags": [
+   "product",
+   "engineering",
+   "technology",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "vignette",
+    "amount": 0.3
+   }
+  ]
+ },
+ "telestrator": {
+  "description": "Match footage with yellow arrows, spotlights and freeze frames. Stop the play, draw the reason and run it on.",
+  "colors": {
+   "bg": "#0b1a12",
+   "fg": "#fbfaf6",
+   "muted": "#a3b8aa",
+   "accent": "#ffd400",
+   "accent2": "#3fd8ff",
+   "surface": "#17301f"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd400",
+   "#3fd8ff",
+   "#ff5a50",
+   "#f2ecdd",
+   "#5fbf6a"
+  ],
+  "tags": [
+   "sport",
+   "analysis",
+   "video",
+   "dark"
+  ]
+ },
+ "text-flash-cuts": {
+  "description": "Red, black and white frames that cut on single words. Hold one beat longer on the line that hurts.",
+  "colors": {
+   "bg": "#0a0a0c",
+   "fg": "#f2efe8",
+   "muted": "#9b9890",
+   "accent": "#ff4256",
+   "accent2": "#d8d4cc",
+   "surface": "#26262a"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff4256",
+   "#d8d4cc",
+   "#d4162b",
+   "#8d8a84",
+   "#6f7f9a"
+  ],
+  "tags": [
+   "anime",
+   "typography",
+   "drama",
+   "dark"
+  ]
+ },
+ "thermal-camera": {
+  "description": "Heat in violet, orange and pale yellow against cold blue black. Show what the eye misses, then measure it.",
+  "colors": {
+   "bg": "#0b0720",
+   "fg": "#fff6e0",
+   "muted": "#a99ac8",
+   "accent": "#ffb070",
+   "accent2": "#d86aff",
+   "surface": "#340770"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb070",
+   "#d86aff",
+   "#ff5a3a",
+   "#ffe28a",
+   "#52098c"
+  ],
+  "tags": [
+   "science",
+   "energy",
+   "investigation",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "bloom",
+    "amount": 0.4
+   }
+  ]
+ },
+ "tilt-shift": {
+  "description": "A busy toy town seen from above with a thin band in focus. Speed the traffic up and keep the camera still.",
+  "colors": {
+   "bg": "#211935",
+   "fg": "#f4f4f0",
+   "muted": "#b3aec6",
+   "accent": "#f2c230",
+   "accent2": "#7fc0e8",
+   "surface": "#36516a"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f2c230",
+   "#7fc0e8",
+   "#e8604a",
+   "#4fae7a",
+   "#be8364"
+  ],
+  "tags": [
+   "city",
+   "miniature",
+   "playful",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 15
+   },
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "transit-map": {
+  "description": "Coloured lines at clean angles with white stations on pale paper. Grow the network and ride one line through it.",
+  "colors": {
+   "bg": "#f3efe6",
+   "fg": "#1b1c1e",
+   "muted": "#5f5c55",
+   "accent": "#c8002a",
+   "accent2": "#00649a",
+   "surface": "#e2dccf"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c8002a",
+   "#00649a",
+   "#82bf25",
+   "#fcd600",
+   "#461d84",
+   "#0094d8"
+  ],
+  "tags": [
+   "city",
+   "transport",
+   "data",
+   "light"
+  ]
+ },
+ "ukiyoe": {
+  "description": "A woodblock print with indigo waves, flat colour and visible paper grain. Move the cut layers past each other.",
+  "colors": {
+   "bg": "#ece0c3",
+   "fg": "#213757",
+   "muted": "#5f5e55",
+   "accent": "#ad3d28",
+   "accent2": "#465b72",
+   "surface": "#d9c7a0"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ad3d28",
+   "#465b72",
+   "#7a5a2a",
+   "#e9a27c",
+   "#6f7a58",
+   "#818d94"
+  ],
+  "tags": [
+   "japan",
+   "japanese",
+   "ukiyo",
+   "nature",
+   "travel",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   }
+  ]
+ },
+ "urban-sketch": {
+  "description": "Ink lines and loose washes of green and blue drawn on the spot. Let the wash run past the line.",
+  "colors": {
+   "bg": "#f5eede",
+   "fg": "#2e2622",
+   "muted": "#6a5d52",
+   "accent": "#a84f3a",
+   "accent2": "#4f6a35",
+   "surface": "#e6e0c8"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a84f3a",
+   "#4f6a35",
+   "#8ea6c4",
+   "#e2c46a",
+   "#b58fb0",
+   "#6f8a55"
+  ],
+  "tags": [
+   "city",
+   "travel",
+   "sketch",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.2
+   },
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "vintage-collage": {
+  "description": "Torn stamps, engravings and coloured paper stuck on cream. Drop each scrap with a small shadow and a turn.",
+  "colors": {
+   "bg": "#ecdfc2",
+   "fg": "#221c17",
+   "muted": "#655a48",
+   "accent": "#a1401d",
+   "accent2": "#1f625e",
+   "surface": "#f6eedb"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Cormorant Garamond",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#a1401d",
+   "#1f625e",
+   "#e1ab3b",
+   "#2f5d8c",
+   "#c8463f",
+   "#b49d78"
+  ],
+  "tags": [
+   "history",
+   "craft",
+   "collage",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "stepTime",
+    "amount": 12
+   },
+   {
+    "type": "grain",
+    "amount": 0.5
+   }
+  ]
+ },
+ "visual-investigation": {
+  "description": "Evidence on black with frames, times and a sparing orange red. Put two sources side by side and mark where they agree.",
+  "colors": {
+   "bg": "#0b0c0e",
+   "fg": "#eceae4",
+   "muted": "#9aa0a7",
+   "accent": "#ff5f45",
+   "accent2": "#bdb8aa",
+   "surface": "#1b1e22"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff5f45",
+   "#bdb8aa",
+   "#6fa0c0",
+   "#d9b46a",
+   "#6a7077"
+  ],
+  "tags": [
+   "investigation",
+   "news",
+   "evidence",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "watercolor": {
+  "description": "Wet washes of green and blue on textured paper with small serif notes. Let colour bloom before the detail lands.",
+  "colors": {
+   "bg": "#f1e9da",
+   "fg": "#1f1b19",
+   "muted": "#5f6257",
+   "accent": "#2f5a45",
+   "accent2": "#9a4a24",
+   "surface": "#dfdcc8"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2f5a45",
+   "#9a4a24",
+   "#3f7fa8",
+   "#8fbf5a",
+   "#cda35f",
+   "#7f9a6c"
+  ],
+  "tags": [
+   "nature",
+   "poetic",
+   "climate",
+   "light"
+  ],
+  "finish": [
+   {
+    "type": "rough",
+    "amount": 0.2
+   },
+   {
+    "type": "grain",
+    "amount": 0.3
+   }
+  ]
+ },
+ "white-model": {
+  "description": "A plain architectural model in raking light with data projected on it. Keep the model still and change the light.",
+  "colors": {
+   "bg": "#24252c",
+   "fg": "#f5f1ec",
+   "muted": "#b3aaa3",
+   "accent": "#ffa13d",
+   "accent2": "#7fc4ff",
+   "surface": "#3f3d41"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffa13d",
+   "#7fc4ff",
+   "#cab3a0",
+   "#6fdcff",
+   "#9c8f89"
+  ],
+  "tags": [
+   "architecture",
+   "city",
+   "data",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "vignette",
+    "amount": 0.4
+   }
+  ]
+ },
+ "woodcut": {
+  "description": "Carved black and cream snow scenes with one lamp of orange. Make shade from gouges and hold still between moves.",
+  "colors": {
+   "bg": "#111111",
+   "fg": "#efe8d8",
+   "muted": "#a9a294",
+   "accent": "#f0854f",
+   "accent2": "#d8c29c",
+   "surface": "#2a2622"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#f0854f",
+   "#d8c29c",
+   "#c8502a",
+   "#8d8d8d",
+   "#6b5238"
+  ],
+  "tags": [
+   "winter",
+   "folklore",
+   "print",
+   "dark"
+  ],
+  "finish": [
+   {
+    "type": "grain",
+    "amount": 0.4
+   },
+   {
+    "type": "stepTime",
+    "amount": 12
+   }
+  ]
  }
 }

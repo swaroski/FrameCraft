@@ -1,0 +1,8 @@
+{
+  "name": "framecraft",
+  "owner": { "name": "FrameCraft" },
+  "metadata": { "description": "Make videos from an editable project file" },
+  "plugins": [
+    { "name": "framecraft", "source": "./agents", "description": "Make, edit, check and render videos. Needs the video program from github.com/swaroski/FrameCraft." }
+  ]
+}

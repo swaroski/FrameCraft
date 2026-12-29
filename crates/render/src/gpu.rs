@@ -1,11 +1,10 @@
 //! GPU rendering: 3D worlds as generated ray marchers, and custom WGSL layers.
-use crate::{geom::*, text, Cx};
+use crate::{geom::*, mesh, text, Cx};
 use anyhow::{anyhow, bail, Context, Result};
-use rayon::prelude::*;
 use std::{
     collections::HashMap,
     fmt::Write,
-    sync::{Mutex, OnceLock},
+    sync::{Arc, Mutex, OnceLock},
 };
 use tiny_skia::Pixmap;
 use vf_core::{anim::Rgba, *};
@@ -19,7 +18,7 @@ struct Gpu {
     dev: wgpu::Device,
     queue: wgpu::Queue,
     pipes: HashMap<String, wgpu::RenderPipeline>,
-    atlases: HashMap<String, wgpu::TextureView>,
+    atlases: HashMap<String, (wgpu::TextureView, wgpu::TextureView)>,
     targets: Option<(u32, u32, wgpu::TextureView, wgpu::Texture, wgpu::Buffer)>,
 }
 static GPU: OnceLock<Result<(Mutex<Gpu>, String), String>> = OnceLock::new();
@@ -70,13 +69,15 @@ impl Gpu {
             let i = pollster::block_on(m.get_compilation_info());
             bail!("shader error: {}", i.messages.iter().map(|m| format!("{}{}", m.location.map(|l| format!("line {}: ", l.line_number)).unwrap_or_default(), m.message)).collect::<Vec<_>>().join("; "));
         }
-        // Worlds always bind the same three resources, even when a scene leaves some unused.
+        // Worlds always bind the same four resources, even when a scene leaves some unused.
         let layout = add.then(|| {
+            let tex = |view_dimension| wgpu::BindingType::Texture { sample_type: wgpu::TextureSampleType::Float { filterable: true }, view_dimension, multisampled: false };
             let e = |binding, ty| wgpu::BindGroupLayoutEntry { binding, visibility: wgpu::ShaderStages::FRAGMENT, ty, count: None };
             let b = self.dev.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor { label: None, entries: &[
                 e(0, wgpu::BindingType::Buffer { ty: wgpu::BufferBindingType::Uniform, has_dynamic_offset: false, min_binding_size: None }),
-                e(1, wgpu::BindingType::Texture { sample_type: wgpu::TextureSampleType::Float { filterable: true }, view_dimension: wgpu::TextureViewDimension::D2, multisampled: false }),
+                e(1, tex(wgpu::TextureViewDimension::D2)),
                 e(2, wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering)),
+                e(3, tex(wgpu::TextureViewDimension::D3)),
             ] });
             self.dev.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor { label: None, bind_group_layouts: &[Some(&b)], immediate_size: 0 })
         });
@@ -185,15 +186,17 @@ struct Gen<'a> {
     w: &'a World,
     objs: Vec<&'a Object>,
     mats: Vec<&'a String>,
-    /// Slot of each object's data, and of its repeat and tile data.
+    /// Slot of each object's data, and of its repeat data and its tile or model.
     slot: Vec<(usize, Option<usize>, Option<(usize, usize)>)>,
     n: usize,
     tiles: Vec<Vec<Poly>>,
+    /// Models, and whether each is drawn as an open sheet.
+    models: Vec<(Arc<mesh::Mesh>, bool)>,
     keys: String,
 }
 fn hw(k: Solid) -> &'static str {
     use Solid::*;
-    match k { Sphere => "(length(q) - s.x)", Box => "sBox(q, s - r)", Cylinder => "sCyl(q, s - r)", Cone => "sCone(q, s)", Torus => "sTorus(q, s)", Capsule => "sCap(q, s)", Plane => "q.y", Ellipsoid => "sEll(q, s)", HexPrism => "sHex(q, s - r)", Terrain => "sTerrain(q, s)", Ocean => "sOcean(q, s)", Tower => "sTower(q, s, l_c)", Gear => "sGear(q, s)", Link => "sLink(q, s)", Octahedron => "sOct(q, s)", Extrude | Lathe | Group => "" }
+    match k { Sphere => "(length(q) - s.x)", Box => "sBox(q, s - r)", Cylinder => "sCyl(q, s - r)", Cone => "sCone(q, s)", Torus => "sTorus(q, s)", Capsule => "sCap(q, s)", Plane => "q.y", Ellipsoid => "sEll(q, s)", HexPrism => "sHex(q, s - r)", Terrain => "sTerrain(q, s)", Ocean => "sOcean(q, s)", Tower => "sTower(q, s, l_c)", Gear => "sGear(q, s)", Link => "sLink(q, s)", Octahedron => "sOct(q, s)", Extrude | Lathe | Group | Mesh => "" }
 }
 /// Radius of a sphere around the object's origin that contains it, or None for endless solids.
 fn bound(o: &Object, c: &Ctx) -> Option<f32> {
@@ -210,6 +213,7 @@ fn bound(o: &Object, c: &Ctx) -> Option<f32> {
         Lathe => o.profile.iter().map(|p| (p[0] as f32).hypot(p[1] as f32)).fold(0.0, f32::max),
         Plane | Terrain | Ocean => return None,
         Group => o.children.iter().try_fold(0f32, |m, k| { let p = v3(&k.pos, c); Some(m.max(dot(p, p).sqrt() + bound(k, c)? * k.scale.get(c).abs() as f32)) })?,
+        Mesh => dot(s, s).sqrt() + o.round as f32 + o.shell as f32 / 2.0,
         _ => dot(s, s).sqrt(),
     };
     Some((r + o.displace.get(c).abs() as f32 + if o.shape == Group { o.children.iter().map(|k| k.blend as f32 * 0.25).fold(0.0, f32::max) } else { 0.0 }) * 1.02 + 0.01)
@@ -217,7 +221,7 @@ fn bound(o: &Object, c: &Ctx) -> Option<f32> {
 
 impl<'a> Gen<'a> {
     fn new(cx: &Cx, w: &'a World) -> Result<Self> {
-        let mut g = Gen { w, objs: vec![], mats: w.materials.keys().collect(), slot: vec![], n: 0, tiles: vec![], keys: String::new() };
+        let mut g = Gen { w, objs: vec![], mats: w.materials.keys().collect(), slot: vec![], n: 0, tiles: vec![], models: vec![], keys: String::new() };
         for o in &w.objects {
             g.add(cx, o)?;
         }
@@ -256,6 +260,19 @@ impl<'a> Gen<'a> {
             self.n += 2;
             (self.n - 2, self.tiles.len() - 1)
         });
+        let tile = match &o.src {
+            Some(src) if o.shape == Solid::Mesh => {
+                let m = (model(cx, src)?, o.shell > 0.0);
+                let i = self.models.iter().position(|x| x.0.key == m.0.key && x.1 == m.1).unwrap_or_else(|| {
+                    let _ = write!(self.keys, "{}{};", m.0.key, m.1);
+                    self.models.push(m);
+                    self.models.len() - 1
+                });
+                self.n += 2;
+                Some((self.n - 2, i))
+            }
+            _ => tile,
+        };
         self.objs.push(o);
         self.slot.push((at, rep, tile));
         o.children.iter().try_for_each(|c| self.add(cx, c))
@@ -308,11 +325,12 @@ impl<'a> Gen<'a> {
                 out.push_str(" }\n");
             }
             if id {
-                out.push_str("l_q = lq;\n");
+                out.push_str("l_q = lq; l_e *= sc;\n");
             }
         } else {
             let e = match (o.shape, tile) {
                 (Solid::Extrude, Some((t, _))) => format!("sExtrude(q, s, r, {t}u)"),
+                (Solid::Mesh, Some((t, _))) => format!("(sMesh(q, {t}u) - r)"),
                 (Solid::Lathe, Some((t, _))) => format!("(sLathe(q, {t}u) - r)"),
                 (k, _) => hw(k).to_string() + if matches!(k, Solid::Box | Solid::Cylinder | Solid::HexPrism) { " - r" } else { "" },
             };
@@ -327,6 +345,9 @@ impl<'a> Gen<'a> {
         if !o.displace.is_static() || o.displace.get(c) != 0.0 {
             let _ = write!(out, "if (d < abs(k.y) * 2.5) {{ d = (d + (fbm3(q / {:.4}, 5) - 0.5) * 2.0 * k.y) * 0.6; }}\n", o.displace_scale.max(0.001));
         }
+        if let (true, Solid::Mesh, Some((t, _))) = (id, o.shape, tile) {
+            let _ = write!(out, "let ve = u.d[{t}u].w * u.d[{}u].y; if (abs(d) < ve) {{ l_e = ve * sc; }}\n", t + 1);
+        }
         let _ = write!(out, "return vec2f(d * sc{}, m); }}\n", if tw { " * 0.6" } else { "" });
     }
     fn source(&self, c: &Ctx) -> String {
@@ -337,9 +358,9 @@ impl<'a> Gen<'a> {
         }
         f.push_str("fn map(p: vec3f) -> f32 { var d = 1e5;\n");
         live.iter().for_each(|o| { let _ = write!(f, "d = min(d, o{}(p).x);\n", self.idx(o)); });
-        f.push_str("return d; }\nfn mapi(p: vec3f) -> vec2f { var d = vec2f(1e5, 0.0); var q = p; var c = vec2f(0.0);\n");
-        live.iter().for_each(|o| { let _ = write!(f, "{{ l_c = vec2f(0.0); let e = o{}i(p); if (e.x < d.x) {{ d = e; q = l_q; c = l_c; }} }}\n", self.idx(o)); });
-        f.push_str("l_q = q; l_c = c; return d; }\n");
+        f.push_str("return d; }\nfn mapi(p: vec3f) -> vec2f { var d = vec2f(1e5, 0.0); var q = p; var c = vec2f(0.0); var ne = 0.0;\n");
+        live.iter().for_each(|o| { let _ = write!(f, "{{ l_c = vec2f(0.0); l_e = 0.0; let e = o{}i(p); if (e.x < d.x) {{ d = e; q = l_q; c = l_c; ne = l_e; }} }}\n", self.idx(o)); });
+        f.push_str("l_q = q; l_c = c; l_e = ne; return d; }\n");
         let m = self.n;
         let l = m + self.mats.len().max(1) * 5;
         include_str!("world.wgsl").replace("/*MAP*/", &f).replace("/*NL*/", &self.w.lights.len().to_string()).replace("/*N*/", &(l + self.w.lights.len() * 3).max(1).to_string()).replace("/*M*/", &m.to_string()).replace("/*L*/", &l.to_string())
@@ -401,7 +422,12 @@ impl<'a> Gen<'a> {
                 o.push([r.height[0] as f32, r.height[1] as f32, r.jitter as f32, r.gaps as f32]);
                 o.push([r.flow as f32, r.corridor as f32, r.spin as i32 as f32, 0.0]);
             }
-            if let Some((_, t)) = tile {
+            if let (Some((_, t)), Solid::Mesh) = (tile, ob.shape) {
+                let m = &self.models[*t].0;
+                let (gr, fit) = (m.grid(), m.fit(v3(&ob.size, c)));
+                o.push(v4(gr.ext, gr.step));
+                o.push([self.models[..*t].iter().map(|m| m.0.grid().dim[2]).sum::<usize>() as f32, fit, 0.0, 0.0]);
+            } else if let Some((_, t)) = tile {
                 let (cn, he) = tile_box(&self.tiles[*t]);
                 o.push([cn[0], cn[1], he[0], he[1]]);
                 o.push([*t as f32, self.tiles.len() as f32, TILE as f32, 0.0]);
@@ -442,7 +468,7 @@ fn tile_box(p: &[Poly]) -> (Pt, Pt) {
 fn distances(p: &[Poly]) -> Vec<f32> {
     let (c, h) = tile_box(p);
     let segs: Vec<[f32; 4]> = p.iter().flat_map(|(v, _)| (0..v.len()).map(move |i| { let (a, b) = (v[i], v[(i + 1) % v.len()]); [a[0], a[1], b[0], b[1]] })).collect();
-    (0..TILE * TILE).into_par_iter().map(|i| {
+    mesh::spread(TILE, |row| (row * TILE..(row + 1) * TILE).map(|i| {
         let (x, y) = (c[0] - h[0] + 2.0 * h[0] * (i % TILE) as f32 / (TILE - 1) as f32, c[1] + h[1] - 2.0 * h[1] * (i / TILE) as f32 / (TILE - 1) as f32);
         let (mut d, mut w) = (f32::MAX, 0);
         for s in &segs {
@@ -453,7 +479,36 @@ fn distances(p: &[Poly]) -> Vec<f32> {
             if s[1] <= y { if s[3] > y && k > 0.0 { w += 1 } } else if s[3] <= y && k < 0.0 { w -= 1 }
         }
         d.sqrt() * if w != 0 { -1.0 } else { 1.0 }
-    }).collect()
+    }).collect())
+}
+/// Loads a model once per renderer.
+fn model(cx: &Cx, src: &str) -> Result<Arc<mesh::Mesh>> {
+    let path = cx.r.loaded.file(&cx.r.project, src)?;
+    let mut all = cx.r.meshes.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(m) = all.get(&path) {
+        return Ok(m.clone());
+    }
+    let m = Arc::new(mesh::load(&path).with_context(|| format!("model {src}"))?);
+    all.insert(path, m.clone());
+    Ok(m)
+}
+/// All models of a world in one 3D texture, stacked along z.
+fn volume(g: &Gpu, models: &[(Arc<mesh::Mesh>, bool)]) -> Result<wgpu::TextureView> {
+    let dims: Vec<[usize; 3]> = models.iter().map(|m| m.0.grid().dim).collect();
+    let max = |i: usize| dims.iter().map(|d| d[i]).max().unwrap_or(1) as u32;
+    let size = wgpu::Extent3d { width: max(0), height: max(1), depth_or_array_layers: dims.iter().map(|d| d[2]).sum::<usize>().max(1) as u32 };
+    if size.depth_or_array_layers > g.dev.limits().max_texture_dimension_3d {
+        bail!("this world has too many different models for the graphics card; use fewer or join some in one file");
+    }
+    let t = g.dev.create_texture(&wgpu::TextureDescriptor { label: None, size, mip_level_count: 1, sample_count: 1, dimension: wgpu::TextureDimension::D3, format: wgpu::TextureFormat::R16Float, usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST, view_formats: &[], texture_binding_view_dimension: None });
+    let mut z = 0;
+    for ((m, sheet), d) in models.iter().zip(&dims) {
+        let data: Vec<u16> = m.volume(*sheet)?.into_iter().map(half).collect();
+        let to = wgpu::TexelCopyTextureInfo { origin: wgpu::Origin3d { x: 0, y: 0, z }, ..t.as_image_copy() };
+        g.queue.write_texture(to, bytemuck::cast_slice(&data), wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(d[0] as u32 * 2), rows_per_image: Some(d[1] as u32) }, wgpu::Extent3d { width: d[0] as u32, height: d[1] as u32, depth_or_array_layers: d[2] as u32 });
+        z += d[2] as u32;
+    }
+    Ok(t.create_view(&Default::default()))
 }
 
 fn half(v: f32) -> u16 {
@@ -480,9 +535,10 @@ pub fn world(cx: &Cx, l: &Layer, w: &World, pw: u32, ph: u32) -> Result<Pixmap> 
         let size = wgpu::Extent3d { width: TILE as u32, height: (TILE * rows) as u32, depth_or_array_layers: 1 };
         let t = g.dev.create_texture(&wgpu::TextureDescriptor { label: None, size, mip_level_count: 1, sample_count: 1, dimension: wgpu::TextureDimension::D2, format: wgpu::TextureFormat::R16Float, usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST, view_formats: &[], texture_binding_view_dimension: None });
         g.queue.write_texture(t.as_image_copy(), bytemuck::cast_slice(&data), wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(TILE as u32 * 2), rows_per_image: None }, size);
-        g.atlases.insert(key.clone(), t.create_view(&Default::default()));
+        let vol = volume(g, &gen.models)?;
+        g.atlases.insert(key.clone(), (t.create_view(&Default::default()), vol));
     }
-    let view = g.atlases[&key].clone();
+    let (view, vol) = g.atlases[&key].clone();
     let smp = g.dev.create_sampler(&wgpu::SamplerDescriptor { mag_filter: wgpu::FilterMode::Linear, min_filter: wgpu::FilterMode::Linear, ..Default::default() });
     let (acc, out, rb) = g.targets(pw, ph);
     let layout = pipe.get_bind_group_layout(0);
@@ -494,7 +550,7 @@ pub fn world(cx: &Cx, l: &Layer, w: &World, pw: u32, ph: u32) -> Result<Pixmap> 
             bail!("the world is too large: {} of {MAX_VEC4} data slots", data.len());
         }
         let buf = g.buffer(bytemuck::cast_slice(&data));
-        let bg = g.dev.create_bind_group(&wgpu::BindGroupDescriptor { label: None, layout: &layout, entries: &[wgpu::BindGroupEntry { binding: 0, resource: buf.as_entire_binding() }, wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::TextureView(&view) }, wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(&smp) }] });
+        let bg = g.dev.create_bind_group(&wgpu::BindGroupDescriptor { label: None, layout: &layout, entries: &[wgpu::BindGroupEntry { binding: 0, resource: buf.as_entire_binding() }, wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::TextureView(&view) }, wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(&smp) }, wgpu::BindGroupEntry { binding: 3, resource: wgpu::BindingResource::TextureView(&vol) }] });
         let mut enc = g.dev.create_command_encoder(&Default::default());
         g.draw(&mut enc, &pipe, &bg, &acc, k == 0);
         // One submission per sample keeps each GPU job short enough for driver watchdogs.

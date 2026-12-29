@@ -1,5 +1,6 @@
 # Builds a FrameCraft world in Blender. Called as: blender -b --factory-startup --python blender.py -- job.json
 import bpy, json, math, sys
+import numpy as np
 from mathutils import Matrix, Vector
 
 job = json.load(open(sys.argv[sys.argv.index("--") + 1]))
@@ -48,6 +49,10 @@ def mesh(o):
         vs = [(r * math.cos(a), r * math.sin(a), h) for r, h in P for a in (2 * math.pi * i / n for i in range(n))]
         fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(P) - 1) for i in range(n)]
         me.from_pydata(vs, [], fs); ob = bpy.data.objects.new("lathe", me); sc.collection.objects.link(ob); bpy.context.view_layer.objects.active = ob
+    elif k == "mesh":
+        co = np.fromfile(o["mesh"], "<f4").reshape(-1, 3); vs, ix = np.unique(co, axis=0, return_inverse=True)
+        me = bpy.data.meshes.new("mesh"); me.from_pydata(vs.tolist(), [], ix.reshape(-1, 3).tolist()); me.validate(); ob = bpy.data.objects.new("mesh", me); sc.collection.objects.link(ob); bpy.context.view_layer.objects.active = ob
+        ob.select_set(True); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40)); return ob
     elif k == "extrude":
         cu = bpy.data.curves.new("text", "FONT"); cu.body = o["text"]; cu.align_x = cu.align_y = "CENTER"; cu.extrude = s[2]; cu.bevel_depth = o["round"]
         if o.get("font"): cu.font = bpy.data.fonts.load(o["font"])

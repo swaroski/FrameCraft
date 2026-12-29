@@ -689,6 +689,8 @@ spec! {
         text: Option<String>,
         font: String = "display".into(),
         d: Option<String>,
+        /// Model for `mesh`: a .glb, .obj or .stl file, as an asset id or path. It is centred and scaled to fit `size`. Give an open surface a `shell`.
+        src: Option<String>,
         /// Repeat on a grid. Used for cities, forests and crowds.
         repeat: Option<Repeat>,
         /// Surface displacement strength and size, for rocks, ice and terrain.
@@ -757,7 +759,7 @@ names! {
     SkyKind { Gradient, Studio, Day, Sunset, Night, Space }
     LightKind { Point, Area, Spot }
     SurfaceKind { Plain, Noise, Checker, Grid, Windows, Brushed, Wood, Marble, Bricks, Panels, Water, Sand, Grass, Rock, Snow, Stripes, Hazard, Leather, Dial }
-    Solid { Sphere, Box, Cylinder, Cone, Torus, Capsule, Plane, Lathe, Extrude, Group, Ellipsoid, HexPrism, Terrain, Ocean, Tower, Gear, Link, Octahedron }
+    Solid { Sphere, Box, Cylinder, Cone, Torus, Capsule, Plane, Lathe, Extrude, Group, Ellipsoid, HexPrism, Terrain, Ocean, Tower, Gear, Link, Octahedron, Mesh }
     SolidOp { Union, Subtract, Intersect, Smooth, SmoothSubtract }
     BlenderEngine { Cycles, Eevee }
     GenTask { Image, Video, Upscale, RemoveBackground, Interpolate }
@@ -943,5 +945,18 @@ impl Scene {
         for l in &self.layers {
             l.walk(f);
         }
+    }
+}
+
+impl World {
+    /// Every model file the objects use.
+    pub fn models(&self) -> Vec<&str> {
+        fn go<'a>(o: &'a Object, out: &mut Vec<&'a str>) {
+            out.extend(o.src.as_deref().filter(|_| o.shape == Solid::Mesh));
+            o.children.iter().for_each(|c| go(c, out));
+        }
+        let mut out = vec![];
+        self.objects.iter().for_each(|o| go(o, &mut out));
+        out
     }
 }

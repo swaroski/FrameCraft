@@ -4317,6 +4317,14 @@
      ],
      "default": null
     },
+    "src": {
+     "description": "Model for `mesh`: a .glb, .obj or .stl file, as an asset id or path. It is centred and scaled to fit `size`. Give an open surface a `shell`.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
     "repeat": {
      "description": "Repeat on a grid. Used for cities, forests and crowds.",
      "anyOf": [
@@ -4370,7 +4378,8 @@
     "tower",
     "gear",
     "link",
-    "octahedron"
+    "octahedron",
+    "mesh"
    ]
   },
   "SolidOp": {
