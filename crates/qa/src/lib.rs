@@ -566,6 +566,16 @@ mod tests {
         assert!(!l.history().is_empty() && history(&l.dir).len() == 1);
     }
     #[test]
+    fn long_titles_shrink_to_their_lines() {
+        let clipped = |lines: Value| {
+            let (_d, l) = project(json!({"output": {"width": 1280, "height": 720}, "scenes": [{"id": "a", "duration": 4, "layers": [
+                {"id": "t", "type": "text", "text": "A title with a good many more words than the shot was drawn for", "size": 150, "y": 40, "anchor": [0.5, 0], "width": 1000, "maxLines": lines}
+            ]}]}));
+            run(&l).issues.iter().any(|i| i.code == "text.clipped")
+        };
+        assert!(clipped(Value::Null) && !clipped(json!(2)));
+    }
+    #[test]
     fn clean_projects_score_high() {
         let (_d, l) = project(json!({"output": {"width": 1280, "height": 720}, "scenes": [{"id": "a", "duration": 4, "layers": [{"id": "t", "type": "text", "text": "Hello", "size": 140, "in": {"preset": "rise"}}]}]}));
         let r = run(&l);

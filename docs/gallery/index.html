@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameCraft gallery</title>
+<meta name="description" content="Example films, shots and styles made with FrameCraft, a video maker that works from a text file.">
+<meta property="og:title" content="FrameCraft gallery">
+<meta property="og:image" content="hero.webp">
+<link rel="icon" href="../../crates/app/studio/icon.svg">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="hills" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="sun" cx="1190" cy="330" r="170"/>
+    <ellipse class="far" cx="1280" cy="950" rx="860" ry="330"/>
+    <ellipse class="mid" cx="560" cy="1050" rx="1080" ry="340"/>
+    <ellipse class="near" cx="1240" cy="1130" rx="1700" ry="320"/>
+  </svg>
+  <nav aria-label="Page">
+    <a class="mark" href="https://github.com/swaroski/FrameCraft">FrameCraft</a>
+    <a href="#films">Films</a><a href="#shots">Shots</a><a href="#styles">Styles</a>
+  </nav>
+  <div class="say">
+    <h1>See what you can make</h1>
+    <p>Describe a film to Claude Code or Codex, or build it yourself. FrameCraft draws it on your computer. Everything on this page came out of it.</p>
+    <a class="b go" href="https://github.com/swaroski/FrameCraft#install">Install FrameCraft</a>
+  </div>
+  <form class="wear" onsubmit="return false">
+    <label for="style">This page is wearing</label>
+    <div><button class="b" type="button" data-step="-1" aria-label="Previous style"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><select id="style"></select><button class="b" type="button" data-step="1" aria-label="Next style"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    <p id="about" aria-live="polite"></p>
+  </form>
+</header>
+<main>
+  <section id="films">
+    <h2>Example films</h2>
+    <p>Complete productions with voices, music and sound. Their sources are in the repository, so you can open one and change it.</p>
+    <div class="films"></div>
+  </section>
+  <section id="shots">
+    <h2>Shots</h2>
+    <p>Each one is a tested recipe. Ask your agent for it by name, or copy the command and change the words, colours and timing.</p>
+    <div class="bar"><input type="search" id="find" placeholder="Chart, rain, phone, title" aria-label="Search shots"><div class="cats" role="group" aria-label="Kind of shot"></div></div>
+    <p class="none" role="status" hidden></p>
+    <div class="shots"></div>
+  </section>
+  <section id="styles">
+    <h2>Styles</h2>
+    <p>The same scene in every style. Pick one and this page puts it on.</p>
+    <div class="styles"></div>
+  </section>
+</main>
+<footer><p>Ready to try one?</p><a class="b go" href="https://github.com/swaroski/FrameCraft#install">Install FrameCraft</a></footer>
+<p class="said" role="status"></p>
+<script src="data.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

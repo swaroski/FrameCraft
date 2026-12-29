@@ -59,4 +59,4 @@ video skills test neon-sign --project my-film
 video skills publish neon-sign --project my-film
 ```
 
-`test` checks the guide, renders the example and runs the quality checks on it. `publish` tests again and copies the skill to `~/.config/framecraft/skills`, where every project finds it. To add one to FrameCraft itself, put the folder in `library/skills` and open a pull request.
+`test` checks the guide, renders the example and runs the quality checks on it. `publish` tests again and copies the skill to `~/.config/framecraft/skills`, where every project finds it. To add one to FrameCraft itself, put the folder in `library/skills`, draw its gallery clip with `python3 scripts/gallery.py target/release/video neon-sign` and open a pull request.

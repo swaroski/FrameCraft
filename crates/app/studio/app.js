@@ -374,7 +374,7 @@ async function home() {
       h('div', { className: 'st' }, h('label', { htmlFor: 'du' }, 'Seconds'), h('input', { id: 'du', name: 'duration', type: 'number', min: 2, max: 600, placeholder: 'Fits the script' }))),
     h('div', { className: 'row wrap' }, h('label', { className: 'row' }, h('input', { type: 'checkbox', name: 'captions' }), 'Burn in captions')),
     h('div', { className: 'who' }),
-    h('div', { className: 'row' }, h('button', { className: 'b go', type: 'submit' }, 'Create video'), btn('Use a template', templates, { cls: 'q' }), h('span', { className: 'hint state', role: 'status' })))
+    h('div', { className: 'row' }, h('button', { className: 'b go', type: 'submit' }, 'Create video'), btn('Use a template', templates, { cls: 'q' }), h('a', { className: 'b q', style: { textDecoration: 'none' }, href: 'https://github.com/swaroski/FrameCraft/blob/main/docs/GALLERY.md', target: '_blank', rel: 'noopener' }, 'See styles and shots'), h('span', { className: 'hint state', role: 'status' })))
   $('#app').replaceChildren(h('div', { className: 'home' }, h('main', {}, h('h1', {}, 'Make a video'), f), h('section', {}, h('h2', {}, 'Your projects'), list)))
   attempt(async () => {
     const [p, st, rc, dr] = await Promise.all([run('list_projects'), catalog('styles'), catalog('recipes'), run('doctor')])

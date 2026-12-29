@@ -2014,6 +2014,16 @@
      ],
      "default": null
     },
+    "maxLines": {
+     "description": "Most lines the text may take. Longer text gets smaller to fit. Needs `width`.",
+     "type": [
+      "integer",
+      "null"
+     ],
+     "format": "uint",
+     "minimum": 0,
+     "default": null
+    },
     "lineHeight": {
      "type": "number",
      "format": "double",

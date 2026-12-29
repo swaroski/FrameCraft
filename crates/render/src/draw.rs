@@ -331,10 +331,21 @@ fn text_layer(cv: &mut Pixmap, l: &Layer, t: &Text, cx: &Cx, trim: f64) -> Bx {
         let most = one.lines.iter().map(|l| l[1]).fold(0.0, f32::max) * 1.01 * size / text::EM;
         size *= (w.rel(c, c.w) as f32 / most.max(1.0)).clamp(0.3, 1.0);
     }
-    let k = size / text::EM;
-    let wrap = t.width.as_ref().map(|w| (w.rel(c, c.w) as f32 / k.max(1e-4)) as i32);
     let al = match t.align { Align::Left => -1, Align::Center => 0, Align::Right => 1 };
-    let lay = text::layout(&text::Key { text: s.clone(), font: cx.r.project.font(&t.font).into(), weight: t.weight, italic: t.italic, wrap, line: (t.line_height * 1000.0) as i32, align: al, tabular: t.value.is_some(), raw: false });
+    let set = |size: f32| {
+        let wrap = t.width.as_ref().map(|w| (w.rel(c, c.w) as f32 / (size / text::EM).max(1e-4)) as i32);
+        text::layout(&text::Key { text: s.clone(), font: cx.r.project.font(&t.font).into(), weight: t.weight, italic: t.italic, wrap, line: (t.line_height * 1000.0) as i32, align: al, tabular: t.value.is_some(), raw: false })
+    };
+    let mut lay = set(size);
+    if let (Some(m), Some(_)) = (t.max_lines, &t.width) {
+        // Stops at a quarter of the size, because smaller text cannot be read anyway.
+        for _ in 0..27 {
+            if lay.lines.len() <= m.max(1) { break }
+            size *= 0.95;
+            lay = set(size);
+        }
+    }
+    let k = size / text::EM;
     let sp = text::spans(&s);
     // Letter spacing is applied after layout so it can animate without rewrapping.
     let mut per_line = vec![0usize; lay.lines.len()];
@@ -348,7 +359,7 @@ fn text_layer(cv: &mut Pixmap, l: &Layer, t: &Text, cx: &Cx, trim: f64) -> Bx {
     };
     let (w, h) = (wide * k, lay.height * k);
     let bx = Bx { tf: cx.tf.pre_translate(-(l.common.anchor[0] as f32) * w, -(l.common.anchor[1] as f32) * h), w, h };
-    if let Some(p) = &t.plate {
+    if let Some(p) = t.plate.as_ref().filter(|_| w > 0.0) {
         let b = [-p.pad_x as f32, -p.pad_y as f32, w + p.pad_x as f32, h + p.pad_y as f32];
         rect(cv, b[0], b[1], b[2] - b[0], b[3] - b[1], p.radius as f32, &paint(&p.color, cx, b, cx.alpha), bx.tf);
     }

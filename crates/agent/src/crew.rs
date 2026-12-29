@@ -187,6 +187,8 @@ fn catalogue(reg: &Registry, brief: &Brief) -> String {
     let q = format!("{} {}", brief.prompt, brief.script.as_deref().unwrap_or_default());
     let mut ids: Vec<&str> = reg.search(&q, None, 28).iter().map(|s| s.0.id.as_str()).collect();
     if let Ok((_, r)) = board::kind(brief) { ids.extend(r.beats.iter().map(String::as_str)) }
+    let look = brief.style.as_deref().map(|s| board::style(s, &q));
+    ids.extend(look.as_deref());
     // Keep some range, so the plan is not limited to literal matches.
     for c in crate::skills::CATEGORIES { ids.extend(reg.search(c, Some(c), 3).iter().map(|s| s.0.id.as_str())) }
     ids.sort();

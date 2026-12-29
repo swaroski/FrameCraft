@@ -435,6 +435,8 @@ export type Text = {
   align?: Align
   /** Wrap width in pixels or percent. */
   width?: Num | null
+  /** Most lines the text may take. Longer text gets smaller to fit. Needs `width`. */
+  maxLines?: number | null
   lineHeight?: number
   /** Letter spacing in em. */
   tracking?: Num

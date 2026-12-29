@@ -288,6 +288,8 @@ spec! {
         align: Align,
         /// Wrap width in pixels or percent.
         width: Option<Num>,
+        /// Most lines the text may take. Longer text gets smaller to fit. Needs `width`.
+        max_lines: Option<usize>,
         line_height: f64 = 1.15,
         /// Letter spacing in em.
         tracking: Num = n(0.0),

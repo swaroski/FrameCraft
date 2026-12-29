@@ -23,7 +23,9 @@ A project is a folder with a `project.json`. The other files are media, data, sc
 
 `video catalog styles` lists 118 looks with their colours, fonts and descriptions. Some also have a `finish`, such as film grain or scan lines, which goes on every scene that has no `effects` of its own. Write `"effects": []` on a scene to leave it off.
 
-A style sets the palette, the type and the finish. The layers still have to draw the picture, so `stained-glass` gives you ruby, gold and black, and you add the panes.
+A style sets the palette, the type and the finish. The layers still have to draw the picture, so `chalk` gives you a green board and a hand-drawn typeface, and you add the drawings.
+
+Some styles have a skill with the same name, such as `ukiyoe` or `stained-glass`. It is that style's own opening picture, with your title on it: `video skills apply ukiyoe my-film`. When you make a film from a brief and choose one of these styles, it opens with that picture.
 
 ## Scenes
 

@@ -144,13 +144,15 @@ pub fn plan(b: &Brief, reg: &Registry) -> Result<Board> {
     let mut left: VecDeque<String> = if spoken { texts.clone().into() } else { std::iter::once(title.clone()).chain(texts.iter().filter(|t| **t != title).cloned()).collect() };
     let words_in = |s: &Skill| s.example.params.values().filter(|p| matches!(p.slot.as_str(), "title" | "line")).count();
     let total = left.len();
+    // A skill named after the chosen style is that style's own opening picture. Its second line may stay empty.
+    let look = b.style.as_deref().and_then(|s| reg.skills.get(&style(s, &b.prompt))).filter(|s| s.tags.iter().any(|t| t == "layout") && s.example.params.values().all(|p| matches!(p.slot.as_str(), "title" | "line" | "blank")));
     while let Some(text) = left.pop_front() {
         let (i, last) = (beats.len(), left.is_empty());
         // Spoken scenes show parts of their own paragraph; written ones may take the next lines too.
         let own: Vec<String> = if spoken { text.split(['.', '!', '?', ';']).map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect() } else { std::iter::once(text.clone()).chain(left.iter().cloned()).collect() };
         let fixed = if i == 0 { r.beats.first() } else if last && total > 2 { r.beats.last() } else { r.beats.get(1 + (i - 1) % r.beats.len().saturating_sub(2).max(1)) }.map(String::as_str).unwrap_or("*");
         let ok = |s: &Skill| s.tags.iter().any(|t| t == "layout") && words_in(s) <= own.len() && (number(&text).is_some() || !s.example.params.values().any(|p| p.slot == "number"));
-        let skill = match reg.skills.get(fixed).filter(|s| fixed != "*" && ok(s)) {
+        let skill = match look.filter(|_| i == 0).or_else(|| reg.skills.get(fixed).filter(|s| fixed != "*" && ok(s))) {
             Some(s) => s,
             None => {
                 let all = reg.search(&format!("{text} {}", b.prompt), None, 400);
@@ -241,5 +243,15 @@ mod tests {
     fn styles_are_found_by_loose_names() {
         for (n, k) in [("stained glass", "stained-glass"), ("ukiyo-e", "ukiyoe"), ("art deco", "art-deco"), ("Japanese woodblock", "ukiyoe"), ("16-bit pixel", "pixel-rpg"), ("80s anime", "cel-anime-80s"), ("noir", "noir")] { assert_eq!(style(n, ""), k, "{n}") }
         assert_eq!(style("", "How black holes bend light"), "midnight");
+    }
+    #[test]
+    fn a_chosen_style_opens_with_its_own_picture() {
+        let reg = Registry::load(None);
+        let brief = |style: Option<&str>| Brief { prompt: "A film about the sea".into(), style: style.map(String::from), ..Default::default() };
+        let first = |b: Brief| plan(&b, &reg).unwrap().beats.remove(0);
+        let b = first(brief(Some("ukiyo-e")));
+        assert_eq!(b.skill, "ukiyoe");
+        assert_eq!(b.settings.iter().map(|s| (s.name.as_str(), s.value.as_str())).collect::<Vec<_>>(), [("title", "Sea"), ("line", "")]);
+        assert_ne!(first(brief(None)).skill, "ukiyoe");
     }
 }
