@@ -334,7 +334,7 @@
      "default": []
     },
     "voice": {
-     "description": "Voice id for dialogue (see `video voices`).",
+     "description": "Voice id for dialogue (see `video catalog voices`).",
      "type": [
       "string",
       "null"

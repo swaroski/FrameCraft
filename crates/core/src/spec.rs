@@ -129,7 +129,7 @@ spec! {
         head: f64 = 1.0,
         /// Any of: glasses, hat, scarf, backpack, beard, cape, antenna, headphones, skirt.
         accessories: Vec<String>,
-        /// Voice id for dialogue (see `video voices`).
+        /// Voice id for dialogue (see `video catalog voices`).
         voice: Option<String>,
         /// Speaking speed.
         rate: f64 = 1.0,

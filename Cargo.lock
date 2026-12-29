@@ -3637,7 +3637,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vf-agent"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anthropic",
  "anyhow",
@@ -3657,7 +3657,7 @@ dependencies = [
 
 [[package]]
 name = "vf-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -3687,7 +3687,7 @@ dependencies = [
 
 [[package]]
 name = "vf-audio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "hound",
@@ -3700,7 +3700,7 @@ dependencies = [
 
 [[package]]
 name = "vf-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -3712,7 +3712,7 @@ dependencies = [
 
 [[package]]
 name = "vf-media"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3733,7 +3733,7 @@ dependencies = [
 
 [[package]]
 name = "vf-qa"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "rayon",
@@ -3747,7 +3747,7 @@ dependencies = [
 
 [[package]]
 name = "vf-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",

@@ -29,7 +29,7 @@ pub fn available() -> bool {
 }
 
 fn local(text: &str, voice: &str, rate: f64, out: &Path) -> Result<()> {
-    let sid = VOICES.iter().position(|v| *v == voice).with_context(|| format!("unknown voice \"{voice}\"; run `video voices`"))?;
+    let sid = VOICES.iter().position(|v| *v == voice).with_context(|| format!("unknown voice \"{voice}\"; run `video catalog voices`"))?;
     let (bin, m) = (tools::need("sherpa")?, tools::need("kokoro")?);
     let f = |n: &str| m.join(n).display().to_string();
     let mut c = Command::new(&bin);

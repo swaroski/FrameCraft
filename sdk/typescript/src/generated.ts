@@ -65,7 +65,7 @@ export type Character = {
   head?: number
   /** Any of: glasses, hat, scarf, backpack, beard, cape, antenna, headphones, skirt. */
   accessories?: Array<string>
-  /** Voice id for dialogue (see `video voices`). */
+  /** Voice id for dialogue (see `video catalog voices`). */
   voice?: string | null
   /** Speaking speed. */
   rate?: number

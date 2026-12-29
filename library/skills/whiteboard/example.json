@@ -1,0 +1,346 @@
+{
+ "params": {
+  "title": {
+   "default": "What if we tried",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "A plan on one board",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "whiteboard"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "bulb",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 1330,
+      "y": 520,
+      "d": "M-70,120C-70,60 -150,20 -150,-80A150,150 0 1,1 150,-80C150,20 70,60 70,120Z",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 11,
+       "trimEnd": [
+        [
+         0.2,
+         0
+        ],
+        [
+         1.6,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "cap",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 1330,
+      "y": 520,
+      "d": "M-66,150H66M-60,180H60M-36,208H36",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 11,
+       "trimEnd": [
+        [
+         1.3,
+         0
+        ],
+        [
+         2,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "coil",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 1330,
+      "y": 520,
+      "d": "M-46,116L-30,-20L0,30L30,-20L46,116",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent",
+       "width": 8,
+       "trimEnd": [
+        [
+         1.6,
+         0
+        ],
+        [
+         2.3,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "rays",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1120,440L1060,440M1148.1,335L1096.2,305M1225,258.1L1195,206.2M1330,230L1330,170M1435,258.1L1465,206.2M1511.9,335L1563.8,305M1540,440L1600,440",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "#f0b429",
+       "width": 11,
+       "trimEnd": [
+        [
+         2,
+         0
+        ],
+        [
+         2.8,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "note0",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "n",
+        "type": "shape",
+        "shape": "rect",
+        "x": 985.0,
+        "y": 330.0,
+        "width": 170,
+        "height": 160,
+        "fill": "#ffe27a",
+        "role": "decor"
+       },
+       {
+        "id": "l",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M924,296L1040,296M924,330L1046,330M924,364L1000,364",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/55",
+         "width": 5
+        }
+       }
+      ],
+      "rotation": -3,
+      "start": 2.6,
+      "in": {
+       "preset": "pop",
+       "duration": 0.45
+      }
+     },
+     {
+      "id": "note1",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "n",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1695.0,
+        "y": 300.0,
+        "width": 170,
+        "height": 160,
+        "fill": "#a9dcff",
+        "role": "decor"
+       },
+       {
+        "id": "l",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1634,266L1750,266M1634,300L1756,300M1634,334L1710,334",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/55",
+         "width": 5
+        }
+       }
+      ],
+      "rotation": 3,
+      "start": 2.9,
+      "in": {
+       "preset": "pop",
+       "duration": 0.45
+      }
+     },
+     {
+      "id": "note2",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "n",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1715.0,
+        "y": 720.0,
+        "width": 170,
+        "height": 160,
+        "fill": "#ffc2b8",
+        "role": "decor"
+       },
+       {
+        "id": "l",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1654,686L1770,686M1654,720L1776,720M1654,754L1730,754",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/55",
+         "width": 5
+        }
+       }
+      ],
+      "rotation": -2,
+      "start": 3.2,
+      "in": {
+       "preset": "pop",
+       "duration": 0.45
+      }
+     },
+     {
+      "id": "arrows",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1090,360Q1140,360 1160,420M1136,404L1162,424L1174,392M1590,330Q1530,340 1506,392M1500,360L1504,396L1538,384M1610,700Q1560,690 1524,650M1530,688L1520,646L1560,650",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent2",
+       "width": 8,
+       "trimEnd": [
+        [
+         3.2,
+         0
+        ],
+        [
+         4,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     }
+    ],
+    "portrait": {
+     "scale": 1.2,
+     "x": -408,
+     "y": 1776
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 130,
+    "y": 640,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 132,
+    "width": 780,
+    "lineHeight": 1.02,
+    "maxLines": 2,
+    "start": 0.5,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 1.1
+    },
+    "portrait": {
+     "x": "50%",
+     "y": "24%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 146,
+     "width": "86%"
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "display",
+    "x": 130,
+    "y": 640,
+    "anchor": [
+     0,
+     -0.28
+    ],
+    "align": "left",
+    "size": 62,
+    "width": 780,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent2",
+    "portrait": {
+     "x": "50%",
+     "y": "24%",
+     "anchor": [
+      0.5,
+      -0.28
+     ],
+     "align": "center",
+     "size": 50,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

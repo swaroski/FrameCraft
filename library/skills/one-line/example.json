@@ -1,0 +1,185 @@
+{
+ "params": {
+  "title": {
+   "default": "In one line",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "A portrait without lifting the pen",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "one-line"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "line",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M-400,880C200,860 700,900 900,880C1000,870 1010,800 1000,740C980,640 1000,560 1060,520C1040,430 1100,330 1220,300C1360,270 1480,340 1490,450C1496,500 1490,520 1510,560C1530,594 1546,610 1520,622C1500,632 1510,650 1504,664C1500,674 1510,684 1500,698C1490,716 1500,740 1470,756C1440,770 1400,756 1390,790C1382,830 1420,860 1480,874C1540,888 1600,880 1620,840C1640,780 1590,700 1620,620C1640,570 1700,560 1720,600C1740,640 1700,670 1680,640C1660,600 1700,560 1750,560C1810,560 1830,620 1800,650C1770,680 1730,660 1740,620C1752,680 1662,750 1652,820C1650,890 1900,880 2500,884",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 7,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         4.4,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "dot",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1370,
+      "y": 470,
+      "width": 26,
+      "height": 26,
+      "fill": "accent",
+      "role": "decor",
+      "scale": [
+       [
+        4,
+        0
+       ],
+       [
+        4.5,
+        1,
+        "outBack"
+       ]
+      ]
+     },
+     {
+      "id": "brow",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1340,420Q1390,392 1440,420",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 7,
+       "trimEnd": [
+        [
+         3.6,
+         0
+        ],
+        [
+         4.2,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "petals",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1699.9,620a0.1,0.1 0 1,1 0.2,0a0.1,0.1 0 1,1 -0.2,0Z",
+      "fill": "accent",
+      "role": "decor"
+     }
+    ],
+    "portrait": {
+     "scale": 1.12,
+     "x": -390,
+     "y": 1583
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 120,
+    "y": 500,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 136,
+    "width": 740,
+    "lineHeight": 1.02,
+    "maxLines": 2,
+    "start": 0.5,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 1
+    },
+    "weight": 700,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 150,
+     "width": "86%"
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "display",
+    "x": 120,
+    "y": 500,
+    "anchor": [
+     0,
+     -0.30434782608695654
+    ],
+    "align": "left",
+    "size": 60,
+    "width": 740,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      -0.30434782608695654
+     ],
+     "align": "center",
+     "size": 46,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

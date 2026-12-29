@@ -1,0 +1,307 @@
+{
+ "params": {
+  "title": {
+   "default": "Why bikes stay up",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "A lesson on two wheels",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "chalk"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "wheels",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M770,700a210,210 0 1,1 420,0a210,210 0 1,1 -420,0ZM954.8,700a25.2,25.2 0 1,1 50.4,0a25.2,25.2 0 1,1 -50.4,0ZM1350,700a210,210 0 1,1 420,0a210,210 0 1,1 -420,0ZM1534.8,700a25.2,25.2 0 1,1 50.4,0a25.2,25.2 0 1,1 -50.4,0Z",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 9,
+       "trimEnd": [
+        [
+         0.2,
+         0
+        ],
+        [
+         1.7,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "spokes",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1005.2,700L1178.1,723.9M1001.8,712.6L1139.6,819.7M992.6,721.8L1058.3,883.5M980,725.2L956.1,898.1M967.4,721.8L860.3,859.6M958.2,712.6L796.5,778.3M954.8,700L781.9,676.1M958.2,687.4L820.4,580.3M967.4,678.2L901.7,516.5M980,674.8L1003.9,501.9M992.6,678.2L1099.7,540.4M1001.8,687.4L1163.5,621.7M1585.2,700L1758.1,723.9M1581.8,712.6L1719.6,819.7M1572.6,721.8L1638.3,883.5M1560,725.2L1536.1,898.1M1547.4,721.8L1440.3,859.6M1538.2,712.6L1376.5,778.3M1534.8,700L1361.9,676.1M1538.2,687.4L1400.4,580.3M1547.4,678.2L1481.7,516.5M1560,674.8L1583.9,501.9M1572.6,678.2L1679.7,540.4M1581.8,687.4L1743.5,621.7",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg/45",
+       "width": 3,
+       "trimEnd": [
+        [
+         1,
+         0
+        ],
+        [
+         2.4,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "frame",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M980,700L1110,420L1450,400L1240,710L980,700M1240,710L1095,385",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent",
+       "width": 12,
+       "trimEnd": [
+        [
+         1.1,
+         0
+        ],
+        [
+         2.8,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "fork",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1560,700L1440,350Q1430,300 1500,300Q1560,304 1540,350",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent",
+       "width": 12,
+       "trimEnd": [
+        [
+         2,
+         0
+        ],
+        [
+         3,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "seat",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1035,380L1160,380",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg",
+       "width": 18,
+       "trimEnd": [
+        [
+         2.6,
+         0
+        ],
+        [
+         3,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "crank",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1194,710a46,46 0 1,1 92,0a46,46 0 1,1 -92,0ZM1240,710L1290,790M1260,792L1322,790M1240,710L1190,632M1162,630L1222,630",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent2",
+       "width": 8,
+       "trimEnd": [
+        [
+         2.6,
+         0
+        ],
+        [
+         3.4,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "motion",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M760,560A300,300 0 0,1 940,430M905,420L944,428L926,464",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent2",
+       "width": 8,
+       "trimEnd": [
+        [
+         3.2,
+         0
+        ],
+        [
+         3.9,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ground",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M700,916C900,908 1300,922 1820,912",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg/60",
+       "width": 6,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         1.6,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     }
+    ],
+    "portrait": {
+     "scale": 1.18,
+     "x": -321,
+     "y": 1608
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 130,
+    "y": 390,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 118,
+    "width": 840,
+    "lineHeight": 1.02,
+    "maxLines": 2,
+    "start": 0.5,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 1.2
+    },
+    "portrait": {
+     "x": "50%",
+     "y": "24%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 150,
+     "width": "86%"
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "display",
+    "x": 130,
+    "y": 390,
+    "anchor": [
+     0,
+     -0.28
+    ],
+    "align": "left",
+    "size": 60,
+    "width": 840,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "portrait": {
+     "x": "50%",
+     "y": "24%",
+     "anchor": [
+      0.5,
+      -0.28
+     ],
+     "align": "center",
+     "size": 50,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

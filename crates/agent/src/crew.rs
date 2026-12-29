@@ -112,7 +112,8 @@ struct Review {
 fn op(e: &Edit) -> Result<Op> {
     // Text without quotes is still text.
     let val = || serde_json::from_str(&e.value).unwrap_or(Value::String(e.value.clone()));
-    let path = e.path.clone();
+    // Some models end a list's path with "-", as JSON Patch does.
+    let path = e.path.strip_suffix(".-").unwrap_or(&e.path).to_string();
     Ok(match e.op.as_str() {
         "set" => Op::Set { path, value: val() },
         "remove" => Op::Remove { path },
@@ -122,6 +123,27 @@ fn op(e: &Edit) -> Result<Op> {
         o => bail!("unknown edit \"{o}\""),
     })
 }
+/// Every sound is one that can be made. The mix comes last, so a wrong name there would lose finished work.
+fn sounds(raw: &Value) -> Result<()> {
+    let names = |l: &[(&'static str, &str)]| l.iter().map(|x| x.0).collect::<Vec<_>>();
+    let known = |what: &str, v: &Value, l: Vec<&str>| match v.as_str() { Some(n) if !l.contains(&n) && raw["assets"].get(n).is_none() => bail!("unknown {what} \"{n}\"; use one of {}", l.join(", ")), _ => Ok(()) };
+    for x in raw["scenes"].as_array().into_iter().flatten().flat_map(|s| s["sfx"].as_array().into_iter().flatten()) { known("sound", &x["name"], names(vf_audio::sfx::NAMES))? }
+    for t in raw["audio"]["tracks"].as_array().into_iter().flatten() {
+        match t["kind"].as_str() {
+            Some("ambience") => known("ambience", &t["preset"], names(vf_audio::sfx::AMBIENCE))?,
+            Some("music") => known("music preset", &t["preset"], vf_audio::music::PRESETS.iter().map(|p| p.name).collect())?,
+            _ => {}
+        }
+    }
+    Ok(())
+}
+/// Speech runs at about 2.4 words a second, and scenes need a little air between them.
+fn fits(b: &Board, brief: &Brief) -> Result<()> {
+    let (Some(d), None) = (brief.duration, &brief.script) else { return Ok(()) };
+    let n: usize = b.beats.iter().map(|x| vf_core::project::split_marks(&x.narration).0.split_whitespace().count()).sum();
+    if n as f64 > d * 2.3 { bail!("the narration has {n} words, too many for {d} seconds; use {} or fewer, in fewer beats if needed", (d * 2.0) as usize) }
+    Ok(())
+}
 /// Applies what is valid and reports the rest.
 fn apply(l: &mut Loaded, edits: &[Edit]) -> (usize, Vec<String>) {
     let mut bad = vec![];
@@ -129,7 +151,8 @@ fn apply(l: &mut Loaded, edits: &[Edit]) -> (usize, Vec<String>) {
     for e in edits.iter().take(80) {
         // Models may shape the film, not decide what programs run on this computer.
         let risky = e.path.starts_with("assets.") || [r#""type":"command""#, r#""type":"blender""#, r#""type":"web""#].iter().any(|k| e.value.replace(' ', "").contains(k));
-        let r = if risky { Err(anyhow::anyhow!("models may not add files or programs")) } else { op(e).and_then(|o| l.edit(&[o])) };
+        let was = l.raw.clone();
+        let r = if risky { Err(anyhow::anyhow!("models may not add files or programs")) } else { op(e).and_then(|o| l.edit(&[o])).and_then(|_| sounds(&l.raw).inspect_err(|_| l.raw = was)) };
         match r { Ok(_) => n += 1, Err(x) => bad.push(format!("{} {}: {x:#}", e.op, e.path)) }
     }
     (n, bad)
@@ -181,7 +204,10 @@ pub fn reference(kinds: Option<&[&str]>) -> String {
 }
 const FORMAT: &str = r##"FrameCraft projects are JSON. Positions are pixels or percent on the canvas, from the top left; a layer's x and y default to the centre. Times are scene seconds, or "cue:mark" for a [mark] in the narration.
 Any number may be a constant, a list of keyframes [[seconds, value, "ease"]] or an expression such as "960 + 40*sin(t*2)" with t, p (0..1), dur, w, h, i, n. Colours are names from the style (bg, fg, muted, accent, accent2, surface), hex, or name/percent for transparency.
-Entrances and exits: "in": {"preset": "rise", "duration": 0.7, "by": "word"}. Edits address items by id: scenes.<scene>.layers.<layer>.<field>. An edit that breaks validation is rejected."##;
+Entrances and exits: "in": {"preset": "rise", "duration": 0.7, "by": "word"}. Edits address items by id: scenes.<scene>.layers.<layer>.<field>. "set" writes a field, "insert" adds an item to a list and takes the list's path. An edit that breaks validation is rejected.
+A cue works only when that scene's narration holds the mark: "cue:sea" needs "[sea]sea". Add the mark first.
+Layers inside a group use canvas positions too. The group's own x and y default to w/2 and h/2, which leave its layers where they are.
+Sound effects belong to a scene: insert {"at": 1.2, "name": "whoosh", "gain": -6} into scenes.<scene>.sfx. audio.tracks holds only long beds, such as {"id": "sea", "kind": "ambience", "preset": "ocean", "start": 0, "end": 8, "gain": -20}."##;
 
 fn catalogue(reg: &Registry, brief: &Brief) -> String {
     let q = format!("{} {}", brief.prompt, brief.script.as_deref().unwrap_or_default());
@@ -275,10 +301,12 @@ impl Crew<'_> {
         let lead = cast("plan", &brief.prompt);
         let r = Role { id: "producer".into(), title: "executive producer".into(), duty: lead.iter().map(|r| format!("{}: {}", r.title, r.duty)).collect::<Vec<_>>().join("\n"), effort: "high".into(), ..Default::default() };
         let styles = library::styles().iter().map(|(k, s)| format!("{k}: {}", s.description)).collect::<Vec<_>>().join("\n");
-        let mut parts = vec![Part::Text(format!("Skills you can use, with their settings and defaults:\n{}\n\nStyles:\n{styles}\n\nMusic presets: {}\n\nTransitions: crossfade, push, slide, wipe, iris, zoom, whip, dissolve, flash, ink\n\nBrief:\n{}\n\nWrite the storyboard. Set every text setting; never leave a default text. Use facts only from the brief or facts you are certain of.", catalogue(reg, brief), vf_audio::music::PRESETS.iter().map(|p| p.name).collect::<Vec<_>>().join(", "), serde_json::to_string_pretty(brief)?))];
-        for _ in 0..3 {
+        let mut parts = vec![Part::Text(format!("Skills you can use, with their settings and defaults:\n{}\n\nStyles:\n{styles}\n\nMusic presets: {}\n\nTransitions: crossfade, push, slide, wipe, iris, zoom, whip, dissolve, flash, ink\n\nBrief:\n{}\n\nWrite the storyboard. Set every text setting; never leave a default text. Use facts only from the brief or facts you are certain of. Use a chart only for figures you can give with their source. When the brief names a style and a skill has the same id, that skill is the style's own opening picture: open with it.", catalogue(reg, brief), vf_audio::music::PRESETS.iter().map(|p| p.name).collect::<Vec<_>>().join(", "), serde_json::to_string_pretty(brief)?))];
+        for i in 0..3 {
             let b: Board = self.ask(st, dir, &r, parts.clone())?;
-            match board::assemble(dir.into(), brief, &b, reg) {
+            // A last try that runs long is still a film.
+            let fit = if i < 2 { fits(&b, brief) } else { Ok(()) };
+            match fit.and_then(|_| board::assemble(dir.into(), brief, &b, reg)).and_then(|l| sounds(&l.raw).map(|_| l)) {
                 Ok(l) => return Ok((b, l)),
                 Err(e) => { vf_media::warn(self.log, format!("the storyboard needs changes: {e:#}")); parts.push(Part::Text(format!("Your storyboard was:\n{}\nIt could not be built:\n{e:#}\nReturn a corrected storyboard.", serde_json::to_string(&b)?))) }
             }
@@ -290,7 +318,9 @@ impl Crew<'_> {
         raw.as_object_mut().map(|o| o.remove("meta"));
         let mut kinds: Vec<&str> = vf_core::Kind::NAMES.iter().copied().filter(|k| raw.to_string().contains(&format!("\"type\":\"{k}\""))).collect();
         kinds.push("text");
-        format!("Brief:\n{}\n\nLayer reference:\n{}\nEntrance and loop presets: {}\n\nProject:\n{raw}", brief.prompt, reference(Some(&kinds)), library::presets().keys().cloned().collect::<Vec<_>>().join(", "))
+        let names = |l: &[(&'static str, &str)]| l.iter().map(|x| x.0).collect::<Vec<_>>().join(", ");
+        let long = brief.duration.map(|d| format!("\nThe whole film should last {d} seconds.")).unwrap_or_default();
+        format!("Brief:\n{}{long}\n\nLayer reference:\n{}\nEntrance and loop presets: {}\nSound effects: {}\nAmbience presets: {}\n\nProject:\n{raw}", brief.prompt, reference(Some(&kinds)), library::presets().keys().cloned().collect::<Vec<_>>().join(", "), names(vf_audio::sfx::NAMES), names(vf_audio::sfx::AMBIENCE))
     }
     fn review(&self, l: &mut Loaded, st: &mut State, dir: &Path, brief: &Brief) -> Result<usize> {
         let r = cast("review", "")[0];
@@ -336,4 +366,20 @@ pub fn stills(p: &Production, scene: Option<&str>, n: usize, width: u32) -> Resu
         let q = Quality { scale: width as f32 / p.project.output.width as f32, samples: 0.3, motion_blur: false, probe: None };
         Ok((format!("Scene {} at {t:.1} s", p.project.scenes[s].id), vf_media::render::png(p.at(t, q)?)?))
     }).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn wrong_sounds_and_long_scripts_are_caught_early() {
+        let mut l = Loaded::new(std::env::temp_dir(), json!({"version": 2, "title": "a", "scenes": [{"id": "a", "duration": 2, "layers": []}]})).unwrap();
+        let e = |path: &str, value: &str| Edit { op: "insert".into(), path: path.into(), value: value.into() };
+        let (n, bad) = apply(&mut l, &[e("scenes.a.sfx", r#"{"at": 1, "name": "whoosh"}"#), e("scenes.a.sfx", r#"{"at": 1, "name": "kaboom"}"#), e("audio.tracks.-", r#"{"id": "s", "kind": "ambience", "preset": "ocean"}"#), e("audio.tracks", r#"{"id": "m", "kind": "music", "preset": "polka-metal"}"#)]);
+        assert_eq!((n, bad.len()), (2, 2), "{bad:?}");
+        assert_eq!((l.raw["scenes"][0]["sfx"].as_array().unwrap().len(), l.raw["audio"]["tracks"].as_array().unwrap().len()), (1, 1));
+        let b = |n: usize| Board { beats: vec![board::Beat { narration: "[a]word ".repeat(n), ..Default::default() }], ..Default::default() };
+        let brief = |script: Option<&str>| Brief { duration: Some(20.0), script: script.map(String::from), ..Default::default() };
+        assert!(fits(&b(40), &brief(None)).is_ok() && fits(&b(60), &brief(None)).is_err() && fits(&b(60), &brief(Some("mine"))).is_ok());
+    }
 }

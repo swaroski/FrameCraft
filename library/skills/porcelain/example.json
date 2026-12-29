@@ -1,0 +1,382 @@
+{
+ "params": {
+  "title": {
+   "default": "Made to be held",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "A small object, slowly made",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "sky",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960.0,
+    "y": 540.0,
+    "width": 1920,
+    "height": 1080,
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#f6f4f1",
+      "bg",
+      "#d6d2cb"
+     ],
+     "angle": 90
+    },
+    "role": "decor",
+    "portrait": {
+     "width": 1080,
+     "height": 1920,
+     "x": 540,
+     "y": 960
+    }
+   },
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "halo",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1340,
+      "y": 430,
+      "width": 820,
+      "height": 820,
+      "fill": "#ffffff/55",
+      "role": "decor",
+      "scale": [
+       [
+        0,
+        0.7
+       ],
+       [
+        2,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     {
+      "id": "disc",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1610,
+      "y": "300+8*sin(t*0.8)",
+      "width": 230,
+      "height": 230,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "floor",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M-600,860L2600,860L2600,1760L-600,1760Z",
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "#dedad4",
+        "#cfcac2"
+       ],
+       "angle": 90
+      },
+      "role": "decor"
+     },
+     {
+      "id": "shadow",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M900,960a520,46 0 1,1 1040,0a520,46 0 1,1 -1040,0Z",
+      "fill": "#1f1f21/22",
+      "role": "decor",
+      "effects": [
+       {
+        "type": "blur",
+        "amount": 22
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M960,800V940A380,56 0 0,0 1720,940V800Z",
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "#ffffff",
+        "#e2ded8",
+        "#bcb6ad"
+       ],
+       "angle": 0
+      },
+      "role": "decor"
+     },
+     {
+      "id": "p2t",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M960,800a380,56 0 1,1 760,0a380,56 0 1,1 -760,0Z",
+      "fill": "#fbfaf8",
+      "role": "decor"
+     },
+     {
+      "id": "p1",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1070,690V790A270,40 0 0,0 1610,790V690Z",
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "accent",
+        "#4664e6",
+        "#1b2f96"
+       ],
+       "angle": 0
+      },
+      "role": "decor"
+     },
+     {
+      "id": "p1t",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1070,690a270,40 0 1,1 540,0a270,40 0 1,1 -540,0Z",
+      "fill": "#6c85f0",
+      "role": "decor"
+     },
+     {
+      "id": "cup",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "sauc",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1130,680a210,28 0 1,1 420,0a210,28 0 1,1 -420,0Z",
+        "fill": "#ffffff",
+        "role": "decor"
+       },
+       {
+        "id": "sauc2",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1190,676a150,16 0 1,1 300,0a150,16 0 1,1 -300,0Z",
+        "fill": "#d9d5cf",
+        "role": "decor"
+       },
+       {
+        "id": "body",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1200,470C1200,600 1250,676 1340,676C1430,676 1480,600 1480,470Z",
+        "fill": {
+         "kind": "linear",
+         "colors": [
+          "#ffffff",
+          "#f3f0ec",
+          "#c3bdb4"
+         ],
+         "angle": 0
+        },
+        "role": "decor"
+       },
+       {
+        "id": "handle",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1476,510C1560,490 1570,610 1448,616",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "#e6e2dc",
+         "width": 22
+        }
+       },
+       {
+        "id": "rim",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1200,470a140,24 0 1,1 280,0a140,24 0 1,1 -280,0Z",
+        "fill": "#ffffff",
+        "role": "decor"
+       },
+       {
+        "id": "tea",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1216,473a124,17 0 1,1 248,0a124,17 0 1,1 -248,0Z",
+        "fill": "#8a4b2a",
+        "role": "decor"
+       }
+      ],
+      "y": "h/2+-60*(1-smoothstep(0.2,1.8,t))",
+      "opacity": [
+       [
+        0.2,
+        0
+       ],
+       [
+        1.2,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "steam",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1300,430C1270,380 1330,350 1300,300S1330,230 1300,180M1376,430C1346,380 1406,350 1376,290S1406,240 1380,200",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 12,
+       "trimEnd": [
+        [
+         1.4,
+         0
+        ],
+        [
+         4.6,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      },
+      "effects": [
+       {
+        "type": "blur",
+        "amount": 6
+       }
+      ]
+     }
+    ],
+    "portrait": {
+     "scale": 1.2,
+     "x": -444,
+     "y": 1662
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 130,
+    "y": 540,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 116,
+    "width": 660,
+    "lineHeight": 1.02,
+    "maxLines": 3,
+    "start": 0.5,
+    "in": {
+     "preset": "rise",
+     "duration": 0.9
+    },
+    "weight": 600,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 128,
+     "width": "86%",
+     "maxLines": 2
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "body",
+    "x": 130,
+    "y": 540,
+    "anchor": [
+     0,
+     -0.3333333333333333
+    ],
+    "align": "left",
+    "size": 42,
+    "width": 660,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      -0.3333333333333333
+     ],
+     "align": "center",
+     "size": 42,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

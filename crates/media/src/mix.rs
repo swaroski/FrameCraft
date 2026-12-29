@@ -66,7 +66,7 @@ pub fn build(l: &Loaded, p: &Project, slots: &[Slot], timing: &BTreeMap<String, 
             let b = if p.assets.contains_key(&e.name) {
                 load_audio(l, &l.file(p, &e.name)?)?
             } else {
-                sfx::make(&e.name, p.seed ^ (i * 97 + j) as u64, e.pitch, e.length).with_context(|| format!("scene '{}': unknown sound \"{}\". Run `video sounds` for the list", s.id, e.name))?
+                sfx::make(&e.name, p.seed ^ (i * 97 + j) as u64, e.pitch, e.length).with_context(|| format!("scene '{}': unknown sound \"{}\". Run `video catalog sfx` for the list", s.id, e.name))?
             };
             fx.add(&b, at(k.start + e.at), db(e.gain - 9.0), e.pan as f32);
         }

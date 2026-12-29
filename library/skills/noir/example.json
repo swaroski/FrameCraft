@@ -1,0 +1,254 @@
+{
+ "params": {
+  "title": {
+   "default": "The last tenant",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "A story told at night",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "slats",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "light",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M930,110L1790,40L1790,84L930,154ZM930,188L1790,118L1790,162L930,232ZM930,266L1790,196L1790,240L930,310ZM930,344L1790,274L1790,318L930,388ZM930,422L1790,352L1790,396L930,466ZM930,500L1790,430L1790,474L930,544ZM930,578L1790,508L1790,552L930,622ZM930,656L1790,586L1790,630L930,700ZM930,734L1790,664L1790,708L930,778ZM930,812L1790,742L1790,786L930,856ZM930,890L1790,820L1790,864L930,934ZM930,968L1790,898L1790,942L930,1012Z",
+        "fill": {
+         "kind": "linear",
+         "colors": [
+          "#f1ece2/85",
+          "#c9a35c/38"
+         ],
+         "angle": 0
+        },
+        "role": "decor"
+       }
+      ],
+      "opacity": [
+       [
+        0.2,
+        0
+       ],
+       [
+        1.8,
+        1
+       ]
+      ],
+      "x": "w/2+18*sin(t*0.4)",
+      "mask": {
+       "layers": [
+        {
+         "id": "m",
+         "type": "shape",
+         "shape": "path",
+         "raw": true,
+         "x": 0,
+         "y": 0,
+         "d": "M930,60L1790,60L1790,990L930,990Z",
+         "fill": "#ffffff",
+         "role": "decor"
+        }
+       ]
+      }
+     },
+     {
+      "id": "window",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1360,20L1360,1000",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "bg",
+       "width": 26
+      }
+     },
+     {
+      "id": "figure",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "coat",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1130,1300C1130,900 1160,760 1270,716C1320,700 1332,690 1332,650L1430,650C1430,690 1444,700 1494,716C1606,760 1636,900 1640,1300Z",
+        "fill": "#050505",
+        "role": "decor"
+       },
+       {
+        "id": "head",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1318,560C1315.7,531.7 1315,498 1326,480C1337,462 1365,451.3 1384,452C1403,452.7 1428.7,468 1440,484C1451.3,500 1447.7,532 1452,548C1456.3,564 1467,572.7 1466,580C1465,587.3 1450.3,582 1446,592C1441.7,602 1447.7,626.7 1440,640C1432.3,653.3 1416.7,670.3 1400,672C1383.3,673.7 1353.7,668.7 1340,650C1326.3,631.3 1320.3,588.3 1318,560Z",
+        "fill": "#050505",
+        "role": "decor"
+       },
+       {
+        "id": "hat",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1240,520C1300,486 1330,498 1340,480C1350,400 1370,380 1400,388C1440,374 1450,420 1456,478C1470,496 1510,490 1540,520C1460,546 1320,548 1240,520Z",
+        "fill": "#050505",
+        "role": "decor"
+       },
+       {
+        "id": "band",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1338,482Q1396,506 1456,480",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "accent",
+         "width": 9
+        }
+       }
+      ],
+      "x": "w/2+70*(1-smoothstep(0,6,t))"
+     },
+     {
+      "id": "smoke",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1500,640C1540,580 1470,540 1520,470S1500,360 1560,290",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg/35",
+       "width": 7,
+       "trimEnd": [
+        [
+         1.6,
+         0
+        ],
+        [
+         5.4,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      },
+      "effects": [
+       {
+        "type": "blur",
+        "amount": 3
+       }
+      ]
+     }
+    ],
+    "portrait": {
+     "scale": 1.3,
+     "x": -552,
+     "y": 1618
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 150,
+    "y": 580,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 138,
+    "width": 760,
+    "lineHeight": 1.02,
+    "maxLines": 2,
+    "start": 1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.9
+    },
+    "weight": 600,
+    "portrait": {
+     "x": "50%",
+     "y": "19%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 140,
+     "width": "86%"
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "body",
+    "x": 150,
+    "y": 580,
+    "anchor": [
+     0,
+     -0.3181818181818182
+    ],
+    "align": "left",
+    "size": 44,
+    "width": 760,
+    "maxLines": 1,
+    "start": 1.6,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "portrait": {
+     "x": "50%",
+     "y": "19%",
+     "anchor": [
+      0.5,
+      -0.3181818181818182
+     ],
+     "align": "center",
+     "size": 44,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

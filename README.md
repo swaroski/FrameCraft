@@ -25,7 +25,7 @@
 <a href="library/skills/isometric-build/SKILL.md"><img src="docs/gallery/readme/isometric-build.webp" width="33%" alt="Small buildings rising on a tile"></a><a href="library/skills/globe-spin/SKILL.md"><img src="docs/gallery/readme/globe-spin.webp" width="33%" alt="A globe turning to a city"></a><a href="library/skills/crowd-cheer/SKILL.md"><img src="docs/gallery/readme/crowd-cheer.webp" width="33%" alt="A cheering crowd"></a>
 </p>
 
-<p align="center">Nine of the 228 ready-made shots. <a href="docs/GALLERY.md">See them all</a></p>
+<p align="center">Nine of the 324 ready-made shots. <a href="docs/GALLERY.md">See them all</a></p>
 
 <br>
 
@@ -47,7 +47,7 @@ One word changes the colours, the type and the finish of a whole film.
 
 <p align="center"><a href="docs/GALLERY.md#styles"><img src="docs/gallery/readme/wall.webp" alt="The same small landscape in 96 styles, from dark to light" width="100%"></a></p>
 
-Some styles also come with an opening picture of their own. Ask for the style and your film starts with it, carrying your title.
+Every style has an opening picture of its own. Ask for the style and your film starts with it, carrying your title.
 
 <p align="center">
 <a href="library/skills/ukiyoe/SKILL.md"><img src="docs/gallery/readme/ukiyoe.webp" width="33%" alt="A printed wave curling over a small mountain and a red sun"></a><a href="library/skills/stained-glass/SKILL.md"><img src="docs/gallery/readme/stained-glass.webp" width="33%" alt="A rose window lit from behind"></a><a href="library/skills/woodcut/SKILL.md"><img src="docs/gallery/readme/woodcut.webp" width="33%" alt="A carved cabin with one lit window in the snow"></a>

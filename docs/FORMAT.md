@@ -25,7 +25,7 @@ A project is a folder with a `project.json`. The other files are media, data, sc
 
 A style sets the palette, the type and the finish. The layers still have to draw the picture, so `chalk` gives you a green board and a hand-drawn typeface, and you add the drawings.
 
-Some styles have a skill with the same name, such as `ukiyoe` or `stained-glass`. It is that style's own opening picture, with your title on it: `video skills apply ukiyoe my-film`. When you make a film from a brief and choose one of these styles, it opens with that picture.
+Every style has a skill with the same name, such as `ukiyoe` or `stained-glass`. It is that style's own opening picture, with your title on it: `video skills apply ukiyoe my-film`. When you make a film from a brief and choose a style, it opens with that picture.
 
 ## Scenes
 
