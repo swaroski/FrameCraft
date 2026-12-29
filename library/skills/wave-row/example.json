@@ -1,0 +1,29 @@
+{
+ "params": {},
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "row",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 56,
+      "height": "160+150*sin(t*3-i*0.42)",
+      "x": "150+i*90",
+      "y": 540,
+      "fill": "accent",
+      "radius": 28
+     }
+    ],
+    "repeat": 19
+   }
+  ]
+ }
+}

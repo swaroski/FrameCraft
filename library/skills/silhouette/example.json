@@ -1,0 +1,121 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      0.9,
+      [
+       [
+        0,
+        8.5
+       ],
+       [
+        5,
+        7.6
+       ]
+      ]
+     ],
+     "target": [
+      0.5,
+      1.9,
+      0
+     ],
+     "fov": 36
+    },
+    "sky": {
+     "kind": "sunset",
+     "top": "#4b3a66",
+     "horizon": "#ff9a5c",
+     "sunAzimuth": 172,
+     "sunElevation": 11,
+     "sun": 5,
+     "sunColor": "#ffe0b0",
+     "ambient": 1.1,
+     "clouds": 0.25
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "dark": {
+      "color": "#040306",
+      "roughness": 1
+     }
+    },
+    "objects": [
+     {
+      "id": "ground",
+      "shape": "terrain",
+      "size": [
+       1,
+       0.25,
+       1
+      ],
+      "pos": [
+       0,
+       -0.2,
+       0
+      ],
+      "material": "dark"
+     },
+     {
+      "id": "trunk",
+      "shape": "cylinder",
+      "size": [
+       0.13,
+       1,
+       0
+      ],
+      "pos": [
+       0,
+       1,
+       0
+      ],
+      "material": "dark"
+     },
+     {
+      "id": "crown",
+      "shape": "sphere",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       2.5,
+       0
+      ],
+      "material": "dark",
+      "displace": 0.25,
+      "displaceScale": 0.6
+     }
+    ],
+    "exposure": 1.5,
+    "samples": 24
+   }
+  ]
+ }
+}

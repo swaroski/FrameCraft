@@ -1,0 +1,379 @@
+{
+ "scenes": [
+  {
+   "id": "title-card",
+   "duration": 5,
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "noise",
+     "role": "decor",
+     "size": 3,
+     "speed": 0.3,
+     "colors": [
+      "bg",
+      "surface/60"
+     ]
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "text": "A short story",
+     "size": 170,
+     "x": "50%",
+     "y": "44%",
+     "weight": 700,
+     "width": "86%",
+     "portrait": {
+      "size": 130,
+      "y": "42%"
+     },
+     "in": {
+      "preset": "focusPull",
+      "duration": 1.1,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "rule",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       -160,
+       0
+      ],
+      [
+       160,
+       0
+      ]
+     ],
+     "y": "61%",
+     "stroke": {
+      "color": "accent",
+      "width": 6,
+      "trimEnd": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.7,
+        1,
+        "inOutCubic"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sub",
+     "type": "text",
+     "text": "A line about it",
+     "size": 46,
+     "x": "50%",
+     "y": "68%",
+     "font": "body",
+     "color": "muted",
+     "width": "80%",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.7,
+      "delay": 1.3
+     }
+    }
+   ],
+   "skills": [
+    "title-card"
+   ]
+  },
+  {
+   "id": "walk-cycle",
+   "duration": 5.5,
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "colors": [
+      "#bfe0e6",
+      "#f3efe2"
+     ]
+    },
+    {
+     "id": "houses",
+     "type": "group",
+     "repeat": 7,
+     "layers": [
+      {
+       "id": "h",
+       "type": "shape",
+       "shape": "rect",
+       "width": 250,
+       "height": "260+90*sin(i*3)",
+       "x": "i*330-t*60+60",
+       "y": 950,
+       "anchor": [
+        0.5,
+        1
+       ],
+       "fill": "accent2/40",
+       "role": "decor"
+      }
+     ]
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "rect",
+     "width": 2400,
+     "height": 400,
+     "y": 1140,
+     "fill": "surface",
+     "role": "decor"
+    },
+    {
+     "id": "walker",
+     "type": "character",
+     "character": "mia",
+     "height": 620,
+     "x": "260+t*225",
+     "y": 950,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "acts": [
+      {
+       "t": 0,
+       "do": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "walk-cycle"
+   ]
+  },
+  {
+   "id": "dialogue-two",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "colors": [
+      "#f4e3cf",
+      "#e8c9ab"
+     ]
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "rect",
+     "width": 2400,
+     "height": 400,
+     "y": 1140,
+     "fill": "surface",
+     "role": "decor"
+    },
+    {
+     "id": "mia",
+     "type": "character",
+     "character": "mia-dialogue-two",
+     "height": 620,
+     "x": "32%",
+     "y": 950,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "facing": "right",
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      },
+      {
+       "t": 3.2,
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "id": "ben",
+     "type": "character",
+     "character": "ben",
+     "height": 620,
+     "x": "68%",
+     "y": 950,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "facing": "left",
+     "faces": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 2.4,
+       "face": "smirk"
+      }
+     ]
+    }
+   ],
+   "pad": 0.8,
+   "speech": [
+    {
+     "who": "mia-dialogue-two",
+     "text": "Did you move the ladder?"
+    },
+    {
+     "who": "ben",
+     "text": "What ladder?",
+     "gap": 0.4
+    },
+    {
+     "who": "mia-dialogue-two",
+     "text": "The one you are standing on.",
+     "gap": 0.6
+    }
+   ],
+   "skills": [
+    "dialogue-two"
+   ]
+  },
+  {
+   "id": "reaction-shot",
+   "duration": 4.5,
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "rays",
+     "role": "decor",
+     "speed": 0.2,
+     "colors": [
+      "accent/25",
+      "bg"
+     ]
+    },
+    {
+     "id": "face",
+     "type": "character",
+     "character": "ben-reaction-shot",
+     "height": 1900,
+     "x": "50%",
+     "y": 2060,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "facing": "front",
+     "faces": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 1.6,
+       "face": "surprised"
+      },
+      {
+       "t": 3.2,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     [
+      1.5,
+      1
+     ],
+     [
+      1.8,
+      1.06,
+      "outCubic"
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "pop",
+     "gain": -8
+    }
+   ],
+   "skills": [
+    "reaction-shot"
+   ]
+  }
+ ],
+ "title": "A short story",
+ "style": "storybook",
+ "output": {
+  "width": 1920,
+  "height": 1080
+ },
+ "version": 2,
+ "characters": {
+  "mia": {
+   "name": "Mia",
+   "hairStyle": "bob",
+   "top": "#e4572e",
+   "bottom": "#22303c"
+  },
+  "mia-dialogue-two": {
+   "name": "Mia",
+   "hairStyle": "bob",
+   "top": "#e4572e",
+   "bottom": "#22303c",
+   "voice": "af_heart"
+  },
+  "ben": {
+   "name": "Ben",
+   "hairStyle": "short",
+   "top": "#2f6f73",
+   "skin": "#8d5a3c",
+   "hair": "#17120f",
+   "accessories": [
+    "glasses"
+   ],
+   "voice": "am_michael"
+  },
+  "ben-reaction-shot": {
+   "name": "Ben",
+   "hairStyle": "short",
+   "top": "#2f6f73",
+   "skin": "#8d5a3c",
+   "hair": "#17120f",
+   "accessories": [
+    "glasses"
+   ]
+  }
+ },
+ "description": "Two characters, a walk and a reaction",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "piano",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

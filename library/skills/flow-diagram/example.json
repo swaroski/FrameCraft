@@ -1,0 +1,101 @@
+{
+ "params": {
+  "title": {
+   "default": "From field to page in five steps",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 60,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "flow",
+    "type": "network",
+    "width": 1500,
+    "height": 560,
+    "y": "56%",
+    "layout": "flow",
+    "flow": true,
+    "progress": [
+     [
+      0.3,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "size": 32,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Collect",
+      "r": 40
+     },
+     {
+      "id": "b",
+      "label": "Clean",
+      "r": 40
+     },
+     {
+      "id": "c",
+      "label": "Check",
+      "r": 40
+     },
+     {
+      "id": "d",
+      "label": "Store",
+      "r": 40
+     },
+     {
+      "id": "e",
+      "label": "Publish",
+      "r": 40
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ }
+}

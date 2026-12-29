@@ -1,0 +1,176 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "ida": {
+    "name": "Ida",
+    "hairStyle": "bun",
+    "top": "#c8402f",
+    "skin": "#7a4a2f",
+    "hair": "#1b120d"
+   },
+   "leo": {
+    "name": "Leo",
+    "hairStyle": "short",
+    "top": "#4d8fcc",
+    "skin": "#c98d63"
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "a",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 960,
+      "height": 1080,
+      "x": 480,
+      "y": 540,
+      "fill": "#f4c98b"
+     },
+     {
+      "id": "f",
+      "type": "shape",
+      "shape": "rect",
+      "width": 960,
+      "height": 220,
+      "x": 480,
+      "y": 970,
+      "fill": "#b9793f"
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 170,
+      "height": 170,
+      "x": 700,
+      "y": 230,
+      "fill": "#fff1cf"
+     },
+     {
+      "id": "p",
+      "type": "character",
+      "character": "ida",
+      "height": 640,
+      "x": 480,
+      "y": 900,
+      "anchor": [
+       0.5,
+       1
+      ],
+      "facing": "right",
+      "acts": [
+       {
+        "t": 0,
+        "do": "walk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b2",
+      "type": "shape",
+      "shape": "rect",
+      "width": 960,
+      "height": 1080,
+      "x": 1440,
+      "y": 540,
+      "fill": "#1d2747"
+     },
+     {
+      "id": "f2",
+      "type": "shape",
+      "shape": "rect",
+      "width": 960,
+      "height": 220,
+      "x": 1440,
+      "y": 970,
+      "fill": "#10172e"
+     },
+     {
+      "id": "m",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 130,
+      "height": 130,
+      "x": 1660,
+      "y": 230,
+      "fill": "#e9edf8"
+     },
+     {
+      "id": "p2",
+      "type": "character",
+      "character": "leo",
+      "height": 640,
+      "x": 1440,
+      "y": 900,
+      "anchor": [
+       0.5,
+       1
+      ],
+      "facing": "right",
+      "acts": [
+       {
+        "t": 0,
+        "do": "walk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ln",
+    "type": "shape",
+    "shape": "rect",
+    "width": 8,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#ffffff"
+   },
+   {
+    "id": "t1",
+    "type": "text",
+    "text": "Lagos, 07:00",
+    "size": 50,
+    "x": 480,
+    "y": 100,
+    "color": "#4a2c10",
+    "weight": 700,
+    "start": 0.5,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "t2",
+    "type": "text",
+    "text": "Lima, 01:00",
+    "size": 50,
+    "x": 1440,
+    "y": 100,
+    "color": "#e9edf8",
+    "weight": 700,
+    "start": 0.7,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

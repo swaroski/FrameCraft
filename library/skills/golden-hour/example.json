@@ -1,0 +1,184 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -1.2
+       ],
+       [
+        6,
+        0.6
+       ]
+      ],
+      1.5,
+      7
+     ],
+     "target": [
+      0,
+      1,
+      0
+     ],
+     "fov": 36
+    },
+    "sky": {
+     "kind": "sunset",
+     "top": "#39507f",
+     "horizon": "#ffb27a",
+     "sunAzimuth": 205,
+     "sunElevation": 9,
+     "sunColor": "#ffb066",
+     "sun": 4,
+     "ambient": 0.7,
+     "clouds": 0.35
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#cfc6ba",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.6
+     },
+     "ball": {
+      "color": "#e0693c",
+      "roughness": 0.35
+     },
+     "block": {
+      "color": "#e9dfcf",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "vase",
+      "profile": [
+       [
+        0.35,
+        0
+       ],
+       [
+        0.62,
+        0.35
+       ],
+       [
+        0.7,
+        0.8
+       ],
+       [
+        0.42,
+        1.35
+       ],
+       [
+        0.26,
+        1.6
+       ],
+       [
+        0.34,
+        1.8
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "shape": "sphere",
+      "size": [
+       0.38,
+       1,
+       1
+      ],
+      "pos": [
+       1.15,
+       0.38,
+       0.5
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "block",
+      "shape": "box",
+      "size": [
+       0.42,
+       0.42,
+       0.42
+      ],
+      "pos": [
+       -1.25,
+       0.42,
+       0.2
+      ],
+      "material": "block",
+      "round": 0.04,
+      "rot": [
+       0,
+       28,
+       0
+      ]
+     }
+    ],
+    "fog": {
+     "color": "#f0b58a",
+     "density": 0.02,
+     "height": 6
+    },
+    "volumetrics": 0.25,
+    "samples": 24
+   }
+  ]
+ }
+}

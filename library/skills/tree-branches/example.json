@@ -1,0 +1,119 @@
+{
+ "params": {
+  "title": {
+   "default": "One root, many branches",
+   "about": "What the tree shows",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 62,
+    "x": "6%",
+    "y": "10%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "n",
+    "type": "network",
+    "layout": "tree",
+    "size": 44,
+    "width": 1560,
+    "height": 720,
+    "x": "50%",
+    "y": "58%",
+    "progress": [
+     [
+      0.4,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Living things",
+      "r": 44,
+      "color": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Animals",
+      "r": 36
+     },
+     {
+      "id": "c",
+      "label": "Plants",
+      "r": 36
+     },
+     {
+      "id": "d",
+      "label": "Birds",
+      "r": 36
+     },
+     {
+      "id": "e",
+      "label": "Mammals",
+      "r": 36
+     },
+     {
+      "id": "f",
+      "label": "Mosses",
+      "r": 36
+     },
+     {
+      "id": "g",
+      "label": "Trees",
+      "r": 36
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "a",
+      "to": "c"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     },
+     {
+      "from": "b",
+      "to": "e"
+     },
+     {
+      "from": "c",
+      "to": "f"
+     },
+     {
+      "from": "c",
+      "to": "g"
+     }
+    ]
+   }
+  ]
+ }
+}

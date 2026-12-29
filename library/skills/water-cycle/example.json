@@ -1,0 +1,262 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 6.5,
+  "layers": [
+   {
+    "id": "sky",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#cfe8f3"
+   },
+   {
+    "id": "sea",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 260,
+    "x": "50%",
+    "y": 950,
+    "fill": "#2b7fa8"
+   },
+   {
+    "id": "mt",
+    "type": "shape",
+    "shape": "path",
+    "d": "M0 0 L340 -460 L520 -260 L760 -560 L1160 0 Z",
+    "fill": "#6d8f6a",
+    "x": 1400,
+    "y": 640
+   },
+   {
+    "id": "sun",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 190,
+    "height": 190,
+    "x": 250,
+    "y": 190,
+    "fill": "#ffd25e"
+   },
+   {
+    "id": "ev",
+    "type": "group",
+    "layers": [
+     {
+      "id": "v",
+      "type": "shape",
+      "shape": "curve",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -24,
+        -70
+       ],
+       [
+        24,
+        -140
+       ],
+       [
+        0,
+        -210
+       ]
+      ],
+      "x": "300+i*120",
+      "y": "760-60*((t*0.6+i*0.21)%1)",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 9,
+       "cap": "round"
+      },
+      "opacity": "sin(((t*0.6+i*0.21)%1)*pi)*smoothstep(0.3,0.8,t)"
+     }
+    ],
+    "repeat": 4
+   },
+   {
+    "id": "cl",
+    "type": "group",
+    "layers": [
+     {
+      "id": "a",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 240,
+      "height": 150,
+      "x": 1130,
+      "y": 230,
+      "fill": "#ffffff"
+     },
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 200,
+      "height": 190,
+      "x": 1240,
+      "y": 190,
+      "fill": "#ffffff"
+     },
+     {
+      "id": "c",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 250,
+      "height": 150,
+      "x": 1350,
+      "y": 235,
+      "fill": "#ffffff"
+     }
+    ],
+    "start": 1.6,
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "rn",
+    "type": "particles",
+    "preset": "rain",
+    "rate": 90,
+    "life": 0.6,
+    "x": 1260,
+    "y": 300,
+    "width": 300,
+    "height": 20,
+    "start": 2.9,
+    "colors": [
+     "#2b7fa8"
+    ]
+   },
+   {
+    "id": "riv",
+    "type": "shape",
+    "shape": "curve",
+    "points": [
+     [
+      180,
+      -190
+     ],
+     [
+      60,
+      -60
+     ],
+     [
+      -60,
+      40
+     ],
+     [
+      -260,
+      180
+     ]
+    ],
+    "x": 1130,
+    "y": 740,
+    "stroke": {
+     "color": "#2b7fa8",
+     "width": 26
+    },
+    "start": 4,
+    "in": {
+     "preset": "draw",
+     "duration": 1
+    }
+   },
+   {
+    "id": "l0",
+    "type": "text",
+    "text": "It evaporates",
+    "size": 48,
+    "x": 470,
+    "y": 440,
+    "color": "#123645",
+    "weight": 700,
+    "start": 0.4,
+    "plate": {
+     "color": "#ffffff/80",
+     "padX": 20,
+     "padY": 10,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "l1",
+    "type": "text",
+    "text": "It forms clouds",
+    "size": 48,
+    "x": 1240,
+    "y": 90,
+    "color": "#123645",
+    "weight": 700,
+    "start": 1.8,
+    "plate": {
+     "color": "#ffffff/80",
+     "padX": 20,
+     "padY": 10,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "l2",
+    "type": "text",
+    "text": "It rains",
+    "size": 48,
+    "x": 1590,
+    "y": 370,
+    "color": "#123645",
+    "weight": 700,
+    "start": 3,
+    "plate": {
+     "color": "#ffffff/80",
+     "padX": 20,
+     "padY": 10,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "l3",
+    "type": "text",
+    "text": "It flows back",
+    "size": 48,
+    "x": 780,
+    "y": 700,
+    "color": "#123645",
+    "weight": 700,
+    "start": 4.2,
+    "plate": {
+     "color": "#ffffff/80",
+     "padX": 20,
+     "padY": 10,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

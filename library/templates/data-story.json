@@ -1,0 +1,350 @@
+{
+ "scenes": [
+  {
+   "id": "big-number",
+   "duration": 5,
+   "layers": [
+    {
+     "id": "value",
+     "type": "text",
+     "text": "#",
+     "size": 380,
+     "x": "50%",
+     "y": "43%",
+     "weight": 800,
+     "color": "accent",
+     "value": [
+      [
+       0.2,
+       0
+      ],
+      [
+       1.6,
+       71,
+       "outExpo"
+      ]
+     ],
+     "portrait": {
+      "size": 250
+     },
+     "in": {
+      "preset": "fade",
+      "duration": 0.3,
+      "delay": 0.1
+     }
+    },
+    {
+     "id": "line",
+     "type": "text",
+     "text": "percent of the planet is covered by water",
+     "size": 62,
+     "x": "50%",
+     "y": "74%",
+     "width": "72%",
+     "font": "body",
+     "portrait": {
+      "width": "86%",
+      "y": "62%"
+     },
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.7,
+      "delay": 1.1
+     }
+    }
+   ],
+   "skills": [
+    "big-number"
+   ]
+  },
+  {
+   "id": "bar-ranking",
+   "duration": 5.5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "Africa is three times the size of Europe",
+     "size": 66,
+     "x": "6%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "weight": 700,
+     "width": "84%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "chart",
+     "type": "chart",
+     "kind": "bar",
+     "width": 1560,
+     "height": 700,
+     "x": "51%",
+     "y": "54%",
+     "progress": [
+      [
+       0.4,
+       0
+      ],
+      [
+       2,
+       1,
+       "inOutCubic"
+      ]
+     ],
+     "data": "continents",
+     "xField": "name",
+     "yField": "area",
+     "sort": true,
+     "highlight": [
+      "Africa"
+     ],
+     "format": "0.0"
+    },
+    {
+     "id": "source",
+     "type": "component",
+     "use": "sourceNote",
+     "params": {
+      "text": "Rounded land areas, million km²"
+     }
+    }
+   ],
+   "skills": [
+    "bar-ranking"
+   ]
+  },
+  {
+   "id": "line-story",
+   "duration": 5.5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "Growth doubled after 2016",
+     "size": 66,
+     "x": "6%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "weight": 700,
+     "width": "84%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "chart",
+     "type": "chart",
+     "kind": "line",
+     "width": 1560,
+     "height": 700,
+     "x": "51%",
+     "y": "54%",
+     "progress": [
+      [
+       0.4,
+       0
+      ],
+      [
+       2,
+       1,
+       "inOutCubic"
+      ]
+     ],
+     "data": "demo",
+     "xField": "year",
+     "yField": "value",
+     "format": "0",
+     "yTitle": "Example index",
+     "notes": [
+      {
+       "x": 2016,
+       "y": 58,
+       "text": "New line opens",
+       "start": 2.4,
+       "dy": -90
+      }
+     ]
+    },
+    {
+     "id": "source",
+     "type": "component",
+     "use": "sourceNote",
+     "params": {
+      "text": "Example values. Replace with your data and its source."
+     }
+    }
+   ],
+   "skills": [
+    "line-story"
+   ]
+  },
+  {
+   "id": "end-card",
+   "duration": 4.5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "See the whole river",
+     "size": 116,
+     "x": "50%",
+     "y": "40%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 104
+     },
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "act",
+     "type": "text",
+     "text": "Watch part two",
+     "size": 52,
+     "x": "50%",
+     "y": "66%",
+     "font": "body",
+     "weight": 600,
+     "color": "bg",
+     "width": "70%",
+     "plate": {
+      "color": "fg",
+      "padX": 44,
+      "padY": 24,
+      "radius": 60
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.6,
+      "delay": 1
+     }
+    }
+   ],
+   "skills": [
+    "end-card"
+   ]
+  }
+ ],
+ "title": "What the numbers say",
+ "style": "editorial",
+ "output": {
+  "width": 1920,
+  "height": 1080
+ },
+ "version": 2,
+ "data": {
+  "continents": {
+   "rows": [
+    {
+     "name": "Asia",
+     "area": 44.6
+    },
+    {
+     "name": "Africa",
+     "area": 30.4
+    },
+    {
+     "name": "North America",
+     "area": 24.7
+    },
+    {
+     "name": "South America",
+     "area": 17.8
+    },
+    {
+     "name": "Antarctica",
+     "area": 14.2
+    },
+    {
+     "name": "Europe",
+     "area": 10.2
+    },
+    {
+     "name": "Oceania",
+     "area": 8.5
+    }
+   ],
+   "source": "Rounded land areas, million square kilometres",
+   "license": "facts"
+  },
+  "demo": {
+   "rows": [
+    {
+     "year": 2010,
+     "value": 12
+    },
+    {
+     "year": 2011,
+     "value": 15
+    },
+    {
+     "year": 2012,
+     "value": 19
+    },
+    {
+     "year": 2013,
+     "value": 26
+    },
+    {
+     "year": 2014,
+     "value": 33
+    },
+    {
+     "year": 2015,
+     "value": 45
+    },
+    {
+     "year": 2016,
+     "value": 58
+    },
+    {
+     "year": 2017,
+     "value": 74
+    },
+    {
+     "year": 2018,
+     "value": 95
+    },
+    {
+     "year": 2019,
+     "value": 121
+    },
+    {
+     "year": 2020,
+     "value": 150
+    }
+   ],
+   "source": "Example values, replace before publishing",
+   "license": "CC0-1.0"
+  }
+ },
+ "description": "One big figure, a ranking and a trend, each with room for a source",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "documentary",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

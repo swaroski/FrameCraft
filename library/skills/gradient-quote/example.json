@@ -1,0 +1,64 @@
+{
+ "params": {
+  "title": {
+   "default": "The tide does not ask the harbour for permission",
+   "about": "The sentence",
+   "slot": "title"
+  },
+  "who": {
+   "default": "Fishing proverb",
+   "about": "Who said it"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.5,
+    "colors": [
+     "#23395d",
+     "#6b4c9a",
+     "#1f6f78"
+    ]
+   },
+   {
+    "id": "q",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 110,
+    "x": "50%",
+    "y": 500,
+    "width": 1400,
+    "color": "#ffffff",
+    "weight": 600,
+    "in": {
+     "preset": "blurIn",
+     "duration": 0.9,
+     "by": "word",
+     "stagger": 0.06
+    }
+   },
+   {
+    "id": "w",
+    "type": "text",
+    "text": "{{who}}",
+    "size": 50,
+    "x": "50%",
+    "y": 800,
+    "color": "#e7e3f5",
+    "start": 1.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

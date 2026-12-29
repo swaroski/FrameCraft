@@ -1,0 +1,112 @@
+{
+ "params": {
+  "question": {
+   "default": "Which planet spins on its side?",
+   "about": "Front of the card, a question"
+  },
+  "title": {
+   "default": "Uranus",
+   "about": "Back of the card",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 2.2,
+    "name": "paper"
+   }
+  ],
+  "layers": [
+   {
+    "id": "f",
+    "type": "group",
+    "layers": [
+     {
+      "id": "c1",
+      "type": "shape",
+      "shape": "rect",
+      "width": 900,
+      "height": 540,
+      "x": 960,
+      "y": 540,
+      "fill": "accent",
+      "radius": 36
+     },
+     {
+      "id": "q",
+      "type": "text",
+      "text": "{{question}}",
+      "size": 86,
+      "x": 960,
+      "y": 540,
+      "width": 760,
+      "color": "bg",
+      "in": {
+       "preset": "rise",
+       "duration": 0.7
+      }
+     }
+    ],
+    "end": 2.35,
+    "scaleX": [
+     [
+      2.1,
+      1
+     ],
+     [
+      2.35,
+      0,
+      "inCubic"
+     ]
+    ]
+   },
+   {
+    "id": "b",
+    "type": "group",
+    "layers": [
+     {
+      "id": "c2",
+      "type": "shape",
+      "shape": "rect",
+      "width": 900,
+      "height": 540,
+      "x": 960,
+      "y": 540,
+      "fill": "surface",
+      "radius": 36
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "text": "{{title}}",
+      "size": 120,
+      "x": 960,
+      "y": 540,
+      "width": 760,
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     }
+    ],
+    "start": 2.35,
+    "scaleX": [
+     [
+      2.35,
+      0
+     ],
+     [
+      2.65,
+      1,
+      "outCubic"
+     ]
+    ]
+   }
+  ]
+ }
+}

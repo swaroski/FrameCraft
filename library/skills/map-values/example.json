@@ -1,0 +1,1111 @@
+{
+ "params": {
+  "title": {
+   "default": "Where people live longest",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "data": {
+   "d": {
+    "rows": [
+     {
+      "code": "AFE",
+      "v": 64.5
+     },
+     {
+      "code": "AFW",
+      "v": 58.0
+     },
+     {
+      "code": "ARB",
+      "v": 71.9
+     },
+     {
+      "code": "CSS",
+      "v": 72.8
+     },
+     {
+      "code": "CEB",
+      "v": 76.7
+     },
+     {
+      "code": "EAR",
+      "v": 71.4
+     },
+     {
+      "code": "EAS",
+      "v": 76.7
+     },
+     {
+      "code": "EAP",
+      "v": 75.9
+     },
+     {
+      "code": "TEA",
+      "v": 76.0
+     },
+     {
+      "code": "EMU",
+      "v": 81.5
+     },
+     {
+      "code": "ECS",
+      "v": 77.8
+     },
+     {
+      "code": "ECA",
+      "v": 74.6
+     },
+     {
+      "code": "TEC",
+      "v": 74.2
+     },
+     {
+      "code": "EUU",
+      "v": 80.7
+     },
+     {
+      "code": "FCV",
+      "v": 63.8
+     },
+     {
+      "code": "HPC",
+      "v": 63.8
+     },
+     {
+      "code": "IBD",
+      "v": 74.3
+     },
+     {
+      "code": "IBT",
+      "v": 71.7
+     },
+     {
+      "code": "IDB",
+      "v": 62.1
+     },
+     {
+      "code": "IDX",
+      "v": 66.4
+     },
+     {
+      "code": "IDA",
+      "v": 64.9
+     },
+     {
+      "code": "LTE",
+      "v": 77.0
+     },
+     {
+      "code": "LCN",
+      "v": 74.6
+     },
+     {
+      "code": "LAC",
+      "v": 74.4
+     },
+     {
+      "code": "TLA",
+      "v": 74.6
+     },
+     {
+      "code": "LDC",
+      "v": 65.8
+     },
+     {
+      "code": "LMY",
+      "v": 71.6
+     },
+     {
+      "code": "MEA",
+      "v": 71.7
+     },
+     {
+      "code": "MNA",
+      "v": 71.0
+     },
+     {
+      "code": "TMN",
+      "v": 71.0
+     },
+     {
+      "code": "MIC",
+      "v": 72.5
+     },
+     {
+      "code": "NAC",
+      "v": 77.8
+     },
+     {
+      "code": "OED",
+      "v": 79.5
+     },
+     {
+      "code": "OSS",
+      "v": 72.9
+     },
+     {
+      "code": "PSS",
+      "v": 69.1
+     },
+     {
+      "code": "PST",
+      "v": 80.2
+     },
+     {
+      "code": "PRE",
+      "v": 61.4
+     },
+     {
+      "code": "SST",
+      "v": 72.4
+     },
+     {
+      "code": "SAS",
+      "v": 72.0
+     },
+     {
+      "code": "TSA",
+      "v": 72.0
+     },
+     {
+      "code": "SSF",
+      "v": 61.9
+     },
+     {
+      "code": "SSA",
+      "v": 61.9
+     },
+     {
+      "code": "TSS",
+      "v": 61.9
+     },
+     {
+      "code": "WLD",
+      "v": 73.0
+     },
+     {
+      "code": "AFG",
+      "v": 65.6
+     },
+     {
+      "code": "ALB",
+      "v": 78.8
+     },
+     {
+      "code": "DZA",
+      "v": 76.1
+     },
+     {
+      "code": "ASM",
+      "v": 72.8
+     },
+     {
+      "code": "AND",
+      "v": 84.0
+     },
+     {
+      "code": "AGO",
+      "v": 64.2
+     },
+     {
+      "code": "ATG",
+      "v": 77.5
+     },
+     {
+      "code": "ARG",
+      "v": 75.8
+     },
+     {
+      "code": "ARM",
+      "v": 74.8
+     },
+     {
+      "code": "ABW",
+      "v": 76.2
+     },
+     {
+      "code": "AUS",
+      "v": 83.2
+     },
+     {
+      "code": "AUT",
+      "v": 81.3
+     },
+     {
+      "code": "AZE",
+      "v": 74.1
+     },
+     {
+      "code": "BHS",
+      "v": 74.5
+     },
+     {
+      "code": "BHR",
+      "v": 81.0
+     },
+     {
+      "code": "BGD",
+      "v": 74.3
+     },
+     {
+      "code": "BRB",
+      "v": 75.7
+     },
+     {
+      "code": "BLR",
+      "v": 74.1
+     },
+     {
+      "code": "BEL",
+      "v": 81.7
+     },
+     {
+      "code": "BLZ",
+      "v": 72.2
+     },
+     {
+      "code": "BEN",
+      "v": 60.5
+     },
+     {
+      "code": "BMU",
+      "v": 82.1
+     },
+     {
+      "code": "BTN",
+      "v": 72.8
+     },
+     {
+      "code": "BOL",
+      "v": 67.4
+     },
+     {
+      "code": "BIH",
+      "v": 76.8
+     },
+     {
+      "code": "BWA",
+      "v": 68.7
+     },
+     {
+      "code": "BRA",
+      "v": 74.9
+     },
+     {
+      "code": "VGB",
+      "v": 77.2
+     },
+     {
+      "code": "BRN",
+      "v": 72.9
+     },
+     {
+      "code": "BGR",
+      "v": 74.2
+     },
+     {
+      "code": "BFA",
+      "v": 60.7
+     },
+     {
+      "code": "BDI",
+      "v": 62.9
+     },
+     {
+      "code": "CPV",
+      "v": 75.9
+     },
+     {
+      "code": "KHM",
+      "v": 70.5
+     },
+     {
+      "code": "CMR",
+      "v": 62.4
+     },
+     {
+      "code": "CAN",
+      "v": 81.1
+     },
+     {
+      "code": "CYM",
+      "v": 80.0
+     },
+     {
+      "code": "CAF",
+      "v": 18.8
+     },
+     {
+      "code": "TCD",
+      "v": 54.5
+     },
+     {
+      "code": "CHI",
+      "v": 81
+     },
+     {
+      "code": "CHL",
+      "v": 79.2
+     },
+     {
+      "code": "CHN",
+      "v": 78.2
+     },
+     {
+      "code": "COL",
+      "v": 76.5
+     },
+     {
+      "code": "COM",
+      "v": 66.5
+     },
+     {
+      "code": "COD",
+      "v": 61.0
+     },
+     {
+      "code": "COG",
+      "v": 65
+     },
+     {
+      "code": "CRI",
+      "v": 79.3
+     },
+     {
+      "code": "CIV",
+      "v": 61.6
+     },
+     {
+      "code": "HRV",
+      "v": 77.6
+     },
+     {
+      "code": "CUB",
+      "v": 77.6
+     },
+     {
+      "code": "CUW",
+      "v": 76.7
+     },
+     {
+      "code": "CYP",
+      "v": 80.4
+     },
+     {
+      "code": "CZE",
+      "v": 78.9
+     },
+     {
+      "code": "DNK",
+      "v": 81.3
+     },
+     {
+      "code": "DJI",
+      "v": 65.5
+     },
+     {
+      "code": "DMA",
+      "v": 71.1
+     },
+     {
+      "code": "DOM",
+      "v": 74.2
+     },
+     {
+      "code": "ECU",
+      "v": 76.6
+     },
+     {
+      "code": "EGY",
+      "v": 71.0
+     },
+     {
+      "code": "SLV",
+      "v": 72.0
+     },
+     {
+      "code": "GNQ",
+      "v": 63.4
+     },
+     {
+      "code": "ERI",
+      "v": 67.8
+     },
+     {
+      "code": "EST",
+      "v": 77.8
+     },
+     {
+      "code": "SWZ",
+      "v": 63.0
+     },
+     {
+      "code": "ETH",
+      "v": 66.9
+     },
+     {
+      "code": "FRO",
+      "v": 82.8
+     },
+     {
+      "code": "FJI",
+      "v": 67.1
+     },
+     {
+      "code": "FIN",
+      "v": 81.2
+     },
+     {
+      "code": "FRA",
+      "v": 82.1
+     },
+     {
+      "code": "PYF",
+      "v": 83.9
+     },
+     {
+      "code": "GAB",
+      "v": 67.7
+     },
+     {
+      "code": "GMB",
+      "v": 64.9
+     },
+     {
+      "code": "GEO",
+      "v": 74.1
+     },
+     {
+      "code": "DEU",
+      "v": 80.6
+     },
+     {
+      "code": "GHA",
+      "v": 65.2
+     },
+     {
+      "code": "GIB",
+      "v": 83.5
+     },
+     {
+      "code": "GRC",
+      "v": 80.8
+     },
+     {
+      "code": "GRL",
+      "v": 71.2
+     },
+     {
+      "code": "GRD",
+      "v": 75.2
+     },
+     {
+      "code": "GUM",
+      "v": 77.1
+     },
+     {
+      "code": "GTM",
+      "v": 71.2
+     },
+     {
+      "code": "GIN",
+      "v": 60.4
+     },
+     {
+      "code": "GNB",
+      "v": 63.6
+     },
+     {
+      "code": "GUY",
+      "v": 69.9
+     },
+     {
+      "code": "HTI",
+      "v": 63.9
+     },
+     {
+      "code": "HND",
+      "v": 72.7
+     },
+     {
+      "code": "HKG",
+      "v": 83.7
+     },
+     {
+      "code": "HUN",
+      "v": 75.9
+     },
+     {
+      "code": "ISL",
+      "v": 82.1
+     },
+     {
+      "code": "IND",
+      "v": 71.7
+     },
+     {
+      "code": "IDN",
+      "v": 70.9
+     },
+     {
+      "code": "IRN",
+      "v": 76.8
+     },
+     {
+      "code": "IRQ",
+      "v": 72.0
+     },
+     {
+      "code": "IRL",
+      "v": 82.5
+     },
+     {
+      "code": "IMN",
+      "v": 81.0
+     },
+     {
+      "code": "ISR",
+      "v": 82.7
+     },
+     {
+      "code": "ITA",
+      "v": 82.7
+     },
+     {
+      "code": "JAM",
+      "v": 71.5
+     },
+     {
+      "code": "JPN",
+      "v": 84.0
+     },
+     {
+      "code": "JOR",
+      "v": 77.1
+     },
+     {
+      "code": "KAZ",
+      "v": 73.5
+     },
+     {
+      "code": "KEN",
+      "v": 63.5
+     },
+     {
+      "code": "KIR",
+      "v": 66.3
+     },
+     {
+      "code": "PRK",
+      "v": 73.6
+     },
+     {
+      "code": "KOR",
+      "v": 82.7
+     },
+     {
+      "code": "XKX",
+      "v": 77.6
+     },
+     {
+      "code": "KWT",
+      "v": 80.6
+     },
+     {
+      "code": "KGZ",
+      "v": 72.0
+     },
+     {
+      "code": "LAO",
+      "v": 68.7
+     },
+     {
+      "code": "LVA",
+      "v": 74.3
+     },
+     {
+      "code": "LBN",
+      "v": 78.0
+     },
+     {
+      "code": "LSO",
+      "v": 56.8
+     },
+     {
+      "code": "LBR",
+      "v": 61.9
+     },
+     {
+      "code": "LBY",
+      "v": 74.5
+     },
+     {
+      "code": "LIE",
+      "v": 84.1
+     },
+     {
+      "code": "LTU",
+      "v": 75.6
+     },
+     {
+      "code": "LUX",
+      "v": 82.9
+     },
+     {
+      "code": "MAC",
+      "v": 83.1
+     },
+     {
+      "code": "MDG",
+      "v": 63.1
+     },
+     {
+      "code": "MWI",
+      "v": 66.0
+     },
+     {
+      "code": "MYS",
+      "v": 75.4
+     },
+     {
+      "code": "MDV",
+      "v": 80.8
+     },
+     {
+      "code": "MLI",
+      "v": 60.0
+     },
+     {
+      "code": "MLT",
+      "v": 82.3
+     },
+     {
+      "code": "MHL",
+      "v": 66.7
+     },
+     {
+      "code": "MRT",
+      "v": 68.3
+     },
+     {
+      "code": "MUS",
+      "v": 73.5
+     },
+     {
+      "code": "MEX",
+      "v": 74.0
+     },
+     {
+      "code": "FSM",
+      "v": 67.0
+     },
+     {
+      "code": "MDA",
+      "v": 71.5
+     },
+     {
+      "code": "MCO",
+      "v": 85.7
+     },
+     {
+      "code": "MNG",
+      "v": 71.9
+     },
+     {
+      "code": "MNE",
+      "v": 76.2
+     },
+     {
+      "code": "MAR",
+      "v": 75.2
+     },
+     {
+      "code": "MOZ",
+      "v": 63.0
+     },
+     {
+      "code": "MMR",
+      "v": 66.5
+     },
+     {
+      "code": "NAM",
+      "v": 64.2
+     },
+     {
+      "code": "NRU",
+      "v": 61.9
+     },
+     {
+      "code": "NPL",
+      "v": 70.1
+     },
+     {
+      "code": "NLD",
+      "v": 81.6
+     },
+     {
+      "code": "NCL",
+      "v": 77.7
+     },
+     {
+      "code": "NZL",
+      "v": 82.0
+     },
+     {
+      "code": "NIC",
+      "v": 74.5
+     },
+     {
+      "code": "NER",
+      "v": 60.4
+     },
+     {
+      "code": "NGA",
+      "v": 54.1
+     },
+     {
+      "code": "MKD",
+      "v": 74.4
+     },
+     {
+      "code": "MNP",
+      "v": 78.5
+     },
+     {
+      "code": "NOR",
+      "v": 82.5
+     },
+     {
+      "code": "OMN",
+      "v": 77.9
+     },
+     {
+      "code": "PAK",
+      "v": 67.4
+     },
+     {
+      "code": "PLW",
+      "v": 68.9
+     },
+     {
+      "code": "PAN",
+      "v": 79.3
+     },
+     {
+      "code": "PNG",
+      "v": 65.3
+     },
+     {
+      "code": "PRY",
+      "v": 72.3
+     },
+     {
+      "code": "PER",
+      "v": 76.8
+     },
+     {
+      "code": "PHL",
+      "v": 69.5
+     },
+     {
+      "code": "POL",
+      "v": 77.2
+     },
+     {
+      "code": "PRT",
+      "v": 81.6
+     },
+     {
+      "code": "PRI",
+      "v": 79.4
+     },
+     {
+      "code": "QAT",
+      "v": 81.9
+     },
+     {
+      "code": "ROU",
+      "v": 75.2
+     },
+     {
+      "code": "RUS",
+      "v": 72.5
+     },
+     {
+      "code": "RWA",
+      "v": 67.5
+     },
+     {
+      "code": "WSM",
+      "v": 71.5
+     },
+     {
+      "code": "SMR",
+      "v": 85.7
+     },
+     {
+      "code": "STP",
+      "v": 69.2
+     },
+     {
+      "code": "SAU",
+      "v": 77.3
+     },
+     {
+      "code": "SEN",
+      "v": 67.8
+     },
+     {
+      "code": "SRB",
+      "v": 75.2
+     },
+     {
+      "code": "SYC",
+      "v": 74.5
+     },
+     {
+      "code": "SLE",
+      "v": 61.3
+     },
+     {
+      "code": "SGP",
+      "v": 82.9
+     },
+     {
+      "code": "SXM",
+      "v": 76.2
+     },
+     {
+      "code": "SVK",
+      "v": 77.0
+     },
+     {
+      "code": "SVN",
+      "v": 81.3
+     },
+     {
+      "code": "SLB",
+      "v": 70.4
+     },
+     {
+      "code": "SOM",
+      "v": 53.9
+     },
+     {
+      "code": "ZAF",
+      "v": 65.5
+     },
+     {
+      "code": "SSD",
+      "v": 57.2
+     },
+     {
+      "code": "ESP",
+      "v": 83.1
+     },
+     {
+      "code": "LKA",
+      "v": 77.3
+     },
+     {
+      "code": "KNA",
+      "v": 70.3
+     },
+     {
+      "code": "LCA",
+      "v": 72.7
+     },
+     {
+      "code": "MAF",
+      "v": 80.2
+     },
+     {
+      "code": "VCT",
+      "v": 71.2
+     },
+     {
+      "code": "SDN",
+      "v": 65.7
+     },
+     {
+      "code": "SUR",
+      "v": 73.3
+     },
+     {
+      "code": "SWE",
+      "v": 83.1
+     },
+     {
+      "code": "CHE",
+      "v": 83.6
+     },
+     {
+      "code": "SYR",
+      "v": 72.8
+     },
+     {
+      "code": "TJK",
+      "v": 71.6
+     },
+     {
+      "code": "TZA",
+      "v": 66.9
+     },
+     {
+      "code": "THA",
+      "v": 75.3
+     },
+     {
+      "code": "TLS",
+      "v": 67.4
+     },
+     {
+      "code": "TGO",
+      "v": 62.3
+     },
+     {
+      "code": "TON",
+      "v": 72.6
+     },
+     {
+      "code": "TTO",
+      "v": 73.3
+     },
+     {
+      "code": "TUN",
+      "v": 76.0
+     },
+     {
+      "code": "TUR",
+      "v": 77.6
+     },
+     {
+      "code": "TKM",
+      "v": 69.9
+     },
+     {
+      "code": "TCA",
+      "v": 77.9
+     },
+     {
+      "code": "TUV",
+      "v": 66.9
+     },
+     {
+      "code": "UGA",
+      "v": 67.7
+     },
+     {
+      "code": "UKR",
+      "v": 72.7
+     },
+     {
+      "code": "ARE",
+      "v": 80.5
+     },
+     {
+      "code": "GBR",
+      "v": 81.0
+     },
+     {
+      "code": "USA",
+      "v": 77.4
+     },
+     {
+      "code": "URY",
+      "v": 76.5
+     },
+     {
+      "code": "UZB",
+      "v": 72.1
+     },
+     {
+      "code": "VUT",
+      "v": 71.3
+     },
+     {
+      "code": "VEN",
+      "v": 72.6
+     },
+     {
+      "code": "VNM",
+      "v": 74.5
+     },
+     {
+      "code": "VIR",
+      "v": 80.3
+     },
+     {
+      "code": "PSE",
+      "v": 76.7
+     },
+     {
+      "code": "YEM",
+      "v": 68.0
+     },
+     {
+      "code": "ZMB",
+      "v": 65.3
+     },
+     {
+      "code": "ZWE",
+      "v": 62.4
+     }
+    ],
+    "source": "World Bank, indicator SP.DYN.LE00.IN, 2022",
+    "license": "facts"
+   }
+  },
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "m",
+    "type": "map",
+    "projection": "natural",
+    "width": "100%",
+    "height": "92%",
+    "y": "56%",
+    "lat": 8,
+    "data": "d",
+    "code": "code",
+    "value": "v",
+    "low": "#dbe7ee",
+    "high": "#0b4f79",
+    "ocean": "bg"
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "World Bank, life expectancy at birth, 2022. Light is lower, dark is higher."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1176 @@
+{
+ "version": 2,
+ "title": "Inside a small speaker",
+ "description": "A product comes apart so every layer is visible, then closes again.",
+ "style": "arctic",
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 17
+ },
+ "audio": {
+  "voice": "bf_emma",
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "electronic",
+    "gain": -6,
+    "duck": 10,
+    "bpm": 96
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 44,
+     "bloom": 0.1,
+     "camera": {
+      "pos": [
+       "8.6*sin(0.55+t*0.045)",
+       [
+        [
+         0,
+         2.4
+        ],
+        [
+         3.6,
+         3.4,
+         "inOutCubic"
+        ],
+        [
+         12.2,
+         3.4
+        ],
+        [
+         14.2,
+         2.4,
+         "inOutCubic"
+        ]
+       ],
+       "8.6*cos(0.55+t*0.045)"
+      ],
+      "target": [
+       0,
+       [
+        [
+         0,
+         0.65
+        ],
+        [
+         3.6,
+         2.45,
+         "inOutCubic"
+        ],
+        [
+         12.2,
+         2.45
+        ],
+        [
+         14.2,
+         0.65,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "fov": [
+       [
+        0,
+        20
+       ],
+       [
+        3.6,
+        40,
+        "inOutCubic"
+       ],
+       [
+        12.2,
+        40
+       ],
+       [
+        14.2,
+        20,
+        "inOutCubic"
+       ]
+      ]
+     },
+     "sky": {
+      "kind": "studio",
+      "top": "#eef1f5",
+      "horizon": "#dfe4ea",
+      "ground": "#c3cad3",
+      "sun": 0.6,
+      "ambient": 0.85
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        4,
+        7,
+        4
+       ],
+       "target": [
+        0,
+        1.5,
+        0
+       ],
+       "intensity": 60,
+       "size": 2,
+       "color": "#fff3e2"
+      },
+      {
+       "kind": "area",
+       "pos": [
+        -5,
+        4,
+        1
+       ],
+       "target": [
+        0,
+        1.5,
+        0
+       ],
+       "intensity": 18,
+       "size": 1.6,
+       "color": "#dbe8ff"
+      }
+     ],
+     "materials": {
+      "floor": {
+       "color": "#d5dae1",
+       "roughness": 0.55
+      },
+      "dark": {
+       "color": "#20242b",
+       "roughness": 0.5
+      },
+      "cell": {
+       "color": "#e39a2e",
+       "roughness": 0.4
+      },
+      "board": {
+       "color": "#1d7a55",
+       "roughness": 0.45
+      },
+      "steel": {
+       "color": "#b9c1cb",
+       "roughness": 0.22,
+       "metal": 1
+      },
+      "cone": {
+       "color": "#3b4048",
+       "roughness": 0.8
+      },
+      "shell": {
+       "color": "#d96b43",
+       "roughness": 0.28,
+       "metal": 0.55,
+       "coat": 0.4
+      },
+      "grille": {
+       "color": "#2a2f37",
+       "color2": "#9aa3ae",
+       "pattern": "grid",
+       "roughness": 0.4,
+       "metal": 0.6
+      }
+     },
+     "objects": [
+      {
+       "id": "floor",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "floor"
+      },
+      {
+       "id": "foot",
+       "shape": "cylinder",
+       "size": [
+        1.02,
+        0.07,
+        0
+       ],
+       "pos": [
+        0,
+        [
+         [
+          1.6,
+          0.07
+         ],
+         [
+          3.4,
+          0.07,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          0.07
+         ],
+         [
+          14.2,
+          0.07,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "dark",
+       "round": 0.03
+      },
+      {
+       "id": "battery",
+       "shape": "cylinder",
+       "size": [
+        0.72,
+        0.13,
+        0
+       ],
+       "pos": [
+        0,
+        [
+         [
+          1.82,
+          0.3
+         ],
+         [
+          3.62,
+          0.72,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          0.72
+         ],
+         [
+          14.2,
+          0.3,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "cell",
+       "round": 0.03
+      },
+      {
+       "id": "board",
+       "shape": "cylinder",
+       "size": [
+        0.8,
+        0.025,
+        0
+       ],
+       "pos": [
+        0,
+        [
+         [
+          2.04,
+          0.48
+         ],
+         [
+          3.84,
+          1.22,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          1.22
+         ],
+         [
+          14.2,
+          0.48,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "board"
+      },
+      {
+       "id": "chip",
+       "shape": "box",
+       "size": [
+        0.2,
+        0.05,
+        0.2
+       ],
+       "pos": [
+        0.22,
+        [
+         [
+          2.04,
+          0.55
+         ],
+         [
+          3.84,
+          1.29,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          1.29
+         ],
+         [
+          14.2,
+          0.55,
+          "inOutCubic"
+         ]
+        ],
+        0.2
+       ],
+       "material": "dark",
+       "round": 0.01
+      },
+      {
+       "id": "chip2",
+       "shape": "box",
+       "size": [
+        0.1,
+        0.04,
+        0.16
+       ],
+       "pos": [
+        -0.35,
+        [
+         [
+          2.04,
+          0.54
+         ],
+         [
+          3.84,
+          1.28,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          1.28
+         ],
+         [
+          14.2,
+          0.54,
+          "inOutCubic"
+         ]
+        ],
+        0.15
+       ],
+       "material": "dark",
+       "round": 0.01
+      },
+      {
+       "id": "magnet",
+       "shape": "cylinder",
+       "size": [
+        0.42,
+        0.12,
+        0
+       ],
+       "pos": [
+        0,
+        [
+         [
+          2.2600000000000002,
+          0.68
+         ],
+         [
+          4.06,
+          1.72,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          1.72
+         ],
+         [
+          14.2,
+          0.68,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "steel",
+       "round": 0.02
+      },
+      {
+       "id": "cone",
+       "shape": "lathe",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        [
+         [
+          2.48,
+          0.78
+         ],
+         [
+          4.28,
+          2.2,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          2.2
+         ],
+         [
+          14.2,
+          0.78,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "cone",
+       "profile": [
+        [
+         0.24,
+         0
+        ],
+        [
+         0.3,
+         0.03
+        ],
+        [
+         0.78,
+         0.3
+        ],
+        [
+         0.86,
+         0.33
+        ],
+        [
+         0.9,
+         0.3
+        ],
+        [
+         0.8,
+         0.26
+        ],
+        [
+         0.32,
+         -0.02
+        ]
+       ]
+      },
+      {
+       "id": "shell",
+       "shape": "group",
+       "pos": [
+        0,
+        [
+         [
+          2.7,
+          0.1
+         ],
+         [
+          4.5,
+          2.95,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          2.95
+         ],
+         [
+          14.2,
+          0.1,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "shell",
+       "children": [
+        {
+         "id": "outer",
+         "shape": "cylinder",
+         "size": [
+          1.02,
+          0.55,
+          0
+         ],
+         "pos": [
+          0,
+          0.6,
+          0
+         ],
+         "round": 0.1,
+         "material": "shell"
+        },
+        {
+         "id": "inner",
+         "shape": "cylinder",
+         "size": [
+          0.94,
+          0.6,
+          0
+         ],
+         "pos": [
+          0,
+          0.52,
+          0
+         ],
+         "op": "subtract",
+         "material": "shell"
+        }
+       ]
+      },
+      {
+       "id": "grille",
+       "shape": "cylinder",
+       "size": [
+        0.93,
+        0.03,
+        0
+       ],
+       "pos": [
+        0,
+        [
+         [
+          2.92,
+          1.18
+         ],
+         [
+          4.72,
+          4.62,
+          "inOutCubic"
+         ],
+         [
+          12.2,
+          4.62
+         ],
+         [
+          14.2,
+          1.18,
+          "inOutCubic"
+         ]
+        ],
+        0
+       ],
+       "material": "grille",
+       "round": 0.01
+      }
+     ]
+    },
+    {
+     "id": "line-foot",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -250,
+       0
+      ]
+     ],
+     "x": 710,
+     "y": 934,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 3.9,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-foot",
+     "type": "text",
+     "text": "Rubber foot",
+     "size": 46,
+     "x": 440,
+     "y": 934,
+     "anchor": [
+      1,
+      0.5
+     ],
+     "align": "right",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 4.15,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeLeft",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-battery",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       250,
+       0
+      ]
+     ],
+     "x": 1210,
+     "y": 829,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 4.4,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-battery",
+     "type": "text",
+     "text": "Battery, 40 hours",
+     "size": 46,
+     "x": 1480,
+     "y": 829,
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 4.65,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-board",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -250,
+       0
+      ]
+     ],
+     "x": 710,
+     "y": 746,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 4.9,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-board",
+     "type": "text",
+     "text": "Control board",
+     "size": 46,
+     "x": 440,
+     "y": 746,
+     "anchor": [
+      1,
+      0.5
+     ],
+     "align": "right",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 5.15,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeLeft",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-magnet",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       250,
+       0
+      ]
+     ],
+     "x": 1210,
+     "y": 663,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 5.4,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-magnet",
+     "type": "text",
+     "text": "Magnet",
+     "size": 46,
+     "x": 1480,
+     "y": 663,
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 5.65,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-cone",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -250,
+       0
+      ]
+     ],
+     "x": 710,
+     "y": 557,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 5.9,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-cone",
+     "type": "text",
+     "text": "Paper cone",
+     "size": 46,
+     "x": 440,
+     "y": 557,
+     "anchor": [
+      1,
+      0.5
+     ],
+     "align": "right",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 6.15,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeLeft",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-shell",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       250,
+       0
+      ]
+     ],
+     "x": 1210,
+     "y": 350,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 6.4,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-shell",
+     "type": "text",
+     "text": "Aluminium shell",
+     "size": 46,
+     "x": 1480,
+     "y": 350,
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 6.65,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "line-grille",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -250,
+       0
+      ]
+     ],
+     "x": 710,
+     "y": 160,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#2b3440",
+      "width": 3,
+      "trimEnd": [
+       [
+        0,
+        0
+       ],
+       [
+        0.4,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "start": 6.9,
+     "end": 12.2,
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     },
+     "role": "decor"
+    },
+    {
+     "id": "label-grille",
+     "type": "text",
+     "text": "Steel grille",
+     "size": 46,
+     "x": 440,
+     "y": 160,
+     "anchor": [
+      1,
+      0.5
+     ],
+     "align": "right",
+     "font": "body",
+     "weight": 600,
+     "color": "#1c232c",
+     "width": 520,
+     "start": 7.15,
+     "end": 12.2,
+     "in": {
+      "preset": "fadeLeft",
+      "duration": 0.4
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.3
+     }
+    }
+   ],
+   "duration": 15.5,
+   "narration": "Seven parts make this speaker. [apart]Underneath, a rubber foot keeps it still. The battery feeds a small control board. Above them, a magnet drives a paper cone, and the cone moves the air. An aluminium shell holds it together, under a steel grille.",
+   "sfx": [
+    {
+     "at": 1.7,
+     "name": "whooshLow",
+     "gain": -14
+    },
+    {
+     "at": 1.9,
+     "name": "click",
+     "gain": -16,
+     "pitch": 0.8
+    },
+    {
+     "at": 2.15,
+     "name": "click",
+     "gain": -16,
+     "pitch": 0.8600000000000001
+    },
+    {
+     "at": 2.4,
+     "name": "click",
+     "gain": -16,
+     "pitch": 0.92
+    },
+    {
+     "at": 2.65,
+     "name": "click",
+     "gain": -16,
+     "pitch": 0.98
+    },
+    {
+     "at": 2.9,
+     "name": "click",
+     "gain": -16,
+     "pitch": 1.04
+    },
+    {
+     "at": 3.15,
+     "name": "click",
+     "gain": -16,
+     "pitch": 1.1
+    },
+    {
+     "at": 13.2,
+     "name": "whooshLow",
+     "gain": -14
+    },
+    {
+     "at": 14.1,
+     "name": "thud",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#eef1f5",
+      "#ccd4de"
+     ]
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "Seven parts. Four screws.",
+     "size": 130,
+     "x": "50%",
+     "y": "46%",
+     "weight": 700,
+     "color": "#1c232c",
+     "width": "88%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.6,
+      "delay": 0.2,
+      "by": "word"
+     }
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "Every one of them can be replaced.",
+     "size": 50,
+     "x": "50%",
+     "y": "61%",
+     "font": "body",
+     "color": "#46515e",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.5,
+      "delay": 0.9
+     }
+    }
+   ],
+   "duration": 4,
+   "transition": {
+    "type": "push",
+    "duration": 0.6
+   }
+  }
+ ]
+}

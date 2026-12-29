@@ -1,0 +1,7 @@
+/target
+.video/
+node_modules/
+__pycache__/
+*.pyc
+/out
+renders/

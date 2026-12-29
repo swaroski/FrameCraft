@@ -1,0 +1,88 @@
+{
+ "params": {
+  "src": {
+   "default": "assets/lighthouse.svg",
+   "about": "Asset id or path"
+  },
+  "caption": {
+   "default": "The lighthouse at low tide",
+   "about": "Caption and description"
+  }
+ },
+ "project": {
+  "style": "porcelain",
+  "assets": {
+   "lighthouse": {
+    "src": "assets/lighthouse.svg",
+    "license": "Apache-2.0",
+    "source": "Drawn for FrameCraft",
+    "alt": "Lighthouse on a rock at low tide"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "mount",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1240,
+    "height": 800,
+    "x": "50%",
+    "y": "45%",
+    "fill": "#ffffff",
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 18,
+      "blur": 40
+     }
+    ],
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "picture",
+    "type": "image",
+    "src": "{{src}}",
+    "width": 1180,
+    "height": 740,
+    "y": "45%",
+    "zoom": [
+     [
+      0,
+      1
+     ],
+     [
+      5,
+      1.12
+     ]
+    ],
+    "focusX": 0.6,
+    "alt": "{{caption}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.8,
+     "delay": 0.1
+    }
+   },
+   {
+    "id": "caption",
+    "type": "text",
+    "text": "{{caption}}",
+    "size": 40,
+    "x": "50%",
+    "y": "90%",
+    "font": "body",
+    "in": {
+     "preset": "fade",
+     "duration": 0.6,
+     "delay": 0.9
+    }
+   }
+  ]
+ }
+}

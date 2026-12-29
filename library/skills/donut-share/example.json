@@ -1,0 +1,117 @@
+{
+ "params": {
+  "title": {
+   "default": "Almost all water is sea water",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "editorial",
+  "data": {
+   "share": {
+    "rows": [
+     {
+      "part": "Oceans",
+      "value": 97
+     },
+     {
+      "part": "Fresh",
+      "value": 3
+     }
+    ],
+    "source": "Rounded",
+    "license": "facts"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "ring",
+    "type": "chart",
+    "kind": "donut",
+    "data": "share",
+    "xField": "part",
+    "yField": "value",
+    "width": 760,
+    "height": 700,
+    "x": "36%",
+    "y": "55%",
+    "progress": [
+     [
+      0.4,
+      0
+     ],
+     [
+      1.8,
+      1,
+      "inOutCubic"
+     ]
+    ],
+    "highlight": [
+     "Oceans"
+    ],
+    "format": "0"
+   },
+   {
+    "id": "v",
+    "type": "text",
+    "text": "97%",
+    "size": 150,
+    "x": "76%",
+    "y": "48%",
+    "weight": 800,
+    "color": "accent",
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.5,
+     "delay": 1.6
+    }
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "of water on Earth is salty",
+    "size": 46,
+    "x": "76%",
+    "y": "62%",
+    "font": "body",
+    "width": 520,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5,
+     "delay": 1.8
+    }
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Common hydrology figure, rounded"
+    }
+   }
+  ]
+ }
+}

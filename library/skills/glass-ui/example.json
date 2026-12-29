@@ -1,0 +1,168 @@
+{
+ "params": {
+  "label": {
+   "default": "Heat pump",
+   "about": "Control name"
+  },
+  "unit": {
+   "default": "%",
+   "about": "Unit"
+  },
+  "from": {
+   "default": 100,
+   "about": "Value before"
+  },
+  "to": {
+   "default": 34,
+   "about": "Value after"
+  }
+ },
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.5,
+    "colors": [
+     "accent2/60",
+     "bg",
+     "accent/45"
+    ]
+   },
+   {
+    "id": "card",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1080,
+    "height": 600,
+    "x": "50%",
+    "y": "50%",
+    "fill": "surface/92",
+    "radius": 44,
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 30,
+      "blur": 70
+     }
+    ],
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "label",
+    "type": "text",
+    "text": "{{label}}",
+    "size": 50,
+    "x": 480,
+    "y": 370,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "track",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 82,
+    "x": 1390,
+    "y": 370,
+    "fill": "muted/50",
+    "radius": 41
+   },
+   {
+    "id": "on",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 82,
+    "x": 1390,
+    "y": 370,
+    "fill": "accent",
+    "radius": 41,
+    "opacity": [
+     [
+      1.6,
+      0
+     ],
+     [
+      1.8,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "knob",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 66,
+    "height": 66,
+    "x": [
+     [
+      1.6,
+      1356
+     ],
+     [
+      1.85,
+      1424,
+      "outCubic"
+     ]
+    ],
+    "y": 370,
+    "fill": "#ffffff"
+   },
+   {
+    "id": "v",
+    "type": "text",
+    "text": "#{{unit}}",
+    "size": 230,
+    "x": 480,
+    "y": 620,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "value": [
+     [
+      1.8,
+      "{{from}}"
+     ],
+     [
+      3,
+      "{{to}}",
+      "outCubic"
+     ]
+    ],
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 1.6,
+    "name": "click"
+   }
+  ]
+ }
+}

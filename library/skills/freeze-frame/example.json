@@ -1,0 +1,172 @@
+{
+ "params": {
+  "title": {
+   "default": "Kit",
+   "about": "Name",
+   "slot": "title"
+  },
+  "line": {
+   "default": "late for everything",
+   "about": "What to know about them",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "characters": {
+   "kit": {
+    "name": "Kit",
+    "hairStyle": "spiky",
+    "top": "#ffb02e",
+    "bottom": "#26365c"
+   }
+  },
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 4.5,
+  "sfx": [
+   {
+    "at": 1.58,
+    "name": "vinyl"
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#bfe0ea",
+     "#f6efd9"
+    ]
+   },
+   {
+    "id": "road",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 300,
+    "x": "50%",
+    "y": 1010,
+    "fill": "#5a5f6b"
+   },
+   {
+    "id": "r",
+    "type": "character",
+    "character": "kit",
+    "height": 700,
+    "x": [
+     [
+      0,
+      300
+     ],
+     [
+      1.6,
+      960,
+      "linear"
+     ]
+    ],
+    "y": 930,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "acts": [
+     {
+      "t": 0,
+      "do": "run"
+     }
+    ],
+    "end": 1.6
+   },
+   {
+    "id": "fz",
+    "type": "group",
+    "layers": [
+     {
+      "id": "r2",
+      "type": "character",
+      "character": "kit",
+      "height": 700,
+      "x": 960,
+      "y": 930,
+      "anchor": [
+       0.5,
+       1
+      ],
+      "facing": "right",
+      "acts": [
+       {
+        "t": 0,
+        "do": "cheer"
+       }
+      ]
+     }
+    ],
+    "start": 1.6,
+    "end": 5,
+    "effects": [
+     {
+      "type": "stepTime",
+      "amount": 0.2
+     }
+    ]
+   },
+   {
+    "id": "tint",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": 960,
+    "y": 540,
+    "fill": "#101322",
+    "blend": "color",
+    "opacity": 0.85,
+    "start": 1.6
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 150,
+    "x": 1360,
+    "y": 330,
+    "weight": 900,
+    "color": "#ffffff",
+    "plate": {
+     "color": "#d1303f",
+     "padX": 40,
+     "padY": 16
+    },
+    "start": 1.75,
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 58,
+    "x": 1360,
+    "y": 480,
+    "color": "#ffffff",
+    "plate": {
+     "color": "#101322",
+     "padX": 26,
+     "padY": 12
+    },
+    "start": 2.1,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "params": {},
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 0.0,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 0.35,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 0.7,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 1.0499999999999998,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 1.4,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 1.75,
+    "name": "click",
+    "gain": -10
+   }
+  ],
+  "layers": [
+   {
+    "id": "c0",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 330,
+      "y": 280,
+      "fill": "#d1495b",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "gear",
+      "width": 230,
+      "height": 230,
+      "x": 330,
+      "y": 280,
+      "fill": "#ffffff/90",
+      "rotation": "t*-25",
+      "sides": 10
+     }
+    ],
+    "start": 0.0,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "c1",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 960,
+      "y": 280,
+      "fill": "#edae49",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "star",
+      "width": 230,
+      "height": 230,
+      "x": 960,
+      "y": 280,
+      "fill": "#ffffff/90",
+      "rotation": "t*25",
+      "sides": 6,
+      "inner": 0.55
+     }
+    ],
+    "start": 0.35,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "c2",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 1590,
+      "y": 280,
+      "fill": "#00798c",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "heart",
+      "width": 230,
+      "height": 230,
+      "x": 1590,
+      "y": 280,
+      "fill": "#ffffff/90",
+      "rotation": "t*-25"
+     }
+    ],
+    "start": 0.7,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "c3",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 330,
+      "y": 800,
+      "fill": "#30638e",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "polygon",
+      "width": 230,
+      "height": 230,
+      "x": 330,
+      "y": 800,
+      "fill": "#ffffff/90",
+      "rotation": "t*25",
+      "sides": 6
+     }
+    ],
+    "start": 1.0499999999999998,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "c4",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 960,
+      "y": 800,
+      "fill": "#5b8c5a",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "ring",
+      "width": 230,
+      "height": 230,
+      "x": 960,
+      "y": 800,
+      "fill": "#ffffff/90",
+      "rotation": "t*-25",
+      "inner": 0.6
+     }
+    ],
+    "start": 1.4,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "c5",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 590,
+      "height": 480,
+      "x": 1590,
+      "y": 800,
+      "fill": "#7a4988",
+      "radius": 18
+     },
+     {
+      "id": "s",
+      "type": "shape",
+      "shape": "polygon",
+      "width": 230,
+      "height": 230,
+      "x": 1590,
+      "y": 800,
+      "fill": "#ffffff/90",
+      "rotation": "t*25",
+      "sides": 3
+     }
+    ],
+    "start": 1.75,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   }
+  ]
+ }
+}

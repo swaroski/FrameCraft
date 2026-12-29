@@ -1,0 +1,395 @@
+{
+ "params": {
+  "title": {
+   "default": "Swap neighbours until nothing is out of order",
+   "about": "The rule",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "blueprint"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 62,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b3",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 365,
+    "x": [
+     [
+      0,
+      480,
+      "inOutCubic"
+     ],
+     [
+      0.7,
+      480,
+      "inOutCubic"
+     ],
+     [
+      1.2,
+      720,
+      "inOutCubic"
+     ],
+     [
+      2.5,
+      720,
+      "inOutCubic"
+     ],
+     [
+      3.0,
+      960,
+      "inOutCubic"
+     ]
+    ],
+    "y": 940,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "radius": 10
+   },
+   {
+    "id": "b1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 175,
+    "x": [
+     [
+      0,
+      720,
+      "inOutCubic"
+     ],
+     [
+      0.7,
+      720,
+      "inOutCubic"
+     ],
+     [
+      1.2,
+      480,
+      "inOutCubic"
+     ]
+    ],
+    "y": 940,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "radius": 10
+   },
+   {
+    "id": "b5",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 555,
+    "x": [
+     [
+      0,
+      960,
+      "inOutCubic"
+     ],
+     [
+      1.6,
+      960,
+      "inOutCubic"
+     ],
+     [
+      2.1,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      3.4,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      3.9,
+      1440,
+      "inOutCubic"
+     ]
+    ],
+    "y": 940,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "radius": 10
+   },
+   {
+    "id": "b2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 270,
+    "x": [
+     [
+      0,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      1.6,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      2.1,
+      960,
+      "inOutCubic"
+     ],
+     [
+      2.5,
+      960,
+      "inOutCubic"
+     ],
+     [
+      3.0,
+      720,
+      "inOutCubic"
+     ]
+    ],
+    "y": 940,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "radius": 10
+   },
+   {
+    "id": "b4",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 460,
+    "x": [
+     [
+      0,
+      1440,
+      "inOutCubic"
+     ],
+     [
+      3.4,
+      1440,
+      "inOutCubic"
+     ],
+     [
+      3.9,
+      1200,
+      "inOutCubic"
+     ]
+    ],
+    "y": 940,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "radius": 10
+   },
+   {
+    "id": "n3",
+    "type": "text",
+    "text": "3",
+    "size": 56,
+    "x": [
+     [
+      0,
+      480,
+      "inOutCubic"
+     ],
+     [
+      0.7,
+      480,
+      "inOutCubic"
+     ],
+     [
+      1.2,
+      720,
+      "inOutCubic"
+     ],
+     [
+      2.5,
+      720,
+      "inOutCubic"
+     ],
+     [
+      3.0,
+      960,
+      "inOutCubic"
+     ]
+    ],
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "n1",
+    "type": "text",
+    "text": "1",
+    "size": 56,
+    "x": [
+     [
+      0,
+      720,
+      "inOutCubic"
+     ],
+     [
+      0.7,
+      720,
+      "inOutCubic"
+     ],
+     [
+      1.2,
+      480,
+      "inOutCubic"
+     ]
+    ],
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "n5",
+    "type": "text",
+    "text": "5",
+    "size": 56,
+    "x": [
+     [
+      0,
+      960,
+      "inOutCubic"
+     ],
+     [
+      1.6,
+      960,
+      "inOutCubic"
+     ],
+     [
+      2.1,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      3.4,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      3.9,
+      1440,
+      "inOutCubic"
+     ]
+    ],
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "n2",
+    "type": "text",
+    "text": "2",
+    "size": 56,
+    "x": [
+     [
+      0,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      1.6,
+      1200,
+      "inOutCubic"
+     ],
+     [
+      2.1,
+      960,
+      "inOutCubic"
+     ],
+     [
+      2.5,
+      960,
+      "inOutCubic"
+     ],
+     [
+      3.0,
+      720,
+      "inOutCubic"
+     ]
+    ],
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "n4",
+    "type": "text",
+    "text": "4",
+    "size": 56,
+    "x": [
+     [
+      0,
+      1440,
+      "inOutCubic"
+     ],
+     [
+      3.4,
+      1440,
+      "inOutCubic"
+     ],
+     [
+      3.9,
+      1200,
+      "inOutCubic"
+     ]
+    ],
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

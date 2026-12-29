@@ -1,0 +1,294 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook",
+  "characters": {
+   "mia": {
+    "name": "Mia",
+    "hairStyle": "bob",
+    "top": "#e4572e",
+    "bottom": "#22303c"
+   },
+   "ben": {
+    "name": "Ben",
+    "hairStyle": "short",
+    "top": "#2f6f73",
+    "skin": "#8d5a3c",
+    "hair": "#17120f",
+    "accessories": [
+     "glasses"
+    ]
+   },
+   "lou": {
+    "name": "Lou",
+    "hairStyle": "curly",
+    "top": "#f2b134",
+    "skin": "#c98d63"
+   }
+  }
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "colors": [
+     "#2b2d52",
+     "#7a4a6d"
+    ]
+   },
+   {
+    "id": "b0",
+    "type": "character",
+    "character": "mia",
+    "height": 430,
+    "x": "6.0%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "idle"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b1",
+    "type": "character",
+    "character": "ben",
+    "height": 467,
+    "x": "18.5%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "clap"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b2",
+    "type": "character",
+    "character": "lou",
+    "height": 444,
+    "x": "31.0%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "idle"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b3",
+    "type": "character",
+    "character": "mia",
+    "height": 481,
+    "x": "43.5%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "clap"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b4",
+    "type": "character",
+    "character": "ben",
+    "height": 458,
+    "x": "56.0%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "idle"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b5",
+    "type": "character",
+    "character": "lou",
+    "height": 435,
+    "x": "68.5%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "clap"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b6",
+    "type": "character",
+    "character": "mia",
+    "height": 472,
+    "x": "81.0%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "idle"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "b7",
+    "type": "character",
+    "character": "ben",
+    "height": 449,
+    "x": "93.5%",
+    "y": 900,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "clap"
+     }
+    ],
+    "opacity": 0.75
+   },
+   {
+    "id": "f0",
+    "type": "character",
+    "character": "ben",
+    "height": 640,
+    "x": "12%",
+    "y": 1130,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.0,
+      "do": "clap"
+     }
+    ]
+   },
+   {
+    "id": "f1",
+    "type": "character",
+    "character": "lou",
+    "height": 693,
+    "x": "31%",
+    "y": 1130,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.2,
+      "do": "clap"
+     }
+    ]
+   },
+   {
+    "id": "f2",
+    "type": "character",
+    "character": "mia",
+    "height": 676,
+    "x": "50%",
+    "y": 1130,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.4,
+      "do": "cheer"
+     }
+    ]
+   },
+   {
+    "id": "f3",
+    "type": "character",
+    "character": "ben",
+    "height": 659,
+    "x": "69%",
+    "y": 1130,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.6000000000000001,
+      "do": "clap"
+     }
+    ]
+   },
+   {
+    "id": "f4",
+    "type": "character",
+    "character": "lou",
+    "height": 642,
+    "x": "88%",
+    "y": 1130,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0.8,
+      "do": "clap"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.2,
+    "name": "applause",
+    "gain": -10
+   }
+  ]
+ }
+}

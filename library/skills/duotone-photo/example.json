@@ -1,0 +1,79 @@
+{
+ "params": {
+  "src": {
+   "default": "assets/lighthouse.svg",
+   "about": "Asset id or path"
+  },
+  "title": {
+   "default": "Northern light",
+   "about": "Line over the picture"
+  }
+ },
+ "project": {
+  "style": "risograph",
+  "assets": {
+   "lighthouse": {
+    "src": "assets/lighthouse.svg",
+    "license": "Apache-2.0",
+    "source": "Drawn for FrameCraft"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "pic",
+    "type": "image",
+    "src": "{{src}}",
+    "width": "100%",
+    "height": "100%",
+    "zoom": [
+     [
+      0,
+      1.02
+     ],
+     [
+      5,
+      1.12
+     ]
+    ],
+    "alt": "Picture in two colours",
+    "effects": [
+     {
+      "type": "duotone",
+      "dark": "#1a1140",
+      "light": "#ff8a5c"
+     },
+     {
+      "type": "grade",
+      "contrast": 0.15
+     }
+    ]
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 150,
+    "x": "50%",
+    "y": "82%",
+    "weight": 800,
+    "color": "#ffffff",
+    "width": "88%",
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 4,
+      "blur": 26,
+      "color": "#1a1140cc"
+     }
+    ],
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "params": {
+  "title": {
+   "default": "The last entry was dated 4 March.",
+   "about": "A sentence of up to 40 letters",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "chalk"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 0.4,
+    "name": "typing",
+    "length": 2.5,
+    "gain": -6
+   }
+  ],
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 84,
+    "x": 240,
+    "y": 540,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "width": 1440,
+    "typed": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2.9,
+      1,
+      "linear"
+     ]
+    ],
+    "caret": true,
+    "in": {
+     "preset": "fade",
+     "duration": 0.01
+    }
+   }
+  ]
+ }
+}

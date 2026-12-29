@@ -1,0 +1,121 @@
+{
+ "params": {
+  "word": {
+   "default": "Form",
+   "about": "One word",
+   "slot": "title"
+  },
+  "left": {
+   "default": "12 to 28 June\nHall 4",
+   "about": "Left detail"
+  },
+  "right": {
+   "default": "Sixty years of furniture from one small workshop",
+   "about": "Right detail"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "bar",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1600,
+    "height": 10,
+    "x": 160,
+    "y": 170,
+    "fill": "fg",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "big",
+    "type": "text",
+    "text": "{{word}}",
+    "size": 360,
+    "x": 148,
+    "y": 430,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 800,
+    "width": 1640,
+    "in": {
+     "preset": "rise",
+     "duration": 0.8,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{left}}",
+    "size": 40,
+    "x": 160,
+    "y": 780,
+    "anchor": [
+     0,
+     0
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "width": 460,
+    "lineHeight": 1.35,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{right}}",
+    "size": 40,
+    "x": 960,
+    "y": 780,
+    "anchor": [
+     0,
+     0
+    ],
+    "align": "left",
+    "font": "body",
+    "width": 700,
+    "lineHeight": 1.35,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.9
+    }
+   },
+   {
+    "id": "dot",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 180,
+    "height": 180,
+    "x": 1670,
+    "y": 890,
+    "fill": "accent",
+    "in": {
+     "preset": "pop",
+     "duration": 0.5,
+     "delay": 1.1
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "rae": {
+    "name": "Rae",
+    "hairStyle": "bob",
+    "top": "#2d3e6f",
+    "voice": "af_bella"
+   },
+   "tom": {
+    "name": "Tom",
+    "hairStyle": "short",
+    "top": "#e8d9b5",
+    "voice": "am_adam"
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "speech": [
+   {
+    "who": "rae",
+    "text": "You sold it."
+   },
+   {
+    "who": "tom",
+    "text": "We needed the money.",
+    "gap": 0.25
+   },
+   {
+    "who": "rae",
+    "text": "It was not yours to sell.",
+    "gap": 0
+   }
+  ],
+  "pad": 1.8,
+  "camera": {
+   "zoom": [
+    [
+     0,
+     1
+    ],
+    [
+     5,
+     1.15,
+     "linear"
+    ]
+   ]
+  },
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#e8a08a",
+     "#c96f63"
+    ]
+   },
+   {
+    "id": "f",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 240,
+    "x": "50%",
+    "y": 1010,
+    "fill": "#7d3f3b"
+   },
+   {
+    "id": "a",
+    "type": "character",
+    "character": "rae",
+    "height": 720,
+    "x": 690,
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "faces": [
+     {
+      "t": 0,
+      "face": "angry"
+     }
+    ]
+   },
+   {
+    "id": "b",
+    "type": "character",
+    "character": "tom",
+    "height": 720,
+    "x": 1230,
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "left",
+    "faces": [
+     {
+      "t": 0,
+      "face": "angry"
+     },
+     {
+      "t": 4.2,
+      "face": "sad"
+     }
+    ]
+   }
+  ]
+ }
+}

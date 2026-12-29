@@ -1,0 +1,81 @@
+{
+ "params": {},
+ "project": {
+  "style": "candy",
+  "characters": {
+   "ben": {
+    "name": "Ben",
+    "hairStyle": "short",
+    "top": "#2f6f73",
+    "skin": "#8d5a3c",
+    "hair": "#17120f",
+    "accessories": [
+     "glasses"
+    ]
+   }
+  }
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "rays",
+    "role": "decor",
+    "speed": 0.2,
+    "colors": [
+     "accent/25",
+     "bg"
+    ]
+   },
+   {
+    "id": "face",
+    "type": "character",
+    "character": "ben",
+    "height": 1900,
+    "x": "50%",
+    "y": 2060,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "front",
+    "faces": [
+     {
+      "t": 0,
+      "face": "neutral"
+     },
+     {
+      "t": 1.6,
+      "face": "surprised"
+     },
+     {
+      "t": 3.2,
+      "face": "happy"
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "zoom": [
+    [
+     1.5,
+     1
+    ],
+    [
+     1.8,
+     1.06,
+     "outCubic"
+    ]
+   ]
+  },
+  "sfx": [
+   {
+    "at": 1.6,
+    "name": "pop",
+    "gain": -8
+   }
+  ]
+ }
+}

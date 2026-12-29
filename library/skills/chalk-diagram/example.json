@@ -1,0 +1,170 @@
+{
+ "params": {
+  "title": {
+   "default": "heat gets out here",
+   "about": "A label, up to 5 words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "chalk"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 0.1,
+    "name": "scribble"
+   },
+   {
+    "at": 1.8,
+    "name": "scribble",
+    "gain": -6
+   }
+  ],
+  "layers": [
+   {
+    "id": "h",
+    "type": "shape",
+    "shape": "rect",
+    "width": 460,
+    "height": 330,
+    "x": 560,
+    "y": 600,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "fg",
+     "width": 9
+    },
+    "sketch": {
+     "amount": 5,
+     "boil": 1,
+     "passes": 2
+    },
+    "in": {
+     "preset": "draw",
+     "duration": 1
+    }
+   },
+   {
+    "id": "rf",
+    "type": "shape",
+    "shape": "polyline",
+    "points": [
+     [
+      -270,
+      0
+     ],
+     [
+      0,
+      -190
+     ],
+     [
+      270,
+      0
+     ]
+    ],
+    "x": 560,
+    "y": 345,
+    "stroke": {
+     "color": "fg",
+     "width": 9
+    },
+    "sketch": {
+     "amount": 5,
+     "boil": 1,
+     "passes": 2
+    },
+    "start": 0.8,
+    "in": {
+     "preset": "draw",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "a1",
+    "type": "shape",
+    "shape": "arrow",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      250,
+      -60
+     ]
+    ],
+    "x": 860,
+    "y": 560,
+    "stroke": {
+     "color": "accent",
+     "width": 10
+    },
+    "sketch": {
+     "amount": 4,
+     "boil": 1
+    },
+    "start": 1.7,
+    "in": {
+     "preset": "draw",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "w",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 110,
+    "x": 1500,
+    "y": 480,
+    "font": "hand",
+    "width": 700,
+    "color": "accent",
+    "start": 2.1,
+    "in": {
+     "preset": "typeOn",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "u",
+    "type": "shape",
+    "shape": "curve",
+    "points": [
+     [
+      -260,
+      0
+     ],
+     [
+      -80,
+      16
+     ],
+     [
+      90,
+      -10
+     ],
+     [
+      260,
+      8
+     ]
+    ],
+    "x": 1460,
+    "y": 620,
+    "stroke": {
+     "color": "fg",
+     "width": 8
+    },
+    "sketch": {
+     "amount": 4,
+     "boil": 1
+    },
+    "start": 3,
+    "in": {
+     "preset": "draw",
+     "duration": 0.5
+    }
+   }
+  ]
+ }
+}

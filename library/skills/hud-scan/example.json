@@ -1,0 +1,159 @@
+{
+ "params": {
+  "title": {
+   "default": "contact, 4 km",
+   "about": "Label of the target, up to 14 letters",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 1.25,
+    "name": "beep"
+   }
+  ],
+  "layers": [
+   {
+    "id": "r0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 300,
+    "height": 300,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "accent/45",
+     "width": 3
+    }
+   },
+   {
+    "id": "r1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 560,
+    "height": 560,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "accent/45",
+     "width": 3
+    }
+   },
+   {
+    "id": "r2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 820,
+    "height": 820,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "accent/45",
+     "width": 3
+    }
+   },
+   {
+    "id": "tk",
+    "type": "group",
+    "layers": [
+     {
+      "id": "m",
+      "type": "shape",
+      "shape": "rect",
+      "width": 4,
+      "height": 24,
+      "x": "960+430*sin(i*pi/18)",
+      "y": "540-430*cos(i*pi/18)",
+      "fill": "accent",
+      "rotation": "i*10"
+     }
+    ],
+    "repeat": 36
+   },
+   {
+    "id": "sw",
+    "type": "shape",
+    "shape": "pie",
+    "width": 820,
+    "height": 820,
+    "x": 960,
+    "y": 540,
+    "startAngle": "t*120-130",
+    "sweep": 40,
+    "fill": "accent/25"
+   },
+   {
+    "id": "box",
+    "type": "shape",
+    "shape": "rect",
+    "width": 150,
+    "height": 150,
+    "x": 1140,
+    "y": 360,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "accent2",
+     "width": 6
+    },
+    "start": 1.3,
+    "in": {
+     "preset": "zoomOut",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "tg",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 30,
+    "height": 30,
+    "x": 1140,
+    "y": 360,
+    "fill": "accent2",
+    "start": 1.2,
+    "in": {
+     "preset": "pop",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 54,
+    "x": 1260,
+    "y": 360,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "start": 1.7,
+    "typed": [
+     [
+      1.7,
+      0
+     ],
+     [
+      2.2,
+      1,
+      "linear"
+     ]
+    ],
+    "in": {
+     "preset": "fade",
+     "duration": 0.01
+    }
+   }
+  ]
+ }
+}

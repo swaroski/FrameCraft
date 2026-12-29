@@ -1,0 +1,5275 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Project",
+ "description": "A complete video project.",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "Format version. Older files are migrated on load.",
+   "type": "integer",
+   "format": "uint32",
+   "minimum": 0,
+   "default": 2
+  },
+  "title": {
+   "type": "string",
+   "default": ""
+  },
+  "description": {
+   "type": "string",
+   "default": ""
+  },
+  "language": {
+   "description": "BCP-47 language tag of the text and narration.",
+   "type": "string",
+   "default": "en"
+  },
+  "seed": {
+   "description": "Seeds every random choice, so renders are reproducible.",
+   "type": "integer",
+   "format": "uint64",
+   "minimum": 0,
+   "default": 1
+  },
+  "output": {
+   "$ref": "#/$defs/Output",
+   "default": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "crf": 17,
+    "alpha": false,
+    "loudness": -14.0,
+    "variants": {}
+   }
+  },
+  "style": {
+   "description": "Name of a built-in style that fills in brand colours, fonts and texture.",
+   "type": [
+    "string",
+    "null"
+   ],
+   "default": null
+  },
+  "brand": {
+   "$ref": "#/$defs/Brand",
+   "default": {
+    "colors": {},
+    "fonts": {},
+    "logo": null,
+    "allow": [],
+    "strict": false
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/Asset"
+   },
+   "default": {}
+  },
+  "characters": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/Character"
+   },
+   "default": {}
+  },
+  "data": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/Data"
+   },
+   "default": {}
+  },
+  "components": {
+   "description": "Reusable layer groups. `{{name}}` inside a component is replaced by the instance's parameter.",
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/Component"
+   },
+   "default": {}
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Scene"
+   },
+   "default": []
+  },
+  "audio": {
+   "$ref": "#/$defs/Audio",
+   "default": {
+    "voice": null,
+    "rate": 1.0,
+    "tracks": [],
+    "normalize": true
+   }
+  },
+  "captions": {
+   "$ref": "#/$defs/Captions",
+   "default": {
+    "burn": false,
+    "style": "plain",
+    "size": null,
+    "color": "#ffffff",
+    "highlight": null,
+    "y": 0.88,
+    "maxWords": 7,
+    "font": null
+   }
+  },
+  "meta": {
+   "description": "Free-form production notes kept with the project (brief, sources, decisions).",
+   "type": "object",
+   "additionalProperties": true,
+   "default": {}
+  }
+ },
+ "$defs": {
+  "Output": {
+   "type": "object",
+   "properties": {
+    "width": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 1920
+    },
+    "height": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 1080
+    },
+    "fps": {
+     "type": "number",
+     "format": "double",
+     "default": 30.0
+    },
+    "crf": {
+     "description": "Encoder quality, lower is better. Applies to x264, x265 and VP9.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 17
+    },
+    "alpha": {
+     "description": "Keep transparency (MOV ProRes 4444, WebM or PNG output).",
+     "type": "boolean",
+     "default": false
+    },
+    "loudness": {
+     "description": "Integrated loudness target in LUFS.",
+     "type": "number",
+     "format": "double",
+     "default": -14.0
+    },
+    "variants": {
+     "description": "Additional named sizes, for example {\"vertical\": {\"width\": 1080, \"height\": 1920}}.",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/Size"
+     },
+     "default": {}
+    }
+   }
+  },
+  "Size": {
+   "type": "object",
+   "properties": {
+    "width": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 1080
+    },
+    "height": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 1920
+    }
+   }
+  },
+  "Brand": {
+   "description": "Named colours and fonts used across the project.",
+   "type": "object",
+   "properties": {
+    "colors": {
+     "description": "Colour names used by layers. Conventional names: bg, fg, muted, accent, accent2, surface.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "default": {}
+    },
+    "fonts": {
+     "description": "Font roles: display, body, mono, hand.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "default": {}
+    },
+    "logo": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "allow": {
+     "description": "Extra colours QA should accept as on-brand.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "strict": {
+     "description": "When true, QA reports any colour outside the brand set.",
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "Asset": {
+   "description": "A file used by the project, with provenance.",
+   "type": "object",
+   "properties": {
+    "src": {
+     "description": "Path relative to the project folder.",
+     "type": "string",
+     "default": ""
+    },
+    "license": {
+     "description": "SPDX identifier or a short licence statement.",
+     "type": "string",
+     "default": ""
+    },
+    "source": {
+     "type": "string",
+     "default": ""
+    },
+    "author": {
+     "type": "string",
+     "default": ""
+    },
+    "alt": {
+     "description": "Description for accessibility and search.",
+     "type": "string",
+     "default": ""
+    },
+    "hash": {
+     "description": "blake3 of the file, written by `video assets lock`.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    }
+   }
+  },
+  "Character": {
+   "description": "Persistent look of a 2D character. The same id looks the same in every scene.",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "default": ""
+    },
+    "style": {
+     "description": "\"flat\" (filled shapes), \"line\" (hand-drawn stick figure) or \"paper\" (cutout with shadows).",
+     "$ref": "#/$defs/CharStyle",
+     "default": "flat"
+    },
+    "skin": {
+     "type": "string",
+     "default": "#e8b48f"
+    },
+    "hair": {
+     "type": "string",
+     "default": "#2b2024"
+    },
+    "hairStyle": {
+     "$ref": "#/$defs/HairStyle",
+     "default": "short"
+    },
+    "top": {
+     "type": "string",
+     "default": "#3d5a80"
+    },
+    "bottom": {
+     "type": "string",
+     "default": "#22303c"
+    },
+    "shoes": {
+     "type": "string",
+     "default": "#1a1a1a"
+    },
+    "ink": {
+     "description": "Line colour for line characters and facial features.",
+     "type": "string",
+     "default": "#1c1c1c"
+    },
+    "build": {
+     "description": "Body build: 1 is average.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "head": {
+     "description": "Head size relative to body, 1 is average.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "accessories": {
+     "description": "Any of: glasses, hat, scarf, backpack, beard, cape, antenna, headphones, skirt.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "voice": {
+     "description": "Voice id for dialogue (see `video voices`).",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "rate": {
+     "description": "Speaking speed.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    }
+   }
+  },
+  "CharStyle": {
+   "type": "string",
+   "enum": [
+    "flat",
+    "line",
+    "paper"
+   ]
+  },
+  "HairStyle": {
+   "type": "string",
+   "enum": [
+    "short",
+    "long",
+    "bun",
+    "bald",
+    "curly",
+    "spiky",
+    "bob",
+    "ponytail"
+   ]
+  },
+  "Data": {
+   "description": "Tabular data with provenance. Rows are inline or loaded from a CSV or JSON file.",
+   "type": "object",
+   "properties": {
+    "src": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": true
+     },
+     "default": []
+    },
+    "source": {
+     "type": "string",
+     "default": ""
+    },
+    "url": {
+     "type": "string",
+     "default": ""
+    },
+    "license": {
+     "type": "string",
+     "default": ""
+    },
+    "retrieved": {
+     "type": "string",
+     "default": ""
+    }
+   }
+  },
+  "Component": {
+   "type": "object",
+   "properties": {
+    "description": {
+     "type": "string",
+     "default": ""
+    },
+    "params": {
+     "description": "Default parameter values.",
+     "type": "object",
+     "additionalProperties": true,
+     "default": {}
+    },
+    "layers": {
+     "type": "array",
+     "items": true,
+     "default": []
+    }
+   }
+  },
+  "Scene": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "default": ""
+    },
+    "name": {
+     "type": "string",
+     "default": ""
+    },
+    "duration": {
+     "description": "Seconds. Omit to fit the scene to its speech.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "pad": {
+     "description": "Seconds added after speech when the duration is automatic.",
+     "type": "number",
+     "format": "double",
+     "default": 0.8
+    },
+    "background": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Paint"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "camera": {
+     "description": "2D camera over all layers that are not `fixed`.",
+     "$ref": "#/$defs/Camera2d",
+     "default": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0,
+      "rotation": 0.0,
+      "shake": 0.0,
+      "shakeSpeed": 1.0
+     }
+    },
+    "layers": {
+     "description": "Drawn first to last.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Layer"
+     },
+     "default": []
+    },
+    "effects": {
+     "description": "Applied to the finished frame.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Effect"
+     },
+     "default": []
+    },
+    "transition": {
+     "description": "How this scene enters from the previous one.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Transition"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "narration": {
+     "description": "Narrator text. `[mark]` records a time that layers can use as \"cue:mark\".",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "speech": {
+     "description": "Character lines and extra narration.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Speech"
+     },
+     "default": []
+    },
+    "sfx": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Sfx"
+     },
+     "default": []
+    },
+    "motionBlur": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/MotionBlur"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "speed": {
+     "description": "Playback speed ramp for the picture. 1 is normal.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "skills": {
+     "description": "Skills used to build the scene, for traceability.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "notes": {
+     "type": "string",
+     "default": ""
+    },
+    "choices": {
+     "description": "Choices shown at the end of the scene by the interactive HTML export.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Choice"
+     },
+     "default": []
+    }
+   }
+  },
+  "Paint": {
+   "description": "A colour or gradient.",
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Col"
+    },
+    {
+     "$ref": "#/$defs/Gradient"
+    }
+   ]
+  },
+  "Col": {
+   "description": "Colour: \"#rrggbb\", \"#rrggbbaa\", a brand colour name (bg, fg, accent, ...), or keyframes [[time, colour, \"ease\"?], ...].",
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "array"
+     }
+    }
+   ]
+  },
+  "Gradient": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/GradientKind",
+     "default": "linear"
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Col"
+     },
+     "default": []
+    },
+    "stops": {
+     "description": "0..1 stops; evenly spaced when omitted.",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "default": []
+    },
+    "angle": {
+     "description": "Degrees, 0 runs left to right.",
+     "$ref": "#/$defs/Num",
+     "default": 90.0
+    }
+   }
+  },
+  "GradientKind": {
+   "type": "string",
+   "enum": [
+    "linear",
+    "radial"
+   ]
+  },
+  "Num": {
+   "description": "Animated number: a constant, an expression string such as \"sin(t*2)*10\" or \"50%\", or keyframes [[time, value, \"ease\"?], ...] in scene seconds.",
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "string"
+    },
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "Camera2d": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "y": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "zoom": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "rotation": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "shake": {
+     "description": "Handheld shake amplitude in pixels.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "shakeSpeed": {
+     "description": "Shake speed.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    }
+   }
+  },
+  "Layer": {
+   "description": "Common properties plus the fields of the chosen type.",
+   "allOf": [
+    {
+     "$ref": "#/$defs/Common"
+    },
+    {
+     "$ref": "#/$defs/Kind"
+    }
+   ]
+  },
+  "Common": {
+   "description": "Properties shared by every layer type.",
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "default": ""
+    },
+    "name": {
+     "type": "string",
+     "default": ""
+    },
+    "start": {
+     "description": "Scene seconds, or \"cue:mark\" with an optional offset such as \"cue:mark+0.5\".",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "end": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "x": {
+     "description": "Canvas position in pixels or percent. Defaults to the centre.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "y": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "scale": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "scaleX": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "scaleY": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "rotation": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "skewX": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "opacity": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "anchor": {
+     "description": "Fraction of the layer box that sits on the position.",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      0.5,
+      0.5
+     ]
+    },
+    "blend": {
+     "$ref": "#/$defs/Blend",
+     "default": "normal"
+    },
+    "mask": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Mask"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "effects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Effect"
+     },
+     "default": []
+    },
+    "in": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Motion"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "out": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Motion"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "loop": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LoopMotion"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "depth": {
+     "description": "Parallax: 0 sticks to the camera, 1 is the subject plane, above 1 is foreground.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "fixed": {
+     "description": "Ignore the scene camera.",
+     "type": "boolean",
+     "default": false
+    },
+    "hidden": {
+     "type": "boolean",
+     "default": false
+    },
+    "locked": {
+     "type": "boolean",
+     "default": false
+    },
+    "role": {
+     "description": "\"decor\" layers are skipped by readability checks.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "alt": {
+     "description": "Description for accessibility.",
+     "type": "string",
+     "default": ""
+    },
+    "portrait": {
+     "description": "Overrides used when the output is taller than it is wide.",
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": true,
+     "default": null
+    }
+   }
+  },
+  "Blend": {
+   "type": "string",
+   "enum": [
+    "normal",
+    "multiply",
+    "screen",
+    "overlay",
+    "add",
+    "darken",
+    "lighten",
+    "difference",
+    "softLight",
+    "hardLight",
+    "colorDodge",
+    "colorBurn",
+    "exclusion",
+    "color",
+    "luminosity"
+   ]
+  },
+  "Mask": {
+   "type": "object",
+   "properties": {
+    "layers": {
+     "description": "The mask is drawn from these layers.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Layer"
+     },
+     "default": []
+    },
+    "luma": {
+     "description": "Use brightness instead of alpha.",
+     "type": "boolean",
+     "default": false
+    },
+    "invert": {
+     "type": "boolean",
+     "default": false
+    },
+    "feather": {
+     "description": "Blur of the mask edge in pixels.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    }
+   }
+  },
+  "Effect": {
+   "description": "Image effect.",
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "blur"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "glow"
+      }
+     },
+     "$ref": "#/$defs/Glow",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "shadow"
+      }
+     },
+     "$ref": "#/$defs/Shadow",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "outline"
+      }
+     },
+     "$ref": "#/$defs/Outline",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "grade"
+      }
+     },
+     "$ref": "#/$defs/Grade",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "pixelate"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "chromatic"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "grain"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "vignette"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "glitch"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "wave"
+      }
+     },
+     "$ref": "#/$defs/Wave",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "posterize"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "halftone"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "scanlines"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "duotone"
+      }
+     },
+     "$ref": "#/$defs/Duotone",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "bloom"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "rough"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "sharpen"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "letterbox"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "stepTime"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "shine"
+      }
+     },
+     "$ref": "#/$defs/Shine",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "lightLeak"
+      }
+     },
+     "$ref": "#/$defs/Amount",
+     "required": [
+      "type"
+     ]
+    }
+   ]
+  },
+  "Amount": {
+   "description": "Strength of an effect. For stepTime this is frames per second, for letterbox the picture ratio.",
+   "type": "object",
+   "properties": {
+    "amount": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    }
+   }
+  },
+  "Glow": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "$ref": "#/$defs/Num",
+     "default": 24.0
+    },
+    "color": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Col"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "strength": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    }
+   }
+  },
+  "Shadow": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "y": {
+     "$ref": "#/$defs/Num",
+     "default": 12.0
+    },
+    "blur": {
+     "$ref": "#/$defs/Num",
+     "default": 24.0
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "#00000080"
+    }
+   }
+  },
+  "Outline": {
+   "type": "object",
+   "properties": {
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 6.0
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "#ffffff"
+    }
+   }
+  },
+  "Grade": {
+   "description": "Colour correction. 0 means unchanged.",
+   "type": "object",
+   "properties": {
+    "exposure": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "contrast": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "saturation": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "temperature": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "tint": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "hue": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "lift": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "look": {
+     "description": "Named look: tealOrange, noir, vintage, bleach, cool, warm, matrix, dream.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "mix": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    }
+   }
+  },
+  "Wave": {
+   "type": "object",
+   "properties": {
+    "amount": {
+     "$ref": "#/$defs/Num",
+     "default": 8.0
+    },
+    "length": {
+     "type": "number",
+     "format": "double",
+     "default": 160.0
+    },
+    "speed": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    }
+   }
+  },
+  "Duotone": {
+   "type": "object",
+   "properties": {
+    "dark": {
+     "$ref": "#/$defs/Col",
+     "default": "bg"
+    },
+    "light": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "mix": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    }
+   }
+  },
+  "Shine": {
+   "type": "object",
+   "properties": {
+    "at": {
+     "description": "Position of the light sweep, 0..1.",
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    },
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 0.12
+    },
+    "strength": {
+     "type": "number",
+     "format": "double",
+     "default": 0.8
+    },
+    "angle": {
+     "type": "number",
+     "format": "double",
+     "default": 20.0
+    }
+   }
+  },
+  "Motion": {
+   "description": "Entrance or exit animation from the preset library.",
+   "type": "object",
+   "properties": {
+    "preset": {
+     "type": "string",
+     "default": ""
+    },
+    "duration": {
+     "type": "number",
+     "format": "double",
+     "default": 0.7
+    },
+    "delay": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "by": {
+     "description": "Animate text by unit instead of as a block.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Unit"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "stagger": {
+     "description": "Seconds between units.",
+     "type": "number",
+     "format": "double",
+     "default": 0.04
+    },
+    "ease": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "order": {
+     "description": "Unit order.",
+     "$ref": "#/$defs/Order",
+     "default": "forward"
+    }
+   }
+  },
+  "Unit": {
+   "type": "string",
+   "enum": [
+    "char",
+    "word",
+    "line"
+   ]
+  },
+  "Order": {
+   "type": "string",
+   "enum": [
+    "forward",
+    "reverse",
+    "center",
+    "random"
+   ]
+  },
+  "LoopMotion": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "type": "string",
+     "default": ""
+    },
+    "speed": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "amount": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "phase": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "Kind": {
+   "description": "What a layer draws, chosen by `type`.",
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "text"
+      }
+     },
+     "$ref": "#/$defs/Text",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "shape"
+      }
+     },
+     "$ref": "#/$defs/ShapeLayer",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "image"
+      }
+     },
+     "$ref": "#/$defs/ImageLayer",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "video"
+      }
+     },
+     "$ref": "#/$defs/VideoLayer",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "group"
+      }
+     },
+     "$ref": "#/$defs/Group",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "component"
+      }
+     },
+     "$ref": "#/$defs/ComponentRef",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "chart"
+      }
+     },
+     "$ref": "#/$defs/Chart",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "map"
+      }
+     },
+     "$ref": "#/$defs/MapLayer",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "network"
+      }
+     },
+     "$ref": "#/$defs/Network",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "plot"
+      }
+     },
+     "$ref": "#/$defs/Plot",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "math"
+      }
+     },
+     "$ref": "#/$defs/Math",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "character"
+      }
+     },
+     "$ref": "#/$defs/CharacterLayer",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "particles"
+      }
+     },
+     "$ref": "#/$defs/Particles",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "backdrop"
+      }
+     },
+     "$ref": "#/$defs/Backdrop",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "waveform"
+      }
+     },
+     "$ref": "#/$defs/Waveform",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "pixelArt"
+      }
+     },
+     "$ref": "#/$defs/PixelArt",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "iso"
+      }
+     },
+     "$ref": "#/$defs/Iso",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "code"
+      }
+     },
+     "$ref": "#/$defs/Code",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "physics"
+      }
+     },
+     "$ref": "#/$defs/Physics",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "cloth"
+      }
+     },
+     "$ref": "#/$defs/Cloth",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "world"
+      }
+     },
+     "$ref": "#/$defs/World",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "shader"
+      }
+     },
+     "$ref": "#/$defs/Shader",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "web"
+      }
+     },
+     "$ref": "#/$defs/Web",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "blender"
+      }
+     },
+     "$ref": "#/$defs/Blender",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "command"
+      }
+     },
+     "$ref": "#/$defs/Command",
+     "required": [
+      "type"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "generated"
+      }
+     },
+     "$ref": "#/$defs/Generated",
+     "required": [
+      "type"
+     ]
+    }
+   ]
+  },
+  "Align": {
+   "type": "string",
+   "enum": [
+    "center",
+    "left",
+    "right"
+   ]
+  },
+  "Stroke": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "fg"
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 4.0
+    },
+    "dash": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "default": []
+    },
+    "dashOffset": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "trimStart": {
+     "description": "Draw only part of the path, 0..1.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "trimEnd": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "cap": {
+     "description": "\"round\" (default), \"butt\" or \"square\".",
+     "$ref": "#/$defs/Cap",
+     "default": "round"
+    }
+   }
+  },
+  "Cap": {
+   "type": "string",
+   "enum": [
+    "round",
+    "butt",
+    "square"
+   ]
+  },
+  "Plate": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "$ref": "#/$defs/Paint",
+     "default": "surface"
+    },
+    "padX": {
+     "type": "number",
+     "format": "double",
+     "default": 28.0
+    },
+    "padY": {
+     "type": "number",
+     "format": "double",
+     "default": 16.0
+    },
+    "radius": {
+     "type": "number",
+     "format": "double",
+     "default": 12.0
+    }
+   }
+  },
+  "Sketch": {
+   "description": "Makes edges look hand-drawn, redrawn a few times per second.",
+   "type": "object",
+   "properties": {
+    "amount": {
+     "type": "number",
+     "format": "double",
+     "default": 2.5
+    },
+    "boil": {
+     "description": "Redraws per second.",
+     "type": "number",
+     "format": "double",
+     "default": 6.0
+    },
+    "passes": {
+     "description": "Overlapping strokes.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 2
+    }
+   }
+  },
+  "Text": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "description": "Text to draw. `{accent|words}` colours words and `{b|words}` sets them bold.",
+     "type": "string",
+     "default": ""
+    },
+    "font": {
+     "description": "Font family or a role: display, body, mono, hand.",
+     "type": "string",
+     "default": "display"
+    },
+    "size": {
+     "$ref": "#/$defs/Num",
+     "default": 96.0
+    },
+    "weight": {
+     "type": "integer",
+     "format": "uint16",
+     "minimum": 0,
+     "maximum": 65535,
+     "default": 400
+    },
+    "italic": {
+     "type": "boolean",
+     "default": false
+    },
+    "color": {
+     "$ref": "#/$defs/Paint",
+     "default": "fg"
+    },
+    "align": {
+     "$ref": "#/$defs/Align",
+     "default": "center"
+    },
+    "width": {
+     "description": "Wrap width in pixels or percent.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "lineHeight": {
+     "type": "number",
+     "format": "double",
+     "default": 1.15
+    },
+    "tracking": {
+     "description": "Letter spacing in em.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "uppercase": {
+     "type": "boolean",
+     "default": false
+    },
+    "stroke": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Stroke"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "typed": {
+     "description": "Fraction of characters shown, for typing effects.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "caret": {
+     "description": "Show a caret after the typed text.",
+     "type": "boolean",
+     "default": false
+    },
+    "plate": {
+     "description": "Filled plate behind the text.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Plate"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "value": {
+     "description": "Animated number inserted where the text contains `#`.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "decimals": {
+     "description": "Decimals for `value`.",
+     "type": "integer",
+     "format": "uint",
+     "minimum": 0,
+     "default": 0
+    },
+    "sketch": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Sketch"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "ShapeKind": {
+   "type": "string",
+   "enum": [
+    "rect",
+    "ellipse",
+    "polygon",
+    "star",
+    "ring",
+    "arc",
+    "pie",
+    "line",
+    "polyline",
+    "curve",
+    "arrow",
+    "path",
+    "gear",
+    "heart",
+    "cross",
+    "check",
+    "bubble"
+   ]
+  },
+  "ShapeLayer": {
+   "type": "object",
+   "properties": {
+    "shape": {
+     "$ref": "#/$defs/ShapeKind",
+     "default": "rect"
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 200.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 200.0
+    },
+    "radius": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "d": {
+     "description": "SVG path data for `path`, centred on its own bounding box unless `raw` is set.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "raw": {
+     "type": "boolean",
+     "default": false
+    },
+    "morphTo": {
+     "description": "Second path to morph towards.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "morph": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "points": {
+     "description": "Points for `line`, `polyline`, `curve` and `arrow`, relative to the layer position.",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/Num"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "default": []
+    },
+    "sides": {
+     "description": "Sides for `polygon`, points for `star`, teeth for `gear`.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 6
+    },
+    "inner": {
+     "description": "Inner radius ratio for `star`, `ring` and `gear`.",
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    },
+    "startAngle": {
+     "description": "Degrees for `arc` and `pie`.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "sweep": {
+     "$ref": "#/$defs/Num",
+     "default": 360.0
+    },
+    "fill": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Paint"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "stroke": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Stroke"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "sketch": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Sketch"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "Fit": {
+   "type": "string",
+   "enum": [
+    "cover",
+    "contain",
+    "fill"
+   ]
+  },
+  "ImageLayer": {
+   "type": "object",
+   "properties": {
+    "src": {
+     "description": "Asset id or path of a PNG, JPEG, WebP or SVG file.",
+     "type": "string",
+     "default": ""
+    },
+    "width": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "height": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "fit": {
+     "$ref": "#/$defs/Fit",
+     "default": "cover"
+    },
+    "radius": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "zoom": {
+     "description": "Pan and zoom inside the frame: zoom 1 fits, focus 0..1 picks the centre.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "focusX": {
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    },
+    "focusY": {
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    }
+   }
+  },
+  "VideoLayer": {
+   "type": "object",
+   "properties": {
+    "src": {
+     "type": "string",
+     "default": ""
+    },
+    "width": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "height": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "fit": {
+     "$ref": "#/$defs/Fit",
+     "default": "cover"
+    },
+    "radius": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "zoom": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "focusX": {
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    },
+    "focusY": {
+     "$ref": "#/$defs/Num",
+     "default": 0.5
+    },
+    "from": {
+     "description": "Seconds into the source where the clip begins.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "speed": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "looped": {
+     "type": "boolean",
+     "default": false
+    },
+    "reverse": {
+     "type": "boolean",
+     "default": false
+    },
+    "keyColor": {
+     "description": "Remove this colour, such as a green screen.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "keyTolerance": {
+     "type": "number",
+     "format": "double",
+     "default": 0.18
+    },
+    "keySoftness": {
+     "type": "number",
+     "format": "double",
+     "default": 0.08
+    },
+    "audio": {
+     "description": "Mix the clip's own audio into the scene.",
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "Group": {
+   "type": "object",
+   "properties": {
+    "layers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Layer"
+     },
+     "default": []
+    },
+    "clip": {
+     "description": "Clip children to this box, centred on the group.",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": null
+    },
+    "repeat": {
+     "description": "Repeat the children; use `i` and `n` in expressions.",
+     "type": [
+      "integer",
+      "null"
+     ],
+     "format": "uint32",
+     "minimum": 0,
+     "default": null
+    },
+    "repeatDelay": {
+     "description": "Seconds each repeat is delayed.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "ComponentRef": {
+   "type": "object",
+   "properties": {
+    "use": {
+     "description": "Component id from the project or the built-in library.",
+     "type": "string",
+     "default": ""
+    },
+    "params": {
+     "type": "object",
+     "additionalProperties": true,
+     "default": {}
+    }
+   }
+  },
+  "ChartKind": {
+   "type": "string",
+   "enum": [
+    "column",
+    "bar",
+    "line",
+    "area",
+    "scatter",
+    "donut",
+    "race",
+    "timeline",
+    "stacked"
+   ]
+  },
+  "ChartNote": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "default": null
+    },
+    "y": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "text": {
+     "type": "string",
+     "default": ""
+    },
+    "start": {
+     "description": "Scene seconds when it appears.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "dy": {
+     "type": "number",
+     "format": "double",
+     "default": -60.0
+    }
+   }
+  },
+  "Chart": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/ChartKind",
+     "default": "column"
+    },
+    "data": {
+     "description": "Id in `data`.",
+     "type": "string",
+     "default": ""
+    },
+    "xField": {
+     "description": "Column with category labels or x values.",
+     "type": "string",
+     "default": ""
+    },
+    "yField": {
+     "description": "Column with values.",
+     "type": "string",
+     "default": ""
+    },
+    "series": {
+     "description": "Column that separates series.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "time": {
+     "description": "Column with the time step, for `race`.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "filter": {
+     "description": "Keep only rows where the column equals one of the values.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": true
+     },
+     "default": {}
+    },
+    "sort": {
+     "description": "Largest values first.",
+     "type": "boolean",
+     "default": false
+    },
+    "limit": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "format": "uint",
+     "minimum": 0,
+     "default": null
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1400.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 700.0
+    },
+    "progress": {
+     "description": "0..1 build-up of the chart.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "at": {
+     "description": "Current position in the `time` column, for `race`; also reveals `line` and `area` up to that x value.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "colors": {
+     "description": "Colours by series or category. Others use the style palette.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "default": {}
+    },
+    "highlight": {
+     "description": "Series or categories to emphasise. Others are dimmed.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "format": {
+     "description": "Value format: \"0\", \"0.0\", \"0,0\", \"0%\", \"$0,0\", \"0a\" (1.2M).",
+     "type": "string",
+     "default": "0,0"
+    },
+    "xTitle": {
+     "type": "string",
+     "default": ""
+    },
+    "yTitle": {
+     "type": "string",
+     "default": ""
+    },
+    "min": {
+     "description": "Fixed value range. Bars must include zero.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "labels": {
+     "type": "boolean",
+     "default": true
+    },
+    "grid": {
+     "type": "boolean",
+     "default": true
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 26.0
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChartNote"
+     },
+     "default": []
+    },
+    "font": {
+     "type": "string",
+     "default": "body"
+    }
+   }
+  },
+  "Projection": {
+   "type": "string",
+   "enum": [
+    "natural",
+    "mercator",
+    "globe"
+   ]
+  },
+  "Marker": {
+   "type": "object",
+   "properties": {
+    "lon": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "lat": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "start": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 10.0
+    }
+   }
+  },
+  "Route": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      0.0,
+      0.0
+     ]
+    },
+    "to": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      0.0,
+      0.0
+     ]
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "progress": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 4.0
+    }
+   }
+  },
+  "MapLayer": {
+   "description": "World map or globe drawn from a GeoJSON asset or the built-in public-domain country outlines.",
+   "type": "object",
+   "properties": {
+    "src": {
+     "description": "GeoJSON asset id. Empty uses the built-in world outlines.",
+     "type": "string",
+     "default": ""
+    },
+    "projection": {
+     "$ref": "#/$defs/Projection",
+     "default": "natural"
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1600.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 800.0
+    },
+    "lon": {
+     "description": "Longitude and latitude at the centre.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "lat": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "zoom": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "fill": {
+     "$ref": "#/$defs/Col",
+     "default": "surface"
+    },
+    "line": {
+     "$ref": "#/$defs/Col",
+     "default": "muted"
+    },
+    "ocean": {
+     "description": "Sphere colour for globes.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Col"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "data": {
+     "description": "Shade countries by a value: data id, ISO code column and value column.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "code": {
+     "type": "string",
+     "default": "code"
+    },
+    "value": {
+     "type": "string",
+     "default": "value"
+    },
+    "low": {
+     "type": "string",
+     "default": "surface"
+    },
+    "high": {
+     "type": "string",
+     "default": "accent"
+    },
+    "markers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Marker"
+     },
+     "default": []
+    },
+    "routes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Route"
+     },
+     "default": []
+    },
+    "graticule": {
+     "type": "boolean",
+     "default": false
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 28.0
+    }
+   }
+  },
+  "Node": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "default": ""
+    },
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "x": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "y": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "r": {
+     "type": "number",
+     "format": "double",
+     "default": 26.0
+    },
+    "color": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Col"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "start": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "Link": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "string",
+     "default": ""
+    },
+    "to": {
+     "type": "string",
+     "default": ""
+    },
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "weight": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "start": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "GraphLayout": {
+   "type": "string",
+   "enum": [
+    "force",
+    "ring",
+    "flow",
+    "tree"
+   ]
+  },
+  "Network": {
+   "description": "Node-link diagram with an automatic force layout or fixed positions.",
+   "type": "object",
+   "properties": {
+    "nodes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Node"
+     },
+     "default": []
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Link"
+     },
+     "default": []
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1500.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 800.0
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 26.0
+    },
+    "progress": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "layout": {
+     "description": "\"force\", \"ring\", \"flow\" (left to right by depth) or \"tree\" (top to bottom).",
+     "$ref": "#/$defs/GraphLayout",
+     "default": "force"
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "flow": {
+     "description": "Small pulses travelling along links.",
+     "type": "boolean",
+     "default": false
+    },
+    "font": {
+     "type": "string",
+     "default": "body"
+    }
+   }
+  },
+  "PlotItem": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/PlotKind",
+     "default": "function"
+    },
+    "f": {
+     "description": "Function of x (or of u for `param`, using x as the parameter), with t for time.",
+     "type": "string",
+     "default": ""
+    },
+    "g": {
+     "description": "Second function: y(u) for `param`, vertical component for `field`, lower curve for `area`.",
+     "type": "string",
+     "default": ""
+    },
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "points": {
+     "description": "Points for `point`, `vector`, `polygon`.",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/Num"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "default": []
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 5.0
+    },
+    "progress": {
+     "description": "0..1 drawn.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "dash": {
+     "type": "boolean",
+     "default": false
+    },
+    "opacity": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "count": {
+     "description": "Rectangle count for `riemann`.",
+     "$ref": "#/$defs/Num",
+     "default": 20.0
+    }
+   }
+  },
+  "PlotKind": {
+   "type": "string",
+   "enum": [
+    "function",
+    "param",
+    "area",
+    "riemann",
+    "point",
+    "vector",
+    "polygon",
+    "field",
+    "tangent"
+   ]
+  },
+  "Plot": {
+   "description": "Mathematical plane: axes, functions, vectors, areas and points.",
+   "type": "object",
+   "properties": {
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1200.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 800.0
+    },
+    "xMin": {
+     "$ref": "#/$defs/Num",
+     "default": -5.0
+    },
+    "xMax": {
+     "$ref": "#/$defs/Num",
+     "default": 5.0
+    },
+    "yMin": {
+     "$ref": "#/$defs/Num",
+     "default": -3.0
+    },
+    "yMax": {
+     "$ref": "#/$defs/Num",
+     "default": 3.0
+    },
+    "axes": {
+     "type": "boolean",
+     "default": true
+    },
+    "grid": {
+     "type": "boolean",
+     "default": true
+    },
+    "ticks": {
+     "type": "boolean",
+     "default": true
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PlotItem"
+     },
+     "default": []
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 26.0
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "muted"
+    }
+   }
+  },
+  "Math": {
+   "description": "Formula in a small TeX subset: ^ _ \\frac \\sqrt \\sum \\int greek letters, \\cdot, \\vec, \\text and matrices.",
+   "type": "object",
+   "properties": {
+    "tex": {
+     "type": "string",
+     "default": ""
+    },
+    "size": {
+     "$ref": "#/$defs/Num",
+     "default": 80.0
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "fg"
+    },
+    "progress": {
+     "description": "Reveal left to right, 0..1.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "align": {
+     "$ref": "#/$defs/Align",
+     "default": "center"
+    }
+   }
+  },
+  "Facing": {
+   "type": "string",
+   "enum": [
+    "right",
+    "left",
+    "front"
+   ]
+  },
+  "Act": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "do": {
+     "$ref": "#/$defs/ActKind",
+     "default": "idle"
+    }
+   }
+  },
+  "ActKind": {
+   "type": "string",
+   "enum": [
+    "idle",
+    "walk",
+    "run",
+    "wave",
+    "point",
+    "talk",
+    "jump",
+    "sit",
+    "nod",
+    "shake",
+    "think",
+    "cheer",
+    "sad",
+    "shrug",
+    "reach",
+    "dance",
+    "clap",
+    "fall",
+    "lookup"
+   ]
+  },
+  "Face": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "face": {
+     "$ref": "#/$defs/FaceKind",
+     "default": "neutral"
+    }
+   }
+  },
+  "FaceKind": {
+   "type": "string",
+   "enum": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "worried",
+    "laugh",
+    "wink",
+    "sleepy",
+    "smirk"
+   ]
+  },
+  "CharacterLayer": {
+   "type": "object",
+   "properties": {
+    "character": {
+     "description": "Id in `characters`.",
+     "type": "string",
+     "default": ""
+    },
+    "height": {
+     "description": "Height in pixels.",
+     "$ref": "#/$defs/Num",
+     "default": 560.0
+    },
+    "facing": {
+     "description": "\"left\", \"right\" or \"front\".",
+     "$ref": "#/$defs/Facing",
+     "default": "right"
+    },
+    "acts": {
+     "description": "What the character does over time.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Act"
+     },
+     "default": []
+    },
+    "faces": {
+     "description": "Expression changes.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Face"
+     },
+     "default": []
+    },
+    "lookX": {
+     "description": "Point to look at in canvas pixels.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "lookY": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "holding": {
+     "description": "Object in the near hand: book, phone, cup, lantern, flag, sword, flower, box, tablet, umbrella, balloon.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "shadow": {
+     "description": "Ground shadow.",
+     "type": "boolean",
+     "default": true
+    },
+    "sketch": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Sketch"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "ParticleKind": {
+   "type": "string",
+   "enum": [
+    "dust",
+    "snow",
+    "rain",
+    "confetti",
+    "sparks",
+    "embers",
+    "bubbles",
+    "smoke",
+    "stars",
+    "petals",
+    "fireflies",
+    "burst"
+   ]
+  },
+  "Particles": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "$ref": "#/$defs/ParticleKind",
+     "default": "dust"
+    },
+    "rate": {
+     "description": "Particles per second.",
+     "type": "number",
+     "format": "double",
+     "default": 40.0
+    },
+    "life": {
+     "type": "number",
+     "format": "double",
+     "default": 4.0
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 8.0
+    },
+    "speed": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "width": {
+     "description": "Emission area. Defaults to a sensible area for the preset.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "height": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "wind": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "gravity": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "burst": {
+     "description": "Emit everything at once at this time.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    }
+   }
+  },
+  "PatternKind": {
+   "type": "string",
+   "enum": [
+    "gradient",
+    "mesh",
+    "noise",
+    "grid",
+    "dots",
+    "stripes",
+    "rays",
+    "paper",
+    "waves",
+    "hex",
+    "topo",
+    "halftone",
+    "plaid",
+    "aurora",
+    "circuit",
+    "checker"
+   ]
+  },
+  "Backdrop": {
+   "description": "Full-frame or boxed procedural pattern.",
+   "type": "object",
+   "properties": {
+    "pattern": {
+     "$ref": "#/$defs/PatternKind",
+     "default": "gradient"
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "size": {
+     "description": "Pattern size multiplier.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "speed": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "width": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "height": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "amount": {
+     "description": "Contrast of the pattern, 0..1.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "angle": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "WaveMode": {
+   "type": "string",
+   "enum": [
+    "bars",
+    "line",
+    "circle",
+    "mirror"
+   ]
+  },
+  "Waveform": {
+   "type": "object",
+   "properties": {
+    "track": {
+     "description": "Audio track id, \"speech\", \"mix\" or a character id.",
+     "type": "string",
+     "default": "mix"
+    },
+    "mode": {
+     "$ref": "#/$defs/WaveMode",
+     "default": "bars"
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1200.0
+    },
+    "height": {
+     "$ref": "#/$defs/Num",
+     "default": 260.0
+    },
+    "bars": {
+     "type": "integer",
+     "format": "uint",
+     "minimum": 0,
+     "default": 64
+    },
+    "color": {
+     "$ref": "#/$defs/Paint",
+     "default": "accent"
+    },
+    "radius": {
+     "$ref": "#/$defs/Num",
+     "default": 180.0
+    }
+   }
+  },
+  "PixelArt": {
+   "description": "Pixel art from rows of characters. Each character maps to a palette colour; '.' and space are empty.",
+   "type": "object",
+   "properties": {
+    "frames": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "default": []
+    },
+    "palette": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "default": {}
+    },
+    "size": {
+     "$ref": "#/$defs/Num",
+     "default": 12.0
+    },
+    "fps": {
+     "type": "number",
+     "format": "double",
+     "default": 6.0
+    }
+   }
+  },
+  "IsoBox": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "y": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "z": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "w": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "d": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "h": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "windows": {
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "Iso": {
+   "description": "Isometric boxes.",
+   "type": "object",
+   "properties": {
+    "boxes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/IsoBox"
+     },
+     "default": []
+    },
+    "tile": {
+     "$ref": "#/$defs/Num",
+     "default": 60.0
+    },
+    "turn": {
+     "description": "Rotation of the view in quarter turns.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "Code": {
+   "description": "Source code with syntax colours, typed or highlighted by line.",
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "default": ""
+    },
+    "lang": {
+     "type": "string",
+     "default": "rust"
+    },
+    "size": {
+     "type": "number",
+     "format": "double",
+     "default": 30.0
+    },
+    "width": {
+     "$ref": "#/$defs/Num",
+     "default": 1200.0
+    },
+    "typed": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "focus": {
+     "description": "Emphasised lines, 1-based: [[time, first, last]].",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "format": "double"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "default": []
+    },
+    "title": {
+     "type": "string",
+     "default": ""
+    },
+    "numbers": {
+     "type": "boolean",
+     "default": true
+    },
+    "frame": {
+     "type": "boolean",
+     "default": true
+    }
+   }
+  },
+  "Body": {
+   "type": "object",
+   "properties": {
+    "shape": {
+     "$ref": "#/$defs/BodyShape",
+     "default": "box"
+    },
+    "x": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "y": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 80.0
+    },
+    "height": {
+     "type": "number",
+     "format": "double",
+     "default": 80.0
+    },
+    "rotation": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "vx": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "vy": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "spin": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "fixed": {
+     "type": "boolean",
+     "default": false
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "accent"
+    },
+    "text": {
+     "type": "string",
+     "default": ""
+    },
+    "start": {
+     "description": "Scene seconds when the body appears.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "density": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "count": {
+     "description": "Stack this many copies upward.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 1
+    }
+   }
+  },
+  "BodyShape": {
+   "type": "string",
+   "enum": [
+    "box",
+    "ball",
+    "text"
+   ]
+  },
+  "Physics": {
+   "description": "Rigid bodies simulated by Rapier with a fixed step.",
+   "type": "object",
+   "properties": {
+    "gravity": {
+     "type": "number",
+     "format": "double",
+     "default": 980.0
+    },
+    "bodies": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Body"
+     },
+     "default": []
+    },
+    "walls": {
+     "description": "Static walls at the canvas edges: any of floor, left, right, ceiling.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": [
+      "floor"
+     ]
+    },
+    "bounce": {
+     "type": "number",
+     "format": "double",
+     "default": 0.35
+    },
+    "friction": {
+     "type": "number",
+     "format": "double",
+     "default": 0.6
+    }
+   }
+  },
+  "Pin": {
+   "type": "string",
+   "enum": [
+    "left",
+    "top",
+    "corners"
+   ]
+  },
+  "ClothPattern": {
+   "type": "string",
+   "enum": [
+    "stripes",
+    "solid",
+    "checker"
+   ]
+  },
+  "Cloth": {
+   "description": "Hanging cloth, flag or banner, simulated with Verlet integration.",
+   "type": "object",
+   "properties": {
+    "width": {
+     "type": "number",
+     "format": "double",
+     "default": 700.0
+    },
+    "height": {
+     "type": "number",
+     "format": "double",
+     "default": 420.0
+    },
+    "pin": {
+     "description": "\"left\" (flag), \"top\" (curtain) or \"corners\".",
+     "$ref": "#/$defs/Pin",
+     "default": "left"
+    },
+    "wind": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": [
+      "accent",
+      "accent2"
+     ]
+    },
+    "pattern": {
+     "description": "stripes, solid, checker",
+     "$ref": "#/$defs/ClothPattern",
+     "default": "stripes"
+    },
+    "text": {
+     "type": "string",
+     "default": ""
+    }
+   }
+  },
+  "Camera3d": {
+   "type": "object",
+   "properties": {
+    "pos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      2.0,
+      8.0
+     ]
+    },
+    "target": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fov": {
+     "description": "Vertical field of view in degrees.",
+     "$ref": "#/$defs/Num",
+     "default": 38.0
+    },
+    "roll": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "aperture": {
+     "description": "Lens opening. 0 keeps everything sharp.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "focus": {
+     "description": "Focus distance. Omit to focus on the target.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "shake": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    }
+   }
+  },
+  "Sky": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/SkyKind",
+     "default": "gradient"
+    },
+    "top": {
+     "$ref": "#/$defs/Col",
+     "default": "#0b1026"
+    },
+    "horizon": {
+     "$ref": "#/$defs/Col",
+     "default": "#3a4a7a"
+    },
+    "ground": {
+     "$ref": "#/$defs/Col",
+     "default": "#101014"
+    },
+    "sunAzimuth": {
+     "description": "Direction towards the sun: azimuth and elevation in degrees.",
+     "$ref": "#/$defs/Num",
+     "default": 40.0
+    },
+    "sunElevation": {
+     "$ref": "#/$defs/Num",
+     "default": 30.0
+    },
+    "sunColor": {
+     "$ref": "#/$defs/Col",
+     "default": "#fff1d6"
+    },
+    "sun": {
+     "$ref": "#/$defs/Num",
+     "default": 2.5
+    },
+    "ambient": {
+     "description": "Brightness of the environment as a light.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "stars": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "clouds": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "nebula": {
+     "description": "Milky-way style nebula strength.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "SkyKind": {
+   "type": "string",
+   "enum": [
+    "gradient",
+    "studio",
+    "day",
+    "sunset",
+    "night",
+    "space"
+   ]
+  },
+  "Fog": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "#8090b0"
+    },
+    "density": {
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "height": {
+     "description": "Fog thins out above this height.",
+     "type": "number",
+     "format": "double",
+     "default": 1000.0
+    }
+   }
+  },
+  "Light": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "\"point\", \"area\" (softbox facing the target) or \"spot\".",
+     "$ref": "#/$defs/LightKind",
+     "default": "point"
+    },
+    "pos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      3.0,
+      5.0,
+      3.0
+     ]
+    },
+    "target": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "#ffffff"
+    },
+    "intensity": {
+     "$ref": "#/$defs/Num",
+     "default": 30.0
+    },
+    "size": {
+     "description": "Radius of the source; larger gives softer shadows.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "angle": {
+     "description": "Half-angle for spots.",
+     "type": "number",
+     "format": "double",
+     "default": 30.0
+    },
+    "shadows": {
+     "type": "boolean",
+     "default": true
+    }
+   }
+  },
+  "LightKind": {
+   "type": "string",
+   "enum": [
+    "point",
+    "area",
+    "spot"
+   ]
+  },
+  "Material": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "$ref": "#/$defs/Col",
+     "default": "#c0c0c0"
+    },
+    "color2": {
+     "description": "Second colour used by patterns.",
+     "$ref": "#/$defs/Col",
+     "default": "#404040"
+    },
+    "roughness": {
+     "type": "number",
+     "format": "double",
+     "default": 0.5
+    },
+    "metal": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "emission": {
+     "description": "Glow strength.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "emissionColor": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Col"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "coat": {
+     "description": "Clear lacquer layer, 0..1.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "glass": {
+     "description": "See-through amount, 0..1, with refraction.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "ior": {
+     "type": "number",
+     "format": "double",
+     "default": 1.45
+    },
+    "pattern": {
+     "$ref": "#/$defs/SurfaceKind",
+     "default": "plain"
+    },
+    "scale": {
+     "description": "Pattern size in world units.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "bump": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    }
+   }
+  },
+  "SurfaceKind": {
+   "type": "string",
+   "enum": [
+    "plain",
+    "noise",
+    "checker",
+    "grid",
+    "windows",
+    "brushed",
+    "wood",
+    "marble",
+    "bricks",
+    "panels",
+    "water",
+    "sand",
+    "grass",
+    "rock",
+    "snow",
+    "stripes",
+    "hazard",
+    "leather",
+    "dial"
+   ]
+  },
+  "Object": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "default": ""
+    },
+    "shape": {
+     "$ref": "#/$defs/Solid",
+     "default": "sphere"
+    },
+    "size": {
+     "description": "Half-extents for boxes; [radius, height/2, _] for cylinders, cones and capsules; [radius, tube, _] for a torus; [radius,_,_] for a sphere.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "pos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "rot": {
+     "description": "Euler degrees applied Y, X, Z.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "scale": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "round": {
+     "description": "Rounded edges.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "shell": {
+     "description": "Hollow shell thickness, 0 is solid.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "material": {
+     "type": "string",
+     "default": ""
+    },
+    "op": {
+     "description": "How it combines with the previous solids in the same group.",
+     "$ref": "#/$defs/SolidOp",
+     "default": "union"
+    },
+    "blend": {
+     "description": "Blend radius for smooth operations.",
+     "type": "number",
+     "format": "double",
+     "default": 0.2
+    },
+    "children": {
+     "description": "Children combined as one solid. Children use the parent's transform.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Object"
+     },
+     "default": []
+    },
+    "profile": {
+     "description": "Radius profile from bottom to top for `lathe`, as [radius, height] pairs.",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "default": []
+    },
+    "text": {
+     "description": "Text, SVG path or character outline for `extrude`.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "font": {
+     "type": "string",
+     "default": "display"
+    },
+    "d": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "repeat": {
+     "description": "Repeat on a grid. Used for cities, forests and crowds.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Repeat"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "displace": {
+     "description": "Surface displacement strength and size, for rocks, ice and terrain.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "displaceScale": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "twist": {
+     "description": "Twist in degrees per unit of height.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "hidden": {
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "Solid": {
+   "type": "string",
+   "enum": [
+    "sphere",
+    "box",
+    "cylinder",
+    "cone",
+    "torus",
+    "capsule",
+    "plane",
+    "lathe",
+    "extrude",
+    "group",
+    "ellipsoid",
+    "hexPrism",
+    "terrain",
+    "ocean",
+    "tower",
+    "gear",
+    "link",
+    "octahedron"
+   ]
+  },
+  "SolidOp": {
+   "type": "string",
+   "enum": [
+    "union",
+    "subtract",
+    "intersect",
+    "smooth",
+    "smoothSubtract"
+   ]
+  },
+  "Repeat": {
+   "type": "object",
+   "properties": {
+    "every": {
+     "description": "Cell size on x and z.",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      4.0,
+      4.0
+     ]
+    },
+    "count": {
+     "description": "Limit in cells either side of the origin, 0 is endless.",
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      0,
+      0
+     ]
+    },
+    "height": {
+     "description": "Random height multiplier range.",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "format": "double"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "default": [
+      1.0,
+      1.0
+     ]
+    },
+    "jitter": {
+     "description": "Random horizontal offset, 0..1 of the free space.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "gaps": {
+     "description": "Leave cells empty with this probability.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "flow": {
+     "description": "Move whole rows along x at this speed; alternate rows run in opposite directions.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "corridor": {
+     "description": "Keep this many units clear around the z axis, for a street or valley.",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "spin": {
+     "description": "Random turn around the vertical axis.",
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "BlackHole": {
+   "type": "object",
+   "properties": {
+    "pos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "radius": {
+     "description": "Schwarzschild radius.",
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "discInner": {
+     "type": "number",
+     "format": "double",
+     "default": 2.6
+    },
+    "discOuter": {
+     "type": "number",
+     "format": "double",
+     "default": 9.0
+    },
+    "brightness": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "color": {
+     "type": "string",
+     "default": "#ffb070"
+    },
+    "tilt": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "spin": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    }
+   }
+  },
+  "World": {
+   "description": "3D scene of procedural solids rendered on the GPU: reflections, soft shadows, fog, depth of field.",
+   "type": "object",
+   "properties": {
+    "camera": {
+     "$ref": "#/$defs/Camera3d",
+     "default": {
+      "pos": [
+       0.0,
+       2.0,
+       8.0
+      ],
+      "target": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fov": 38.0,
+      "roll": 0.0,
+      "aperture": 0.0,
+      "focus": null,
+      "shake": 0.0
+     }
+    },
+    "sky": {
+     "$ref": "#/$defs/Sky",
+     "default": {
+      "kind": "gradient",
+      "top": "#0b1026",
+      "horizon": "#3a4a7a",
+      "ground": "#101014",
+      "sunAzimuth": 40.0,
+      "sunElevation": 30.0,
+      "sunColor": "#fff1d6",
+      "sun": 2.5,
+      "ambient": 1.0,
+      "stars": 0.0,
+      "clouds": 0.0,
+      "nebula": 0.0
+     }
+    },
+    "fog": {
+     "$ref": "#/$defs/Fog",
+     "default": {
+      "color": "#8090b0",
+      "density": 0.0,
+      "height": 1000.0
+     }
+    },
+    "lights": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Light"
+     },
+     "default": []
+    },
+    "materials": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/Material"
+     },
+     "default": {}
+    },
+    "objects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Object"
+     },
+     "default": []
+    },
+    "samples": {
+     "description": "Samples per pixel at final quality.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 24
+    },
+    "bounces": {
+     "description": "Reflection bounces.",
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 2
+    },
+    "exposure": {
+     "$ref": "#/$defs/Num",
+     "default": 1.0
+    },
+    "bloom": {
+     "$ref": "#/$defs/Num",
+     "default": 0.35
+    },
+    "transparent": {
+     "description": "Leave the sky transparent.",
+     "type": "boolean",
+     "default": false
+    },
+    "shutter": {
+     "description": "Shutter as a fraction of the frame.",
+     "type": "number",
+     "format": "double",
+     "default": 0.4
+    },
+    "volumetrics": {
+     "description": "Drifting height fog banks and light shafts, 0 disables.",
+     "$ref": "#/$defs/Num",
+     "default": 0.0
+    },
+    "maxDistance": {
+     "type": "number",
+     "format": "double",
+     "default": 200.0
+    },
+    "blackHole": {
+     "description": "Gravitational lens: bends light and draws an accretion disc.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/BlackHole"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "Shader": {
+   "description": "Custom WGSL fragment: `fn image(uv: vec2f, px: vec2f) -> vec4f` with `u.time`, `u.size`, `u.p0..p3`.",
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "default": ""
+    },
+    "params": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Num"
+     },
+     "default": []
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Col"
+     },
+     "default": []
+    },
+    "width": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "height": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "Web": {
+   "description": "HTML, JavaScript or TSX page rendered in headless Chromium on a frame-accurate clock.",
+   "type": "object",
+   "properties": {
+    "src": {
+     "description": "Entry file in the project: .html, .js, .ts or .tsx.",
+     "type": "string",
+     "default": ""
+    },
+    "libs": {
+     "description": "npm packages made available by name.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "props": {
+     "type": "object",
+     "additionalProperties": true,
+     "default": {}
+    },
+    "width": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "height": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    }
+   }
+  },
+  "BlenderEngine": {
+   "type": "string",
+   "enum": [
+    "cycles",
+    "eevee"
+   ]
+  },
+  "Blender": {
+   "description": "Scene rendered by Blender: a script that builds the scene, or a `world` description.",
+   "type": "object",
+   "properties": {
+    "script": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "file": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "world": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/World"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "engine": {
+     "$ref": "#/$defs/BlenderEngine",
+     "default": "cycles"
+    },
+    "samples": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 64
+    },
+    "props": {
+     "type": "object",
+     "additionalProperties": true,
+     "default": {}
+    },
+    "transparent": {
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "Command": {
+   "description": "Any program that writes frames, such as Manim. Requires `--allow-exec`.",
+   "type": "object",
+   "properties": {
+    "run": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
+    },
+    "output": {
+     "description": "File or `%05d.png` pattern the program writes, relative to `{out}`.",
+     "type": "string",
+     "default": ""
+    },
+    "version": {
+     "type": "string",
+     "default": ""
+    }
+   }
+  },
+  "GenTask": {
+   "type": "string",
+   "enum": [
+    "image",
+    "video",
+    "upscale",
+    "removeBackground",
+    "interpolate"
+   ]
+  },
+  "Generated": {
+   "description": "Picture or clip from a generative provider. Falls back to `fallback` when no provider is configured.",
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "task": {
+     "$ref": "#/$defs/GenTask",
+     "default": "image"
+    },
+    "prompt": {
+     "type": "string",
+     "default": ""
+    },
+    "params": {
+     "type": "object",
+     "additionalProperties": true,
+     "default": {}
+    },
+    "fallback": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Layer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "width": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "height": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Num"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "fit": {
+     "$ref": "#/$defs/Fit",
+     "default": "cover"
+    }
+   }
+  },
+  "Transition": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "$ref": "#/$defs/TransitionKind",
+     "default": "crossfade"
+    },
+    "duration": {
+     "type": "number",
+     "format": "double",
+     "default": 0.6
+    },
+    "ease": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "color": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "direction": {
+     "description": "left, right, up or down.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Direction"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   }
+  },
+  "TransitionKind": {
+   "type": "string",
+   "enum": [
+    "crossfade",
+    "cut",
+    "fadeColor",
+    "push",
+    "slide",
+    "wipe",
+    "iris",
+    "zoom",
+    "whip",
+    "glitch",
+    "blinds",
+    "clock",
+    "pixelate",
+    "dissolve",
+    "ripple",
+    "flash",
+    "morph",
+    "curtain",
+    "cube",
+    "ink"
+   ]
+  },
+  "Direction": {
+   "type": "string",
+   "enum": [
+    "left",
+    "right",
+    "up",
+    "down"
+   ]
+  },
+  "Speech": {
+   "type": "object",
+   "properties": {
+    "who": {
+     "description": "\"narrator\" or a character id.",
+     "type": "string",
+     "default": "narrator"
+    },
+    "text": {
+     "type": "string",
+     "default": ""
+    },
+    "at": {
+     "description": "Start in scene seconds. Omit to follow the previous line.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "gap": {
+     "description": "Silence before this line when `at` is omitted.",
+     "type": "number",
+     "format": "double",
+     "default": 0.25
+    },
+    "gain": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "pan": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "asset": {
+     "description": "Recorded audio to use instead of speech synthesis (asset id).",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    }
+   }
+  },
+  "Sfx": {
+   "type": "object",
+   "properties": {
+    "at": {
+     "description": "Scene seconds, or \"cue:mark\".",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "name": {
+     "type": "string",
+     "default": ""
+    },
+    "gain": {
+     "description": "dB",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "pan": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "pitch": {
+     "description": "Playback pitch.",
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "length": {
+     "description": "Length override in seconds.",
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    }
+   }
+  },
+  "MotionBlur": {
+   "type": "object",
+   "properties": {
+    "samples": {
+     "type": "integer",
+     "format": "uint32",
+     "minimum": 0,
+     "default": 8
+    },
+    "shutter": {
+     "description": "Fraction of the frame the shutter is open.",
+     "type": "number",
+     "format": "double",
+     "default": 0.5
+    }
+   }
+  },
+  "Choice": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string",
+     "default": ""
+    },
+    "to": {
+     "description": "Scene id to jump to.",
+     "type": "string",
+     "default": ""
+    }
+   }
+  },
+  "Audio": {
+   "type": "object",
+   "properties": {
+    "voice": {
+     "description": "Narrator voice id.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "rate": {
+     "type": "number",
+     "format": "double",
+     "default": 1.0
+    },
+    "tracks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AudioTrack"
+     },
+     "default": []
+    },
+    "normalize": {
+     "description": "Normalise the mix to `output.loudness`.",
+     "type": "boolean",
+     "default": true
+    }
+   }
+  },
+  "AudioTrack": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "default": ""
+    },
+    "kind": {
+     "description": "\"music\" (generated score), \"ambience\" (generated) or \"file\".",
+     "$ref": "#/$defs/TrackKind",
+     "default": "music"
+    },
+    "preset": {
+     "description": "Generator preset for music or ambience.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "asset": {
+     "description": "Asset id when kind is \"file\".",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "bpm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "key": {
+     "description": "Such as \"Am\", \"C\", \"F#m\".",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "intensity": {
+     "description": "0..1 arrangement density over project time.",
+     "$ref": "#/$defs/Num",
+     "default": 0.6
+    },
+    "start": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "end": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "gain": {
+     "description": "dB",
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "fadeIn": {
+     "type": "number",
+     "format": "double",
+     "default": 0.5
+    },
+    "fadeOut": {
+     "type": "number",
+     "format": "double",
+     "default": 2.0
+    },
+    "duck": {
+     "description": "dB of reduction under speech.",
+     "type": "number",
+     "format": "double",
+     "default": 9.0
+    },
+    "pan": {
+     "type": "number",
+     "format": "double",
+     "default": 0.0
+    },
+    "scene": {
+     "description": "Limit to one scene.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "muted": {
+     "type": "boolean",
+     "default": false
+    }
+   }
+  },
+  "TrackKind": {
+   "type": "string",
+   "enum": [
+    "music",
+    "ambience",
+    "file"
+   ]
+  },
+  "Captions": {
+   "type": "object",
+   "properties": {
+    "burn": {
+     "description": "Burn captions into the picture. Subtitle files are always available from `video export`.",
+     "type": "boolean",
+     "default": false
+    },
+    "style": {
+     "description": "\"plain\", \"box\" or \"karaoke\".",
+     "$ref": "#/$defs/CaptionStyle",
+     "default": "plain"
+    },
+    "size": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "format": "double",
+     "default": null
+    },
+    "color": {
+     "type": "string",
+     "default": "#ffffff"
+    },
+    "highlight": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    },
+    "y": {
+     "description": "Vertical centre as a fraction of height.",
+     "type": "number",
+     "format": "double",
+     "default": 0.88
+    },
+    "maxWords": {
+     "type": "integer",
+     "format": "uint",
+     "minimum": 0,
+     "default": 7
+    },
+    "font": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null
+    }
+   }
+  },
+  "CaptionStyle": {
+   "type": "string",
+   "enum": [
+    "plain",
+    "box",
+    "karaoke"
+   ]
+  }
+ }
+}

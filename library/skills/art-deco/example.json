@@ -1,0 +1,157 @@
+{
+ "params": {
+  "title": {
+   "default": "Hotel Mira",
+   "about": "A name",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Opening night",
+   "about": "Line below",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#101820",
+     "#0a0f14"
+    ]
+   },
+   {
+    "id": "f0",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1500,
+    "height": 860,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#00000000",
+    "stroke": {
+     "color": "#d4af62",
+     "width": 5.0
+    },
+    "start": 0.0,
+    "in": {
+     "preset": "draw",
+     "duration": 1.2
+    }
+   },
+   {
+    "id": "f1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1440,
+    "height": 800,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#00000000",
+    "stroke": {
+     "color": "#d4af62",
+     "width": 3.5
+    },
+    "start": 0.25,
+    "in": {
+     "preset": "draw",
+     "duration": 1.2
+    }
+   },
+   {
+    "id": "f2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1380,
+    "height": 740,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#00000000",
+    "stroke": {
+     "color": "#d4af62",
+     "width": 2.0
+    },
+    "start": 0.5,
+    "in": {
+     "preset": "draw",
+     "duration": 1.2
+    }
+   },
+   {
+    "id": "ry",
+    "type": "group",
+    "layers": [
+     {
+      "id": "r",
+      "type": "shape",
+      "shape": "line",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        "cos((i/16)*pi)*330",
+        "-sin((i/16)*pi)*330"
+       ]
+      ],
+      "x": 960,
+      "y": 480,
+      "stroke": {
+       "color": "#d4af62",
+       "width": 3,
+       "trimStart": 0.35,
+       "trimEnd": "0.35+0.65*smoothstep(0.6+abs(i-8)*0.05,1.3+abs(i-8)*0.05,t)"
+      },
+      "anchor": [
+       0,
+       0
+      ]
+     }
+    ],
+    "repeat": 17
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 150,
+    "x": "50%",
+    "y": 620,
+    "color": "#f0dcae",
+    "tracking": 0.16,
+    "uppercase": true,
+    "start": 1.2,
+    "width": 1200,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 46,
+    "x": "50%",
+    "y": 760,
+    "color": "#d4af62",
+    "tracking": 0.2,
+    "start": 1.6,
+    "width": 1100,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

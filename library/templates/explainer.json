@@ -1,0 +1,394 @@
+{
+ "scenes": [
+  {
+   "id": "question-hook",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "ask",
+     "type": "text",
+     "text": "Why is the night sky dark?",
+     "size": 120,
+     "x": "50%",
+     "y": "40%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 104
+     },
+     "in": {
+      "preset": "whipUp",
+      "duration": 0.45,
+      "delay": 0.05,
+      "by": "word",
+      "stagger": 0.06
+     }
+    },
+    {
+     "id": "mark",
+     "type": "shape",
+     "shape": "curve",
+     "points": [
+      [
+       -330,
+       10
+      ],
+      [
+       -120,
+       -14
+      ],
+      [
+       90,
+       12
+      ],
+      [
+       340,
+       -10
+      ]
+     ],
+     "y": "66%",
+     "stroke": {
+      "color": "accent",
+      "width": 14,
+      "trimEnd": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.35,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "sketch": {
+      "amount": 3
+     }
+    },
+    {
+     "id": "more",
+     "type": "text",
+     "text": "",
+     "size": 54,
+     "x": "50%",
+     "y": "76%",
+     "font": "body",
+     "color": "muted",
+     "width": "76%",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6,
+      "delay": 1.2
+     }
+    }
+   ],
+   "skills": [
+    "question-hook"
+   ]
+  },
+  {
+   "id": "three-points",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "n1",
+     "type": "text",
+     "text": "1",
+     "size": 150,
+     "x": "16%",
+     "y": "25%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "p1",
+     "type": "text",
+     "text": "Water carries heat north",
+     "size": 70,
+     "x": "25%",
+     "y": "25%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 0.35
+     }
+    },
+    {
+     "id": "n2",
+     "type": "text",
+     "text": "2",
+     "size": 150,
+     "x": "16%",
+     "y": "50%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 1.1
+     }
+    },
+    {
+     "id": "p2",
+     "type": "text",
+     "text": "Wind drives the surface",
+     "size": 70,
+     "x": "25%",
+     "y": "50%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 1.25
+     }
+    },
+    {
+     "id": "n3",
+     "type": "text",
+     "text": "3",
+     "size": 150,
+     "x": "16%",
+     "y": "75%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 2.0
+     }
+    },
+    {
+     "id": "p3",
+     "type": "text",
+     "text": "Salt pulls it back down",
+     "size": 70,
+     "x": "25%",
+     "y": "75%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 2.15
+     }
+    }
+   ],
+   "skills": [
+    "three-points"
+   ]
+  },
+  {
+   "id": "flow-diagram",
+   "duration": 5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "From field to page in five steps",
+     "size": 60,
+     "x": "6%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "weight": 700,
+     "width": "84%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "flow",
+     "type": "network",
+     "width": 1500,
+     "height": 560,
+     "y": "56%",
+     "layout": "flow",
+     "flow": true,
+     "progress": [
+      [
+       0.3,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "size": 32,
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Collect",
+       "r": 40
+      },
+      {
+       "id": "b",
+       "label": "Clean",
+       "r": 40
+      },
+      {
+       "id": "c",
+       "label": "Check",
+       "r": 40
+      },
+      {
+       "id": "d",
+       "label": "Store",
+       "r": 40
+      },
+      {
+       "id": "e",
+       "label": "Publish",
+       "r": 40
+      }
+     ],
+     "links": [
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "flow-diagram"
+   ]
+  },
+  {
+   "id": "end-card",
+   "duration": 4.5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "See the whole river",
+     "size": 116,
+     "x": "50%",
+     "y": "40%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 104
+     },
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "act",
+     "type": "text",
+     "text": "Watch part two",
+     "size": 52,
+     "x": "50%",
+     "y": "66%",
+     "font": "body",
+     "weight": 600,
+     "color": "bg",
+     "width": "70%",
+     "plate": {
+      "color": "fg",
+      "padX": 44,
+      "padY": 24,
+      "radius": 60
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.6,
+      "delay": 1
+     }
+    }
+   ],
+   "skills": [
+    "end-card"
+   ]
+  }
+ ],
+ "title": "How it works",
+ "style": "swiss",
+ "output": {
+  "width": 1920,
+  "height": 1080
+ },
+ "version": 2,
+ "description": "A question, three points, a diagram and a closing card",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "corporate",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

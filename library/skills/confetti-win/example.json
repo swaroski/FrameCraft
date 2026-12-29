@@ -1,0 +1,65 @@
+{
+ "params": {
+  "title": {
+   "default": "100 days",
+   "about": "The result, up to 10 letters",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 0.3,
+    "name": "success"
+   },
+   {
+    "at": 0.6,
+    "name": "applause",
+    "gain": -10
+   }
+  ],
+  "layers": [
+   {
+    "id": "halo",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 760,
+    "height": 760,
+    "x": 960,
+    "y": 540,
+    "fill": "accent/20",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 260,
+    "x": "50%",
+    "y": "50%",
+    "weight": 900,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "c",
+    "type": "particles",
+    "preset": "confetti",
+    "rate": 70,
+    "life": 4,
+    "size": 20,
+    "start": 0.45,
+    "role": "decor"
+   }
+  ]
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "params": {
+  "one": {
+   "default": "Lisbon",
+   "about": "First place"
+  },
+  "title": {
+   "default": "Oslo",
+   "about": "Second place",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 1.7,
+    "name": "whoosh"
+   }
+  ],
+  "layers": [
+   {
+    "id": "a",
+    "type": "group",
+    "layers": [
+     {
+      "id": "ab",
+      "type": "shape",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "x": 960,
+      "y": 540,
+      "fill": "accent"
+     },
+     {
+      "id": "at",
+      "type": "text",
+      "text": "{{one}}",
+      "size": 260,
+      "x": 960,
+      "y": 540,
+      "weight": 900,
+      "color": "bg",
+      "in": {
+       "preset": "rise",
+       "duration": 0.7
+      }
+     }
+    ],
+    "x": [
+     [
+      1.6,
+      960
+     ],
+     [
+      2,
+      -1100,
+      "inCubic"
+     ]
+    ],
+    "end": 2,
+    "effects": [
+     {
+      "type": "blur",
+      "amount": [
+       [
+        1.6,
+        0
+       ],
+       [
+        1.95,
+        40
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b",
+    "type": "group",
+    "layers": [
+     {
+      "id": "bb",
+      "type": "shape",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "x": 960,
+      "y": 540,
+      "fill": "accent2"
+     },
+     {
+      "id": "bt",
+      "type": "text",
+      "text": "{{title}}",
+      "size": 260,
+      "x": 960,
+      "y": 540,
+      "weight": 900,
+      "color": "bg",
+      "in": {
+       "preset": "rise",
+       "duration": 0.7
+      }
+     }
+    ],
+    "start": 1.85,
+    "x": [
+     [
+      1.85,
+      3000
+     ],
+     [
+      2.25,
+      960,
+      "outCubic"
+     ]
+    ],
+    "effects": [
+     {
+      "type": "blur",
+      "amount": [
+       [
+        1.85,
+        40
+       ],
+       [
+        2.2,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

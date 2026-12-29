@@ -1,0 +1,91 @@
+{
+ "params": {
+  "title": {
+   "default": "the cost of fixing it later",
+   "about": "What the large circle is",
+   "slot": "line"
+  },
+  "small": {
+   "default": "fixing it now",
+   "about": "What the small circle is"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "big",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 800,
+    "height": 800,
+    "x": 1180,
+    "y": 540,
+    "fill": "accent/35",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "small",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 160,
+    "height": 160,
+    "x": 520,
+    "y": 860,
+    "fill": "accent",
+    "in": {
+     "preset": "pop",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "nb",
+    "type": "text",
+    "text": "25×",
+    "size": 240,
+    "x": 1180,
+    "y": 500,
+    "weight": 900,
+    "start": 0.7,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "lb",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 54,
+    "x": 1180,
+    "y": 680,
+    "width": 620,
+    "start": 0.9,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "ls",
+    "type": "text",
+    "text": "{{small}}",
+    "size": 50,
+    "x": 520,
+    "y": 700,
+    "width": 480,
+    "start": 0.2,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

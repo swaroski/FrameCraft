@@ -1,0 +1,105 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 6,
+  "background": {
+   "kind": "linear",
+   "colors": [
+    "#f6c9a0",
+    "#f3e3c8"
+   ],
+   "angle": 90
+  },
+  "camera": {
+   "x": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     420,
+     "inOutSine"
+    ]
+   ]
+  },
+  "layers": [
+   {
+    "id": "sun",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 210,
+    "height": 210,
+    "x": "70%",
+    "y": "34%",
+    "fill": "#fff3dc",
+    "depth": 0.05
+   },
+   {
+    "id": "far",
+    "type": "shape",
+    "shape": "path",
+    "raw": true,
+    "d": "M-400 700 L-100 420 L180 640 L460 360 L820 660 L1120 440 L1480 680 L1820 400 L2300 690 L2700 480 L2900 700 L2900 1200 L-400 1200 Z",
+    "x": 0,
+    "y": 0,
+    "anchor": [
+     0,
+     0
+    ],
+    "fill": "#d9a78f",
+    "depth": 0.2
+   },
+   {
+    "id": "mid",
+    "type": "shape",
+    "shape": "path",
+    "raw": true,
+    "d": "M-400 760 Q0 600 420 740 T1240 720 T2060 760 T2900 700 L2900 1200 L-400 1200 Z",
+    "x": 0,
+    "y": 0,
+    "anchor": [
+     0,
+     0
+    ],
+    "fill": "#a8695f",
+    "depth": 0.5
+   },
+   {
+    "id": "near",
+    "type": "shape",
+    "shape": "path",
+    "raw": true,
+    "d": "M-400 900 Q200 760 760 890 T1900 870 T3000 900 L3000 1200 L-400 1200 Z",
+    "x": 0,
+    "y": 0,
+    "anchor": [
+     0,
+     0
+    ],
+    "fill": "#5f3a45",
+    "depth": 1
+   },
+   {
+    "id": "trees",
+    "type": "group",
+    "repeat": 9,
+    "depth": 1.25,
+    "layers": [
+     {
+      "id": "tree",
+      "type": "shape",
+      "shape": "polygon",
+      "sides": 3,
+      "width": 120,
+      "height": 300,
+      "x": "i*330-120",
+      "y": "905+20*sin(i*2)",
+      "fill": "#33202c"
+     }
+    ]
+   }
+  ]
+ }
+}

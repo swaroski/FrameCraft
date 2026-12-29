@@ -1,0 +1,118 @@
+{
+ "params": {
+  "title": {
+   "default": "Winter boots",
+   "about": "Product",
+   "slot": "title"
+  },
+  "price": {
+   "default": "€59",
+   "about": "New price"
+  },
+  "until": {
+   "default": "until 31 January",
+   "about": "End of the offer"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 4.5,
+  "sfx": [
+   {
+    "at": 1,
+    "name": "swish"
+   },
+   {
+    "at": 1.45,
+    "name": "impact",
+    "gain": -4
+   }
+  ],
+  "layers": [
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 80,
+    "x": "50%",
+    "y": 210,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "o",
+    "type": "text",
+    "text": "€89",
+    "size": 190,
+    "x": 960,
+    "y": 430,
+    "color": "muted",
+    "weight": 600,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "st",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -230,
+      40
+     ],
+     [
+      230,
+      -40
+     ]
+    ],
+    "x": 960,
+    "y": 430,
+    "stroke": {
+     "color": "accent",
+     "width": 16
+    },
+    "start": 1,
+    "in": {
+     "preset": "draw",
+     "duration": 0.25
+    }
+   },
+   {
+    "id": "p",
+    "type": "text",
+    "text": "{{price}}",
+    "size": 330,
+    "x": 960,
+    "y": 700,
+    "weight": 900,
+    "color": "accent",
+    "start": 1.4,
+    "in": {
+     "preset": "slam",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "d",
+    "type": "text",
+    "text": "{{until}}",
+    "size": 52,
+    "x": "50%",
+    "y": 930,
+    "start": 1.9,
+    "font": "body",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "params": {
+  "title": {
+   "default": "It had rained for nine days",
+   "about": "Opening line",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "forest",
+  "audio": {
+   "tracks": [
+    {
+     "id": "rain",
+     "kind": "ambience",
+     "preset": "rain",
+     "gain": -6
+    }
+   ]
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "colors": [
+     "#1c2b33",
+     "#3b5560"
+    ]
+   },
+   {
+    "id": "hill",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 2600,
+    "height": 900,
+    "y": 1240,
+    "fill": "#14211f"
+   },
+   {
+    "id": "rain",
+    "type": "particles",
+    "preset": "rain",
+    "rate": 240
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 96,
+    "x": "50%",
+    "y": "38%",
+    "color": "#e9f0f2",
+    "width": "80%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

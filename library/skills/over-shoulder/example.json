@@ -1,0 +1,250 @@
+{
+ "params": {},
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      1.05,
+      1.75,
+      [
+       [
+        0,
+        3.3
+       ],
+       [
+        5,
+        3.1
+       ]
+      ]
+     ],
+     "target": [
+      -0.35,
+      1.55,
+      -2
+     ],
+     "fov": 34,
+     "aperture": 0.09,
+     "focus": 5.2
+    },
+    "sky": {
+     "kind": "sunset",
+     "sunElevation": 12,
+     "sunAzimuth": 60,
+     "ambient": 0.7
+    },
+    "materials": {
+     "suit": {
+      "color": "#1c2230",
+      "roughness": 0.8
+     },
+     "coat": {
+      "color": "#b8452e",
+      "roughness": 0.6
+     },
+     "floor": {
+      "color": "#8a7f70",
+      "roughness": 0.8
+     },
+     "wall": {
+      "color": "#c4b59c",
+      "roughness": 0.9
+     }
+    },
+    "objects": [
+     {
+      "id": "fl",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "near",
+      "shape": "group",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       1.22,
+       0,
+       1.7
+      ],
+      "material": "suit",
+      "children": [
+       {
+        "id": "b",
+        "shape": "capsule",
+        "size": [
+         0.24,
+         0.42,
+         0
+        ],
+        "pos": [
+         0,
+         1.15,
+         0
+        ],
+        "material": "suit"
+       },
+       {
+        "id": "h",
+        "shape": "sphere",
+        "size": [
+         0.17,
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         1.86,
+         0
+        ],
+        "material": "suit"
+       },
+       {
+        "id": "l1",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.4,
+         0
+        ],
+        "pos": [
+         -0.12,
+         0.45,
+         0
+        ],
+        "material": "suit"
+       },
+       {
+        "id": "l2",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.4,
+         0
+        ],
+        "pos": [
+         0.12,
+         0.45,
+         0
+        ],
+        "material": "suit"
+       }
+      ]
+     },
+     {
+      "id": "far",
+      "shape": "group",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       -0.45,
+       0,
+       -2
+      ],
+      "material": "coat",
+      "children": [
+       {
+        "id": "b",
+        "shape": "capsule",
+        "size": [
+         0.24,
+         0.42,
+         0
+        ],
+        "pos": [
+         0,
+         1.15,
+         0
+        ],
+        "material": "coat"
+       },
+       {
+        "id": "h",
+        "shape": "sphere",
+        "size": [
+         0.17,
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         1.86,
+         0
+        ],
+        "material": "coat"
+       },
+       {
+        "id": "l1",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.4,
+         0
+        ],
+        "pos": [
+         -0.12,
+         0.45,
+         0
+        ],
+        "material": "coat"
+       },
+       {
+        "id": "l2",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.4,
+         0
+        ],
+        "pos": [
+         0.12,
+         0.45,
+         0
+        ],
+        "material": "coat"
+       }
+      ]
+     },
+     {
+      "id": "bk",
+      "shape": "box",
+      "size": [
+       6,
+       2.4,
+       0.2
+      ],
+      "pos": [
+       0,
+       2.4,
+       -6
+      ],
+      "material": "wall"
+     }
+    ],
+    "samples": 24
+   }
+  ]
+ }
+}

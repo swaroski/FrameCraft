@@ -1,0 +1,1798 @@
+{
+ "version": 2,
+ "title": "The Salt Road",
+ "description": "Opening titles for an invented drama series.",
+ "style": "noir",
+ "seed": 8,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "crf": 16
+ },
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "orchestral",
+    "gain": -2,
+    "bpm": 84,
+    "intensity": [
+     [
+      0,
+      0.3
+     ],
+     [
+      8,
+      0.6
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "crystal",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 26,
+     "bloom": 0.25,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         -1.6
+        ],
+        [
+         4.6,
+         -0.8,
+         "inOutSine"
+        ]
+       ],
+       [
+        [
+         0,
+         0.7
+        ],
+        [
+         4.6,
+         1
+        ]
+       ],
+       2.5
+      ],
+      "target": [
+       0,
+       0.35,
+       -0.4
+      ],
+      "fov": 32,
+      "aperture": 0.06,
+      "focus": 2.7
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#0c0a0a",
+      "horizon": "#3a2219",
+      "ground": "#0a0807",
+      "sun": 0,
+      "ambient": 0.35
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        [
+         [
+          0,
+          -4
+         ],
+         [
+          4.6,
+          3
+         ]
+        ],
+        3.4,
+        2
+       ],
+       "target": [
+        0,
+        0.5,
+        0
+       ],
+       "intensity": 30,
+       "size": 1.1,
+       "color": "#ffd9b0"
+      }
+     ],
+     "materials": {
+      "salt": {
+       "color": "#e9e4dc",
+       "roughness": 0.35,
+       "coat": 0.4,
+       "bump": 0.3
+      },
+      "rock": {
+       "color": "#8d6f5a",
+       "roughness": 0.8,
+       "bump": 0.6
+      },
+      "ground": {
+       "color": "#d8cfc3",
+       "roughness": 0.75,
+       "bump": 0.4
+      },
+      "iron": {
+       "color": "#2a2624",
+       "roughness": 0.35,
+       "metal": 1
+      },
+      "amber": {
+       "color": "#d98a3a",
+       "roughness": 0.1,
+       "glass": 1,
+       "ior": 1.25
+      },
+      "red": {
+       "color": "#8f2a1c",
+       "roughness": 0.6
+      }
+     },
+     "objects": [
+      {
+       "id": "g",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground",
+       "displace": 0.02,
+       "displaceScale": 3
+      },
+      {
+       "id": "c0",
+       "shape": "box",
+       "size": [
+        0.19081442692123035,
+        0.19081442692123035,
+        0.19081442692123035
+       ],
+       "pos": [
+        -1.7460694493848505,
+        0.1526515415369843,
+        -1.2118252721679568
+       ],
+       "material": "salt",
+       "rot": [
+        9.298336248144617,
+        5.986358611163092,
+        24.09546086910449
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c1",
+       "shape": "box",
+       "size": [
+        0.39538651292631566,
+        0.39538651292631566,
+        0.39538651292631566
+       ],
+       "pos": [
+        1.3219903465815577,
+        0.3163092103410525,
+        -0.10451219248368471
+       ],
+       "material": "salt",
+       "rot": [
+        13.315690541419059,
+        48.30120073573322,
+        16.600958606487012
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c2",
+       "shape": "box",
+       "size": [
+        0.17179935878561067,
+        0.17179935878561067,
+        0.17179935878561067
+       ],
+       "pos": [
+        -1.7327935133012675,
+        0.13743948702848854,
+        -1.7567987022632505
+       ],
+       "material": "salt",
+       "rot": [
+        55.64853788568362,
+        74.60280439005774,
+        48.39914080213941
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c3",
+       "shape": "box",
+       "size": [
+        0.36013435156288987,
+        0.36013435156288987,
+        0.36013435156288987
+       ],
+       "pos": [
+        -1.3488832807153441,
+        0.2881074812503119,
+        -1.470450128101393
+       ],
+       "material": "salt",
+       "rot": [
+        37.618536144787804,
+        65.87052379908462,
+        51.27890147948083
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c4",
+       "shape": "box",
+       "size": [
+        0.3840152254083598,
+        0.3840152254083598,
+        0.3840152254083598
+       ],
+       "pos": [
+        -1.818439688406344,
+        0.30721218032668784,
+        -0.5824443488403603
+       ],
+       "material": "salt",
+       "rot": [
+        40.3020873909884,
+        45.53583981393738,
+        10.667410454447069
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c5",
+       "shape": "box",
+       "size": [
+        0.26207636627554354,
+        0.26207636627554354,
+        0.26207636627554354
+       ],
+       "pos": [
+        -1.8068766880322826,
+        0.20966109302043484,
+        0.4037650916997242
+       ],
+       "material": "salt",
+       "rot": [
+        51.92905021110499,
+        49.28749826283485,
+        18.01474437439948
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c6",
+       "shape": "box",
+       "size": [
+        0.3926610868244059,
+        0.3926610868244059,
+        0.3926610868244059
+       ],
+       "pos": [
+        0.3184139274179225,
+        0.3141288694595248,
+        0.24695171963636975
+       ],
+       "material": "salt",
+       "rot": [
+        50.88264529341808,
+        45.753513779947646,
+        24.83676258790392
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c7",
+       "shape": "box",
+       "size": [
+        0.2996737416569968,
+        0.2996737416569968,
+        0.2996737416569968
+       ],
+       "pos": [
+        -0.303410723909449,
+        0.23973899332559745,
+        -1.9160381816351744
+       ],
+       "material": "salt",
+       "rot": [
+        18.30669578596434,
+        73.13330867711586,
+        2.594308144334909
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c8",
+       "shape": "box",
+       "size": [
+        0.13389659970105378,
+        0.13389659970105378,
+        0.13389659970105378
+       ],
+       "pos": [
+        0.5559432803755753,
+        0.10711727976084302,
+        -1.5587003651513438
+       ],
+       "material": "salt",
+       "rot": [
+        32.07730769276533,
+        42.41160775034937,
+        20.570595925329364
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c9",
+       "shape": "box",
+       "size": [
+        0.41918366225163367,
+        0.41918366225163367,
+        0.41918366225163367
+       ],
+       "pos": [
+        -1.3394766249334125,
+        0.335346929801307,
+        -1.1616160307780248
+       ],
+       "material": "salt",
+       "rot": [
+        12.160236970343782,
+        56.939848361191714,
+        16.57829009758099
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c10",
+       "shape": "box",
+       "size": [
+        0.2267492263822056,
+        0.2267492263822056,
+        0.2267492263822056
+       ],
+       "pos": [
+        1.0865477963580354,
+        0.18139938110576448,
+        -1.4379932902507742
+       ],
+       "material": "salt",
+       "rot": [
+        33.51173901500353,
+        81.3883591377592,
+        6.058766323071572
+       ],
+       "round": 0.012
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 620,
+     "x": 960,
+     "y": 770,
+     "fill": {
+      "kind": "linear",
+      "colors": [
+       "#08050400",
+       "#080504e0",
+       "#080504f5"
+      ],
+      "angle": 90
+     },
+     "role": "decor"
+    },
+    {
+     "id": "ar",
+     "type": "text",
+     "text": "Starring",
+     "size": 34,
+     "x": "90%",
+     "y": "63.0%",
+     "font": "body",
+     "color": "#ffe3c8",
+     "align": "right",
+     "anchor": [
+      1,
+      0.5
+     ],
+     "start": 0.5,
+     "end": 3.9,
+     "width": 700,
+     "in": {
+      "preset": "fade",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "a",
+     "type": "text",
+     "text": "Ines Okafor",
+     "size": 84,
+     "x": "90%",
+     "y": "70%",
+     "align": "right",
+     "anchor": [
+      1,
+      0.5
+     ],
+     "color": "#fff1e0",
+     "start": 0.7,
+     "end": 3.9,
+     "width": 900,
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.9,
+      "by": "char",
+      "stagger": 0.03
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 60.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 1020.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 4.6
+  },
+  {
+   "id": "grain",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 26,
+     "bloom": 0.25,
+     "camera": {
+      "pos": [
+       0,
+       [
+        [
+         0,
+         3.2
+        ],
+        [
+         4.4,
+         2.2
+        ]
+       ],
+       [
+        [
+         0,
+         2.2
+        ],
+        [
+         4.4,
+         1.7
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       0,
+       -0.3
+      ],
+      "fov": 38,
+      "aperture": 0.04
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#0c0a0a",
+      "horizon": "#3a2219",
+      "ground": "#0a0807",
+      "sun": 0,
+      "ambient": 0.35
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        -3.2,
+        3.4,
+        2
+       ],
+       "target": [
+        0,
+        0.5,
+        0
+       ],
+       "intensity": 34,
+       "size": 1.1,
+       "color": "#ffb98a"
+      }
+     ],
+     "materials": {
+      "salt": {
+       "color": "#e9e4dc",
+       "roughness": 0.35,
+       "coat": 0.4,
+       "bump": 0.3
+      },
+      "rock": {
+       "color": "#8d6f5a",
+       "roughness": 0.8,
+       "bump": 0.6
+      },
+      "ground": {
+       "color": "#d8cfc3",
+       "roughness": 0.75,
+       "bump": 0.4
+      },
+      "iron": {
+       "color": "#2a2624",
+       "roughness": 0.35,
+       "metal": 1
+      },
+      "amber": {
+       "color": "#d98a3a",
+       "roughness": 0.1,
+       "glass": 1,
+       "ior": 1.25
+      },
+      "red": {
+       "color": "#8f2a1c",
+       "roughness": 0.6
+      }
+     },
+     "objects": [
+      {
+       "id": "dune",
+       "shape": "terrain",
+       "size": [
+        9,
+        0.55,
+        9
+       ],
+       "pos": [
+        0,
+        -0.1,
+        -2
+       ],
+       "material": "ground"
+      },
+      {
+       "id": "bead0",
+       "shape": "sphere",
+       "size": [
+        0.05,
+        0,
+        0
+       ],
+       "pos": [
+        "-1.40",
+        "0.35+abs(sin(t*2+0))*0.5*exp(-t*0.6)",
+        "-0.70"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead1",
+       "shape": "sphere",
+       "size": [
+        0.08,
+        0,
+        0
+       ],
+       "pos": [
+        "-1.09",
+        "0.35+abs(sin(t*2+1))*0.5*exp(-t*0.6)",
+        "-0.14"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead2",
+       "shape": "sphere",
+       "size": [
+        0.11,
+        0,
+        0
+       ],
+       "pos": [
+        "-0.78",
+        "0.35+abs(sin(t*2+2))*0.5*exp(-t*0.6)",
+        "0.42"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead3",
+       "shape": "sphere",
+       "size": [
+        0.14,
+        0,
+        0
+       ],
+       "pos": [
+        "-0.47",
+        "0.35+abs(sin(t*2+3))*0.5*exp(-t*0.6)",
+        "-0.42"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead4",
+       "shape": "sphere",
+       "size": [
+        0.05,
+        0,
+        0
+       ],
+       "pos": [
+        "-0.16",
+        "0.35+abs(sin(t*2+4))*0.5*exp(-t*0.6)",
+        "0.14"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead5",
+       "shape": "sphere",
+       "size": [
+        0.08,
+        0,
+        0
+       ],
+       "pos": [
+        "0.15",
+        "0.35+abs(sin(t*2+5))*0.5*exp(-t*0.6)",
+        "-0.70"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead6",
+       "shape": "sphere",
+       "size": [
+        0.11,
+        0,
+        0
+       ],
+       "pos": [
+        "0.46",
+        "0.35+abs(sin(t*2+6))*0.5*exp(-t*0.6)",
+        "-0.14"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead7",
+       "shape": "sphere",
+       "size": [
+        0.14,
+        0,
+        0
+       ],
+       "pos": [
+        "0.77",
+        "0.35+abs(sin(t*2+7))*0.5*exp(-t*0.6)",
+        "0.42"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead8",
+       "shape": "sphere",
+       "size": [
+        0.05,
+        0,
+        0
+       ],
+       "pos": [
+        "1.08",
+        "0.35+abs(sin(t*2+8))*0.5*exp(-t*0.6)",
+        "-0.42"
+       ],
+       "material": "salt"
+      },
+      {
+       "id": "bead9",
+       "shape": "sphere",
+       "size": [
+        0.08,
+        0,
+        0
+       ],
+       "pos": [
+        "1.39",
+        "0.35+abs(sin(t*2+9))*0.5*exp(-t*0.6)",
+        "0.14"
+       ],
+       "material": "salt"
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 620,
+     "x": 960,
+     "y": 770,
+     "fill": {
+      "kind": "linear",
+      "colors": [
+       "#08050400",
+       "#080504e0",
+       "#080504f5"
+      ],
+      "angle": 90
+     },
+     "role": "decor"
+    },
+    {
+     "id": "br",
+     "type": "text",
+     "text": "With",
+     "size": 34,
+     "x": "10%",
+     "y": "63.0%",
+     "font": "body",
+     "color": "#ffe3c8",
+     "align": "left",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "start": 0.5,
+     "end": 3.9,
+     "width": 700,
+     "in": {
+      "preset": "fade",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "text": "Tomas Vall",
+     "size": 84,
+     "x": "10%",
+     "y": "70%",
+     "align": "left",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "color": "#fff1e0",
+     "start": 0.7,
+     "end": 3.9,
+     "width": 900,
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.9,
+      "by": "char",
+      "stagger": 0.03
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 60.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 1020.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 4.4,
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.6
+   }
+  },
+  {
+   "id": "wheel",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 26,
+     "bloom": 0.25,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         1.9
+        ],
+        [
+         4.4,
+         1.1,
+         "inOutSine"
+        ]
+       ],
+       1.1,
+       2.9
+      ],
+      "target": [
+       0,
+       1,
+       0
+      ],
+      "fov": 36,
+      "aperture": 0.03
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#0c0a0a",
+      "horizon": "#3a2219",
+      "ground": "#0a0807",
+      "sun": 0,
+      "ambient": 0.35
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        3.4,
+        3.4,
+        2
+       ],
+       "target": [
+        0,
+        0.5,
+        0
+       ],
+       "intensity": 40,
+       "size": 1.1,
+       "color": "#ffd9b0"
+      },
+      {
+       "kind": "point",
+       "pos": [
+        -2,
+        1,
+        -2
+       ],
+       "intensity": 8,
+       "color": "#ff8a4a"
+      }
+     ],
+     "materials": {
+      "salt": {
+       "color": "#e9e4dc",
+       "roughness": 0.35,
+       "coat": 0.4,
+       "bump": 0.3
+      },
+      "rock": {
+       "color": "#8d6f5a",
+       "roughness": 0.8,
+       "bump": 0.6
+      },
+      "ground": {
+       "color": "#d8cfc3",
+       "roughness": 0.75,
+       "bump": 0.4
+      },
+      "iron": {
+       "color": "#2a2624",
+       "roughness": 0.35,
+       "metal": 1
+      },
+      "amber": {
+       "color": "#d98a3a",
+       "roughness": 0.1,
+       "glass": 1,
+       "ior": 1.25
+      },
+      "red": {
+       "color": "#8f2a1c",
+       "roughness": 0.6
+      }
+     },
+     "objects": [
+      {
+       "id": "g",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground",
+       "displace": 0.02,
+       "displaceScale": 3
+      },
+      {
+       "id": "wheel",
+       "shape": "torus",
+       "size": [
+        1,
+        0.07,
+        0
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "material": "iron",
+       "rot": [
+        90,
+        0,
+        "t*40"
+       ]
+      },
+      {
+       "id": "hub",
+       "shape": "cylinder",
+       "size": [
+        0.14,
+        0.16,
+        0
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "material": "iron",
+       "rot": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "id": "sp0",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+0"
+       ],
+       "material": "red"
+      },
+      {
+       "id": "sp1",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+30"
+       ],
+       "material": "red"
+      },
+      {
+       "id": "sp2",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+60"
+       ],
+       "material": "red"
+      },
+      {
+       "id": "sp3",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+90"
+       ],
+       "material": "red"
+      },
+      {
+       "id": "sp4",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+120"
+       ],
+       "material": "red"
+      },
+      {
+       "id": "sp5",
+       "shape": "box",
+       "size": [
+        0.03,
+        0.96,
+        0.03
+       ],
+       "pos": [
+        0,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        "t*40+150"
+       ],
+       "material": "red"
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 620,
+     "x": 960,
+     "y": 770,
+     "fill": {
+      "kind": "linear",
+      "colors": [
+       "#08050400",
+       "#080504e0",
+       "#080504f5"
+      ],
+      "angle": 90
+     },
+     "role": "decor"
+    },
+    {
+     "id": "cr",
+     "type": "text",
+     "text": "Written by",
+     "size": 34,
+     "x": "10%",
+     "y": "63.0%",
+     "font": "body",
+     "color": "#ffe3c8",
+     "align": "left",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "start": 0.5,
+     "end": 3.9,
+     "width": 700,
+     "in": {
+      "preset": "fade",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "text": "Lena Haas",
+     "size": 84,
+     "x": "10%",
+     "y": "70%",
+     "align": "left",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "color": "#fff1e0",
+     "start": 0.7,
+     "end": 3.9,
+     "width": 900,
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.9,
+      "by": "char",
+      "stagger": 0.03
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 60.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 1020.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 4.4,
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.6
+   }
+  },
+  {
+   "id": "road",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.3,
+     "camera": {
+      "pos": [
+       "sin(t*0.3)*1.2",
+       [
+        [
+         0,
+         1
+        ],
+        [
+         4.8,
+         1.9,
+         "inOutSine"
+        ]
+       ],
+       "9-t*2.2"
+      ],
+      "target": [
+       0,
+       1.6,
+       "-6-t*2.2"
+      ],
+      "fov": 46
+     },
+     "sky": {
+      "kind": "sunset",
+      "sunElevation": [
+       [
+        0,
+        5
+       ],
+       [
+        4.8,
+        2.5
+       ]
+      ],
+      "sunAzimuth": 4,
+      "clouds": 0.6,
+      "sun": 2.4,
+      "ambient": 0.5
+     },
+     "fog": {
+      "color": "#c07a55",
+      "density": 0.018,
+      "height": 14
+     },
+     "volumetrics": 0.4,
+     "materials": {
+      "salt": {
+       "color": "#e9e4dc",
+       "roughness": 0.35,
+       "coat": 0.4,
+       "bump": 0.3
+      },
+      "rock": {
+       "color": "#8d6f5a",
+       "roughness": 0.8,
+       "bump": 0.6
+      },
+      "ground": {
+       "color": "#d8cfc3",
+       "roughness": 0.75,
+       "bump": 0.4
+      },
+      "iron": {
+       "color": "#2a2624",
+       "roughness": 0.35,
+       "metal": 1
+      },
+      "amber": {
+       "color": "#d98a3a",
+       "roughness": 0.1,
+       "glass": 1,
+       "ior": 1.25
+      },
+      "red": {
+       "color": "#8f2a1c",
+       "roughness": 0.6
+      },
+      "post": {
+       "color": "#2a1d18",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "g",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground",
+       "displace": 0.05,
+       "displaceScale": 1.4
+      },
+      {
+       "id": "post",
+       "shape": "box",
+       "size": [
+        0.07,
+        0.8,
+        0.07
+       ],
+       "pos": [
+        0,
+        0.8,
+        0
+       ],
+       "material": "post",
+       "repeat": {
+        "every": [
+         5,
+         4
+        ],
+        "count": [
+         1,
+         40
+        ],
+        "corridor": 2
+       }
+      },
+      {
+       "id": "hill",
+       "shape": "ellipsoid",
+       "size": [
+        16,
+        5,
+        6
+       ],
+       "pos": [
+        -24,
+        0,
+        -70
+       ],
+       "material": "rock"
+      },
+      {
+       "id": "hill2",
+       "shape": "ellipsoid",
+       "size": [
+        22,
+        7,
+        8
+       ],
+       "pos": [
+        26,
+        0,
+        -85
+       ],
+       "material": "rock"
+      }
+     ]
+    },
+    {
+     "id": "dim",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 620,
+     "x": 960,
+     "y": 770,
+     "fill": {
+      "kind": "linear",
+      "colors": [
+       "#08050400",
+       "#080504e0",
+       "#080504f5"
+      ],
+      "angle": 90
+     },
+     "role": "decor"
+    },
+    {
+     "id": "dr",
+     "type": "text",
+     "text": "Directed by",
+     "size": 34,
+     "x": "90%",
+     "y": "63.0%",
+     "font": "body",
+     "color": "#ffe3c8",
+     "align": "right",
+     "anchor": [
+      1,
+      0.5
+     ],
+     "start": 0.5,
+     "end": 3.9,
+     "width": 700,
+     "in": {
+      "preset": "fade",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "text": "Aiko Brandt",
+     "size": 84,
+     "x": "90%",
+     "y": "70%",
+     "align": "right",
+     "anchor": [
+      1,
+      0.5
+     ],
+     "color": "#fff1e0",
+     "start": 0.7,
+     "end": 3.9,
+     "width": 900,
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.9,
+      "by": "char",
+      "stagger": 0.03
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 60.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 1020.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 4.8,
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.7
+   }
+  },
+  {
+   "id": "name",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 26,
+     "bloom": 0.25,
+     "camera": {
+      "pos": [
+       0,
+       1.05,
+       [
+        [
+         0,
+         4.6
+        ],
+        [
+         6,
+         5.4,
+         "outSine"
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       0.95,
+       0
+      ],
+      "fov": 34
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#0c0a0a",
+      "horizon": "#3a2219",
+      "ground": "#0a0807",
+      "sun": 0,
+      "ambient": 0.35
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        [
+         [
+          0,
+          -6
+         ],
+         [
+          3.4,
+          1.5,
+          "inOutSine"
+         ]
+        ],
+        3.2,
+        3.4
+       ],
+       "target": [
+        0,
+        1,
+        0
+       ],
+       "intensity": 80,
+       "size": 1.4,
+       "color": "#ffdcb8"
+      },
+      {
+       "kind": "point",
+       "pos": [
+        0,
+        1.2,
+        -2.4
+       ],
+       "intensity": 14,
+       "color": "#ff7a3c"
+      }
+     ],
+     "materials": {
+      "salt": {
+       "color": "#e9e4dc",
+       "roughness": 0.35,
+       "coat": 0.4,
+       "bump": 0.3
+      },
+      "rock": {
+       "color": "#8d6f5a",
+       "roughness": 0.8,
+       "bump": 0.6
+      },
+      "ground": {
+       "color": "#d8cfc3",
+       "roughness": 0.75,
+       "bump": 0.4
+      },
+      "iron": {
+       "color": "#2a2624",
+       "roughness": 0.35,
+       "metal": 1
+      },
+      "amber": {
+       "color": "#d98a3a",
+       "roughness": 0.1,
+       "glass": 1,
+       "ior": 1.25
+      },
+      "red": {
+       "color": "#8f2a1c",
+       "roughness": 0.6
+      }
+     },
+     "objects": [
+      {
+       "id": "g",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground",
+       "displace": 0.02,
+       "displaceScale": 3
+      },
+      {
+       "id": "c0",
+       "shape": "box",
+       "size": [
+        0.19081442692123035,
+        0.19081442692123035,
+        0.19081442692123035
+       ],
+       "pos": [
+        -2.2698902842003057,
+        0.1526515415369843,
+        1.2
+       ],
+       "material": "salt",
+       "rot": [
+        9.298336248144617,
+        5.986358611163092,
+        24.09546086910449
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c1",
+       "shape": "box",
+       "size": [
+        0.39538651292631566,
+        0.39538651292631566,
+        0.39538651292631566
+       ],
+       "pos": [
+        1.718587450556025,
+        0.3163092103410525,
+        1.2
+       ],
+       "material": "salt",
+       "rot": [
+        13.315690541419059,
+        48.30120073573322,
+        16.600958606487012
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c2",
+       "shape": "box",
+       "size": [
+        0.17179935878561067,
+        0.17179935878561067,
+        0.17179935878561067
+       ],
+       "pos": [
+        -2.252631567291648,
+        0.13743948702848854,
+        1.2
+       ],
+       "material": "salt",
+       "rot": [
+        55.64853788568362,
+        74.60280439005774,
+        48.39914080213941
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "c3",
+       "shape": "box",
+       "size": [
+        0.36013435156288987,
+        0.36013435156288987,
+        0.36013435156288987
+       ],
+       "pos": [
+        -1.7535482649299474,
+        0.2881074812503119,
+        1.2
+       ],
+       "material": "salt",
+       "rot": [
+        37.618536144787804,
+        65.87052379908462,
+        51.27890147948083
+       ],
+       "round": 0.012
+      },
+      {
+       "id": "word",
+       "shape": "extrude",
+       "text": "THE SALT ROAD",
+       "font": "Cormorant Garamond",
+       "size": [
+        1.15,
+        0.12,
+        0.02
+       ],
+       "pos": [
+        0,
+        1.1,
+        0
+       ],
+       "material": "salt"
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 60.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 120,
+     "x": "50%",
+     "y": 1020.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 6,
+   "transition": {
+    "type": "fadeColor",
+    "duration": 0.8,
+    "color": "#000000"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "braam",
+     "gain": -10
+    }
+   ]
+  }
+ ]
+}

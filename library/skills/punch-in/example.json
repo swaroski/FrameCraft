@@ -1,0 +1,81 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "ana": {
+    "name": "Ana",
+    "hairStyle": "bun",
+    "top": "#345995",
+    "voice": "af_heart"
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "speech": [
+   {
+    "who": "ana",
+    "text": "I checked the oven. [w]Twice."
+   }
+  ],
+  "camera": {
+   "zoom": [
+    [
+     "cue:w",
+     1
+    ],
+    [
+     "cue:w+0.01",
+     1.5
+    ]
+   ],
+   "y": [
+    [
+     "cue:w",
+     0
+    ],
+    [
+     "cue:w+0.01",
+     -60
+    ]
+   ]
+  },
+  "pad": 1.2,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "dots",
+    "role": "decor",
+    "speed": 0.2,
+    "colors": [
+     "#f7d9c4",
+     "#f3c6a8"
+    ]
+   },
+   {
+    "id": "h",
+    "type": "character",
+    "character": "ana",
+    "height": 1150,
+    "x": 960,
+    "y": 1330,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "front",
+    "faces": [
+     {
+      "t": 0,
+      "face": "neutral"
+     },
+     {
+      "t": 1.9,
+      "face": "surprised"
+     }
+    ]
+   }
+  ]
+ }
+}

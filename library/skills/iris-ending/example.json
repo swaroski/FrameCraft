@@ -1,0 +1,131 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "bo": {
+    "name": "Bo",
+    "hairStyle": "curly",
+    "top": "#2f7d6b",
+    "skin": "#8d5a3c"
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 3.4,
+  "sfx": [
+   {
+    "at": 2.95,
+    "name": "pop"
+   }
+  ],
+  "layers": [
+   {
+    "id": "bg",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#f6c667"
+   },
+   {
+    "id": "fl",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 260,
+    "x": "50%",
+    "y": 960,
+    "fill": "#c98a3c"
+   },
+   {
+    "id": "c",
+    "type": "character",
+    "character": "bo",
+    "height": 900,
+    "x": 960,
+    "y": 1080,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "front",
+    "faces": [
+     {
+      "t": 0,
+      "face": "happy"
+     },
+     {
+      "t": 2,
+      "face": "wink"
+     }
+    ]
+   },
+   {
+    "id": "ir",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#141414",
+    "mask": {
+     "invert": true,
+     "layers": [
+      {
+       "id": "h",
+       "type": "shape",
+       "shape": "ellipse",
+       "width": [
+        [
+         0.8,
+         2400
+        ],
+        [
+         2,
+         430,
+         "inOutCubic"
+        ],
+        [
+         3,
+         430
+        ],
+        [
+         3.3,
+         0,
+         "inCubic"
+        ]
+       ],
+       "height": [
+        [
+         0.8,
+         2400
+        ],
+        [
+         2,
+         430,
+         "inOutCubic"
+        ],
+        [
+         3,
+         430
+        ],
+        [
+         3.3,
+         0,
+         "inCubic"
+        ]
+       ],
+       "x": 960,
+       "y": 350,
+       "fill": "#ffffff"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

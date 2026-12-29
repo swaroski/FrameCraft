@@ -1,0 +1,114 @@
+{
+ "params": {},
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "narration": "The first clock was built in [a]Zurich. [go]Eleven years later, a copy turned up in [b]Tokyo.",
+  "pad": 1.4,
+  "layers": [
+   {
+    "id": "m",
+    "type": "map",
+    "projection": "natural",
+    "width": "100%",
+    "height": "100%",
+    "lon": [
+     [
+      "cue:go",
+      10
+     ],
+     [
+      "cue:go+2.2",
+      139,
+      "inOutCubic"
+     ]
+    ],
+    "lat": [
+     [
+      "cue:go",
+      46
+     ],
+     [
+      "cue:go+2.2",
+      36,
+      "inOutCubic"
+     ]
+    ],
+    "zoom": [
+     [
+      0,
+      3.2
+     ],
+     [
+      "cue:go",
+      3.4
+     ],
+     [
+      "cue:go+1.1",
+      2
+     ],
+     [
+      "cue:go+2.2",
+      4.2,
+      "inOutSine"
+     ]
+    ],
+    "ocean": "bg",
+    "markers": [
+     {
+      "lon": 8.5,
+      "lat": 47.4,
+      "size": 18
+     },
+     {
+      "lon": 139.7,
+      "lat": 35.7,
+      "size": 18
+     }
+    ]
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "Zürich",
+    "size": 70,
+    "x": 960,
+    "y": 400,
+    "start": "cue:a",
+    "end": "cue:go",
+    "weight": 700,
+    "plate": {
+     "color": "bg",
+     "padX": 24,
+     "padY": 12,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "Tokyo",
+    "size": 70,
+    "x": 1100,
+    "y": 430,
+    "start": "cue:b",
+    "weight": 700,
+    "plate": {
+     "color": "bg",
+     "padX": 24,
+     "padY": 12,
+     "radius": 14
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

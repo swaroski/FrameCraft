@@ -1,0 +1,77 @@
+{
+ "params": {},
+ "project": {
+  "style": "blueprint"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "a",
+    "type": "shape",
+    "shape": "gear",
+    "sides": 24,
+    "width": 560,
+    "height": 560,
+    "x": 640,
+    "y": 560,
+    "fill": "accent",
+    "rotation": "t*20"
+   },
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "gear",
+    "sides": 12,
+    "width": 296,
+    "height": 296,
+    "x": 1052,
+    "y": 560,
+    "fill": "fg",
+    "rotation": "-t*40+7.5"
+   },
+   {
+    "id": "c",
+    "type": "shape",
+    "shape": "gear",
+    "sides": 18,
+    "width": 428,
+    "height": 428,
+    "x": 1400,
+    "y": 560,
+    "fill": "accent2",
+    "rotation": "t*26.667+3"
+   },
+   {
+    "id": "ha",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 120,
+    "height": 120,
+    "x": 640,
+    "y": 560,
+    "fill": "bg"
+   },
+   {
+    "id": "hb",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 70,
+    "height": 70,
+    "x": 1052,
+    "y": 560,
+    "fill": "bg"
+   },
+   {
+    "id": "hc",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 96,
+    "height": 96,
+    "x": 1400,
+    "y": 560,
+    "fill": "bg"
+   }
+  ]
+ }
+}

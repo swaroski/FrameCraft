@@ -1,0 +1,90 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight",
+  "characters": {
+   "host": {
+    "name": "Host",
+    "hairStyle": "bun",
+    "top": "#3d6b5c"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "main",
+    "type": "code",
+    "lang": "js",
+    "title": "main view",
+    "size": 36,
+    "width": 1300,
+    "x": "42%",
+    "y": "46%",
+    "code": "const tide = await read(sensor);\n\nif (tide.height > limit) {\n  close(gate);\n  notify(crew);\n}"
+   },
+   {
+    "id": "ring",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 416,
+    "height": 416,
+    "x": "85%",
+    "y": "76%",
+    "fill": "accent"
+   },
+   {
+    "id": "pip",
+    "type": "group",
+    "x": "85%",
+    "y": "76%",
+    "mask": {
+     "layers": [
+      {
+       "id": "m",
+       "type": "shape",
+       "shape": "ellipse",
+       "width": 392,
+       "height": 392,
+       "x": "85%",
+       "y": "76%",
+       "fill": "#ffffff"
+      }
+     ]
+    },
+    "layers": [
+     {
+      "id": "room",
+      "type": "shape",
+      "shape": "rect",
+      "width": 500,
+      "height": 500,
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#f3d9b8"
+     },
+     {
+      "id": "host",
+      "type": "character",
+      "character": "host",
+      "height": 760,
+      "x": "w/2",
+      "y": "h/2+560",
+      "anchor": [
+       0.5,
+       1
+      ],
+      "facing": "front",
+      "acts": [
+       {
+        "t": 0,
+        "do": "talk"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

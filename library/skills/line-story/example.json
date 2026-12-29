@@ -1,0 +1,134 @@
+{
+ "params": {
+  "title": {
+   "default": "Growth doubled after 2016",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  },
+  "note": {
+   "default": "New line opens",
+   "about": "Note at the turning point"
+  }
+ },
+ "project": {
+  "style": "editorial",
+  "data": {
+   "demo": {
+    "rows": [
+     {
+      "year": 2010,
+      "value": 12
+     },
+     {
+      "year": 2011,
+      "value": 15
+     },
+     {
+      "year": 2012,
+      "value": 19
+     },
+     {
+      "year": 2013,
+      "value": 26
+     },
+     {
+      "year": 2014,
+      "value": 33
+     },
+     {
+      "year": 2015,
+      "value": 45
+     },
+     {
+      "year": 2016,
+      "value": 58
+     },
+     {
+      "year": 2017,
+      "value": 74
+     },
+     {
+      "year": 2018,
+      "value": 95
+     },
+     {
+      "year": 2019,
+      "value": 121
+     },
+     {
+      "year": 2020,
+      "value": 150
+     }
+    ],
+    "source": "Example values, replace before publishing",
+    "license": "CC0-1.0"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "chart",
+    "type": "chart",
+    "kind": "line",
+    "width": 1560,
+    "height": 700,
+    "x": "51%",
+    "y": "54%",
+    "progress": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2,
+      1,
+      "inOutCubic"
+     ]
+    ],
+    "data": "demo",
+    "xField": "year",
+    "yField": "value",
+    "format": "0",
+    "yTitle": "Example index",
+    "notes": [
+     {
+      "x": 2016,
+      "y": 58,
+      "text": "{{note}}",
+      "start": 2.4,
+      "dy": -90
+     }
+    ]
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Example values. Replace with your data and its source."
+    }
+   }
+  ]
+ }
+}

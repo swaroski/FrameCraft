@@ -1,0 +1,93 @@
+{
+ "params": {
+  "title": {
+   "default": "The snow came early and the pass is closed. I will be home by spring.",
+   "about": "Two short sentences",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "narration": "Dear Anna. The snow came early and the pass is closed. I will be home by spring.[end]",
+  "pad": 2.8,
+  "effects": [
+   {
+    "type": "vignette",
+    "amount": 0.45
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "paper",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#efe3c8",
+     "#e6d7b6"
+    ]
+   },
+   {
+    "id": "d",
+    "type": "text",
+    "text": "Dear Anna,",
+    "size": 84,
+    "x": 300,
+    "y": 240,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "hand",
+    "color": "#2a2a4a",
+    "in": {
+     "preset": "typeOn",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 80,
+    "x": 300,
+    "y": 520,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "hand",
+    "color": "#2a2a4a",
+    "width": 1300,
+    "lineHeight": 1.5,
+    "start": 1.1,
+    "in": {
+     "preset": "typeOn",
+     "duration": 3,
+     "stagger": 0.045
+    }
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "Tomas",
+    "size": 110,
+    "x": 1350,
+    "y": 880,
+    "font": "hand",
+    "color": "#2a2a4a",
+    "rotation": -6,
+    "start": "cue:end",
+    "in": {
+     "preset": "typeOn",
+     "duration": 0.8
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "params": {},
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "a",
+    "type": "group",
+    "end": 2,
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#0b1230"
+     },
+     {
+      "id": "moon",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "300+t*40",
+      "height": "300+t*40",
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#f3ecd2"
+     }
+    ]
+   },
+   {
+    "id": "b",
+    "type": "group",
+    "start": 2,
+    "layers": [
+     {
+      "id": "bg2",
+      "type": "shape",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#e9d7bd"
+     },
+     {
+      "id": "cup",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "420+(t-2)*20",
+      "height": "420+(t-2)*20",
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#ffffff"
+     },
+     {
+      "id": "coffee",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "380+(t-2)*20",
+      "height": "380+(t-2)*20",
+      "x": "w/2",
+      "y": "h/2",
+      "fill": "#5a3420"
+     },
+     {
+      "id": "h",
+      "type": "shape",
+      "shape": "ring",
+      "inner": 0.6,
+      "width": 170,
+      "height": 170,
+      "x": "w/2+270",
+      "y": "h/2",
+      "fill": "#ffffff"
+     }
+    ]
+   }
+  ]
+ }
+}

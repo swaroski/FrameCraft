@@ -1,0 +1,138 @@
+{
+ "params": {},
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "m0",
+    "type": "text",
+    "text": "Are you up?",
+    "size": 56,
+    "x": "22%",
+    "y": "22%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "#1b1c20",
+    "plate": {
+     "color": "#ffffff",
+     "padX": 36,
+     "padY": 24,
+     "radius": 40
+    },
+    "start": 0.3,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "m1",
+    "type": "text",
+    "text": "Now I am",
+    "size": 56,
+    "x": "78%",
+    "y": "41%",
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "#ffffff",
+    "plate": {
+     "color": "#2457c5",
+     "padX": 36,
+     "padY": 24,
+     "radius": 40
+    },
+    "start": 1.2,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "m2",
+    "type": "text",
+    "text": "Look outside.",
+    "size": 56,
+    "x": "22%",
+    "y": "60%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "#1b1c20",
+    "plate": {
+     "color": "#ffffff",
+     "padX": 36,
+     "padY": 24,
+     "radius": 40
+    },
+    "start": 2.6,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "m3",
+    "type": "text",
+    "text": "Is that snow?",
+    "size": 56,
+    "x": "78%",
+    "y": "79%",
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "#ffffff",
+    "plate": {
+     "color": "#2457c5",
+     "padX": 36,
+     "padY": 24,
+     "radius": 40
+    },
+    "start": 3.6,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.35
+    }
+   }
+  ],
+  "background": "#d9e4ea",
+  "sfx": [
+   {
+    "at": 0.3,
+    "name": "pop",
+    "gain": -10
+   },
+   {
+    "at": 1.2,
+    "name": "pop",
+    "gain": -10
+   },
+   {
+    "at": 2.6,
+    "name": "pop",
+    "gain": -10
+   },
+   {
+    "at": 3.6,
+    "name": "pop",
+    "gain": -10
+   }
+  ]
+ }
+}

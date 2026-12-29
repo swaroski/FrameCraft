@@ -1,0 +1,94 @@
+{
+ "params": {
+  "title": {
+   "default": "Sixty-six years from first flight to the Moon",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "data": {
+   "d": {
+    "rows": [
+     {
+      "year": 1903,
+      "label": "First powered flight"
+     },
+     {
+      "year": 1927,
+      "label": "Solo Atlantic crossing"
+     },
+     {
+      "year": 1947,
+      "label": "Sound barrier"
+     },
+     {
+      "year": 1957,
+      "label": "Sputnik"
+     },
+     {
+      "year": 1969,
+      "label": "Moon landing"
+     }
+    ],
+    "source": "Commonly cited dates",
+    "license": "facts"
+   }
+  },
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c",
+    "type": "chart",
+    "kind": "timeline",
+    "data": "d",
+    "xField": "year",
+    "yField": "label",
+    "width": 1600,
+    "height": 560,
+    "x": "50%",
+    "y": "57%",
+    "progress": [
+     [
+      0.4,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Commonly cited dates"
+    }
+   }
+  ]
+ }
+}

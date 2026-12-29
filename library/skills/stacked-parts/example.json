@@ -1,0 +1,152 @@
+{
+ "params": {
+  "title": {
+   "default": "Wind took over from coal",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "data": {
+   "d": {
+    "rows": [
+     {
+      "year": 2005,
+      "part": "Wind",
+      "v": 8
+     },
+     {
+      "year": 2005,
+      "part": "Coal",
+      "v": 60
+     },
+     {
+      "year": 2005,
+      "part": "Gas",
+      "v": 22
+     },
+     {
+      "year": 2010,
+      "part": "Wind",
+      "v": 18
+     },
+     {
+      "year": 2010,
+      "part": "Coal",
+      "v": 48
+     },
+     {
+      "year": 2010,
+      "part": "Gas",
+      "v": 25
+     },
+     {
+      "year": 2015,
+      "part": "Wind",
+      "v": 34
+     },
+     {
+      "year": 2015,
+      "part": "Coal",
+      "v": 30
+     },
+     {
+      "year": 2015,
+      "part": "Gas",
+      "v": 28
+     },
+     {
+      "year": 2020,
+      "part": "Wind",
+      "v": 55
+     },
+     {
+      "year": 2020,
+      "part": "Coal",
+      "v": 12
+     },
+     {
+      "year": 2020,
+      "part": "Gas",
+      "v": 26
+     },
+     {
+      "year": 2025,
+      "part": "Wind",
+      "v": 72
+     },
+     {
+      "year": 2025,
+      "part": "Coal",
+      "v": 3
+     },
+     {
+      "year": 2025,
+      "part": "Gas",
+      "v": 20
+     }
+    ],
+    "source": "Example values, replace before publishing",
+    "license": "CC0-1.0"
+   }
+  },
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c",
+    "type": "chart",
+    "kind": "stacked",
+    "data": "d",
+    "xField": "year",
+    "yField": "v",
+    "series": "part",
+    "width": 1560,
+    "height": 690,
+    "x": "51%",
+    "y": "54%",
+    "progress": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2,
+      1,
+      "inOutCubic"
+     ]
+    ],
+    "format": "0"
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Example values. Replace with your data and its source."
+    }
+   }
+  ]
+ }
+}

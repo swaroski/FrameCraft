@@ -1,0 +1,41 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4.4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "shape",
+    "type": "shape",
+    "shape": "path",
+    "scale": 3.4,
+    "d": "M0 -60 C33 -60 60 -33 60 0 C60 33 33 60 0 60 C-33 60 -60 33 -60 0 C-60 -33 -33 -60 0 -60 Z",
+    "morphTo": "M0 -78 C4 -74 6 -20 22 -20 C70 -18 76 -14 30 14 C44 66 40 72 0 40 C-40 72 -44 66 -30 14 C-76 -14 -70 -18 -22 -20 C-6 -20 -4 -74 0 -78 Z",
+    "morph": [
+     [
+      0.8,
+      0
+     ],
+     [
+      1.8,
+      1,
+      "inOutCubic"
+     ],
+     [
+      2.8,
+      1
+     ],
+     [
+      3.6,
+      0,
+      "inOutCubic"
+     ]
+    ],
+    "fill": "accent"
+   }
+  ]
+ }
+}

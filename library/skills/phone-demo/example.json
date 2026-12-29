@@ -1,0 +1,278 @@
+{
+ "params": {
+  "title": {
+   "default": "A table in two taps",
+   "about": "Benefit"
+  },
+  "line": {
+   "default": "No calls, no queue",
+   "about": "Supporting line"
+  }
+ },
+ "project": {
+  "style": "terracotta",
+  "brand": {
+   "colors": {
+    "accent": "#a8431f"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "phone",
+    "type": "group",
+    "x": "72%",
+    "y": "52%",
+    "in": {
+     "preset": "slideUp",
+     "duration": 0.9
+    },
+    "portrait": {
+     "x": "50%",
+     "y": "64%"
+    },
+    "layers": [
+     {
+      "id": "body",
+      "type": "shape",
+      "shape": "rect",
+      "width": 430,
+      "height": 860,
+      "x": "50%",
+      "y": "50%",
+      "fill": "#15161a",
+      "radius": 64
+     },
+     {
+      "id": "screen",
+      "type": "shape",
+      "shape": "rect",
+      "width": 398,
+      "height": 828,
+      "x": "50%",
+      "y": "50%",
+      "fill": "#fbfaf7",
+      "radius": 50
+     },
+     {
+      "id": "head",
+      "type": "text",
+      "text": "Book a table",
+      "font": "body",
+      "weight": 700,
+      "size": 42,
+      "color": "#1b1c20",
+      "y": "h/2-310"
+     },
+     {
+      "id": "row0",
+      "type": "shape",
+      "shape": "rect",
+      "width": 330,
+      "height": 120,
+      "x": "50%",
+      "y": "h/2-180+0",
+      "fill": "#eae7e0",
+      "radius": 24
+     },
+     {
+      "id": "row1",
+      "type": "shape",
+      "shape": "rect",
+      "width": 330,
+      "height": 120,
+      "x": "50%",
+      "y": "h/2-180+145",
+      "fill": "#eae7e0",
+      "radius": 24
+     },
+     {
+      "id": "row2",
+      "type": "shape",
+      "shape": "rect",
+      "width": 330,
+      "height": 120,
+      "x": "50%",
+      "y": "h/2-180+290",
+      "fill": "#eae7e0",
+      "radius": 24
+     },
+     {
+      "id": "pick",
+      "type": "shape",
+      "shape": "rect",
+      "width": 330,
+      "height": 120,
+      "x": "50%",
+      "y": "h/2-35",
+      "fill": "accent",
+      "radius": 24,
+      "opacity": [
+       [
+        1.8,
+        0
+       ],
+       [
+        1.95,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "t0",
+      "type": "text",
+      "text": "19:00",
+      "font": "body",
+      "weight": 600,
+      "size": 36,
+      "color": "#1b1c20",
+      "y": "h/2-180+0"
+     },
+     {
+      "id": "t1",
+      "type": "text",
+      "text": "19:30",
+      "font": "body",
+      "weight": 600,
+      "size": 36,
+      "color": [
+       [
+        1.8,
+        "#1b1c20"
+       ],
+       [
+        1.95,
+        "#ffffff"
+       ]
+      ],
+      "y": "h/2-180+145"
+     },
+     {
+      "id": "t2",
+      "type": "text",
+      "text": "20:00",
+      "font": "body",
+      "weight": 600,
+      "size": 36,
+      "color": "#1b1c20",
+      "y": "h/2-180+290"
+     },
+     {
+      "id": "tap",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": [
+       [
+        1.6,
+        30
+       ],
+       [
+        2.1,
+        150,
+        "outCubic"
+       ]
+      ],
+      "height": [
+       [
+        1.6,
+        30
+       ],
+       [
+        2.1,
+        150,
+        "outCubic"
+       ]
+      ],
+      "y": "h/2-35",
+      "fill": "#00000030",
+      "opacity": [
+       [
+        1.6,
+        0
+       ],
+       [
+        1.7,
+        1
+       ],
+       [
+        2.1,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "ok",
+      "type": "text",
+      "text": "Booked",
+      "font": "body",
+      "weight": 700,
+      "size": 46,
+      "color": "#14713f",
+      "y": "h/2+300",
+      "start": 2.4,
+      "in": {
+       "preset": "popSoft",
+       "duration": 0.5
+      }
+     }
+    ]
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 116,
+    "x": "7%",
+    "y": "46%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "46%",
+    "weight": 700,
+    "lineHeight": 1.05,
+    "portrait": {
+     "x": "8%",
+     "y": "13%",
+     "width": "84%",
+     "size": 96
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "delay": 0.4,
+     "by": "line",
+     "stagger": 0.1
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 44,
+    "x": "7%",
+    "y": "70%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "40%",
+    "font": "body",
+    "portrait": {
+     "x": "8%",
+     "y": "25%",
+     "width": "84%"
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.2
+    }
+   }
+  ]
+ }
+}

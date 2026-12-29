@@ -1,0 +1,82 @@
+{
+ "params": {
+  "title": {
+   "default": "Slow Radio",
+   "about": "Show or song",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Episode 12, tide tables",
+   "about": "Episode or artist",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "forest",
+  "audio": {
+   "tracks": [
+    {
+     "id": "music",
+     "kind": "music",
+     "preset": "lofi",
+     "gain": -3
+    }
+   ]
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "ring",
+    "type": "waveform",
+    "track": "music",
+    "mode": "circle",
+    "x": "28%",
+    "radius": 190,
+    "width": 700,
+    "height": 300,
+    "bars": 90
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 120,
+    "x": "50%",
+    "y": "44%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "44%",
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 46,
+    "x": "50%",
+    "y": "64%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "muted",
+    "width": "44%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

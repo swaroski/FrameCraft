@@ -1,0 +1,87 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "pl",
+    "type": "group",
+    "layers": [
+     {
+      "id": "stem",
+      "type": "shape",
+      "shape": "curve",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        "18*sin(t*0.9+i*1.7)",
+        -190
+       ],
+       [
+        "46*sin(t*0.9+i*1.7)",
+        "-330-i%3*60"
+       ]
+      ],
+      "x": "420+i*270",
+      "y": 860,
+      "stroke": {
+       "color": "accent",
+       "width": 14
+      },
+      "anchor": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "hd",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "150+5*sin(t*1.3+i*2)",
+      "height": "150+5*sin(t*1.3+i*2)",
+      "x": "420+i*270+46*sin(t*0.9+i*1.7)",
+      "y": "530-i%3*60",
+      "fill": "accent2"
+     },
+     {
+      "id": "eye1",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 14,
+      "height": "28*(1-gauss(((t+i*0.7)%3.1-1.5)/0.07))",
+      "x": "398+i*270+46*sin(t*0.9+i*1.7)",
+      "y": "525-i%3*60",
+      "fill": "bg"
+     },
+     {
+      "id": "eye2",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 14,
+      "height": "28*(1-gauss(((t+i*0.7)%3.1-1.5)/0.07))",
+      "x": "442+i*270+46*sin(t*0.9+i*1.7)",
+      "y": "525-i%3*60",
+      "fill": "bg"
+     }
+    ],
+    "repeat": 5
+   },
+   {
+    "id": "soil",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 240,
+    "x": "50%",
+    "y": 980,
+    "fill": "surface"
+   }
+  ]
+ }
+}

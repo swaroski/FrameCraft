@@ -1,0 +1,64 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "cut",
+    "type": "group",
+    "effects": [
+     {
+      "type": "stepTime",
+      "amount": 9
+     },
+     {
+      "type": "shadow",
+      "x": 8,
+      "y": 12,
+      "blur": 6
+     }
+    ],
+    "layers": [
+     {
+      "id": "hill",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 2100,
+      "height": 900,
+      "y": 1160,
+      "fill": "accent2"
+     },
+     {
+      "id": "moon",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 220,
+      "height": 220,
+      "x": "300+t*300",
+      "y": "420-140*sin(t*0.8)",
+      "fill": "#f4d35e",
+      "sketch": {
+       "amount": 4,
+       "boil": 9
+      }
+     },
+     {
+      "id": "house",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-120 80 L-120 -40 L0 -140 L120 -40 L120 80 Z",
+      "scale": 1.6,
+      "x": 1150,
+      "y": 640,
+      "fill": "accent",
+      "rotation": "sin(t*3)*1.5"
+     }
+    ]
+   }
+  ]
+ }
+}

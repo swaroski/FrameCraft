@@ -1,0 +1,155 @@
+{
+ "params": {},
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5,
+  "camera": {
+   "zoom": [
+    [
+     0,
+     2.75
+    ],
+    [
+     2,
+     2.65
+    ],
+    [
+     3.2,
+     1,
+     "inOutCubic"
+    ]
+   ],
+   "y": [
+    [
+     0,
+     30
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     3.2,
+     0,
+     "inOutCubic"
+    ]
+   ]
+  },
+  "sfx": [
+   {
+    "at": 2,
+    "name": "whooshLow"
+   }
+  ],
+  "layers": [
+   {
+    "id": "w",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#d9e6ea"
+   },
+   {
+    "id": "tbl",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 300,
+    "x": "50%",
+    "y": 930,
+    "fill": "#9b6b43"
+   },
+   {
+    "id": "fr",
+    "type": "shape",
+    "shape": "rect",
+    "width": 760,
+    "height": 560,
+    "x": 960,
+    "y": 510,
+    "fill": "#3b2a1d",
+    "radius": 10,
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 18,
+      "blur": 40
+     }
+    ]
+   },
+   {
+    "id": "sea",
+    "type": "shape",
+    "shape": "rect",
+    "width": 680,
+    "height": 480,
+    "x": 960,
+    "y": 510,
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#f3a45f",
+      "#2a5d7c"
+     ],
+     "angle": 90
+    }
+   },
+   {
+    "id": "sun",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 110,
+    "height": 110,
+    "x": 960,
+    "y": 490,
+    "fill": "#ffe9b0"
+   },
+   {
+    "id": "wt",
+    "type": "shape",
+    "shape": "rect",
+    "width": 680,
+    "height": 190,
+    "x": 960,
+    "y": 655,
+    "fill": "#1f4a66"
+   },
+   {
+    "id": "bt",
+    "type": "shape",
+    "shape": "path",
+    "d": "M-60 0 L60 0 L40 28 L-40 28 Z M-4 -8 L-4 -90 L44 -8 Z",
+    "x": "900+t*14",
+    "y": "590+4*sin(t*2)",
+    "fill": "#141f2b"
+   },
+   {
+    "id": "mug",
+    "type": "shape",
+    "shape": "rect",
+    "width": 120,
+    "height": 150,
+    "x": 1530,
+    "y": 790,
+    "fill": "#c8402f",
+    "radius": 16
+   },
+   {
+    "id": "hd",
+    "type": "shape",
+    "shape": "ring",
+    "inner": 0.62,
+    "width": 90,
+    "height": 90,
+    "x": 1600,
+    "y": 790,
+    "fill": "#c8402f"
+   }
+  ]
+ }
+}

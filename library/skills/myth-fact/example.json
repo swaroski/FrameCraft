@@ -1,0 +1,90 @@
+{
+ "params": {
+  "myth": {
+   "default": "Lightning never strikes twice",
+   "about": "The belief"
+  },
+  "fact": {
+   "default": "Tall towers are hit dozens of times a year",
+   "about": "The fact"
+  }
+ },
+ "project": {
+  "style": "whiteboard"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "m",
+    "type": "text",
+    "text": "{{myth}}",
+    "size": 84,
+    "x": "50%",
+    "y": "32%",
+    "color": "muted",
+    "width": "80%",
+    "font": "body",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "strike",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -560,
+      0
+     ],
+     [
+      560,
+      0
+     ]
+    ],
+    "y": "32%",
+    "stroke": {
+     "color": "accent",
+     "width": 12,
+     "trimEnd": [
+      [
+       1.6,
+       0
+      ],
+      [
+       2,
+       1,
+       "outCubic"
+      ]
+     ]
+    },
+    "sketch": {
+     "amount": 2
+    }
+   },
+   {
+    "id": "f",
+    "type": "text",
+    "text": "{{fact}}",
+    "size": 118,
+    "x": "50%",
+    "y": "62%",
+    "weight": 800,
+    "width": "86%",
+    "start": 2.2,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 1.6,
+    "name": "scribble"
+   }
+  ]
+ }
+}

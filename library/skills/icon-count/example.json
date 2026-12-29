@@ -1,0 +1,104 @@
+{
+ "params": {
+  "title": {
+   "default": "Two in ten never go back",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  },
+  "lit": {
+   "default": 2,
+   "about": "Figures that change colour, 0 to 10"
+  }
+ },
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "row",
+    "type": "group",
+    "repeat": 10,
+    "repeatDelay": 0.06,
+    "layers": [
+     {
+      "id": "p",
+      "type": "group",
+      "x": "222+i*164",
+      "y": 590,
+      "layers": [
+       {
+        "id": "hd",
+        "type": "shape",
+        "shape": "ellipse",
+        "width": 78,
+        "height": 78,
+        "x": "w/2",
+        "y": "h/2-138",
+        "fill": "muted"
+       },
+       {
+        "id": "bd",
+        "type": "shape",
+        "shape": "rect",
+        "width": 112,
+        "height": 210,
+        "radius": 50,
+        "x": "w/2",
+        "y": "h/2+22",
+        "fill": "muted"
+       },
+       {
+        "id": "hd2",
+        "type": "shape",
+        "shape": "ellipse",
+        "width": 78,
+        "height": 78,
+        "x": "w/2",
+        "y": "h/2-138",
+        "fill": "accent",
+        "opacity": "i<{{lit}} ? smoothstep(1.6,1.9,t) : 0"
+       },
+       {
+        "id": "bd2",
+        "type": "shape",
+        "shape": "rect",
+        "width": 112,
+        "height": 210,
+        "radius": 50,
+        "x": "w/2",
+        "y": "h/2+22",
+        "fill": "accent",
+        "opacity": "i<{{lit}} ? smoothstep(1.6,1.9,t) : 0"
+       }
+      ],
+      "in": {
+       "preset": "popSoft",
+       "duration": 0.4
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

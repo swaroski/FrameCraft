@@ -1,0 +1,58 @@
+{
+ "params": {},
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "p",
+    "type": "physics",
+    "gravity": 1500,
+    "bounce": 0.74,
+    "walls": [
+     "floor"
+    ],
+    "bodies": [
+     {
+      "shape": "ball",
+      "x": 560,
+      "y": 120,
+      "width": 150,
+      "height": 150,
+      "color": "accent"
+     },
+     {
+      "shape": "box",
+      "x": 960,
+      "y": 120,
+      "width": 150,
+      "height": 150,
+      "color": "accent2",
+      "density": 3
+     },
+     {
+      "shape": "ball",
+      "x": 1360,
+      "y": 120,
+      "width": 110,
+      "height": 110,
+      "color": "fg",
+      "start": 0.5
+     }
+    ]
+   },
+   {
+    "id": "floor",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 30,
+    "x": "50%",
+    "y": 1065,
+    "fill": "fg"
+   }
+  ]
+ }
+}

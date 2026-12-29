@@ -1,0 +1,66 @@
+{
+ "params": {},
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "hook",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 26,
+    "height": 26,
+    "x": 960,
+    "y": 120,
+    "fill": "fg"
+   },
+   {
+    "id": "rope",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "760*sin(0.75*exp(-t*0.18)*cos(t*pi))*0.8",
+      "608*cos(0.75*exp(-t*0.18)*cos(t*pi))"
+     ]
+    ],
+    "x": 960,
+    "y": 120,
+    "stroke": {
+     "color": "fg",
+     "width": 5
+    },
+    "anchor": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "bob",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 150,
+    "height": 150,
+    "x": "960+608*sin(0.75*exp(-t*0.18)*cos(t*pi))",
+    "y": "120+608*cos(0.75*exp(-t*0.18)*cos(t*pi))",
+    "fill": "accent"
+   },
+   {
+    "id": "sh",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": "260-120*abs(sin(0.75*exp(-t*0.18)*cos(t*pi)))",
+    "height": 22,
+    "x": "960+608*sin(0.75*exp(-t*0.18)*cos(t*pi))",
+    "y": 930,
+    "fill": "fg/20"
+   }
+  ]
+ }
+}

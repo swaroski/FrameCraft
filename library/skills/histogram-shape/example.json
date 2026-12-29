@@ -1,0 +1,93 @@
+{
+ "params": {
+  "title": {
+   "default": "Two groups, and nobody in the middle",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "p",
+    "type": "plot",
+    "width": 1500,
+    "height": 720,
+    "y": 600,
+    "xMin": 0,
+    "xMax": 15,
+    "yMin": 0,
+    "yMax": 1.05,
+    "grid": false,
+    "color": "fg",
+    "items": [
+     {
+      "kind": "riemann",
+      "f": "exp(-((x-4.5)/2)*((x-4.5)/2))+0.45*exp(-((x-10.5)/1.4)*((x-10.5)/1.4))",
+      "from": 0,
+      "to": 15,
+      "count": 15,
+      "progress": [
+       [
+        0.4,
+        0
+       ],
+       [
+        2,
+        1,
+        "inOutCubic"
+       ]
+      ],
+      "color": "accent"
+     },
+     {
+      "kind": "function",
+      "f": "exp(-((x-4.5)/2)*((x-4.5)/2))+0.45*exp(-((x-10.5)/1.4)*((x-10.5)/1.4))",
+      "color": "fg",
+      "progress": [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Example distribution. Replace with your data."
+    }
+   }
+  ]
+ }
+}

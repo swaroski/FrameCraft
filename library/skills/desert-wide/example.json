@@ -1,0 +1,156 @@
+{
+ "params": {},
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      5,
+      34
+     ],
+     "target": [
+      0,
+      4.2,
+      0
+     ],
+     "fov": 40
+    },
+    "sky": {
+     "kind": "sunset",
+     "sunElevation": 7,
+     "sunAzimuth": -25,
+     "clouds": 0.2,
+     "ambient": 0.8
+    },
+    "materials": {
+     "sand": {
+      "color": "#d8a15f",
+      "roughness": 0.95,
+      "pattern": "sand",
+      "scale": 1
+     },
+     "suit": {
+      "color": "#2a1d18",
+      "roughness": 0.9
+     }
+    },
+    "objects": [
+     {
+      "id": "d",
+      "shape": "terrain",
+      "size": [
+       26,
+       3.4,
+       3
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "sand"
+     },
+     {
+      "id": "man",
+      "shape": "group",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       "-5+t*0.55",
+       3.05,
+       12
+      ],
+      "material": "suit",
+      "children": [
+       {
+        "id": "b",
+        "shape": "capsule",
+        "size": [
+         0.24,
+         0.42,
+         0
+        ],
+        "pos": [
+         0,
+         1.15,
+         0
+        ],
+        "material": "suit"
+       },
+       {
+        "id": "h",
+        "shape": "sphere",
+        "size": [
+         0.17,
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         1.86,
+         0
+        ],
+        "material": "suit"
+       },
+       {
+        "id": "l1",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.42,
+         0
+        ],
+        "pos": [
+         0,
+         0.45,
+         0
+        ],
+        "material": "suit",
+        "rot": [
+         0,
+         0,
+         "22*sin(t*5)"
+        ]
+       },
+       {
+        "id": "l2",
+        "shape": "capsule",
+        "size": [
+         0.09,
+         0.42,
+         0
+        ],
+        "pos": [
+         0,
+         0.45,
+         0
+        ],
+        "material": "suit",
+        "rot": [
+         0,
+         0,
+         "-22*sin(t*5)"
+        ]
+       }
+      ]
+     }
+    ],
+    "fog": {
+     "color": "#e8b98a",
+     "density": 0.006
+    },
+    "samples": 24
+   }
+  ]
+ }
+}

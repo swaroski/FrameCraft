@@ -1,0 +1,115 @@
+{
+ "params": {
+  "title": {
+   "default": "Everything talks to the hub",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 60,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "net",
+    "type": "network",
+    "width": 1500,
+    "height": 720,
+    "x": "50%",
+    "y": "57%",
+    "layout": "force",
+    "flow": true,
+    "progress": [
+     [
+      0.3,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "nodes": [
+     {
+      "id": "s",
+      "label": "Sensor",
+      "r": 30
+     },
+     {
+      "id": "h",
+      "label": "Hub",
+      "r": 46,
+      "color": "accent2"
+     },
+     {
+      "id": "c",
+      "label": "Cloud",
+      "r": 36
+     },
+     {
+      "id": "p",
+      "label": "Phone",
+      "r": 30
+     },
+     {
+      "id": "a",
+      "label": "Alarm",
+      "r": 30
+     },
+     {
+      "id": "l",
+      "label": "Lights",
+      "r": 30
+     }
+    ],
+    "links": [
+     {
+      "from": "s",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "p"
+     },
+     {
+      "from": "h",
+      "to": "a"
+     },
+     {
+      "from": "h",
+      "to": "l"
+     },
+     {
+      "from": "p",
+      "to": "h"
+     }
+    ]
+   }
+  ]
+ }
+}

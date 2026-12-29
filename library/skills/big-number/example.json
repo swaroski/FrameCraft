@@ -1,0 +1,78 @@
+{
+ "params": {
+  "value": {
+   "default": 71,
+   "about": "The number",
+   "slot": "number"
+  },
+  "prefix": {
+   "default": "",
+   "about": "Sign before the number"
+  },
+  "suffix": {
+   "default": "",
+   "about": "Unit after the number"
+  },
+  "line": {
+   "default": "percent of the planet is covered by water",
+   "about": "What it means",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "value",
+    "type": "text",
+    "text": "{{prefix}}#{{suffix}}",
+    "size": 380,
+    "x": "50%",
+    "y": "43%",
+    "weight": 800,
+    "color": "accent",
+    "value": [
+     [
+      0.2,
+      0
+     ],
+     [
+      1.6,
+      "{{value}}",
+      "outExpo"
+     ]
+    ],
+    "portrait": {
+     "size": 250
+    },
+    "in": {
+     "preset": "fade",
+     "duration": 0.3,
+     "delay": 0.1
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 62,
+    "x": "50%",
+    "y": "74%",
+    "width": "72%",
+    "font": "body",
+    "portrait": {
+     "width": "86%",
+     "y": "62%"
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.7,
+     "delay": 1.1
+    }
+   }
+  ]
+ }
+}

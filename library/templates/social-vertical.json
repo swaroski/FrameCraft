@@ -1,0 +1,493 @@
+{
+ "scenes": [
+  {
+   "id": "question-hook",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "ask",
+     "type": "text",
+     "text": "Why is the night sky dark?",
+     "size": 120,
+     "x": "50%",
+     "y": "40%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 104
+     },
+     "in": {
+      "preset": "whipUp",
+      "duration": 0.45,
+      "delay": 0.05,
+      "by": "word",
+      "stagger": 0.06
+     }
+    },
+    {
+     "id": "mark",
+     "type": "shape",
+     "shape": "curve",
+     "points": [
+      [
+       -330,
+       10
+      ],
+      [
+       -120,
+       -14
+      ],
+      [
+       90,
+       12
+      ],
+      [
+       340,
+       -10
+      ]
+     ],
+     "y": "66%",
+     "stroke": {
+      "color": "accent",
+      "width": 14,
+      "trimEnd": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.35,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "sketch": {
+      "amount": 3
+     }
+    },
+    {
+     "id": "more",
+     "type": "text",
+     "text": "",
+     "size": 54,
+     "x": "50%",
+     "y": "76%",
+     "font": "body",
+     "color": "muted",
+     "width": "76%",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6,
+      "delay": 1.2
+     }
+    }
+   ],
+   "skills": [
+    "question-hook"
+   ]
+  },
+  {
+   "id": "problem-solution",
+   "duration": 5.5,
+   "layers": [
+    {
+     "id": "mess",
+     "type": "group",
+     "repeat": 26,
+     "repeatDelay": 0.03,
+     "end": 3,
+     "layers": [
+      {
+       "id": "note",
+       "type": "shape",
+       "shape": "rect",
+       "width": "150+90*random(i)",
+       "height": 110,
+       "x": "140+random(i+3)*1640+smoothstep(2.4,2.9,t)*2400",
+       "y": "100+random(i+9)*880",
+       "rotation": "(random(i+20)-0.5)*50",
+       "fill": "muted",
+       "in": {
+        "preset": "pop",
+        "duration": 0.25
+       }
+      }
+     ],
+     "effects": [
+      {
+       "type": "shadow",
+       "y": 6,
+       "blur": 12
+      }
+     ]
+    },
+    {
+     "id": "p",
+     "type": "text",
+     "text": "Forty tabs, one deadline",
+     "size": 96,
+     "x": "50%",
+     "y": "50%",
+     "weight": 700,
+     "end": 2.5,
+     "plate": {
+      "color": "bg"
+     },
+     "width": "70%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "One page a day",
+     "size": 150,
+     "x": "50%",
+     "y": "50%",
+     "weight": 700,
+     "start": 2.9,
+     "width": "84%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": 2.4,
+     "name": "whoosh"
+    }
+   ],
+   "skills": [
+    "problem-solution"
+   ]
+  },
+  {
+   "id": "checklist",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "box1",
+     "type": "shape",
+     "shape": "rect",
+     "width": 84,
+     "height": 84,
+     "radius": 16,
+     "x": "16%",
+     "y": "27%",
+     "stroke": {
+      "color": "fg",
+      "width": 6
+     },
+     "portrait": {
+      "x": "13%"
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.4,
+      "delay": 0.1
+     }
+    },
+    {
+     "id": "tick1",
+     "type": "shape",
+     "shape": "check",
+     "width": 62,
+     "height": 62,
+     "x": "16%",
+     "y": "27%",
+     "stroke": {
+      "color": "accent",
+      "width": 13,
+      "trimEnd": [
+       [
+        1.2,
+        0
+       ],
+       [
+        1.55,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "portrait": {
+      "x": "13%"
+     }
+    },
+    {
+     "id": "p1",
+     "type": "text",
+     "text": "Turn off the water",
+     "size": 68,
+     "x": "23%",
+     "y": "27%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "68%",
+     "font": "body",
+     "weight": 600,
+     "portrait": {
+      "x": "23%",
+      "size": 58
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    },
+    {
+     "id": "box2",
+     "type": "shape",
+     "shape": "rect",
+     "width": 84,
+     "height": 84,
+     "radius": 16,
+     "x": "16%",
+     "y": "50%",
+     "stroke": {
+      "color": "fg",
+      "width": 6
+     },
+     "portrait": {
+      "x": "13%"
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.4,
+      "delay": 0.25
+     }
+    },
+    {
+     "id": "tick2",
+     "type": "shape",
+     "shape": "check",
+     "width": 62,
+     "height": 62,
+     "x": "16%",
+     "y": "50%",
+     "stroke": {
+      "color": "accent",
+      "width": 13,
+      "trimEnd": [
+       [
+        2.2,
+        0
+       ],
+       [
+        2.55,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "portrait": {
+      "x": "13%"
+     }
+    },
+    {
+     "id": "p2",
+     "type": "text",
+     "text": "Drain the pipe",
+     "size": 68,
+     "x": "23%",
+     "y": "50%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "68%",
+     "font": "body",
+     "weight": 600,
+     "portrait": {
+      "x": "23%",
+      "size": 58
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.5,
+      "delay": 0.6499999999999999
+     }
+    },
+    {
+     "id": "box3",
+     "type": "shape",
+     "shape": "rect",
+     "width": 84,
+     "height": 84,
+     "radius": 16,
+     "x": "16%",
+     "y": "73%",
+     "stroke": {
+      "color": "fg",
+      "width": 6
+     },
+     "portrait": {
+      "x": "13%"
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.4,
+      "delay": 0.4
+     }
+    },
+    {
+     "id": "tick3",
+     "type": "shape",
+     "shape": "check",
+     "width": 62,
+     "height": 62,
+     "x": "16%",
+     "y": "73%",
+     "stroke": {
+      "color": "accent",
+      "width": 13,
+      "trimEnd": [
+       [
+        3.2,
+        0
+       ],
+       [
+        3.55,
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "portrait": {
+      "x": "13%"
+     }
+    },
+    {
+     "id": "p3",
+     "type": "text",
+     "text": "Replace the washer",
+     "size": 68,
+     "x": "23%",
+     "y": "73%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "68%",
+     "font": "body",
+     "weight": 600,
+     "portrait": {
+      "x": "23%",
+      "size": 58
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.5,
+      "delay": 1.0
+     }
+    }
+   ],
+   "skills": [
+    "checklist"
+   ]
+  },
+  {
+   "id": "offer-burst",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "rays",
+     "role": "decor",
+     "speed": 0.6,
+     "colors": [
+      "accent",
+      "accent2"
+     ]
+    },
+    {
+     "id": "star",
+     "type": "shape",
+     "shape": "star",
+     "sides": 18,
+     "inner": 0.86,
+     "width": 820,
+     "height": 820,
+     "y": "45%",
+     "fill": "#ffffff",
+     "rotation": "sin(t*2)*3",
+     "in": {
+      "preset": "stamp",
+      "duration": 0.5,
+      "delay": 0.1
+     }
+    },
+    {
+     "id": "offer",
+     "type": "text",
+     "text": "30% off",
+     "size": 170,
+     "x": "50%",
+     "y": "45%",
+     "weight": 900,
+     "width": 640,
+     "lineHeight": 0.95,
+     "color": "#141414",
+     "in": {
+      "preset": "slam",
+      "duration": 0.4,
+      "delay": 0.35
+     }
+    },
+    {
+     "id": "line",
+     "type": "text",
+     "text": "All boots until Sunday",
+     "size": 50,
+     "x": "50%",
+     "y": "92%",
+     "font": "body",
+     "weight": 700,
+     "color": "#141414",
+     "plate": {
+      "color": "#ffffff"
+     },
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.5,
+      "delay": 0.9
+     }
+    }
+   ],
+   "skills": [
+    "offer-burst"
+   ]
+  }
+ ],
+ "title": "Stop scrolling",
+ "style": "candy",
+ "output": {
+  "width": 1080,
+  "height": 1920
+ },
+ "version": 2,
+ "description": "A vertical clip with a hook, a list and a call to act",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "playful",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

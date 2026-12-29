@@ -1,0 +1,165 @@
+{
+ "params": {
+  "title": {
+   "default": "Tide in 20 minutes",
+   "about": "Message title",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Move the boat now",
+   "about": "Message text",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 1,
+    "name": "ding"
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.4,
+    "colors": [
+     "#3a4d8f",
+     "#8a5fb0",
+     "#d98b9f"
+    ]
+   },
+   {
+    "id": "ph",
+    "type": "shape",
+    "shape": "rect",
+    "width": 620,
+    "height": 1500,
+    "x": 960,
+    "y": 950,
+    "fill": "#121318",
+    "radius": 90
+   },
+   {
+    "id": "sc",
+    "type": "shape",
+    "shape": "rect",
+    "width": 580,
+    "height": 1460,
+    "x": 960,
+    "y": 950,
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#f7c9a9",
+      "#8fb6d9"
+     ],
+     "angle": 90
+    },
+    "radius": 74
+   },
+   {
+    "id": "c",
+    "type": "text",
+    "text": "07:42",
+    "size": 150,
+    "x": 960,
+    "y": 520,
+    "color": "#1f2a3a",
+    "weight": 300,
+    "font": "body",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "nt",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 530,
+      "height": 150,
+      "x": 960,
+      "y": 330,
+      "fill": "#ffffff",
+      "radius": 34,
+      "effects": [
+       {
+        "type": "shadow",
+        "y": 10,
+        "blur": 30
+       }
+      ]
+     },
+     {
+      "id": "i",
+      "type": "shape",
+      "shape": "rect",
+      "width": 84,
+      "height": 84,
+      "x": 760,
+      "y": 330,
+      "fill": "accent",
+      "radius": 20
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "text": "{{title}}",
+      "size": 36,
+      "x": 824,
+      "y": 305,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "color": "#1b1c20",
+      "weight": 700,
+      "font": "body",
+      "width": 380,
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     },
+     {
+      "id": "b2",
+      "type": "text",
+      "text": "{{line}}",
+      "size": 32,
+      "x": 824,
+      "y": 355,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "color": "#4b4f58",
+      "font": "body",
+      "width": 380,
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     }
+    ],
+    "start": 0.9,
+    "in": {
+     "preset": "slideDown",
+     "duration": 0.45
+    }
+   }
+  ]
+ }
+}

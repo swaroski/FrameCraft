@@ -1,0 +1,100 @@
+{
+ "params": {
+  "title": {
+   "default": "Why is the night sky dark?",
+   "about": "The question",
+   "slot": "title"
+  },
+  "line": {
+   "default": "",
+   "about": "Optional second line",
+   "slot": "blank"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "ask",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 120,
+    "x": "50%",
+    "y": "40%",
+    "weight": 700,
+    "width": "84%",
+    "portrait": {
+     "size": 104
+    },
+    "in": {
+     "preset": "whipUp",
+     "duration": 0.45,
+     "delay": 0.05,
+     "by": "word",
+     "stagger": 0.06
+    }
+   },
+   {
+    "id": "mark",
+    "type": "shape",
+    "shape": "curve",
+    "points": [
+     [
+      -330,
+      10
+     ],
+     [
+      -120,
+      -14
+     ],
+     [
+      90,
+      12
+     ],
+     [
+      340,
+      -10
+     ]
+    ],
+    "y": "66%",
+    "stroke": {
+     "color": "accent",
+     "width": 14,
+     "trimEnd": [
+      [
+       0.9,
+       0
+      ],
+      [
+       1.35,
+       1,
+       "outCubic"
+      ]
+     ]
+    },
+    "sketch": {
+     "amount": 3
+    }
+   },
+   {
+    "id": "more",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 54,
+    "x": "50%",
+    "y": "76%",
+    "font": "body",
+    "color": "muted",
+    "width": "76%",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.2
+    }
+   }
+  ]
+ }
+}

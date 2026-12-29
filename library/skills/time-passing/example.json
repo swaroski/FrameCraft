@@ -1,0 +1,116 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "sky",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": [
+     [
+      0,
+      "#8fc7e8"
+     ],
+     [
+      1.5,
+      "#f2a766"
+     ],
+     [
+      2.2,
+      "#141c3f"
+     ],
+     [
+      3.6,
+      "#141c3f"
+     ],
+     [
+      4.4,
+      "#f7c9a0"
+     ],
+     [
+      5,
+      "#8fc7e8"
+     ]
+    ]
+   },
+   {
+    "id": "sun",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 150,
+    "height": 150,
+    "x": "960-820*cos(t/4.6*tau)",
+    "y": "900-720*sin(t/4.6*tau)",
+    "fill": "#fff1c4"
+   },
+   {
+    "id": "moon",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 120,
+    "height": 120,
+    "x": "960+820*cos(t/4.6*tau)",
+    "y": "900+720*sin(t/4.6*tau)",
+    "fill": "#dfe6f5"
+   },
+   {
+    "id": "hill",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 2500,
+    "height": 800,
+    "y": 1200,
+    "fill": "#2e4a3d"
+   },
+   {
+    "id": "house",
+    "type": "shape",
+    "shape": "path",
+    "d": "M-90 70 L-90 -30 L0 -100 L90 -30 L90 70 Z",
+    "scale": 1.5,
+    "x": 960,
+    "y": 760,
+    "fill": "#20302b"
+   },
+   {
+    "id": "win",
+    "type": "shape",
+    "shape": "rect",
+    "width": 46,
+    "height": 58,
+    "x": 960,
+    "y": 770,
+    "fill": [
+     [
+      0,
+      "#20302b"
+     ],
+     [
+      1.8,
+      "#20302b"
+     ],
+     [
+      2,
+      "#ffd27a"
+     ],
+     [
+      4,
+      "#ffd27a"
+     ],
+     [
+      4.3,
+      "#20302b"
+     ]
+    ]
+   }
+  ]
+ }
+}

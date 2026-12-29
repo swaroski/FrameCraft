@@ -1,0 +1,1978 @@
+{
+ "version": 2,
+ "title": "The line under the sea",
+ "description": "How messages cross an ocean, made with five rendering engines.",
+ "style": "midnight",
+ "seed": 12,
+ "brand": {
+  "colors": {
+   "bg": "#04121b",
+   "surface": "#0e2c3a",
+   "fg": "#f2f7f9",
+   "accent": "#ffb454",
+   "accent2": "#4fc3e0",
+   "muted": "#8fb0bd"
+  }
+ },
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "characters": {
+  "crew": {
+   "name": "Crew",
+   "skin": "#8d5a3c",
+   "hair": "#17120f",
+   "hairStyle": "short",
+   "top": "#ff8a3d",
+   "bottom": "#1d3a4a",
+   "accessories": [
+    "hat",
+    "beard"
+   ]
+  }
+ },
+ "data": {
+  "cables": {
+   "src": "data/cables.csv",
+   "source": "Design capacity at launch, from operator announcements collected on Wikipedia (TAT-8, TAT-12/13, MAREA, Dunant)",
+   "url": "https://en.wikipedia.org/wiki/Transatlantic_communications_cable",
+   "license": "Facts; no licence needed",
+   "retrieved": "2026-12-28"
+  }
+ },
+ "audio": {
+  "voice": "bm_george",
+  "rate": 0.95,
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "documentary",
+    "gain": -8,
+    "duck": 10
+   },
+   {
+    "id": "sea",
+    "kind": "ambience",
+    "preset": "ocean",
+    "gain": -20
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "sea",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.25,
+     "camera": {
+      "pos": [
+       "sin(t*0.2)",
+       [
+        [
+         0,
+         2.6
+        ],
+        [
+         "cue:down",
+         2.2
+        ],
+        [
+         "cue:down+2.4",
+         0.55,
+         "inOutSine"
+        ]
+       ],
+       "8-t*0.5"
+      ],
+      "target": [
+       0,
+       1,
+       -30
+      ],
+      "fov": 46
+     },
+     "sky": {
+      "kind": "sunset",
+      "sunElevation": 4,
+      "sunAzimuth": 4,
+      "clouds": 0.6,
+      "ambient": 0.6
+     },
+     "fog": {
+      "color": "#c98f73",
+      "density": 0.004
+     },
+     "materials": {
+      "sea": {
+       "color": "#0b4a66",
+       "roughness": 0.12
+      }
+     },
+     "objects": [
+      {
+       "id": "sea",
+       "shape": "ocean",
+       "size": [
+        2.6,
+        0.3,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "sea"
+      }
+     ]
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "The line under the sea",
+     "size": 150,
+     "x": "50%",
+     "y": "17%",
+     "width": "90%",
+     "color": "#fff6ea",
+     "start": 0.8,
+     "end": "cue:down+2",
+     "in": {
+      "preset": "focusPull",
+      "duration": 1.1
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     }
+    }
+   ],
+   "narration": "When you send a message across an ocean, it almost never goes to space. [down]It goes down.",
+   "pad": 1.4
+  },
+  {
+   "id": "first",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#04121b",
+      "#0b3142"
+     ]
+    },
+    {
+     "id": "map",
+     "type": "map",
+     "projection": "mercator",
+     "x": 960,
+     "y": 600,
+     "width": 1900,
+     "height": 1000,
+     "lon": -32,
+     "lat": 46,
+     "zoom": 3.2,
+     "fill": "#1f4a5a",
+     "line": "#2f6276",
+     "markers": [
+      {
+       "lon": -10.4,
+       "lat": 51.9,
+       "label": "Valentia, Ireland",
+       "start": 0.8
+      },
+      {
+       "lon": -53.6,
+       "lat": 47.9,
+       "label": "Newfoundland",
+       "start": 1.4
+      }
+     ],
+     "routes": [
+      {
+       "from": [
+        -10.4,
+        51.9
+       ],
+       "to": [
+        -53.6,
+        47.9
+       ],
+       "progress": [
+        [
+         1.6,
+         0
+        ],
+        [
+         5.2,
+         1,
+         "inOutSine"
+        ]
+       ],
+       "width": 6
+      }
+     ],
+     "size": 34
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "1858: the first message takes 16 hours",
+     "size": 72,
+     "x": "7%",
+     "y": "12%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "80%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "n",
+     "type": "text",
+     "text": "98 words",
+     "size": 120,
+     "x": "50%",
+     "y": "86%",
+     "start": "cue:words",
+     "color": "#ffb454",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.8
+   },
+   "narration": "The first cable across the Atlantic opened in eighteen fifty eight. [words]Queen Victoria sent ninety eight words. They took sixteen hours to arrive, and the cable failed within weeks.",
+   "pad": 1.2
+  },
+  {
+   "id": "cut",
+   "layers": [
+    {
+     "id": "cable",
+     "type": "blender",
+     "samples": 48,
+     "engine": "cycles",
+     "world": {
+      "camera": {
+       "pos": [
+        "1.6+t*0.12",
+        3.1,
+        7.2
+       ],
+       "target": [
+        "0.3+t*0.05",
+        1.15,
+        0
+       ],
+       "fov": 36
+      },
+      "sky": {
+       "kind": "gradient",
+       "top": "#0b2230",
+       "horizon": "#2b6072",
+       "ground": "#07141c",
+       "ambient": 0.8
+      },
+      "lights": [
+       {
+        "kind": "area",
+        "pos": [
+         -3,
+         6,
+         4
+        ],
+        "target": [
+         0,
+         1,
+         0
+        ],
+        "intensity": 170,
+        "size": 2,
+        "color": "#fff1dd"
+       },
+       {
+        "kind": "area",
+        "pos": [
+         5,
+         3,
+         -3
+        ],
+        "target": [
+         1,
+         1,
+         0
+        ],
+        "intensity": 90,
+        "size": 1.5,
+        "color": "#7fd4ff"
+       }
+      ],
+      "materials": {
+       "floor": {
+        "color": "#0c2430",
+        "roughness": 0.35
+       },
+       "skin": {
+        "color": "#15181b",
+        "roughness": 0.45
+       },
+       "tape": {
+        "color": "#d8c9a4",
+        "roughness": 0.7
+       },
+       "steel": {
+        "color": "#c3ccd4",
+        "metal": 1,
+        "roughness": 0.25
+       },
+       "copper": {
+        "color": "#d07a45",
+        "metal": 1,
+        "roughness": 0.22
+       },
+       "gel": {
+        "color": "#e9edf0",
+        "roughness": 0.3,
+        "coat": 0.6
+       },
+       "f0": {
+        "color": "#ff5a4a",
+        "emission": 1.4,
+        "emissionColor": "#ff5a4a"
+       },
+       "f1": {
+        "color": "#46d18a",
+        "emission": 1.4,
+        "emissionColor": "#46d18a"
+       },
+       "f2": {
+        "color": "#ffd24a",
+        "emission": 1.4,
+        "emissionColor": "#ffd24a"
+       }
+      },
+      "objects": [
+       {
+        "id": "floor",
+        "shape": "plane",
+        "size": [
+         1,
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "material": "floor"
+       },
+       {
+        "id": "skin",
+        "shape": "cylinder",
+        "size": [
+         0.92,
+         2.8,
+         0
+        ],
+        "pos": [
+         -3.7,
+         1.25,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "skin",
+        "round": 0.01
+       },
+       {
+        "id": "tape",
+        "shape": "cylinder",
+        "size": [
+         0.76,
+         3.35,
+         0
+        ],
+        "pos": [
+         -3.15,
+         1.25,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "tape",
+        "round": 0.01
+       },
+       {
+        "id": "st0",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.25,
+         0.62
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st1",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.4415905365124675,
+         0.5896550401029952
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st2",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.6144268564213333,
+         0.5015905365124674
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st3",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.7515905365124675,
+         0.3644268564213333
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st4",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.8396550401029952,
+         0.1915905365124674
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st5",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.87,
+         3.796405077356795e-17
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st6",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.8396550401029952,
+         -0.19159053651246735
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st7",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.7515905365124675,
+         -0.36442685642133327
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st8",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.6144268564213333,
+         -0.5015905365124673
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st9",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.4415905365124675,
+         -0.5896550401029952
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st10",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.25,
+         -0.62
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st11",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.058409463487533,
+         -0.5896550401029953
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st12",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.8855731435786667,
+         -0.5015905365124674
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st13",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.7484094634875327,
+         -0.36442685642133343
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st14",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.6603449598970048,
+         -0.1915905365124675
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st15",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.63,
+         -1.1389215232070384e-16
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st16",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.6603449598970047,
+         0.19159053651246727
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st17",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.7484094634875326,
+         0.3644268564213332
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st18",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         0.8855731435786665,
+         0.5015905365124673
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "st19",
+        "shape": "cylinder",
+        "size": [
+         0.092,
+         2.9,
+         0
+        ],
+        "pos": [
+         -1.7,
+         1.0584094634875325,
+         0.5896550401029952
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "steel"
+       },
+       {
+        "id": "copper",
+        "shape": "cylinder",
+        "size": [
+         0.44,
+         4.4,
+         0
+        ],
+        "pos": [
+         -2.1,
+         1.25,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "copper",
+        "round": 0.01
+       },
+       {
+        "id": "gel",
+        "shape": "cylinder",
+        "size": [
+         0.27,
+         4.85,
+         0
+        ],
+        "pos": [
+         -1.65,
+         1.25,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "gel",
+        "round": 0.01
+       },
+       {
+        "id": "fi0",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.25,
+         0.12
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f0"
+       },
+       {
+        "id": "fi1",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.3539230484541327,
+         0.06000000000000001
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f1"
+       },
+       {
+        "id": "fi2",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.3539230484541327,
+         -0.05999999999999997
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f2"
+       },
+       {
+        "id": "fi3",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.25,
+         -0.12
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f0"
+       },
+       {
+        "id": "fi4",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.1460769515458673,
+         -0.06000000000000005
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f1"
+       },
+       {
+        "id": "fi5",
+        "shape": "cylinder",
+        "size": [
+         0.045,
+         4.4,
+         0
+        ],
+        "pos": [
+         0,
+         1.1460769515458673,
+         0.06000000000000001
+        ],
+        "rot": [
+         0,
+         0,
+         90
+        ],
+        "material": "f2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lskin",
+     "type": "text",
+     "text": "Plastic skin",
+     "size": 50,
+     "x": "22%",
+     "y": "18%",
+     "font": "body",
+     "weight": 700,
+     "color": "#ffffff",
+     "start": "cue:skin",
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "kskin",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       190
+      ]
+     ],
+     "x": "22%",
+     "y": "22%",
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#ffffff",
+      "width": 3,
+      "trimEnd": [
+       [
+        "cue:skin",
+        0
+       ],
+       [
+        "cue:skin+0.4",
+        1
+       ]
+      ]
+     },
+     "start": "cue:skin",
+     "role": "decor"
+    },
+    {
+     "id": "lsteel",
+     "type": "text",
+     "text": "Steel wire",
+     "size": 50,
+     "x": "46%",
+     "y": "18%",
+     "font": "body",
+     "weight": 700,
+     "color": "#ffffff",
+     "start": "cue:steel",
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "ksteel",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       190
+      ]
+     ],
+     "x": "46%",
+     "y": "22%",
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#ffffff",
+      "width": 3,
+      "trimEnd": [
+       [
+        "cue:steel",
+        0
+       ],
+       [
+        "cue:steel+0.4",
+        1
+       ]
+      ]
+     },
+     "start": "cue:steel",
+     "role": "decor"
+    },
+    {
+     "id": "lcopper",
+     "type": "text",
+     "text": "Copper",
+     "size": 50,
+     "x": "67%",
+     "y": "23%",
+     "font": "body",
+     "weight": 700,
+     "color": "#ffffff",
+     "start": "cue:copper",
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "kcopper",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       230
+      ]
+     ],
+     "x": "67%",
+     "y": "27%",
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#ffffff",
+      "width": 3,
+      "trimEnd": [
+       [
+        "cue:copper",
+        0
+       ],
+       [
+        "cue:copper+0.4",
+        1
+       ]
+      ]
+     },
+     "start": "cue:copper",
+     "role": "decor"
+    },
+    {
+     "id": "lglass",
+     "type": "text",
+     "text": "Glass fibre",
+     "size": 50,
+     "x": "87%",
+     "y": "30%",
+     "font": "body",
+     "weight": 700,
+     "color": "#ffffff",
+     "start": "cue:glass",
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.4
+     }
+    },
+    {
+     "id": "kglass",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       230
+      ]
+     ],
+     "x": "87%",
+     "y": "34%",
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#ffffff",
+      "width": 3,
+      "trimEnd": [
+       [
+        "cue:glass",
+        0
+       ],
+       [
+        "cue:glass+0.4",
+        1
+       ]
+      ]
+     },
+     "start": "cue:glass",
+     "role": "decor"
+    }
+   ],
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.8
+   },
+   "narration": "Here is a modern one, cut open. [skin]A plastic skin keeps the water out. [steel]Steel wire takes the strain. [copper]Copper carries power to the repeaters. [glass]And in the middle, a few glass fibres, each about as thin as a hair.",
+   "pad": 1
+  },
+  {
+   "id": "light",
+   "layers": [
+    {
+     "id": "fibre",
+     "type": "web",
+     "src": "web/fibre.ts",
+     "libs": [
+      "three"
+     ]
+    },
+    {
+     "id": "n",
+     "type": "text",
+     "text": "# ms",
+     "size": 210,
+     "x": "50%",
+     "y": "20%",
+     "value": [
+      [
+       "cue:time",
+       0
+      ],
+      [
+       "cue:time+1.2",
+       28,
+       "outCubic"
+      ]
+     ],
+     "start": "cue:time",
+     "color": "#ffffff",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "ns",
+     "type": "text",
+     "text": "New York to London, one way",
+     "size": 50,
+     "x": "50%",
+     "y": "33%",
+     "font": "body",
+     "start": "cue:time+0.2",
+     "color": "#cfe3ea",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "duration": 0.6
+   },
+   "narration": "The message is a flicker of light. It bounces along the glass at about two hundred thousand kilometres a second. [time]New York to London takes roughly twenty eight thousandths of a second.",
+   "pad": 1.2
+  },
+  {
+   "id": "growth",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#04121b",
+      "#0b3142"
+     ]
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "Each cable carries far more than the last",
+     "size": 72,
+     "x": "7%",
+     "y": "12%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "80%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "bars",
+     "type": "web",
+     "src": "web/capacity.ts",
+     "libs": [
+      "d3"
+     ],
+     "y": 610,
+     "width": 1800,
+     "height": 760,
+     "props": {
+      "gap": 1.15,
+      "rows": [
+       {
+        "year": 1988,
+        "cable": "TAT-8",
+        "gbps": 0.28
+       },
+       {
+        "year": 1996,
+        "cable": "TAT-12/13",
+        "gbps": 10
+       },
+       {
+        "year": 2017,
+        "cable": "MAREA",
+        "gbps": 200000
+       },
+       {
+        "year": 2021,
+        "cable": "Dunant",
+        "gbps": 250000
+       }
+      ]
+     }
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Each grid line is ten times the one before. Design capacity at launch, operator announcements via Wikipedia",
+     "size": 28,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#a9c6d2",
+     "width": "92%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "transition": {
+    "type": "push",
+    "duration": 0.6
+   },
+   "narration": "The first fibre cable across the Atlantic, in nineteen eighty eight, carried two hundred and eighty megabits a second. Dunant, in twenty twenty one, was built for two hundred and fifty terabits. That is almost a million times more.",
+   "pad": 1
+  },
+  {
+   "id": "ship",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#143a4d",
+      "#e39a6a"
+     ]
+    },
+    {
+     "id": "sun",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 190,
+     "height": 190,
+     "x": 1480,
+     "y": 430,
+     "fill": "#ffd9a0",
+     "role": "decor"
+    },
+    {
+     "id": "wave0",
+     "type": "shape",
+     "shape": "curve",
+     "x": 0,
+     "y": 690,
+     "anchor": [
+      0,
+      0
+     ],
+     "points": [
+      [
+       -160,
+       "14*sin(t*1.1+0.0)"
+      ],
+      [
+       0,
+       "14*sin(t*1.1+0.9)"
+      ],
+      [
+       160,
+       "14*sin(t*1.1+1.8)"
+      ],
+      [
+       320,
+       "14*sin(t*1.1+2.7)"
+      ],
+      [
+       480,
+       "14*sin(t*1.1+3.6)"
+      ],
+      [
+       640,
+       "14*sin(t*1.1+4.5)"
+      ],
+      [
+       800,
+       "14*sin(t*1.1+5.4)"
+      ],
+      [
+       960,
+       "14*sin(t*1.1+6.3)"
+      ],
+      [
+       1120,
+       "14*sin(t*1.1+7.2)"
+      ],
+      [
+       1280,
+       "14*sin(t*1.1+8.1)"
+      ],
+      [
+       1440,
+       "14*sin(t*1.1+9.0)"
+      ],
+      [
+       1600,
+       "14*sin(t*1.1+9.9)"
+      ],
+      [
+       1760,
+       "14*sin(t*1.1+10.8)"
+      ],
+      [
+       1920,
+       "14*sin(t*1.1+11.700000000000001)"
+      ],
+      [
+       2080,
+       "14*sin(t*1.1+12.6)"
+      ],
+      [
+       2200,
+       700
+      ],
+      [
+       -160,
+       700
+      ]
+     ],
+     "fill": "#1c5268",
+     "role": "decor"
+    },
+    {
+     "id": "boat",
+     "type": "group",
+     "x": 960,
+     "y": "540+8*sin(t*1.1)",
+     "rotation": "1.2*sin(t*0.9)",
+     "layers": [
+      {
+       "id": "hull",
+       "type": "shape",
+       "shape": "path",
+       "raw": true,
+       "d": "M-420 0 L460 0 L380 130 L-360 130 Z",
+       "x": 900,
+       "y": 640,
+       "anchor": [
+        0,
+        0
+       ],
+       "fill": "#b8442f"
+      },
+      {
+       "id": "deck",
+       "type": "shape",
+       "shape": "rect",
+       "width": 760,
+       "height": 18,
+       "x": 910,
+       "y": 634,
+       "fill": "#f2ead9"
+      },
+      {
+       "id": "cabin",
+       "type": "shape",
+       "shape": "rect",
+       "width": 190,
+       "height": 150,
+       "x": 700,
+       "y": 552,
+       "fill": "#f2ead9"
+      },
+      {
+       "id": "w0",
+       "type": "shape",
+       "shape": "rect",
+       "width": 36,
+       "height": 36,
+       "x": 650,
+       "y": 530,
+       "fill": "#1d3a4a",
+       "radius": 6
+      },
+      {
+       "id": "w1",
+       "type": "shape",
+       "shape": "rect",
+       "width": 36,
+       "height": 36,
+       "x": 700,
+       "y": 530,
+       "fill": "#1d3a4a",
+       "radius": 6
+      },
+      {
+       "id": "w2",
+       "type": "shape",
+       "shape": "rect",
+       "width": 36,
+       "height": 36,
+       "x": 750,
+       "y": 530,
+       "fill": "#1d3a4a",
+       "radius": 6
+      },
+      {
+       "id": "funnel",
+       "type": "shape",
+       "shape": "rect",
+       "width": 50,
+       "height": 90,
+       "x": 700,
+       "y": 436,
+       "fill": "#ffb454"
+      },
+      {
+       "id": "crane",
+       "type": "shape",
+       "shape": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         -230
+        ],
+        [
+         260,
+         -300
+        ]
+       ],
+       "x": 1160,
+       "y": 630,
+       "anchor": [
+        0,
+        0
+       ],
+       "stroke": {
+        "color": "#1d3a4a",
+        "width": 16
+       }
+      },
+      {
+       "id": "crew",
+       "type": "character",
+       "character": "crew",
+       "x": 980,
+       "y": 632,
+       "height": 190,
+       "anchor": [
+        0.5,
+        1
+       ],
+       "acts": [
+        {
+         "t": 0,
+         "do": "point"
+        },
+        {
+         "t": 4,
+         "do": "wave"
+        }
+       ],
+       "shadow": false
+      }
+     ]
+    },
+    {
+     "id": "line",
+     "type": "shape",
+     "shape": "curve",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       200
+      ],
+      [
+       -60,
+       420
+      ],
+      [
+       -500,
+       560
+      ]
+     ],
+     "x": 1420,
+     "y": "332+8*sin(t*1.1)",
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#0c1c26",
+      "width": 9
+     }
+    },
+    {
+     "id": "wave1",
+     "type": "shape",
+     "shape": "curve",
+     "x": 0,
+     "y": 760,
+     "anchor": [
+      0,
+      0
+     ],
+     "points": [
+      [
+       -160,
+       "18*sin(t*1.3+1.0)"
+      ],
+      [
+       0,
+       "18*sin(t*1.3+1.9)"
+      ],
+      [
+       160,
+       "18*sin(t*1.3+2.8)"
+      ],
+      [
+       320,
+       "18*sin(t*1.3+3.7)"
+      ],
+      [
+       480,
+       "18*sin(t*1.3+4.6)"
+      ],
+      [
+       640,
+       "18*sin(t*1.3+5.5)"
+      ],
+      [
+       800,
+       "18*sin(t*1.3+6.4)"
+      ],
+      [
+       960,
+       "18*sin(t*1.3+7.3)"
+      ],
+      [
+       1120,
+       "18*sin(t*1.3+8.2)"
+      ],
+      [
+       1280,
+       "18*sin(t*1.3+9.1)"
+      ],
+      [
+       1440,
+       "18*sin(t*1.3+10.0)"
+      ],
+      [
+       1600,
+       "18*sin(t*1.3+10.9)"
+      ],
+      [
+       1760,
+       "18*sin(t*1.3+11.8)"
+      ],
+      [
+       1920,
+       "18*sin(t*1.3+12.700000000000001)"
+      ],
+      [
+       2080,
+       "18*sin(t*1.3+13.6)"
+      ],
+      [
+       2200,
+       700
+      ],
+      [
+       -160,
+       700
+      ]
+     ],
+     "fill": "#174456",
+     "role": "decor"
+    },
+    {
+     "id": "wave2",
+     "type": "shape",
+     "shape": "curve",
+     "x": 0,
+     "y": 860,
+     "anchor": [
+      0,
+      0
+     ],
+     "points": [
+      [
+       -160,
+       "22*sin(t*1.5+2.0)"
+      ],
+      [
+       0,
+       "22*sin(t*1.5+2.9)"
+      ],
+      [
+       160,
+       "22*sin(t*1.5+3.8)"
+      ],
+      [
+       320,
+       "22*sin(t*1.5+4.7)"
+      ],
+      [
+       480,
+       "22*sin(t*1.5+5.6)"
+      ],
+      [
+       640,
+       "22*sin(t*1.5+6.5)"
+      ],
+      [
+       800,
+       "22*sin(t*1.5+7.4)"
+      ],
+      [
+       960,
+       "22*sin(t*1.5+8.3)"
+      ],
+      [
+       1120,
+       "22*sin(t*1.5+9.2)"
+      ],
+      [
+       1280,
+       "22*sin(t*1.5+10.1)"
+      ],
+      [
+       1440,
+       "22*sin(t*1.5+11.0)"
+      ],
+      [
+       1600,
+       "22*sin(t*1.5+11.9)"
+      ],
+      [
+       1760,
+       "22*sin(t*1.5+12.8)"
+      ],
+      [
+       1920,
+       "22*sin(t*1.5+13.700000000000001)"
+      ],
+      [
+       2080,
+       "22*sin(t*1.5+14.6)"
+      ],
+      [
+       2200,
+       700
+      ],
+      [
+       -160,
+       700
+      ]
+     ],
+     "fill": "#0f3140",
+     "role": "decor"
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "When one breaks, a ship goes out",
+     "size": 72,
+     "x": "7%",
+     "y": "12%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "80%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     },
+     "color": "#ffffff"
+    }
+   ],
+   "transition": {
+    "type": "wipe",
+    "duration": 0.7
+   },
+   "narration": "Cables fail a hundred and fifty to two hundred times a year, mostly because of fishing and anchors. A repair ship sails out, lifts both ends from the sea floor, and joins the glass again by hand.",
+   "pad": 1
+  },
+  {
+   "id": "end",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.3,
+     "camera": {
+      "pos": [
+       "t*0.4",
+       1.5,
+       7
+      ],
+      "target": [
+       "t*0.4",
+       0.9,
+       -10
+      ],
+      "fov": 44
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#02080d",
+      "horizon": "#0d3a4c",
+      "ground": "#03090d",
+      "sun": 0,
+      "ambient": 0.5
+     },
+     "fog": {
+      "color": "#0a2c3a",
+      "density": 0.05,
+      "height": 8
+     },
+     "volumetrics": 0.6,
+     "lights": [
+      {
+       "kind": "spot",
+       "pos": [
+        "t*0.4",
+        7,
+        1
+       ],
+       "target": [
+        "t*0.4",
+        0,
+        -3
+       ],
+       "intensity": 130,
+       "angle": 30,
+       "color": "#9fe0ff"
+      }
+     ],
+     "materials": {
+      "sand": {
+       "color": "#7d8c86",
+       "roughness": 0.9,
+       "bump": 0.6
+      },
+      "skin": {
+       "color": "#1b1e20",
+       "roughness": 0.5
+      }
+     },
+     "objects": [
+      {
+       "id": "bed",
+       "shape": "terrain",
+       "size": [
+        7,
+        0.5,
+        7
+       ],
+       "pos": [
+        0,
+        -0.3,
+        0
+       ],
+       "material": "sand"
+      },
+      {
+       "id": "cable",
+       "shape": "cylinder",
+       "size": [
+        0.13,
+        60,
+        0
+       ],
+       "pos": [
+        0,
+        0.38,
+        -2.4
+       ],
+       "material": "skin",
+       "rot": [
+        0,
+        0,
+        90
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "type": "particles",
+     "preset": "dust",
+     "rate": 30,
+     "colors": [
+      "#bfe6f2"
+     ],
+     "role": "decor"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "Three kilometres down, in the dark",
+     "size": 96,
+     "x": "50%",
+     "y": "24%",
+     "width": "88%",
+     "color": "#f2f7f9",
+     "start": 0.8,
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "transition": {
+    "type": "fadeColor",
+    "duration": 0.9,
+    "color": "#02080d"
+   },
+   "narration": "Then the ship leaves, and the line goes back to work, in the dark, with nobody watching.",
+   "pad": 2.4
+  }
+ ]
+}

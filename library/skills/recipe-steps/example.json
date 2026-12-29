@@ -1,0 +1,253 @@
+{
+ "params": {
+  "title": {
+   "default": "Halve the tomatoes",
+   "about": "Verb and object",
+   "slot": "title"
+  },
+  "amount": {
+   "default": "6 small, about 2 minutes",
+   "about": "Amount and time"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 1.1,
+    "name": "plop",
+    "gain": -12
+   },
+   {
+    "at": 1.25,
+    "name": "plop",
+    "gain": -12
+   },
+   {
+    "at": 1.4000000000000001,
+    "name": "plop",
+    "gain": -12
+   },
+   {
+    "at": 1.55,
+    "name": "plop",
+    "gain": -12
+   },
+   {
+    "at": 1.7000000000000002,
+    "name": "plop",
+    "gain": -12
+   },
+   {
+    "at": 1.85,
+    "name": "plop",
+    "gain": -12
+   }
+  ],
+  "layers": [
+   {
+    "id": "plate",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 760,
+    "height": 760,
+    "x": 1360,
+    "y": 560,
+    "fill": "#ffffff",
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 20,
+      "blur": 40
+     }
+    ]
+   },
+   {
+    "id": "plate2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 560,
+    "height": 560,
+    "x": 1360,
+    "y": 560,
+    "fill": "#efe7da"
+   },
+   {
+    "id": "g0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1240,
+    "y": [
+     [
+      0.8,
+      -120
+     ],
+     [
+      1.2,
+      500,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "g1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1380,
+    "y": [
+     [
+      0.9500000000000001,
+      -120
+     ],
+     [
+      1.3499999999999999,
+      430,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "g2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1490,
+    "y": [
+     [
+      1.1,
+      -120
+     ],
+     [
+      1.5,
+      540,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "g3",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1330,
+    "y": [
+     [
+      1.25,
+      -120
+     ],
+     [
+      1.65,
+      600,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "g4",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1440,
+    "y": [
+     [
+      1.4,
+      -120
+     ],
+     [
+      1.7999999999999998,
+      690,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "g5",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 92,
+    "height": 92,
+    "x": 1220,
+    "y": [
+     [
+      1.55,
+      -120
+     ],
+     [
+      1.95,
+      670,
+      "outBounce"
+     ]
+    ],
+    "fill": "#d8432f"
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "2",
+    "size": 220,
+    "x": 220,
+    "y": 300,
+    "weight": 900,
+    "color": "accent",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "v",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 110,
+    "x": 150,
+    "y": 560,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 760,
+    "weight": 700,
+    "start": 0.2,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{amount}}",
+    "size": 64,
+    "x": 154,
+    "y": 790,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "muted",
+    "start": 0.5,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

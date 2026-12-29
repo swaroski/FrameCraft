@@ -1,0 +1,187 @@
+{
+ "params": {
+  "title": {
+   "default": "The new bridge",
+   "about": "The chosen item",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "hl",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1500,
+    "height": 150,
+    "x": "50%",
+    "y": "50%",
+    "fill": "accent",
+    "radius": 24
+   },
+   {
+    "id": "i0",
+    "type": "text",
+    "text": "Budget",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      540
+     ],
+     [
+      0.4,
+      540
+     ],
+     [
+      2.4,
+      -140,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 700,
+    "color": "muted",
+    "opacity": 0.55,
+    "role": "decor"
+   },
+   {
+    "id": "i1",
+    "type": "text",
+    "text": "Hiring",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      710
+     ],
+     [
+      0.4,
+      710
+     ],
+     [
+      2.4,
+      30,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 700,
+    "color": "muted",
+    "opacity": 0.55,
+    "role": "decor"
+   },
+   {
+    "id": "i2",
+    "type": "text",
+    "text": "Office move",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      880
+     ],
+     [
+      0.4,
+      880
+     ],
+     [
+      2.4,
+      200,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 700,
+    "color": "muted",
+    "opacity": 0.55,
+    "role": "decor"
+   },
+   {
+    "id": "i3",
+    "type": "text",
+    "text": "Holidays",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      1050
+     ],
+     [
+      0.4,
+      1050
+     ],
+     [
+      2.4,
+      370,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 700,
+    "color": "muted",
+    "opacity": 0.55,
+    "role": "decor"
+   },
+   {
+    "id": "i4",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      1220
+     ],
+     [
+      0.4,
+      1220
+     ],
+     [
+      2.4,
+      540,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 800,
+    "color": "bg",
+    "start": 2.15,
+    "in": {
+     "preset": "fade",
+     "duration": 0.12
+    }
+   },
+   {
+    "id": "i5",
+    "type": "text",
+    "text": "Questions",
+    "size": 92,
+    "x": 960,
+    "y": [
+     [
+      0,
+      1390
+     ],
+     [
+      0.4,
+      1390
+     ],
+     [
+      2.4,
+      710,
+      "inOutCubic"
+     ]
+    ],
+    "weight": 700,
+    "color": "muted",
+    "opacity": 0.55,
+    "role": "decor"
+   }
+  ]
+ }
+}

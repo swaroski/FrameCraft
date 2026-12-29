@@ -1,0 +1,211 @@
+{
+ "scenes": [
+  {
+   "id": "quote-portrait",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "mark",
+     "type": "text",
+     "text": "“",
+     "size": 420,
+     "x": "13%",
+     "y": "35%",
+     "color": "accent",
+     "portrait": {
+      "x": "16%",
+      "y": "25%"
+     },
+     "role": "decor",
+     "in": {
+      "preset": "fade",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "quote",
+     "type": "text",
+     "text": "We looked for a shortcut and found a coastline.",
+     "size": 86,
+     "x": "20%",
+     "y": "46%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "lineHeight": 1.25,
+     "portrait": {
+      "x": "9%",
+      "width": "82%",
+      "size": 84
+     },
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6,
+      "delay": 0.4,
+      "by": "line",
+      "stagger": 0.18
+     }
+    },
+    {
+     "id": "who",
+     "type": "text",
+     "text": "Expedition diary",
+     "size": 40,
+     "x": "20%",
+     "y": "77%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "font": "body",
+     "color": "muted",
+     "portrait": {
+      "x": "9%",
+      "y": "74%",
+      "width": "82%"
+     },
+     "in": {
+      "preset": "fade",
+      "duration": 0.6,
+      "delay": 1.5
+     }
+    }
+   ],
+   "skills": [
+    "quote-portrait"
+   ]
+  },
+  {
+   "id": "audio-bars",
+   "duration": 5,
+   "layers": [
+    {
+     "id": "ring",
+     "type": "waveform",
+     "track": "music",
+     "mode": "circle",
+     "x": "28%",
+     "radius": 190,
+     "width": 700,
+     "height": 300,
+     "bars": 90
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "Slow Radio",
+     "size": 120,
+     "x": "50%",
+     "y": "44%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "44%",
+     "weight": 700,
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "Episode 12, tide tables",
+     "size": 46,
+     "x": "50%",
+     "y": "64%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "font": "body",
+     "color": "muted",
+     "width": "44%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "skills": [
+    "audio-bars"
+   ]
+  },
+  {
+   "id": "end-card",
+   "duration": 4.5,
+   "layers": [
+    {
+     "id": "title",
+     "type": "text",
+     "text": "See the whole river",
+     "size": 116,
+     "x": "50%",
+     "y": "40%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 104
+     },
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "act",
+     "type": "text",
+     "text": "Watch part two",
+     "size": 52,
+     "x": "50%",
+     "y": "66%",
+     "font": "body",
+     "weight": 600,
+     "color": "bg",
+     "width": "70%",
+     "plate": {
+      "color": "fg",
+      "padX": 44,
+      "padY": 24,
+      "radius": 60
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.6,
+      "delay": 1
+     }
+    }
+   ],
+   "skills": [
+    "end-card"
+   ]
+  }
+ ],
+ "title": "Episode title",
+ "style": "midnight",
+ "output": {
+  "width": 1080,
+  "height": 1920
+ },
+ "version": 2,
+ "audio": {
+  "tracks": [
+   {
+    "id": "music",
+    "kind": "music",
+    "preset": "lofi",
+    "gain": -3
+   }
+  ]
+ },
+ "description": "A quote, moving audio bars and captions"
+}

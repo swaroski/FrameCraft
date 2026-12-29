@@ -1,0 +1,132 @@
+{
+ "params": {
+  "words": {
+   "default": "I stopped losing receipts the week I started using it.",
+   "about": "Exact words"
+  },
+  "name": {
+   "default": "Priya, studio owner",
+   "about": "Name and role"
+  }
+ },
+ "project": {
+  "style": "candy",
+  "characters": {
+   "customer": {
+    "name": "Priya",
+    "hairStyle": "long",
+    "top": "#e4572e",
+    "skin": "#b57b52",
+    "voice": "af_heart"
+   }
+  }
+ },
+ "scene": {
+  "pad": 1.2,
+  "speech": [
+   {
+    "who": "customer",
+    "text": "{{words}}",
+    "at": 0.5
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.5,
+    "colors": [
+     "accent2/35",
+     "bg",
+     "accent/30"
+    ]
+   },
+   {
+    "id": "who",
+    "type": "character",
+    "character": "customer",
+    "height": 1250,
+    "x": "25%",
+    "y": 1420,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "happy"
+     }
+    ],
+    "portrait": {
+     "x": "50%",
+     "y": 2150
+    }
+   },
+   {
+    "id": "bubble",
+    "type": "shape",
+    "shape": "bubble",
+    "width": 950,
+    "height": 460,
+    "x": "68%",
+    "y": "38%",
+    "radius": 60,
+    "fill": "#ffffff",
+    "portrait": {
+     "x": "50%",
+     "y": "25%",
+     "width": 960
+    },
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.5,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "text",
+    "type": "text",
+    "text": "{{words}}",
+    "size": 62,
+    "x": "68%",
+    "y": "36%",
+    "width": 800,
+    "color": "#1c1c1c",
+    "font": "body",
+    "weight": 600,
+    "lineHeight": 1.25,
+    "portrait": {
+     "x": "50%",
+     "y": "23.5%"
+    },
+    "in": {
+     "preset": "fade",
+     "duration": 0.4,
+     "delay": 0.5
+    }
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "size": 44,
+    "x": "68%",
+    "y": "68%",
+    "font": "body",
+    "weight": 600,
+    "portrait": {
+     "x": "50%",
+     "y": "42%"
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5,
+     "delay": 1
+    }
+   }
+  ]
+ }
+}

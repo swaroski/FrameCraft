@@ -1,0 +1,120 @@
+{
+ "params": {
+  "title": {
+   "default": "Three thousand leagues east",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "map",
+    "type": "map",
+    "projection": "natural",
+    "width": "100%",
+    "height": "100%",
+    "lon": [
+     [
+      0,
+      20
+     ],
+     [
+      6,
+      45,
+      "inOutSine"
+     ]
+    ],
+    "lat": 25,
+    "zoom": 2.1,
+    "ocean": "bg",
+    "markers": [
+     {
+      "lon": 12.3,
+      "lat": 45.4,
+      "label": "Venice"
+     },
+     {
+      "lon": 51.4,
+      "lat": 35.7,
+      "label": "Tehran",
+      "start": 2
+     },
+     {
+      "lon": 116.4,
+      "lat": 39.9,
+      "label": "Beijing",
+      "start": 4
+     }
+    ],
+    "routes": [
+     {
+      "from": [
+       12.3,
+       45.4
+      ],
+      "to": [
+       51.4,
+       35.7
+      ],
+      "progress": [
+       [
+        0.4,
+        0
+       ],
+       [
+        2,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       51.4,
+       35.7
+      ],
+      "to": [
+       116.4,
+       39.9
+      ],
+      "progress": [
+       [
+        2.1,
+        0
+       ],
+       [
+        4,
+        1,
+        "inOutSine"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 72,
+    "x": "6%",
+    "y": "88%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "70%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

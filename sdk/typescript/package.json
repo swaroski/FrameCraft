@@ -1,0 +1,13 @@
+{
+  "name": "framecraft-video",
+  "version": "0.1.0",
+  "description": "TypeScript client and typed project builder for FrameCraft",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": ["dist/src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "tsc", "test": "tsc && node --test dist/test/client.test.js" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}

@@ -1,0 +1,37 @@
+{
+ "params": {
+  "title": {
+   "default": "Every map leaves something out",
+   "about": "The sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 150,
+    "x": "50%",
+    "y": "50%",
+    "weight": 700,
+    "width": "82%",
+    "portrait": {
+     "size": 120
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "delay": 0.15,
+     "by": "word",
+     "stagger": 0.07
+    }
+   }
+  ]
+ }
+}

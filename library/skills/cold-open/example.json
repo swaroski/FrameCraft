@@ -1,0 +1,188 @@
+{
+ "params": {},
+ "project": {
+  "style": "noir",
+  "audio": {
+   "tracks": [
+    {
+     "id": "room",
+     "kind": "ambience",
+     "preset": "room",
+     "gain": -6
+    }
+   ]
+  }
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 28,
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -0.5
+       ],
+       [
+        4.5,
+        -0.2
+       ]
+      ],
+      1.2,
+      3
+     ],
+     "target": [
+      0,
+      0.75,
+      0
+     ],
+     "fov": 30,
+     "aperture": 0.04
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#0b0c10",
+     "horizon": "#14161d",
+     "ground": "#060608",
+     "sun": 0,
+     "ambient": 0.12
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -2.4,
+       3,
+       -0.5
+      ],
+      "intensity": 34,
+      "size": 0.4,
+      "color": "#ffcf96",
+      "target": [
+       0,
+       0.6,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#2a1a12",
+      "roughness": 0.45,
+      "pattern": "wood",
+      "coat": 0.3
+     },
+     "brass": {
+      "color": "#c8964a",
+      "roughness": 0.25,
+      "metal": 1
+     },
+     "dark": {
+      "color": "#141414",
+      "roughness": 0.5
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "bell",
+      "shape": "lathe",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0.1,
+       0
+      ],
+      "material": "brass",
+      "profile": [
+       [
+        0.62,
+        0
+       ],
+       [
+        0.6,
+        0.1
+       ],
+       [
+        0.42,
+        0.3
+       ],
+       [
+        0.34,
+        0.6
+       ],
+       [
+        0.2,
+        0.78
+       ],
+       [
+        0.02,
+        0.84
+       ]
+      ]
+     },
+     {
+      "id": "knob",
+      "shape": "sphere",
+      "size": [
+       0.1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       1.02,
+       0
+      ],
+      "material": "brass"
+     },
+     {
+      "id": "base",
+      "shape": "cylinder",
+      "size": [
+       0.72,
+       0.05,
+       0
+      ],
+      "pos": [
+       0,
+       0.05,
+       0
+      ],
+      "material": "dark",
+      "round": 0.02
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "at": 1.8,
+    "name": "ding",
+    "gain": -4
+   }
+  ]
+ }
+}

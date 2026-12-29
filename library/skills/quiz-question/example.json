@@ -1,0 +1,187 @@
+{
+ "params": {
+  "title": {
+   "default": "Which planet is the hottest?",
+   "about": "The question",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 6,
+  "sfx": [
+   {
+    "at": 4,
+    "name": "success"
+   }
+  ],
+  "layers": [
+   {
+    "id": "q",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 86,
+    "x": "50%",
+    "y": 200,
+    "width": 1500,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c0",
+    "type": "shape",
+    "shape": "rect",
+    "width": 900,
+    "height": 150,
+    "x": 960,
+    "y": 430,
+    "fill": "surface",
+    "radius": 30,
+    "start": 0.6,
+    "in": {
+     "preset": "slideUp",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "t0",
+    "type": "text",
+    "text": "Mercury",
+    "size": 66,
+    "x": 960,
+    "y": 430,
+    "start": 0.7,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 900,
+    "height": 150,
+    "x": 960,
+    "y": 615,
+    "fill": "surface",
+    "radius": 30,
+    "start": 0.8,
+    "in": {
+     "preset": "slideUp",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "t1",
+    "type": "text",
+    "text": "Venus",
+    "size": 66,
+    "x": 960,
+    "y": 615,
+    "start": 0.8999999999999999,
+    "end": 4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 900,
+    "height": 150,
+    "x": 960,
+    "y": 800,
+    "fill": "surface",
+    "radius": 30,
+    "start": 1.0,
+    "in": {
+     "preset": "slideUp",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "t2",
+    "type": "text",
+    "text": "Mars",
+    "size": 66,
+    "x": 960,
+    "y": 800,
+    "start": 1.1,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "ok",
+    "type": "shape",
+    "shape": "rect",
+    "width": 900,
+    "height": 150,
+    "x": 960,
+    "y": 615,
+    "fill": "#1f8a5b",
+    "radius": 30,
+    "start": 4,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "ans",
+    "type": "text",
+    "text": "Venus",
+    "size": 66,
+    "x": 960,
+    "y": 615,
+    "color": "#ffffff",
+    "weight": 800,
+    "start": 4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "ck",
+    "type": "shape",
+    "shape": "check",
+    "width": 76,
+    "height": 60,
+    "x": 1320,
+    "y": 615,
+    "stroke": {
+     "color": "#ffffff",
+     "width": 14,
+     "cap": "round"
+    },
+    "start": 4.15,
+    "in": {
+     "preset": "draw",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "tm",
+    "type": "shape",
+    "shape": "rect",
+    "width": "900*clamp((4-t)/3,0,1)",
+    "height": 12,
+    "x": 960,
+    "y": 930,
+    "fill": "accent",
+    "radius": 6,
+    "start": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "params": {
+  "title": {
+   "default": "of the roof is paid for",
+   "about": "What the share is of",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "tr",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 620,
+    "height": 620,
+    "x": 960,
+    "y": 500,
+    "fill": "#00000000",
+    "stroke": {
+     "color": "muted/30",
+     "width": 60
+    }
+   },
+   {
+    "id": "ar",
+    "type": "shape",
+    "shape": "arc",
+    "width": 620,
+    "height": 620,
+    "x": 960,
+    "y": 500,
+    "startAngle": 0,
+    "sweep": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2,
+      259.2,
+      "outCubic"
+     ]
+    ],
+    "stroke": {
+     "color": "accent",
+     "width": 60,
+     "cap": "round"
+    }
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{}%",
+    "value": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2,
+      72,
+      "outCubic"
+     ]
+    ],
+    "decimals": 0,
+    "size": 190,
+    "x": 960,
+    "y": 500,
+    "weight": 800
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 56,
+    "x": "50%",
+    "y": 930,
+    "width": 1300,
+    "start": 1.2,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

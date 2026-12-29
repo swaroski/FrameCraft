@@ -1,0 +1,86 @@
+{
+ "params": {
+  "title": {
+   "default": "OPEN LATE",
+   "about": "Two short words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "neon"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 0.1,
+    "name": "zap",
+    "gain": -10
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "noise",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#140f1d",
+     "#1d1530"
+    ]
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 230,
+    "x": "50%",
+    "y": 500,
+    "font": "body",
+    "weight": 800,
+    "color": "#ffe9f7",
+    "stroke": {
+     "color": "#ff4fb0",
+     "width": 7
+    },
+    "effects": [
+     {
+      "type": "glow",
+      "radius": 60,
+      "color": "#ff2f9e",
+      "strength": 1.5
+     }
+    ],
+    "in": {
+     "preset": "flicker",
+     "duration": 1.1
+    }
+   },
+   {
+    "id": "tube",
+    "type": "shape",
+    "shape": "rect",
+    "width": 900,
+    "height": 10,
+    "x": "50%",
+    "y": 690,
+    "fill": "#bff6ff",
+    "radius": 5,
+    "start": 1,
+    "effects": [
+     {
+      "type": "glow",
+      "radius": 50,
+      "color": "#28c8ff",
+      "strength": 1.6
+     }
+    ],
+    "in": {
+     "preset": "flicker",
+     "duration": 0.8
+    }
+   }
+  ]
+ }
+}

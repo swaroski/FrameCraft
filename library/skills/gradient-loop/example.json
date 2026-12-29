@@ -1,0 +1,62 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "g0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 1500,
+    "height": 1500,
+    "x": "420+220*sin(t/dur*tau+0)",
+    "y": "300+160*cos(t/dur*tau+0)",
+    "fill": {
+     "kind": "radial",
+     "colors": [
+      "accent2",
+      "accent2/0"
+     ]
+    },
+    "role": "decor"
+   },
+   {
+    "id": "g1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 1500,
+    "height": 1500,
+    "x": "1500+220*sin(t/dur*tau+2)",
+    "y": "360+160*cos(t/dur*tau+2)",
+    "fill": {
+     "kind": "radial",
+     "colors": [
+      "accent",
+      "accent/0"
+     ]
+    },
+    "role": "decor"
+   },
+   {
+    "id": "g2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 1500,
+    "height": 1500,
+    "x": "960+220*sin(t/dur*tau+4)",
+    "y": "980+160*cos(t/dur*tau+4)",
+    "fill": {
+     "kind": "radial",
+     "colors": [
+      "accent2",
+      "accent2/0"
+     ]
+    },
+    "role": "decor"
+   }
+  ]
+ }
+}

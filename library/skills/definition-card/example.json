@@ -1,0 +1,104 @@
+{
+ "params": {
+  "title": {
+   "default": "Estuary",
+   "about": "The word",
+   "slot": "title"
+  },
+  "say": {
+   "default": "ES-choo-air-ee",
+   "about": "How to say it"
+  },
+  "meaning": {
+   "default": "The wide mouth of a river, where fresh water meets the tide",
+   "about": "The meaning, up to 15 words",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "w",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 200,
+    "x": 200,
+    "y": 380,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": 1500,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "{{say}}",
+    "size": 56,
+    "x": 208,
+    "y": 530,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "muted",
+    "font": "body",
+    "start": 0.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "l",
+    "type": "shape",
+    "shape": "rect",
+    "width": 220,
+    "height": 8,
+    "x": 204,
+    "y": 610,
+    "fill": "accent",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "start": 0.9,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "m",
+    "type": "text",
+    "text": "{{meaning}}",
+    "size": 72,
+    "x": 204,
+    "y": 760,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 1450,
+    "font": "body",
+    "start": 1.2,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

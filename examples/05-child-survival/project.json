@@ -1,0 +1,770 @@
+{
+ "version": 2,
+ "title": "The children who lived",
+ "description": "How child mortality changed between 1990 and 2024, with real figures.",
+ "style": "editorial",
+ "seed": 6,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "data": {
+  "world": {
+   "src": "data/world.csv",
+   "source": "UN Inter-agency Group for Child Mortality Estimation, via World Bank indicator SH.DYN.MORT",
+   "url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+   "license": "CC-BY-4.0",
+   "retrieved": "2026-12-28"
+  },
+  "countries": {
+   "src": "data/countries.csv",
+   "source": "UN Inter-agency Group for Child Mortality Estimation, via World Bank indicator SH.DYN.MORT",
+   "url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+   "license": "CC-BY-4.0",
+   "retrieved": "2026-12-28"
+  },
+  "rwanda": {
+   "src": "data/rwanda.csv",
+   "source": "UN Inter-agency Group for Child Mortality Estimation, via World Bank indicator SH.DYN.MORT",
+   "url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+   "license": "CC-BY-4.0",
+   "retrieved": "2026-12-28"
+  },
+  "map": {
+   "src": "data/map-2024.csv",
+   "source": "UN Inter-agency Group for Child Mortality Estimation, via World Bank indicator SH.DYN.MORT",
+   "url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+   "license": "CC-BY-4.0",
+   "retrieved": "2026-12-28"
+  }
+ },
+ "audio": {
+  "voice": "bf_emma",
+  "rate": 0.95,
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "documentary",
+    "gain": -8,
+    "duck": 10
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hundred",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "kids",
+     "type": "group",
+     "layers": [
+      {
+       "id": "kid",
+       "type": "shape",
+       "shape": "ellipse",
+       "width": 42,
+       "height": 42,
+       "x": "960+((i%20)-9.5)*78",
+       "y": "560+(floor(i/20)-2)*92",
+       "fill": "#1d1a16",
+       "opacity": "smoothstep(i*0.012,i*0.012+0.3,t)"
+      }
+     ],
+     "repeat": 100
+    },
+    {
+     "id": "lost0",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 219.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "lost1",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 297.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.07",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "lost2",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 375.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.14",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "lost3",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 453.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.21",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     }
+    },
+    {
+     "id": "lost4",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 531.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.28",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     },
+     "end": "cue:four+0.48"
+    },
+    {
+     "id": "lost5",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 609.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.35",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     },
+     "end": "cue:four+0.36"
+    },
+    {
+     "id": "lost6",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 687.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.42",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     },
+     "end": "cue:four+0.24"
+    },
+    {
+     "id": "lost7",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 765.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.49",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     },
+     "end": "cue:four+0.12"
+    },
+    {
+     "id": "lost8",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 52,
+     "height": 52,
+     "x": 843.0,
+     "y": 376,
+     "fill": "#c2402c",
+     "start": "cue:nine+0.56",
+     "in": {
+      "preset": "pop",
+      "duration": 0.3
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.5
+     },
+     "end": "cue:four+0.00"
+    },
+    {
+     "id": "now",
+     "type": "text",
+     "text": "1990",
+     "size": 150,
+     "x": "50%",
+     "y": "16%",
+     "end": "cue:four",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "now2",
+     "type": "text",
+     "text": "2024",
+     "size": 150,
+     "x": "50%",
+     "y": "16%",
+     "start": "cue:four",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "cap",
+     "type": "text",
+     "text": "# of every 100 children died before the age of five",
+     "size": 54,
+     "x": "50%",
+     "y": "84%",
+     "font": "body",
+     "width": "90%",
+     "value": [
+      [
+       "cue:four",
+       9
+      ],
+      [
+       "cue:four+0.8",
+       4
+      ]
+     ],
+     "start": "cue:nine",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Source: UN IGME via World Bank (SH.DYN.MORT)",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "narration": "Picture one hundred children, born in nineteen ninety. [nine]About nine of them died before their fifth birthday. [four]For children born today, it is about four.",
+   "pad": 2
+  },
+  {
+   "id": "world",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "Deaths before age five fell by 60% in 34 years",
+     "size": 66,
+     "x": "7%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "84%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "chart",
+     "type": "chart",
+     "kind": "area",
+     "data": "world",
+     "xField": "year",
+     "yField": "deaths",
+     "x": 960,
+     "y": 590,
+     "width": 1580,
+     "height": 680,
+     "min": 0,
+     "max": 120,
+     "size": 32,
+     "format": "0.0",
+     "progress": [
+      [
+       0.4,
+       0
+      ],
+      [
+       4.6,
+       1,
+       "inOutSine"
+      ]
+     ],
+     "yTitle": "Deaths per 1,000 births",
+     "colors": {
+      "deaths": "#c2402c"
+     },
+     "notes": [
+      {
+       "x": 1992,
+       "y": 91.5,
+       "text": "93.5 in 1990",
+       "start": 1.2,
+       "dy": -60
+      },
+      {
+       "x": 2022,
+       "y": 37.4,
+       "text": "37.4 in 2024",
+       "start": 4.8,
+       "dy": -90
+      }
+     ]
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Source: UN IGME via World Bank (SH.DYN.MORT)",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "transition": {
+    "type": "wipe",
+    "duration": 0.7
+   },
+   "narration": "In nineteen ninety, ninety three of every thousand babies did not reach five. By twenty twenty four that had fallen to thirty seven.",
+   "pad": 1.6
+  },
+  {
+   "id": "rwanda",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "Rwanda has come down to the world average",
+     "size": 66,
+     "x": "7%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "84%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "chart",
+     "type": "chart",
+     "kind": "line",
+     "data": "rwanda",
+     "xField": "year",
+     "yField": "deaths",
+     "series": "country",
+     "x": 930,
+     "y": 590,
+     "width": 1500,
+     "height": 680,
+     "min": 0,
+     "size": 32,
+     "format": "0",
+     "at": [
+      [
+       0.3,
+       1990
+      ],
+      [
+       "cue:fall",
+       1996
+      ],
+      [
+       "cue:fall+5",
+       2024,
+       "inOutSine"
+      ]
+     ],
+     "yTitle": "Deaths per 1,000 births",
+     "colors": {
+      "Rwanda": "#c2402c",
+      "World": "#6d675b"
+     }
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Source: UN IGME via World Bank (SH.DYN.MORT)",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "transition": {
+    "type": "push",
+    "duration": 0.7
+   },
+   "narration": "The average hides hard histories. In Rwanda, the genocide of nineteen ninety four pushed deaths far higher. [fall]Then came clinics, vaccines, bed nets and health insurance. Today Rwanda matches the world average.",
+   "pad": 1.4
+  },
+  {
+   "id": "race",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "Seven countries, 1990 to 2024",
+     "size": 66,
+     "x": "7%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "84%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "race",
+     "type": "chart",
+     "kind": "race",
+     "data": "countries",
+     "xField": "country",
+     "yField": "deaths",
+     "time": "year",
+     "x": 960,
+     "y": 590,
+     "width": 1560,
+     "height": 700,
+     "size": 34,
+     "format": "0",
+     "at": [
+      [
+       0.6,
+       1990
+      ],
+      [
+       9.5,
+       2024,
+       "inOutSine"
+      ]
+     ],
+     "highlight": [
+      "Nigeria"
+     ]
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Source: UN IGME via World Bank (SH.DYN.MORT)",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "transition": {
+    "type": "push",
+    "duration": 0.7
+   },
+   "narration": "Look at seven countries together. By the end every bar is shorter. Bangladesh, Ethiopia and India each cut deaths by more than three quarters. Nigeria moved much more slowly.",
+   "pad": 2
+  },
+  {
+   "id": "map",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "head",
+     "type": "text",
+     "text": "Where the risk is highest now",
+     "size": 66,
+     "x": "7%",
+     "y": "11%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "84%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6
+     }
+    },
+    {
+     "id": "map",
+     "type": "map",
+     "projection": "natural",
+     "data": "map",
+     "code": "code",
+     "value": "deaths",
+     "x": 960,
+     "y": 600,
+     "width": 1560,
+     "height": 740,
+     "low": "#eadfc8",
+     "high": "#a8200d",
+     "fill": "#d8d0c0",
+     "line": "#f3ecdd",
+     "lon": 0,
+     "zoom": [
+      [
+       "cue:africa",
+       1
+      ],
+      [
+       "cue:africa+2.4",
+       1.28,
+       "inOutCubic"
+      ]
+     ],
+     "lat": [
+      [
+       "cue:africa",
+       0
+      ],
+      [
+       "cue:africa+2.4",
+       4,
+       "inOutCubic"
+      ]
+     ],
+     "opacity": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Darker is more deaths per 1,000 births, 2024. Source: UN IGME via World Bank",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.8
+   },
+   "narration": "This is twenty twenty four. In much of the world the risk is now very small. [africa]In parts of Africa it is still higher than the world average was in nineteen ninety.",
+   "pad": 2
+  },
+  {
+   "id": "end",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f3ecdd",
+      "#ddd3bf"
+     ]
+    },
+    {
+     "id": "a",
+     "type": "text",
+     "text": "37 in every 1,000",
+     "size": 190,
+     "x": "50%",
+     "y": "42%",
+     "color": "#c2402c",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "text": "Most of these deaths can be prevented with care that already exists.",
+     "size": 52,
+     "x": "50%",
+     "y": "62%",
+     "font": "body",
+     "width": "70%",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.6,
+      "delay": 0.6
+     }
+    },
+    {
+     "id": "src",
+     "type": "text",
+     "text": "Source: UN IGME via World Bank (SH.DYN.MORT)",
+     "size": 30,
+     "x": "50%",
+     "y": "95%",
+     "font": "body",
+     "color": "#5d574c",
+     "width": "90%",
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.3
+     }
+    }
+   ],
+   "transition": {
+    "type": "fadeColor",
+    "duration": 0.8,
+    "color": "#f3ecdd"
+   },
+   "narration": "The fall is one of the best things people have done together. It is not finished.",
+   "pad": 2
+  }
+ ]
+}

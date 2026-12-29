@@ -1,0 +1,171 @@
+{
+ "params": {
+  "title": {
+   "default": "make release",
+   "about": "A command",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 5,
+  "background": "#1f2733",
+  "sfx": [
+   {
+    "at": 0.4,
+    "name": "typing",
+    "length": 1.2,
+    "gain": -8
+   },
+   {
+    "at": 2,
+    "name": "ding",
+    "gain": -12
+   }
+  ],
+  "layers": [
+   {
+    "id": "w",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1560,
+    "height": 820,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#0d1117",
+    "radius": 20,
+    "stroke": {
+     "color": "#30363d",
+     "width": 3
+    }
+   },
+   {
+    "id": "d0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 24,
+    "height": 24,
+    "x": 232,
+    "y": 180,
+    "fill": "#ff5f56"
+   },
+   {
+    "id": "d1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 24,
+    "height": 24,
+    "x": 276,
+    "y": 180,
+    "fill": "#ffbd2e"
+   },
+   {
+    "id": "d2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 24,
+    "height": 24,
+    "x": 320,
+    "y": 180,
+    "fill": "#27c93f"
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "$ {{title}}",
+    "size": 50,
+    "x": 240,
+    "y": 310,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "#e6edf3",
+    "typed": [
+     [
+      0.4,
+      0
+     ],
+     [
+      1.6,
+      1,
+      "linear"
+     ]
+    ],
+    "caret": true,
+    "width": 1440,
+    "in": {
+     "preset": "fade",
+     "duration": 0.01
+    }
+   },
+   {
+    "id": "o0",
+    "type": "text",
+    "text": "142 tests passed",
+    "size": 46,
+    "x": 240,
+    "y": 410,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "#7ee787",
+    "start": 2.0,
+    "width": 1440,
+    "in": {
+     "preset": "fade",
+     "duration": 0.05
+    }
+   },
+   {
+    "id": "o1",
+    "type": "text",
+    "text": "built in 3.1 s",
+    "size": 46,
+    "x": 240,
+    "y": 490,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "#8b949e",
+    "start": 2.45,
+    "width": 1440,
+    "in": {
+     "preset": "fade",
+     "duration": 0.05
+    }
+   },
+   {
+    "id": "o2",
+    "type": "text",
+    "text": "ready on port 8080",
+    "size": 46,
+    "x": 240,
+    "y": 570,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "#79c0ff",
+    "start": 2.9,
+    "width": 1440,
+    "in": {
+     "preset": "fade",
+     "duration": 0.05
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "params": {},
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 0.5,
+    "name": "door"
+   }
+  ],
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0.6,
+      1.4,
+      6.4
+     ],
+     "target": [
+      0,
+      1.35,
+      -1
+     ],
+     "fov": 40
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#0b0c10",
+     "horizon": "#14161d",
+     "ground": "#060608",
+     "sun": 0,
+     "ambient": 0.12
+    },
+    "materials": {
+     "wall": {
+      "color": "#4a5160",
+      "roughness": 0.9
+     },
+     "floor": {
+      "color": "#2b2621",
+      "roughness": 0.3,
+      "pattern": "wood",
+      "coat": 0.4
+     },
+     "door": {
+      "color": "#6b4a33",
+      "roughness": 0.5
+     },
+     "lt": {
+      "color": "#fff3da",
+      "roughness": 0.5,
+      "emission": 5,
+      "emissionColor": "#ffe6b8"
+     }
+    },
+    "objects": [
+     {
+      "id": "fl",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "wl",
+      "shape": "box",
+      "size": [
+       3,
+       2.5,
+       0.12
+      ],
+      "pos": [
+       -3.62,
+       2.5,
+       -2
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "wr",
+      "shape": "box",
+      "size": [
+       3,
+       2.5,
+       0.12
+      ],
+      "pos": [
+       3.62,
+       2.5,
+       -2
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "wt",
+      "shape": "box",
+      "size": [
+       0.64,
+       1.25,
+       0.12
+      ],
+      "pos": [
+       0,
+       3.75,
+       -2
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "glow",
+      "shape": "box",
+      "size": [
+       1.5,
+       1.7,
+       0.05
+      ],
+      "pos": [
+       0,
+       1.6,
+       -4.2
+      ],
+      "material": "lt"
+     },
+     {
+      "id": "hinge",
+      "shape": "group",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       -0.62,
+       0,
+       -2
+      ],
+      "material": "door",
+      "rot": [
+       0,
+       [
+        [
+         0.6,
+         0
+        ],
+        [
+         3.2,
+         -78,
+         "inOutSine"
+        ]
+       ],
+       0
+      ],
+      "children": [
+       {
+        "id": "leaf",
+        "shape": "box",
+        "size": [
+         0.62,
+         1.25,
+         0.04
+        ],
+        "pos": [
+         0.62,
+         1.25,
+         0
+        ],
+        "material": "door"
+       }
+      ]
+     }
+    ],
+    "lights": [
+     {
+      "kind": "spot",
+      "pos": [
+       0,
+       2.6,
+       -6.5
+      ],
+      "target": [
+       0,
+       0.2,
+       2
+      ],
+      "color": "#ffe2b0",
+      "intensity": 420,
+      "size": 0.3,
+      "angle": 38
+     },
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       3,
+       5
+      ],
+      "target": [
+       0,
+       1,
+       -1
+      ],
+      "color": "#6f86b8",
+      "intensity": 5,
+      "size": 2
+     }
+    ],
+    "fog": {
+     "color": "#cfc6b4",
+     "density": 0.004
+    },
+    "samples": 24
+   }
+  ]
+ }
+}

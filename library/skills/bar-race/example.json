@@ -1,0 +1,602 @@
+{
+ "params": {
+  "title": {
+   "default": "West passes four regions in twenty years",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "editorial",
+  "data": {
+   "race": {
+    "rows": [
+     {
+      "year": 2000,
+      "name": "North",
+      "value": 50.0
+     },
+     {
+      "year": 2000,
+      "name": "South",
+      "value": 30.0
+     },
+     {
+      "year": 2000,
+      "name": "East",
+      "value": 42.0
+     },
+     {
+      "year": 2000,
+      "name": "West",
+      "value": 18.0
+     },
+     {
+      "year": 2000,
+      "name": "Centre",
+      "value": 36.0
+     },
+     {
+      "year": 2001,
+      "name": "North",
+      "value": 51.0
+     },
+     {
+      "year": 2001,
+      "name": "South",
+      "value": 31.6
+     },
+     {
+      "year": 2001,
+      "name": "East",
+      "value": 43.3
+     },
+     {
+      "year": 2001,
+      "name": "West",
+      "value": 19.5
+     },
+     {
+      "year": 2001,
+      "name": "Centre",
+      "value": 36.4
+     },
+     {
+      "year": 2002,
+      "name": "North",
+      "value": 52.0
+     },
+     {
+      "year": 2002,
+      "name": "South",
+      "value": 33.4
+     },
+     {
+      "year": 2002,
+      "name": "East",
+      "value": 44.6
+     },
+     {
+      "year": 2002,
+      "name": "West",
+      "value": 21.2
+     },
+     {
+      "year": 2002,
+      "name": "Centre",
+      "value": 36.7
+     },
+     {
+      "year": 2003,
+      "name": "North",
+      "value": 53.1
+     },
+     {
+      "year": 2003,
+      "name": "South",
+      "value": 35.2
+     },
+     {
+      "year": 2003,
+      "name": "East",
+      "value": 45.9
+     },
+     {
+      "year": 2003,
+      "name": "West",
+      "value": 23.0
+     },
+     {
+      "year": 2003,
+      "name": "Centre",
+      "value": 37.1
+     },
+     {
+      "year": 2004,
+      "name": "North",
+      "value": 54.1
+     },
+     {
+      "year": 2004,
+      "name": "South",
+      "value": 37.2
+     },
+     {
+      "year": 2004,
+      "name": "East",
+      "value": 47.3
+     },
+     {
+      "year": 2004,
+      "name": "West",
+      "value": 24.9
+     },
+     {
+      "year": 2004,
+      "name": "Centre",
+      "value": 37.5
+     },
+     {
+      "year": 2005,
+      "name": "North",
+      "value": 55.2
+     },
+     {
+      "year": 2005,
+      "name": "South",
+      "value": 39.2
+     },
+     {
+      "year": 2005,
+      "name": "East",
+      "value": 48.7
+     },
+     {
+      "year": 2005,
+      "name": "West",
+      "value": 27.1
+     },
+     {
+      "year": 2005,
+      "name": "Centre",
+      "value": 37.8
+     },
+     {
+      "year": 2006,
+      "name": "North",
+      "value": 56.3
+     },
+     {
+      "year": 2006,
+      "name": "South",
+      "value": 41.4
+     },
+     {
+      "year": 2006,
+      "name": "East",
+      "value": 50.2
+     },
+     {
+      "year": 2006,
+      "name": "West",
+      "value": 29.4
+     },
+     {
+      "year": 2006,
+      "name": "Centre",
+      "value": 38.2
+     },
+     {
+      "year": 2007,
+      "name": "North",
+      "value": 57.4
+     },
+     {
+      "year": 2007,
+      "name": "South",
+      "value": 43.6
+     },
+     {
+      "year": 2007,
+      "name": "East",
+      "value": 51.7
+     },
+     {
+      "year": 2007,
+      "name": "West",
+      "value": 31.9
+     },
+     {
+      "year": 2007,
+      "name": "Centre",
+      "value": 38.6
+     },
+     {
+      "year": 2008,
+      "name": "North",
+      "value": 58.6
+     },
+     {
+      "year": 2008,
+      "name": "South",
+      "value": 46.0
+     },
+     {
+      "year": 2008,
+      "name": "East",
+      "value": 53.2
+     },
+     {
+      "year": 2008,
+      "name": "West",
+      "value": 34.6
+     },
+     {
+      "year": 2008,
+      "name": "Centre",
+      "value": 39.0
+     },
+     {
+      "year": 2009,
+      "name": "North",
+      "value": 59.8
+     },
+     {
+      "year": 2009,
+      "name": "South",
+      "value": 48.6
+     },
+     {
+      "year": 2009,
+      "name": "East",
+      "value": 54.8
+     },
+     {
+      "year": 2009,
+      "name": "West",
+      "value": 37.5
+     },
+     {
+      "year": 2009,
+      "name": "Centre",
+      "value": 39.4
+     },
+     {
+      "year": 2010,
+      "name": "North",
+      "value": 60.9
+     },
+     {
+      "year": 2010,
+      "name": "South",
+      "value": 51.2
+     },
+     {
+      "year": 2010,
+      "name": "East",
+      "value": 56.4
+     },
+     {
+      "year": 2010,
+      "name": "West",
+      "value": 40.7
+     },
+     {
+      "year": 2010,
+      "name": "Centre",
+      "value": 39.8
+     },
+     {
+      "year": 2011,
+      "name": "North",
+      "value": 62.2
+     },
+     {
+      "year": 2011,
+      "name": "South",
+      "value": 54.1
+     },
+     {
+      "year": 2011,
+      "name": "East",
+      "value": 58.1
+     },
+     {
+      "year": 2011,
+      "name": "West",
+      "value": 44.2
+     },
+     {
+      "year": 2011,
+      "name": "Centre",
+      "value": 40.2
+     },
+     {
+      "year": 2012,
+      "name": "North",
+      "value": 63.4
+     },
+     {
+      "year": 2012,
+      "name": "South",
+      "value": 57.0
+     },
+     {
+      "year": 2012,
+      "name": "East",
+      "value": 59.9
+     },
+     {
+      "year": 2012,
+      "name": "West",
+      "value": 47.9
+     },
+     {
+      "year": 2012,
+      "name": "Centre",
+      "value": 40.6
+     },
+     {
+      "year": 2013,
+      "name": "North",
+      "value": 64.7
+     },
+     {
+      "year": 2013,
+      "name": "South",
+      "value": 60.2
+     },
+     {
+      "year": 2013,
+      "name": "East",
+      "value": 61.7
+     },
+     {
+      "year": 2013,
+      "name": "West",
+      "value": 52.0
+     },
+     {
+      "year": 2013,
+      "name": "Centre",
+      "value": 41.0
+     },
+     {
+      "year": 2014,
+      "name": "North",
+      "value": 66.0
+     },
+     {
+      "year": 2014,
+      "name": "South",
+      "value": 63.5
+     },
+     {
+      "year": 2014,
+      "name": "East",
+      "value": 63.5
+     },
+     {
+      "year": 2014,
+      "name": "West",
+      "value": 56.4
+     },
+     {
+      "year": 2014,
+      "name": "Centre",
+      "value": 41.4
+     },
+     {
+      "year": 2015,
+      "name": "North",
+      "value": 67.3
+     },
+     {
+      "year": 2015,
+      "name": "South",
+      "value": 67.0
+     },
+     {
+      "year": 2015,
+      "name": "East",
+      "value": 65.4
+     },
+     {
+      "year": 2015,
+      "name": "West",
+      "value": 61.2
+     },
+     {
+      "year": 2015,
+      "name": "Centre",
+      "value": 41.8
+     },
+     {
+      "year": 2016,
+      "name": "North",
+      "value": 68.6
+     },
+     {
+      "year": 2016,
+      "name": "South",
+      "value": 70.7
+     },
+     {
+      "year": 2016,
+      "name": "East",
+      "value": 67.4
+     },
+     {
+      "year": 2016,
+      "name": "West",
+      "value": 66.4
+     },
+     {
+      "year": 2016,
+      "name": "Centre",
+      "value": 42.2
+     },
+     {
+      "year": 2017,
+      "name": "North",
+      "value": 70.0
+     },
+     {
+      "year": 2017,
+      "name": "South",
+      "value": 74.5
+     },
+     {
+      "year": 2017,
+      "name": "East",
+      "value": 69.4
+     },
+     {
+      "year": 2017,
+      "name": "West",
+      "value": 72.0
+     },
+     {
+      "year": 2017,
+      "name": "Centre",
+      "value": 42.6
+     },
+     {
+      "year": 2018,
+      "name": "North",
+      "value": 71.4
+     },
+     {
+      "year": 2018,
+      "name": "South",
+      "value": 78.6
+     },
+     {
+      "year": 2018,
+      "name": "East",
+      "value": 71.5
+     },
+     {
+      "year": 2018,
+      "name": "West",
+      "value": 78.2
+     },
+     {
+      "year": 2018,
+      "name": "Centre",
+      "value": 43.1
+     },
+     {
+      "year": 2019,
+      "name": "North",
+      "value": 72.8
+     },
+     {
+      "year": 2019,
+      "name": "South",
+      "value": 83.0
+     },
+     {
+      "year": 2019,
+      "name": "East",
+      "value": 73.6
+     },
+     {
+      "year": 2019,
+      "name": "West",
+      "value": 84.8
+     },
+     {
+      "year": 2019,
+      "name": "Centre",
+      "value": 43.5
+     },
+     {
+      "year": 2020,
+      "name": "North",
+      "value": 74.3
+     },
+     {
+      "year": 2020,
+      "name": "South",
+      "value": 87.5
+     },
+     {
+      "year": 2020,
+      "name": "East",
+      "value": 75.9
+     },
+     {
+      "year": 2020,
+      "name": "West",
+      "value": 92.0
+     },
+     {
+      "year": 2020,
+      "name": "Centre",
+      "value": 43.9
+     }
+    ],
+    "source": "Example values",
+    "license": "CC0-1.0"
+   }
+  }
+ },
+ "scene": {
+  "duration": 7,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "race",
+    "type": "chart",
+    "kind": "race",
+    "data": "race",
+    "xField": "name",
+    "yField": "value",
+    "time": "year",
+    "size": 34,
+    "at": [
+     [
+      0.5,
+      2000
+     ],
+     [
+      6.5,
+      2020
+     ]
+    ],
+    "width": 1560,
+    "height": 720,
+    "x": "51%",
+    "y": "55%",
+    "format": "0"
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Example values. Replace with your data and its source."
+    }
+   }
+  ]
+ }
+}

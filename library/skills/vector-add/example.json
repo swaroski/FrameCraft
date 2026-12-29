@@ -1,0 +1,139 @@
+{
+ "params": {},
+ "project": {
+  "style": "manim"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "p",
+    "type": "plot",
+    "width": 1300,
+    "height": 860,
+    "xMin": -1,
+    "xMax": 8,
+    "yMin": -1,
+    "yMax": 5,
+    "items": [
+     {
+      "kind": "vector",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "color": "accent2",
+      "label": "a",
+      "progress": [
+       [
+        0.3,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "kind": "vector",
+      "points": [
+       [
+        [
+         [
+          1.2,
+          0
+         ],
+         [
+          2.2,
+          4,
+          "inOutCubic"
+         ]
+        ],
+        [
+         [
+          1.2,
+          0
+         ],
+         [
+          2.2,
+          1,
+          "inOutCubic"
+         ]
+        ]
+       ],
+       [
+        [
+         [
+          1.2,
+          2
+         ],
+         [
+          2.2,
+          6,
+          "inOutCubic"
+         ]
+        ],
+        [
+         [
+          1.2,
+          3
+         ],
+         [
+          2.2,
+          4,
+          "inOutCubic"
+         ]
+        ]
+       ]
+      ],
+      "color": "fg",
+      "label": "b",
+      "progress": [
+       [
+        0.6,
+        0
+       ],
+       [
+        1.2,
+        1
+       ]
+      ]
+     },
+     {
+      "kind": "vector",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        4
+       ]
+      ],
+      "color": "accent",
+      "width": 9,
+      "label": "a + b",
+      "progress": [
+       [
+        2.6,
+        0
+       ],
+       [
+        3.4,
+        1
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

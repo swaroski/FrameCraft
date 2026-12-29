@@ -1,0 +1,159 @@
+{
+ "params": {},
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 0.3,
+    "name": "engine",
+    "pan": -0.7,
+    "gain": -6,
+    "length": 1.4
+   },
+   {
+    "at": 1.5,
+    "name": "engine",
+    "pan": 0.7,
+    "gain": -4,
+    "length": 1.8,
+    "pitch": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "id": "s",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#f6b26b",
+      "#f9d9a6"
+     ],
+     "angle": 90
+    }
+   },
+   {
+    "id": "r",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 200,
+    "x": "50%",
+    "y": 900,
+    "fill": "#46424a"
+   },
+   {
+    "id": "ds",
+    "type": "group",
+    "layers": [
+     {
+      "id": "m",
+      "type": "shape",
+      "shape": "rect",
+      "width": 120,
+      "height": 12,
+      "x": "i*240-((t*500)%240)",
+      "y": 900,
+      "fill": "#efe7d0"
+     }
+    ],
+    "repeat": 10
+   },
+   {
+    "id": "car",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": 420,
+      "height": 110,
+      "x": 960,
+      "y": 540,
+      "fill": "#c0392b",
+      "radius": 30
+     },
+     {
+      "id": "tp",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-130 0 L-80 -90 L90 -90 L150 0 Z",
+      "x": 950,
+      "y": 445,
+      "fill": "#c0392b"
+     },
+     {
+      "id": "wn",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-100 0 L-62 -66 L74 -66 L118 0 Z",
+      "x": 950,
+      "y": 452,
+      "fill": "#cfe8f2"
+     },
+     {
+      "id": "w0",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 100,
+      "height": 100,
+      "x": 840,
+      "y": 595,
+      "fill": "#1c1c1f"
+     },
+     {
+      "id": "w1",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 100,
+      "height": 100,
+      "x": 1085,
+      "y": 595,
+      "fill": "#1c1c1f"
+     },
+     {
+      "id": "v0",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 44,
+      "height": 44,
+      "x": 840,
+      "y": 595,
+      "fill": "#b7b7bd"
+     },
+     {
+      "id": "v1",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 44,
+      "height": 44,
+      "x": 1085,
+      "y": 595,
+      "fill": "#b7b7bd"
+     }
+    ],
+    "x": [
+     [
+      0.3,
+      -400
+     ],
+     [
+      3.4,
+      2300,
+      "linear"
+     ]
+    ],
+    "y": 770
+   }
+  ]
+ }
+}

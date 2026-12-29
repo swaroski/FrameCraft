@@ -1,0 +1,73 @@
+{
+ "params": {
+  "title": {
+   "default": "Boom",
+   "about": "One short word",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 3.5,
+  "sfx": [
+   {
+    "at": 0.7,
+    "name": "impact"
+   }
+  ],
+  "layers": [
+   {
+    "id": "ln",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "line",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        "cos(i*tau/16)*110",
+        "sin(i*tau/16)*110"
+       ]
+      ],
+      "x": "960+cos(i*tau/16)*(330+360*smoothstep(0.75,1.2,t))",
+      "y": "540+sin(i*tau/16)*(200+300*smoothstep(0.75,1.2,t))",
+      "stroke": {
+       "color": "accent",
+       "width": 14,
+       "cap": "round",
+       "trimStart": "smoothstep(0.85,1.25,t)"
+      },
+      "anchor": [
+       0,
+       0
+      ]
+     }
+    ],
+    "repeat": 16,
+    "start": 0.75,
+    "end": 1.3
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 330,
+    "x": "50%",
+    "y": "50%",
+    "weight": 900,
+    "start": 0.5,
+    "in": {
+     "preset": "slam",
+     "duration": 0.3
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      9,
+      0.01
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "fov": 30
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#dfe3ea",
+     "horizon": "#c9ced8",
+     "ground": "#9aa0ac",
+     "sun": 1,
+     "ambient": 0.8
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#cfc6ba",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.6
+     },
+     "ball": {
+      "color": "#e0693c",
+      "roughness": 0.35
+     },
+     "block": {
+      "color": "#e9dfcf",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "d0",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       -2.2,
+       0.09,
+       -1.1
+      ],
+      "material": "vase"
+     },
+     {
+      "id": "d1",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       0.0,
+       0.09,
+       -1.1
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "d2",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       2.2,
+       0.09,
+       -1.1
+      ],
+      "material": "block"
+     },
+     {
+      "id": "d3",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       -2.2,
+       0.09,
+       1.1
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "d4",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       0.0,
+       0.09,
+       1.1
+      ],
+      "material": "block"
+     },
+     {
+      "id": "d5",
+      "shape": "cylinder",
+      "size": [
+       0.62,
+       0.09,
+       0
+      ],
+      "pos": [
+       2.2,
+       0.09,
+       1.1
+      ],
+      "material": "vase"
+     }
+    ],
+    "samples": 24
+   }
+  ]
+ }
+}

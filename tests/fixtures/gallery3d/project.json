@@ -1,0 +1,472 @@
+{
+ "title": "3D gallery",
+ "version": 2,
+ "style": "midnight",
+ "scenes": [
+  {
+   "id": "solids",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "camera": {
+      "pos": [
+       0,
+       2.4,
+       9
+      ],
+      "target": [
+       0,
+       0.7,
+       0
+      ],
+      "fov": 34,
+      "aperture": 0.03
+     },
+     "sky": {
+      "kind": "studio"
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        -4,
+        6,
+        4
+       ],
+       "size": 1.6,
+       "intensity": 90
+      }
+     ],
+     "materials": {
+      "red": {
+       "color": "#c8321f",
+       "roughness": 0.35,
+       "coat": 1
+      },
+      "gold": {
+       "color": "#e8b45a",
+       "metal": 1,
+       "roughness": 0.18
+      },
+      "glass": {
+       "color": "#cfe8ee",
+       "glass": 1,
+       "roughness": 0.02
+      },
+      "floor": {
+       "color": "#c9c9c9",
+       "color2": "#a9a9ad",
+       "roughness": 0.35,
+       "pattern": "checker"
+      },
+      "mar": {
+       "color": "#f0ece6",
+       "color2": "#3a3a44",
+       "pattern": "marble",
+       "roughness": 0.12
+      },
+      "wood": {
+       "color": "#a8683a",
+       "color2": "#5a3018",
+       "pattern": "wood",
+       "roughness": 0.45
+      },
+      "glow": {
+       "color": "#40c8ff",
+       "emission": 6
+      }
+     },
+     "objects": [
+      {
+       "id": "f",
+       "shape": "plane",
+       "material": "floor"
+      },
+      {
+       "id": "a",
+       "shape": "sphere",
+       "size": [
+        0.8,
+        1,
+        1
+       ],
+       "pos": [
+        -3.2,
+        0.8,
+        0
+       ],
+       "material": "gold"
+      },
+      {
+       "id": "b",
+       "shape": "box",
+       "size": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "round": 0.12,
+       "pos": [
+        -1.2,
+        0.7,
+        0
+       ],
+       "rot": [
+        0,
+        30,
+        0
+       ],
+       "material": "red"
+      },
+      {
+       "id": "c",
+       "shape": "sphere",
+       "size": [
+        0.8,
+        1,
+        1
+       ],
+       "pos": [
+        0.9,
+        0.8,
+        0.6
+       ],
+       "material": "glass"
+      },
+      {
+       "id": "d",
+       "shape": "torus",
+       "size": [
+        0.65,
+        0.22,
+        0
+       ],
+       "pos": [
+        2.9,
+        0.9,
+        0
+       ],
+       "rot": [
+        70,
+        20,
+        0
+       ],
+       "material": "mar"
+      },
+      {
+       "id": "e",
+       "shape": "group",
+       "pos": [
+        1.2,
+        0.9,
+        -2.5
+       ],
+       "material": "wood",
+       "children": [
+        {
+         "shape": "box",
+         "size": [
+          0.9,
+          0.9,
+          0.9
+         ],
+         "round": 0.1
+        },
+        {
+         "shape": "sphere",
+         "size": [
+          1.15,
+          0,
+          0
+         ],
+         "op": "subtract"
+        }
+       ]
+      },
+      {
+       "id": "t",
+       "shape": "extrude",
+       "text": "VIDEO",
+       "size": [
+        1.6,
+        0.5,
+        0.15
+       ],
+       "round": 0.03,
+       "pos": [
+        -2.2,
+        0.45,
+        -2.4
+       ],
+       "material": "glow"
+      },
+      {
+       "id": "v",
+       "shape": "lathe",
+       "profile": [
+        [
+         0,
+         -0.8
+        ],
+        [
+         0.4,
+         -0.8
+        ],
+        [
+         0.55,
+         -0.3
+        ],
+        [
+         0.2,
+         0.3
+        ],
+        [
+         0.25,
+         0.8
+        ],
+        [
+         0,
+         0.8
+        ]
+       ],
+       "pos": [
+        4.3,
+        0.8,
+        -1
+       ],
+       "material": "red"
+      },
+      {
+       "id": "g",
+       "shape": "gear",
+       "size": [
+        0.6,
+        0.15,
+        14
+       ],
+       "pos": [
+        -4.9,
+        0.7,
+        -0.5
+       ],
+       "rot": [
+        90,
+        0,
+        20
+       ],
+       "material": "gold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "camera": {
+      "pos": [
+       0,
+       9,
+       22
+      ],
+      "target": [
+       0,
+       9,
+       -20
+      ],
+      "fov": 50
+     },
+     "sky": {
+      "kind": "sunset",
+      "sunElevation": 7,
+      "sunAzimuth": 8,
+      "clouds": 0.6
+     },
+     "fog": {
+      "color": "#a8627a",
+      "density": 0.012,
+      "height": 14
+     },
+     "volumetrics": 0.5,
+     "materials": {
+      "t": {
+       "color": "#22262f",
+       "color2": "#ff8a50",
+       "pattern": "windows",
+       "emission": 2.6,
+       "emissionColor": "#ffd9a0",
+       "roughness": 0.25,
+       "metal": 0.3
+      },
+      "road": {
+       "color": "#15171c",
+       "roughness": 0.12
+      }
+     },
+     "objects": [
+      {
+       "id": "r",
+       "shape": "plane",
+       "material": "road"
+      },
+      {
+       "id": "t",
+       "shape": "tower",
+       "size": [
+        2,
+        6,
+        2
+       ],
+       "pos": [
+        0,
+        6,
+        0
+       ],
+       "material": "t",
+       "repeat": {
+        "every": [
+         7,
+         7
+        ],
+        "height": [
+         0.5,
+         3
+        ],
+        "jitter": 0.3,
+        "corridor": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hole",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "camera": {
+      "pos": [
+       0,
+       2.2,
+       24
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "fov": 36
+     },
+     "sky": {
+      "kind": "space",
+      "nebula": 0.4
+     },
+     "blackHole": {
+      "radius": 1.2,
+      "tilt": 12
+     },
+     "samples": 16
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "camera": {
+      "pos": [
+       0,
+       9,
+       40
+      ],
+      "target": [
+       0,
+       7,
+       -20
+      ],
+      "fov": 44
+     },
+     "sky": {
+      "kind": "day",
+      "clouds": 0.7,
+      "sunElevation": 24,
+      "sunAzimuth": 60
+     },
+     "fog": {
+      "color": "#b9cfe2",
+      "density": 0.006
+     },
+     "materials": {
+      "m": {
+       "color": "#f4f7fb",
+       "color2": "#5d574f",
+       "pattern": "snow",
+       "roughness": 0.8
+      },
+      "w": {
+       "color": "#0c3440",
+       "color2": "#2a6a70",
+       "roughness": 0.04
+      }
+     },
+     "objects": [
+      {
+       "id": "m",
+       "shape": "terrain",
+       "size": [
+        34,
+        30,
+        0
+       ],
+       "pos": [
+        0,
+        -3,
+        -10
+       ],
+       "material": "m"
+      },
+      {
+       "id": "o",
+       "shape": "ocean",
+       "size": [
+        7,
+        0.35,
+        1
+       ],
+       "material": "w",
+       "pos": [
+        0,
+        2.0,
+        0
+       ]
+      }
+     ],
+     "maxDistance": 260
+    }
+   ]
+  },
+  {
+   "id": "wgsl",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "s",
+     "type": "shader",
+     "code": "fn image(uv: vec2f, px: vec2f) -> vec4f { let d = length(uv - 0.5); return vec4f(mix(u.c1.rgb, u.c2.rgb, 0.5 + 0.5 * sin(d * 40.0 - u.time * 4.0)), 1.0); }"
+    }
+   ]
+  }
+ ]
+}

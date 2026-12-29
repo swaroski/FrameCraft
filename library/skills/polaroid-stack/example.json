@@ -1,0 +1,279 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 4.5,
+  "sfx": [
+   {
+    "at": 0.45,
+    "name": "paper"
+   },
+   {
+    "at": 1.35,
+    "name": "paper"
+   },
+   {
+    "at": 2.25,
+    "name": "paper"
+   }
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "paper",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#b48a64",
+     "#a87e59"
+    ]
+   },
+   {
+    "id": "p0",
+    "type": "group",
+    "layers": [
+     {
+      "id": "f",
+      "type": "shape",
+      "shape": "rect",
+      "width": 560,
+      "height": 660,
+      "x": 960,
+      "y": 540,
+      "fill": "#fbfaf5",
+      "effects": [
+       {
+        "type": "shadow",
+        "y": 14,
+        "blur": 30
+       }
+      ]
+     },
+     {
+      "id": "ph",
+      "type": "shape",
+      "shape": "rect",
+      "width": 490,
+      "height": 480,
+      "x": 960,
+      "y": 490,
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "#9fd3e8",
+        "#e8f3f1"
+       ],
+       "angle": 90
+      }
+     },
+     {
+      "id": "su",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 110,
+      "height": 110,
+      "x": 1050,
+      "y": 400,
+      "fill": "#fff6d8"
+     },
+     {
+      "id": "hill",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-245 120 L-90 -60 L20 40 L120 -40 L245 120 Z",
+      "x": 960,
+      "y": 610,
+      "fill": "#4d7d5b"
+     },
+     {
+      "id": "cp",
+      "type": "text",
+      "text": "day one",
+      "size": 52,
+      "x": 960,
+      "y": 795,
+      "font": "hand",
+      "color": "#3a332a",
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     }
+    ],
+    "x": 560,
+    "y": 520,
+    "rotation": -9,
+    "start": 0.3,
+    "in": {
+     "preset": "stamp",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "p1",
+    "type": "group",
+    "layers": [
+     {
+      "id": "f",
+      "type": "shape",
+      "shape": "rect",
+      "width": 560,
+      "height": 660,
+      "x": 960,
+      "y": 540,
+      "fill": "#fbfaf5",
+      "effects": [
+       {
+        "type": "shadow",
+        "y": 14,
+        "blur": 30
+       }
+      ]
+     },
+     {
+      "id": "ph",
+      "type": "shape",
+      "shape": "rect",
+      "width": 490,
+      "height": 480,
+      "x": 960,
+      "y": 490,
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "#f7b267",
+        "#f4845f"
+       ],
+       "angle": 90
+      }
+     },
+     {
+      "id": "su",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 110,
+      "height": 110,
+      "x": 1050,
+      "y": 400,
+      "fill": "#fff6d8"
+     },
+     {
+      "id": "hill",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-245 120 L-90 -60 L20 40 L120 -40 L245 120 Z",
+      "x": 960,
+      "y": 610,
+      "fill": "#6b3b45"
+     },
+     {
+      "id": "cp",
+      "type": "text",
+      "text": "the pass",
+      "size": 52,
+      "x": 960,
+      "y": 795,
+      "font": "hand",
+      "color": "#3a332a",
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     }
+    ],
+    "x": 1340,
+    "y": 560,
+    "rotation": 8,
+    "start": 1.2,
+    "in": {
+     "preset": "stamp",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "p2",
+    "type": "group",
+    "layers": [
+     {
+      "id": "f",
+      "type": "shape",
+      "shape": "rect",
+      "width": 560,
+      "height": 660,
+      "x": 960,
+      "y": 540,
+      "fill": "#fbfaf5",
+      "effects": [
+       {
+        "type": "shadow",
+        "y": 14,
+        "blur": 30
+       }
+      ]
+     },
+     {
+      "id": "ph",
+      "type": "shape",
+      "shape": "rect",
+      "width": 490,
+      "height": 480,
+      "x": 960,
+      "y": 490,
+      "fill": {
+       "kind": "linear",
+       "colors": [
+        "#2d3561",
+        "#a96b9c"
+       ],
+       "angle": 90
+      }
+     },
+     {
+      "id": "su",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 110,
+      "height": 110,
+      "x": 1050,
+      "y": 400,
+      "fill": "#fff6d8"
+     },
+     {
+      "id": "hill",
+      "type": "shape",
+      "shape": "path",
+      "d": "M-245 120 L-90 -60 L20 40 L120 -40 L245 120 Z",
+      "x": 960,
+      "y": 610,
+      "fill": "#1b1f3b"
+     },
+     {
+      "id": "cp",
+      "type": "text",
+      "text": "the last camp",
+      "size": 52,
+      "x": 960,
+      "y": 795,
+      "font": "hand",
+      "color": "#3a332a",
+      "in": {
+       "preset": "fade",
+       "duration": 0.01
+      }
+     }
+    ],
+    "x": 950,
+    "y": 530,
+    "rotation": -1,
+    "start": 2.1,
+    "in": {
+     "preset": "stamp",
+     "duration": 0.4
+    }
+   }
+  ]
+ }
+}

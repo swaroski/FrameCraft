@@ -1,0 +1,1901 @@
+{
+ "version": 2,
+ "title": "The umbrella",
+ "description": "A short hand-drawn story about lending something.",
+ "style": "storybook",
+ "seed": 11,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24
+ },
+ "captions": {
+  "burn": true,
+  "style": "plain",
+  "size": 56,
+  "y": 0.92,
+  "color": "#26221d"
+ },
+ "characters": {
+  "fig": {
+   "name": "Fig",
+   "style": "line",
+   "ink": "#26221d",
+   "top": "#d2543a"
+  },
+  "pip": {
+   "name": "Pip",
+   "style": "line",
+   "ink": "#26221d",
+   "head": 1.15,
+   "hairStyle": "bun",
+   "accessories": [
+    "scarf"
+   ],
+   "top": "#3b7f8c"
+  }
+ },
+ "audio": {
+  "voice": "bf_emma",
+  "rate": 0.94,
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "piano",
+    "gain": -5,
+    "duck": 9
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "title",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#f7f1e3",
+      "#d8d4c6"
+     ]
+    },
+    {
+     "id": "u",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M-190 0 A190 190 0 0 1 190 0 Q142 -34 95 0 Q47 -34 0 0 Q-47 -34 -95 0 Q-142 -34 -190 0 Z",
+     "x": 960,
+     "y": 430,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#e2a94f",
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 3,
+      "boil": 6
+     },
+     "in": {
+      "preset": "pop",
+      "duration": 0.6,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "stem",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       210
+      ],
+      [
+       -10,
+       238
+      ],
+      [
+       -34,
+       238
+      ],
+      [
+       -42,
+       214
+      ]
+     ],
+     "x": 960,
+     "y": 430,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 9
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor",
+     "in": {
+      "preset": "fade",
+      "duration": 0.3,
+      "delay": 0.5
+     }
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "The umbrella",
+     "size": 150,
+     "x": "50%",
+     "y": 820,
+     "font": "hand",
+     "color": "#26221d",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 0.5,
+      "by": "char"
+     }
+    }
+   ],
+   "duration": 4,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop"
+    },
+    {
+     "at": 0.55,
+     "name": "scribble",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#e9edec",
+      "#c8d2d4"
+     ]
+    },
+    {
+     "id": "h1",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -330 L150.0 -420 L300 -330 L300 0 Z",
+     "x": 90,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#e9ddc7",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h1W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 66.0,
+     "height": 78.0,
+     "x": 180.0,
+     "y": 695.4,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h1D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 60.0,
+     "height": 125.4,
+     "x": 294.0,
+     "y": 837.3,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -440 L120.0 -510 L240 -440 L240 0 Z",
+     "x": 430,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#dfe5e0",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 52.8,
+     "height": 62.400000000000006,
+     "x": 502.0,
+     "y": 627.2,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 48.0,
+     "height": 167.2,
+     "x": 593.2,
+     "y": 816.4,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -360 L140.0 -470 L280 -360 L280 0 Z",
+     "x": 1240,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#ecd9cc",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 61.6,
+     "height": 72.8,
+     "x": 1324.0,
+     "y": 676.8,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 56.0,
+     "height": 136.8,
+     "x": 1430.4,
+     "y": 831.6,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -300 L155.0 -380 L310 -300 L310 0 Z",
+     "x": 1560,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#e6e3d0",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 68.2,
+     "height": 80.60000000000001,
+     "x": 1653.0,
+     "y": 714.0,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 62.0,
+     "height": 114.0,
+     "x": 1770.8,
+     "y": 843.0,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       -200,
+       0
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "x": 0,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "fig",
+     "type": "character",
+     "character": "fig",
+     "x": [
+      [
+       0,
+       -120
+      ],
+      [
+       6.4,
+       900
+      ]
+     ],
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "acts": [
+      {
+       "t": 0,
+       "do": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      }
+     ],
+     "holding": "umbrella"
+    },
+    {
+     "id": "rain",
+     "type": "particles",
+     "preset": "rain",
+     "rate": 150,
+     "colors": [
+      "#6f8fa8"
+     ],
+     "role": "decor"
+    },
+    {
+     "id": "shade",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 10,
+     "height": 10,
+     "opacity": 0,
+     "role": "decor"
+    }
+   ],
+   "transition": {
+    "type": "wipe",
+    "duration": 0.7
+   },
+   "effects": [
+    {
+     "type": "grade",
+     "saturation": -0.25,
+     "temperature": -0.1,
+     "exposure": -0.05
+    }
+   ],
+   "narration": "Fig never minded the rain. Fig had an umbrella.",
+   "pad": 2.2,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.7
+    },
+    {
+     "at": 0.72,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.57
+    },
+    {
+     "at": 1.24,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.43999999999999995
+    },
+    {
+     "at": 1.76,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.30999999999999994
+    },
+    {
+     "at": 2.2800000000000002,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.17999999999999994
+    },
+    {
+     "at": 2.8000000000000003,
+     "name": "footstep",
+     "gain": -16,
+     "pan": -0.04999999999999993
+    },
+    {
+     "at": 3.3200000000000003,
+     "name": "footstep",
+     "gain": -16,
+     "pan": 0.08000000000000007
+    },
+    {
+     "at": 3.8400000000000003,
+     "name": "footstep",
+     "gain": -16,
+     "pan": 0.21000000000000008
+    },
+    {
+     "at": 4.36,
+     "name": "footstep",
+     "gain": -16,
+     "pan": 0.3400000000000001
+    },
+    {
+     "at": 4.88,
+     "name": "footstep",
+     "gain": -16,
+     "pan": 0.47
+    },
+    {
+     "at": 5.4,
+     "name": "footstep",
+     "gain": -16,
+     "pan": 0.6000000000000001
+    }
+   ]
+  },
+  {
+   "id": "meet",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#e9edec",
+      "#c8d2d4"
+     ]
+    },
+    {
+     "id": "seat",
+     "type": "shape",
+     "shape": "rect",
+     "width": 330,
+     "height": 22,
+     "x": 1190,
+     "y": 782,
+     "fill": "#b98f5e",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "legs",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       108
+      ]
+     ],
+     "x": 1060,
+     "y": 792,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "legs2",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       108
+      ]
+     ],
+     "x": 1320,
+     "y": 792,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       -200,
+       0
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "x": 0,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "pip",
+     "type": "character",
+     "character": "pip",
+     "x": 1190,
+     "y": 872,
+     "height": 360,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 0,
+       "do": "sit"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "sad"
+      },
+      {
+       "t": 4.2,
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "id": "fig",
+     "type": "character",
+     "character": "fig",
+     "x": [
+      [
+       0,
+       300
+      ],
+      [
+       2.4,
+       760,
+       "outQuad"
+      ]
+     ],
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "acts": [
+      {
+       "t": 0,
+       "do": "walk"
+      },
+      {
+       "t": 2.3,
+       "do": "idle"
+      },
+      {
+       "t": 4,
+       "do": "think"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      },
+      {
+       "t": 2,
+       "face": "worried"
+      }
+     ],
+     "holding": "umbrella"
+    },
+    {
+     "id": "rain",
+     "type": "particles",
+     "preset": "rain",
+     "rate": 150,
+     "colors": [
+      "#6f8fa8"
+     ],
+     "role": "decor"
+    }
+   ],
+   "transition": {
+    "type": "push",
+    "duration": 0.6,
+    "direction": "left"
+   },
+   "effects": [
+    {
+     "type": "grade",
+     "saturation": -0.25,
+     "temperature": -0.1,
+     "exposure": -0.05
+    }
+   ],
+   "camera": {
+    "zoom": [
+     [
+      0,
+      1
+     ],
+     [
+      6,
+      1.12,
+      "inOutSine"
+     ]
+    ],
+    "x": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      60
+     ]
+    ]
+   },
+   "narration": "Pip did not.",
+   "pad": 4.2,
+   "sfx": [
+    {
+     "at": 2.6,
+     "name": "squeak",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "give",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#e9edec",
+      "#c8d2d4"
+     ]
+    },
+    {
+     "id": "seat",
+     "type": "shape",
+     "shape": "rect",
+     "width": 330,
+     "height": 22,
+     "x": 1190,
+     "y": 782,
+     "fill": "#b98f5e",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "legs",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       108
+      ]
+     ],
+     "x": 1060,
+     "y": 792,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "legs2",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       108
+      ]
+     ],
+     "x": 1320,
+     "y": 792,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       -200,
+       0
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "x": 0,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "pip",
+     "type": "character",
+     "character": "pip",
+     "x": 1190,
+     "y": 872,
+     "height": 360,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 0,
+       "do": "sit"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "surprised"
+      }
+     ],
+     "end": 2.2
+    },
+    {
+     "id": "pip2",
+     "type": "character",
+     "character": "pip",
+     "x": 1190,
+     "y": 872,
+     "height": 360,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 0,
+       "do": "sit"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      }
+     ],
+     "holding": "umbrella",
+     "start": 2.2
+    },
+    {
+     "id": "fig",
+     "type": "character",
+     "character": "fig",
+     "x": [
+      [
+       0,
+       860
+      ],
+      [
+       1.2,
+       990
+      ]
+     ],
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "acts": [
+      {
+       "t": 0,
+       "do": "walk"
+      },
+      {
+       "t": 1.1,
+       "do": "reach"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "neutral"
+      }
+     ],
+     "holding": "umbrella",
+     "end": 2.2
+    },
+    {
+     "id": "fig2",
+     "type": "character",
+     "character": "fig",
+     "x": [
+      [
+       2.2,
+       990
+      ],
+      [
+       3.3,
+       990
+      ],
+      [
+       5.2,
+       -260,
+       "inQuad"
+      ]
+     ],
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 0,
+       "do": "wave"
+      },
+      {
+       "t": 1.1,
+       "do": "run"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      },
+      {
+       "t": 1.1,
+       "face": "worried"
+      }
+     ],
+     "start": 2.2
+    },
+    {
+     "id": "rain",
+     "type": "particles",
+     "preset": "rain",
+     "rate": 150,
+     "colors": [
+      "#6f8fa8"
+     ],
+     "role": "decor"
+    }
+   ],
+   "effects": [
+    {
+     "type": "grade",
+     "saturation": -0.25,
+     "temperature": -0.1,
+     "exposure": -0.05
+    }
+   ],
+   "camera": {
+    "zoom": 1.12,
+    "x": 40
+   },
+   "narration": "[hand]\"Take it,\" said Fig, and ran all the way home.",
+   "pad": 1.6,
+   "sfx": [
+    {
+     "at": 2.2,
+     "name": "pop",
+     "gain": -6
+    },
+    {
+     "at": 3.4,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.0
+    },
+    {
+     "at": 3.6399999999999997,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.1
+    },
+    {
+     "at": 3.88,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.2
+    },
+    {
+     "at": 4.12,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.30000000000000004
+    },
+    {
+     "at": 4.359999999999999,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.4
+    },
+    {
+     "at": 4.6,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.5
+    },
+    {
+     "at": 4.84,
+     "name": "splash",
+     "gain": -16,
+     "pan": -0.6000000000000001
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#fdf3da",
+      "#f0dfb4"
+     ]
+    },
+    {
+     "id": "sun",
+     "type": "shape",
+     "shape": "star",
+     "sides": 12,
+     "inner": 0.72,
+     "width": 230,
+     "height": 230,
+     "x": 1610,
+     "y": 210,
+     "fill": "#f3b63f",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 3,
+      "boil": 6
+     },
+     "rotation": "t*8",
+     "role": "decor",
+     "opacity": [
+      [
+       2.6,
+       1
+      ],
+      [
+       3.4,
+       0.15
+      ]
+     ]
+    },
+    {
+     "id": "h1",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -330 L150.0 -420 L300 -330 L300 0 Z",
+     "x": 90,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#e9ddc7",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h1W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 66.0,
+     "height": 78.0,
+     "x": 180.0,
+     "y": 695.4,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h1D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 60.0,
+     "height": 125.4,
+     "x": 294.0,
+     "y": 837.3,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -440 L120.0 -510 L240 -440 L240 0 Z",
+     "x": 430,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#dfe5e0",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 52.8,
+     "height": 62.400000000000006,
+     "x": 502.0,
+     "y": 627.2,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h2D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 48.0,
+     "height": 167.2,
+     "x": 593.2,
+     "y": 816.4,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -360 L140.0 -470 L280 -360 L280 0 Z",
+     "x": 1240,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#ecd9cc",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 61.6,
+     "height": 72.8,
+     "x": 1324.0,
+     "y": 676.8,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h3D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 56.0,
+     "height": 136.8,
+     "x": 1430.4,
+     "y": 831.6,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4",
+     "type": "shape",
+     "shape": "path",
+     "raw": true,
+     "d": "M0 0 L0 -300 L155.0 -380 L310 -300 L310 0 Z",
+     "x": 1560,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "fill": "#e6e3d0",
+     "stroke": {
+      "color": "#26221d",
+      "width": 6
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4W",
+     "type": "shape",
+     "shape": "rect",
+     "width": 68.2,
+     "height": 80.60000000000001,
+     "x": 1653.0,
+     "y": 714.0,
+     "fill": "#fbf6ea",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "h4D",
+     "type": "shape",
+     "shape": "rect",
+     "width": 62.0,
+     "height": 114.0,
+     "x": 1770.8,
+     "y": 843.0,
+     "fill": "#c9b494",
+     "stroke": {
+      "color": "#26221d",
+      "width": 5
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       -200,
+       0
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "x": 0,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "fig",
+     "type": "character",
+     "character": "fig",
+     "x": [
+      [
+       0,
+       120
+      ],
+      [
+       3,
+       900
+      ]
+     ],
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "acts": [
+      {
+       "t": 0,
+       "do": "walk"
+      },
+      {
+       "t": 3,
+       "do": "lookup"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      },
+      {
+       "t": 3,
+       "face": "worried"
+      }
+     ],
+     "end": 6.1
+    },
+    {
+     "id": "fig2",
+     "type": "character",
+     "character": "fig",
+     "x": 900,
+     "y": 905,
+     "height": 430,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "acts": [
+      {
+       "t": 0,
+       "do": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "laugh"
+      }
+     ],
+     "start": 6.1
+    },
+    {
+     "id": "pip",
+     "type": "character",
+     "character": "pip",
+     "x": [
+      [
+       4.2,
+       2050
+      ],
+      [
+       6,
+       1080,
+       "outQuad"
+      ]
+     ],
+     "y": 905,
+     "height": 370,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 4.2,
+       "do": "run"
+      },
+      {
+       "t": 6,
+       "do": "reach"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      }
+     ],
+     "holding": "umbrella",
+     "start": 4.2
+    },
+    {
+     "id": "rain",
+     "type": "particles",
+     "preset": "rain",
+     "rate": 150,
+     "colors": [
+      "#6f8fa8"
+     ],
+     "role": "decor",
+     "start": 3
+    }
+   ],
+   "transition": {
+    "type": "wipe",
+    "duration": 0.8
+   },
+   "effects": [
+    {
+     "type": "grade",
+     "saturation": -0.25,
+     "temperature": -0.1,
+     "exposure": -0.05,
+     "mix": [
+      [
+       2.8,
+       0
+      ],
+      [
+       3.6,
+       1
+      ]
+     ]
+    }
+   ],
+   "narration": "Next day, Fig left without one. [clouds]Which was, as it turned out, a mistake.",
+   "pad": 3.2,
+   "sfx": [
+    {
+     "at": 2.9,
+     "name": "thunder",
+     "gain": -10
+    },
+    {
+     "at": 6,
+     "name": "ding",
+     "gain": -10
+    },
+    {
+     "at": 4.3,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.7
+    },
+    {
+     "at": 4.52,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.6399999999999999
+    },
+    {
+     "at": 4.74,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.58
+    },
+    {
+     "at": 4.96,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.52
+    },
+    {
+     "at": 5.18,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.45999999999999996
+    },
+    {
+     "at": 5.4,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.39999999999999997
+    },
+    {
+     "at": 5.62,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.33999999999999997
+    },
+    {
+     "at": 5.84,
+     "name": "footstep",
+     "gain": -14,
+     "pan": 0.27999999999999997
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "paper",
+     "role": "decor",
+     "colors": [
+      "#e9edec",
+      "#c8d2d4"
+     ]
+    },
+    {
+     "id": "ground",
+     "type": "shape",
+     "shape": "polyline",
+     "points": [
+      [
+       -200,
+       0
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "x": 0,
+     "y": 900,
+     "anchor": [
+      0,
+      0
+     ],
+     "stroke": {
+      "color": "#26221d",
+      "width": 8
+     },
+     "sketch": {
+      "amount": 2.5,
+      "boil": 6
+     },
+     "role": "decor"
+    },
+    {
+     "id": "pip",
+     "type": "character",
+     "character": "pip",
+     "x": 1085,
+     "y": 905,
+     "height": 500,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "left",
+     "acts": [
+      {
+       "t": 0,
+       "do": "idle"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      }
+     ],
+     "holding": "umbrella"
+    },
+    {
+     "id": "fig",
+     "type": "character",
+     "character": "fig",
+     "x": 905,
+     "y": 905,
+     "height": 580,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "sketch": {
+      "amount": 2,
+      "boil": 6
+     },
+     "facing": "right",
+     "acts": [
+      {
+       "t": 0,
+       "do": "idle"
+      },
+      {
+       "t": 1.8,
+       "do": "nod"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "face": "happy"
+      },
+      {
+       "t": 1.8,
+       "face": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "rain",
+     "type": "particles",
+     "preset": "rain",
+     "rate": 150,
+     "colors": [
+      "#6f8fa8"
+     ],
+     "role": "decor"
+    }
+   ],
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.8
+   },
+   "camera": {
+    "zoom": [
+     [
+      0,
+      1.05
+     ],
+     [
+      6,
+      1.28,
+      "inOutSine"
+     ]
+    ],
+    "y": [
+     [
+      0,
+      60
+     ],
+     [
+      6,
+      120
+     ]
+    ]
+   },
+   "narration": "It was a small umbrella. It was big enough.",
+   "pad": 2
+  }
+ ]
+}

@@ -1,0 +1,1784 @@
+{
+ "version": 2,
+ "title": "Goodbye, cling film",
+ "description": "A vertical, creator-style product video for an invented beeswax wrap.",
+ "style": "candy",
+ "seed": 9,
+ "brand": {
+  "colors": {
+   "accent": "#f2b84b"
+  }
+ },
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "captions": {
+  "burn": true,
+  "style": "karaoke",
+  "size": 68,
+  "maxWords": 4,
+  "y": 0.74,
+  "highlight": "#ffd23f"
+ },
+ "characters": {
+  "host": {
+   "name": "Host",
+   "skin": "#c98d62",
+   "hair": "#2a1a14",
+   "hairStyle": "curly",
+   "top": "#2f7d6b",
+   "bottom": "#26364f",
+   "voice": "af_heart",
+   "rate": 0.94
+  }
+ },
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "playful",
+    "gain": -9,
+    "duck": 9
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#fff3df",
+      "#f4d9b4"
+     ]
+    },
+    {
+     "id": "tile0",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile1",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile2",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile3",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile4",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile5",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile6",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile7",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile8",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile9",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile10",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile11",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile12",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile13",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile14",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile15",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile16",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile17",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile18",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile19",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile20",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile21",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile22",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile23",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile24",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile25",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile26",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile27",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile28",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile29",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "shelf",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1080,
+     "height": 26,
+     "x": "50%",
+     "y": 880,
+     "fill": "#b98050",
+     "role": "decor"
+    },
+    {
+     "id": "jar1",
+     "type": "shape",
+     "shape": "rect",
+     "width": 110,
+     "height": 170,
+     "x": 170,
+     "y": 782,
+     "fill": "#d9774b",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "jar2",
+     "type": "shape",
+     "shape": "rect",
+     "width": 90,
+     "height": 130,
+     "x": 310,
+     "y": 802,
+     "fill": "#6fa39a",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "jar3",
+     "type": "shape",
+     "shape": "rect",
+     "width": 120,
+     "height": 200,
+     "x": 900,
+     "y": 767,
+     "fill": "#e5b84c",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "counter",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1080,
+     "height": 560,
+     "x": "50%",
+     "y": 1700,
+     "fill": "#e2b98a",
+     "role": "decor"
+    },
+    {
+     "id": "host",
+     "type": "character",
+     "character": "host",
+     "x": 540,
+     "y": 2060,
+     "height": 1500,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "facing": "front",
+     "faces": [
+      {
+       "t": 0,
+       "face": "surprised"
+      },
+      {
+       "t": 1.8,
+       "face": "smirk"
+      }
+     ],
+     "acts": [
+      {
+       "t": 0,
+       "do": "talk"
+      }
+     ]
+    },
+    {
+     "id": "big",
+     "type": "text",
+     "text": "30 rolls a year?",
+     "size": 112,
+     "x": "50%",
+     "y": "15%",
+     "width": "90%",
+     "weight": 800,
+     "color": "#ffffff",
+     "stroke": {
+      "color": "#1d1712",
+      "width": 16
+     },
+     "lineHeight": 1.05,
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.35
+     }
+    }
+   ],
+   "speech": [
+    {
+     "who": "host",
+     "text": "I counted how much cling film I threw away last year."
+    }
+   ],
+   "pad": 0.3,
+   "camera": {
+    "zoom": [
+     [
+      0,
+      1.12
+     ],
+     [
+      0.25,
+      1,
+      "outCubic"
+     ],
+     [
+      4,
+      1.06
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 24,
+     "bloom": 0.05,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         1.2
+        ],
+        [
+         3.2,
+         -0.6,
+         "inOutSine"
+        ]
+       ],
+       3.3,
+       6
+      ],
+      "target": [
+       0,
+       0.55,
+       0
+      ],
+      "fov": 48
+     },
+     "sky": {
+      "kind": "studio",
+      "top": "#fdf3e4",
+      "horizon": "#f7e3c8",
+      "ground": "#e9cfa9",
+      "sun": 0.4,
+      "ambient": 0.62
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        -3,
+        5,
+        3
+       ],
+       "target": [
+        0,
+        0.5,
+        0
+       ],
+       "intensity": 30,
+       "size": 1.8,
+       "color": "#fff2dd"
+      }
+     ],
+     "materials": {
+      "top": {
+       "color": "#e7c9a0",
+       "roughness": 0.6
+      },
+      "cloth": {
+       "color": "#f2b84b",
+       "color2": "#e39a2a",
+       "pattern": "checker",
+       "scale": 0.22,
+       "roughness": 0.55,
+       "coat": 0.15
+      },
+      "bowl": {
+       "color": "#3f7d78",
+       "roughness": 0.25,
+       "coat": 0.8
+      },
+      "wall": {
+       "color": "#f6e8d4",
+       "roughness": 0.9
+      },
+      "lemon": {
+       "color": "#f7d13d",
+       "roughness": 0.4,
+       "coat": 0.3
+      }
+     },
+     "objects": [
+      {
+       "id": "table",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "top"
+      },
+      {
+       "id": "bowl",
+       "shape": "lathe",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "bowl",
+       "profile": [
+        [
+         0.45,
+         0
+        ],
+        [
+         0.5,
+         0.06
+        ],
+        [
+         1,
+         0.55
+        ],
+        [
+         1.2,
+         1
+        ],
+        [
+         1.14,
+         1
+        ],
+        [
+         0.9,
+         0.5
+        ],
+        [
+         0.3,
+         0.12
+        ]
+       ],
+       "rot": [
+        0,
+        "t*20",
+        0
+       ]
+      },
+      {
+       "id": "wrap",
+       "shape": "ellipsoid",
+       "size": [
+        1.24,
+        0.17,
+        1.24
+       ],
+       "pos": [
+        0,
+        0.99,
+        0
+       ],
+       "material": "cloth",
+       "displace": 0.05,
+       "displaceScale": 2.2
+      },
+      {
+       "id": "band",
+       "shape": "torus",
+       "size": [
+        1.17,
+        0.055,
+        0
+       ],
+       "pos": [
+        0,
+        0.93,
+        0
+       ],
+       "material": "cloth",
+       "displace": 0.05,
+       "displaceScale": 5
+      }
+     ]
+    },
+    {
+     "id": "big",
+     "type": "text",
+     "text": "One wrap, one year",
+     "size": 112,
+     "x": "50%",
+     "y": "15%",
+     "width": "90%",
+     "weight": 800,
+     "color": "#ffffff",
+     "stroke": {
+      "color": "#1d1712",
+      "width": 16
+     },
+     "lineHeight": 1.05,
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.35
+     }
+    }
+   ],
+   "speech": [
+    {
+     "who": "host",
+     "text": "So I switched to one beeswax wrap. Warm it in your hands and it holds its shape."
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "duration": 0.3
+   },
+   "pad": 0.3,
+   "sfx": [
+    {
+     "at": 0,
+     "name": "swish",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "dots",
+     "role": "decor",
+     "colors": [
+      "#fff3df",
+      "#f4d29a"
+     ]
+    },
+    {
+     "id": "s0",
+     "type": "group",
+     "layers": [
+      {
+       "id": "c0",
+       "type": "shape",
+       "shape": "rect",
+       "width": 860,
+       "height": 250,
+       "x": "50%",
+       "y": 520,
+       "fill": "#2f7d6b",
+       "radius": 48
+      },
+      {
+       "id": "n0",
+       "type": "text",
+       "text": "1",
+       "size": 150,
+       "x": 230,
+       "y": 520,
+       "weight": 800,
+       "color": "#ffd76a",
+       "in": {
+        "preset": "pop",
+        "duration": 0.3
+       }
+      },
+      {
+       "id": "t0",
+       "type": "text",
+       "text": "Wrap",
+       "size": 70,
+       "x": 620,
+       "y": 520,
+       "width": 560,
+       "weight": 700,
+       "color": "#ffffff",
+       "in": {
+        "preset": "fade",
+        "duration": 0.2
+       }
+      }
+     ],
+     "start": "cue:wrap",
+     "in": {
+      "preset": "slideRight",
+      "duration": 0.35
+     }
+    },
+    {
+     "id": "s1",
+     "type": "group",
+     "layers": [
+      {
+       "id": "c1",
+       "type": "shape",
+       "shape": "rect",
+       "width": 860,
+       "height": 250,
+       "x": "50%",
+       "y": 820,
+       "fill": "#a8482a",
+       "radius": 48
+      },
+      {
+       "id": "n1",
+       "type": "text",
+       "text": "2",
+       "size": 150,
+       "x": 230,
+       "y": 820,
+       "weight": 800,
+       "color": "#ffd76a",
+       "in": {
+        "preset": "pop",
+        "duration": 0.3
+       }
+      },
+      {
+       "id": "t1",
+       "type": "text",
+       "text": "Rinse in cold water",
+       "size": 70,
+       "x": 620,
+       "y": 820,
+       "width": 560,
+       "weight": 700,
+       "color": "#ffffff",
+       "in": {
+        "preset": "fade",
+        "duration": 0.2
+       }
+      }
+     ],
+     "start": "cue:rinse",
+     "in": {
+      "preset": "slideLeft",
+      "duration": 0.35
+     }
+    },
+    {
+     "id": "s2",
+     "type": "group",
+     "layers": [
+      {
+       "id": "c2",
+       "type": "shape",
+       "shape": "rect",
+       "width": 860,
+       "height": 250,
+       "x": "50%",
+       "y": 1120,
+       "fill": "#2f7d6b",
+       "radius": 48
+      },
+      {
+       "id": "n2",
+       "type": "text",
+       "text": "3",
+       "size": 150,
+       "x": 230,
+       "y": 1120,
+       "weight": 800,
+       "color": "#ffd76a",
+       "in": {
+        "preset": "pop",
+        "duration": 0.3
+       }
+      },
+      {
+       "id": "t2",
+       "type": "text",
+       "text": "Use it again",
+       "size": 70,
+       "x": 620,
+       "y": 1120,
+       "width": 560,
+       "weight": 700,
+       "color": "#ffffff",
+       "in": {
+        "preset": "fade",
+        "duration": 0.2
+       }
+      }
+     ],
+     "start": "cue:again",
+     "in": {
+      "preset": "slideRight",
+      "duration": 0.35
+     }
+    }
+   ],
+   "speech": [
+    {
+     "who": "host",
+     "text": "[wrap]Wrap it. [rinse]Rinse it. [again]Use it again tomorrow."
+    }
+   ],
+   "transition": {
+    "type": "push",
+    "duration": 0.3,
+    "direction": "up"
+   },
+   "pad": 0.5,
+   "sfx": [
+    {
+     "at": "cue:wrap",
+     "name": "pop"
+    },
+    {
+     "at": "cue:rinse",
+     "name": "pop",
+     "pitch": 1.12
+    },
+    {
+     "at": "cue:again",
+     "name": "pop",
+     "pitch": 1.25
+    }
+   ]
+  },
+  {
+   "id": "honest",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#fff3df",
+      "#f4d9b4"
+     ]
+    },
+    {
+     "id": "tile0",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile1",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile2",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile3",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile4",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile5",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 320,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile6",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile7",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile8",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile9",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile10",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile11",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 432,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile12",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile13",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile14",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile15",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile16",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile17",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 544,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile18",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile19",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile20",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile21",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile22",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile23",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 656,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile24",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 90,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile25",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 270,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile26",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 450,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile27",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 630,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile28",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 810,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "tile29",
+     "type": "shape",
+     "shape": "rect",
+     "width": 168,
+     "height": 100,
+     "radius": 8,
+     "x": 990,
+     "y": 768,
+     "fill": "#fffaf0",
+     "role": "decor"
+    },
+    {
+     "id": "shelf",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1080,
+     "height": 26,
+     "x": "50%",
+     "y": 880,
+     "fill": "#b98050",
+     "role": "decor"
+    },
+    {
+     "id": "jar1",
+     "type": "shape",
+     "shape": "rect",
+     "width": 110,
+     "height": 170,
+     "x": 170,
+     "y": 782,
+     "fill": "#d9774b",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "jar2",
+     "type": "shape",
+     "shape": "rect",
+     "width": 90,
+     "height": 130,
+     "x": 310,
+     "y": 802,
+     "fill": "#6fa39a",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "jar3",
+     "type": "shape",
+     "shape": "rect",
+     "width": 120,
+     "height": 200,
+     "x": 900,
+     "y": 767,
+     "fill": "#e5b84c",
+     "radius": 18,
+     "role": "decor"
+    },
+    {
+     "id": "counter",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1080,
+     "height": 560,
+     "x": "50%",
+     "y": 1700,
+     "fill": "#e2b98a",
+     "role": "decor"
+    },
+    {
+     "id": "host",
+     "type": "character",
+     "character": "host",
+     "x": 540,
+     "y": 2060,
+     "height": 1500,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "facing": "front",
+     "faces": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 2,
+       "face": "happy"
+      }
+     ],
+     "acts": [
+      {
+       "t": 0,
+       "do": "shrug"
+      },
+      {
+       "t": 1.4,
+       "do": "talk"
+      }
+     ]
+    },
+    {
+     "id": "big",
+     "type": "text",
+     "text": "Not for raw meat",
+     "size": 112,
+     "x": "50%",
+     "y": "15%",
+     "width": "90%",
+     "weight": 800,
+     "color": "#ffffff",
+     "stroke": {
+      "color": "#1d1712",
+      "width": 16
+     },
+     "lineHeight": 1.05,
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.35
+     }
+    }
+   ],
+   "speech": [
+    {
+     "who": "host",
+     "text": "It does not like heat, and it is not for raw meat. For everything else, I love it."
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "duration": 0.3
+   },
+   "pad": 0.3
+  },
+  {
+   "id": "cta",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 24,
+     "bloom": 0.05,
+     "camera": {
+      "pos": [
+       0,
+       3,
+       [
+        [
+         0,
+         6.2
+        ],
+        [
+         4,
+         5.4,
+         "outCubic"
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       0.75,
+       0
+      ],
+      "fov": 48
+     },
+     "sky": {
+      "kind": "studio",
+      "top": "#fdf3e4",
+      "horizon": "#f7e3c8",
+      "ground": "#e9cfa9",
+      "sun": 0.4,
+      "ambient": 0.62
+     },
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        -3,
+        5,
+        3
+       ],
+       "target": [
+        0,
+        0.5,
+        0
+       ],
+       "intensity": 30,
+       "size": 1.8,
+       "color": "#fff2dd"
+      }
+     ],
+     "materials": {
+      "top": {
+       "color": "#e7c9a0",
+       "roughness": 0.6
+      },
+      "cloth": {
+       "color": "#f2b84b",
+       "color2": "#e39a2a",
+       "pattern": "checker",
+       "scale": 0.22,
+       "roughness": 0.55,
+       "coat": 0.15
+      },
+      "bowl": {
+       "color": "#3f7d78",
+       "roughness": 0.25,
+       "coat": 0.8
+      },
+      "wall": {
+       "color": "#f6e8d4",
+       "roughness": 0.9
+      },
+      "lemon": {
+       "color": "#f7d13d",
+       "roughness": 0.4,
+       "coat": 0.3
+      }
+     },
+     "objects": [
+      {
+       "id": "table",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "top"
+      },
+      {
+       "id": "bowl",
+       "shape": "lathe",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "bowl",
+       "profile": [
+        [
+         0.45,
+         0
+        ],
+        [
+         0.5,
+         0.06
+        ],
+        [
+         1,
+         0.55
+        ],
+        [
+         1.2,
+         1
+        ],
+        [
+         1.14,
+         1
+        ],
+        [
+         0.9,
+         0.5
+        ],
+        [
+         0.3,
+         0.12
+        ]
+       ],
+       "rot": [
+        0,
+        "t*30",
+        0
+       ]
+      },
+      {
+       "id": "wrap",
+       "shape": "ellipsoid",
+       "size": [
+        1.24,
+        0.17,
+        1.24
+       ],
+       "pos": [
+        0,
+        0.99,
+        0
+       ],
+       "material": "cloth",
+       "displace": 0.05,
+       "displaceScale": 2.2
+      },
+      {
+       "id": "band",
+       "shape": "torus",
+       "size": [
+        1.17,
+        0.055,
+        0
+       ],
+       "pos": [
+        0,
+        0.93,
+        0
+       ],
+       "material": "cloth",
+       "displace": 0.05,
+       "displaceScale": 5
+      },
+      {
+       "id": "l1",
+       "shape": "ellipsoid",
+       "size": [
+        0.34,
+        0.27,
+        0.27
+       ],
+       "pos": [
+        1.35,
+        0.27,
+        0.9
+       ],
+       "material": "lemon",
+       "rot": [
+        0,
+        30,
+        0
+       ]
+      },
+      {
+       "id": "l2",
+       "shape": "ellipsoid",
+       "size": [
+        0.34,
+        0.27,
+        0.27
+       ],
+       "pos": [
+        -1.3,
+        0.27,
+        1
+       ],
+       "material": "lemon",
+       "rot": [
+        0,
+        -40,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "name",
+     "type": "text",
+     "text": "Wrapt",
+     "size": 230,
+     "x": "50%",
+     "y": "14%",
+     "weight": 800,
+     "color": "#2f5c52",
+     "in": {
+      "preset": "pop",
+      "duration": 0.4,
+      "delay": 0.1
+     }
+    },
+    {
+     "id": "ask",
+     "type": "text",
+     "text": "Try one for a month",
+     "size": 84,
+     "x": "50%",
+     "y": "84%",
+     "width": "90%",
+     "weight": 800,
+     "color": "#2f5c52",
+     "start": 1,
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    },
+    {
+     "id": "btn",
+     "type": "text",
+     "text": "wrapt.example",
+     "size": 52,
+     "y": "91%",
+     "font": "body",
+     "weight": 700,
+     "color": "#ffffff",
+     "plate": {
+      "color": "#2f5c52",
+      "padX": 52,
+      "padY": 26,
+      "radius": 60
+     },
+     "start": 1.5,
+     "in": {
+      "preset": "pop",
+      "duration": 0.4
+     }
+    }
+   ],
+   "speech": [
+    {
+     "who": "host",
+     "text": "Try one for a month. Your bin will notice."
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "duration": 0.35
+   },
+   "pad": 1.2,
+   "sfx": [
+    {
+     "at": 0.15,
+     "name": "chime",
+     "gain": -8
+    }
+   ]
+  }
+ ]
+}

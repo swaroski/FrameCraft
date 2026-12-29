@@ -1,0 +1,51 @@
+{
+ "params": {
+  "title": {
+   "default": "Slow down for a minute",
+   "about": "Three to five words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "path",
+    "d": "M0 -400 C240 -430 460 -230 430 20 C400 270 230 420 -10 410 C-260 400 -460 230 -430 -30 C-400 -270 -230 -370 0 -400 Z",
+    "morphTo": "M0 -340 C300 -300 380 -160 470 40 C520 240 160 330 -20 440 C-200 480 -380 250 -480 10 C-500 -200 -260 -400 0 -340 Z",
+    "morph": "0.5-0.5*cos(t*1.1)",
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "accent",
+      "accent2"
+     ],
+     "angle": "t*14"
+    },
+    "x": 960,
+    "y": 540,
+    "scale": 1.12
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 130,
+    "x": "50%",
+    "y": "50%",
+    "width": 760,
+    "color": "bg",
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

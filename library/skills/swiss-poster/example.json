@@ -1,0 +1,97 @@
+{
+ "params": {
+  "title": {
+   "default": "24",
+   "about": "A number or two letters",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Concerts in twenty-four hours",
+   "about": "What it is",
+   "slot": "line"
+  },
+  "place": {
+   "default": "Old tram depot, 6 June",
+   "about": "Place and date"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#c4001f"
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 760,
+    "x": 120,
+    "y": 430,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 900,
+    "color": "#ffffff",
+    "in": {
+     "preset": "fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 54,
+    "x": 140,
+    "y": 880,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 760,
+    "color": "#ffffff",
+    "weight": 600,
+    "start": 0.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b2",
+    "type": "text",
+    "text": "{{place}}",
+    "size": 54,
+    "x": 1080,
+    "y": 880,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 700,
+    "color": "#ffffff",
+    "weight": 600,
+    "start": 0.75,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

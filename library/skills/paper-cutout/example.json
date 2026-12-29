@@ -1,0 +1,129 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook",
+  "characters": {
+   "kid": {
+    "name": "Kid",
+    "style": "paper",
+    "hairStyle": "spiky",
+    "top": "#d94f3d",
+    "head": 1.25
+   }
+  }
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "set",
+    "type": "group",
+    "effects": [
+     {
+      "type": "stepTime",
+      "amount": 10
+     }
+    ],
+    "layers": [
+     {
+      "id": "sky",
+      "type": "shape",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "fill": "#9ccfd8"
+     },
+     {
+      "id": "sun",
+      "type": "shape",
+      "shape": "star",
+      "sides": 14,
+      "inner": 0.8,
+      "width": 260,
+      "height": 260,
+      "x": 1520,
+      "y": 230,
+      "rotation": "t*12",
+      "fill": "#f6c445",
+      "effects": [
+       {
+        "type": "shadow",
+        "x": 8,
+        "y": 12,
+        "blur": 10
+       }
+      ]
+     },
+     {
+      "id": "hill1",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 1700,
+      "height": 900,
+      "x": 420,
+      "y": 1120,
+      "fill": "#6da06f",
+      "effects": [
+       {
+        "type": "shadow",
+        "x": 8,
+        "y": -6,
+        "blur": 12
+       }
+      ]
+     },
+     {
+      "id": "hill2",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 1900,
+      "height": 800,
+      "x": 1500,
+      "y": 1190,
+      "fill": "#4d8061",
+      "effects": [
+       {
+        "type": "shadow",
+        "x": 8,
+        "y": -6,
+        "blur": 12
+       }
+      ]
+     },
+     {
+      "id": "kid",
+      "type": "character",
+      "character": "kid",
+      "height": 520,
+      "x": "44%",
+      "y": 930,
+      "anchor": [
+       0.5,
+       1
+      ],
+      "acts": [
+       {
+        "t": 0,
+        "do": "wave"
+       }
+      ],
+      "faces": [
+       {
+        "t": 0,
+        "face": "happy"
+       }
+      ],
+      "effects": [
+       {
+        "type": "shadow",
+        "x": 8,
+        "y": 10,
+        "blur": 8
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

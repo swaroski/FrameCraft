@@ -1,0 +1,101 @@
+{
+ "params": {
+  "title": {
+   "default": "Ironwood",
+   "about": "A title of one or two words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "audio": {
+   "tracks": [
+    {
+     "id": "m",
+     "kind": "music",
+     "preset": "trailer",
+     "intensity": [
+      [
+       0,
+       0.2
+      ],
+      [
+       2.4,
+       1
+      ],
+      [
+       2.5,
+       0
+      ],
+      [
+       2.75,
+       1
+      ],
+      [
+       4,
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  "style": "ember"
+ },
+ "scene": {
+  "duration": 5,
+  "sfx": [
+   {
+    "at": 1,
+    "name": "riser",
+    "length": 1.5
+   },
+   {
+    "at": 2.75,
+    "name": "boom"
+   }
+  ],
+  "layers": [
+   {
+    "id": "ln",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "rect",
+      "width": 4,
+      "height": "40+980*smoothstep(i*0.13,i*0.13+0.5,t)",
+      "x": "80+i*110",
+      "y": 540,
+      "fill": "accent",
+      "opacity": "0.25+0.5*fract(i*0.37)"
+     }
+    ],
+    "repeat": 17,
+    "end": 2.5
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 250,
+    "x": "50%",
+    "y": "50%",
+    "weight": 900,
+    "uppercase": true,
+    "start": 2.75,
+    "width": 1760,
+    "in": {
+     "preset": "slam",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "sp",
+    "type": "particles",
+    "preset": "embers",
+    "rate": 40,
+    "start": 2.75
+   }
+  ]
+ }
+}

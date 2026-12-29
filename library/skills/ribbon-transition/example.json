@@ -1,0 +1,151 @@
+{
+ "params": {
+  "from": {
+   "default": "Old plan",
+   "about": "Message before"
+  },
+  "to": {
+   "default": "New plan",
+   "about": "Message after"
+  }
+ },
+ "project": {
+  "style": "fintech"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{from}}",
+    "size": 160,
+    "x": "50%",
+    "y": "50%",
+    "weight": 800,
+    "end": 1.3,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b0",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2100,
+    "height": 1080,
+    "x": [
+     [
+      0.9,
+      -1300
+     ],
+     [
+      1.5,
+      960,
+      "inOutCubic"
+     ],
+     [
+      1.6,
+      960
+     ],
+     [
+      2.25,
+      3220,
+      "inOutCubic"
+     ]
+    ],
+    "y": "50%",
+    "fill": "accent",
+    "skewX": -12,
+    "scaleX": 1.15,
+    "role": "decor"
+   },
+   {
+    "id": "b1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2100,
+    "height": 1080,
+    "x": [
+     [
+      0.98,
+      -1300
+     ],
+     [
+      1.58,
+      960,
+      "inOutCubic"
+     ],
+     [
+      1.6800000000000002,
+      960
+     ],
+     [
+      2.33,
+      3220,
+      "inOutCubic"
+     ]
+    ],
+    "y": "50%",
+    "fill": "accent2",
+    "skewX": -12,
+    "scaleX": 1.15,
+    "role": "decor"
+   },
+   {
+    "id": "b2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2100,
+    "height": 1080,
+    "x": [
+     [
+      1.06,
+      -1300
+     ],
+     [
+      1.66,
+      960,
+      "inOutCubic"
+     ],
+     [
+      1.76,
+      960
+     ],
+     [
+      2.41,
+      3220,
+      "inOutCubic"
+     ]
+    ],
+    "y": "50%",
+    "fill": "fg",
+    "skewX": -12,
+    "scaleX": 1.15,
+    "role": "decor"
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{to}}",
+    "size": 160,
+    "x": "50%",
+    "y": "50%",
+    "weight": 800,
+    "start": 1.95,
+    "in": {
+     "preset": "rise",
+     "duration": 0.5
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.95,
+    "name": "whoosh",
+    "gain": -6
+   }
+  ]
+ }
+}

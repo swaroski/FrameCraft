@@ -1,0 +1,39 @@
+[package]
+name = "vf-app"
+description = "Command line, REST API, MCP server and studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vf-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+vf-render.workspace = true
+vf-audio.workspace = true
+vf-media.workspace = true
+vf-qa.workspace = true
+vf-agent.workspace = true
+clap = { version = "4", features = ["derive"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+include_dir = "0.7"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tar = "0.4"
+flate2 = "1"
+blake3.workspace = true
+hmac = "0.13"
+sha2 = "0.11"
+getrandom = "0.4"
+base64 = "0.22"
+ureq = { version = "3", features = ["json"] }
+
+[dev-dependencies]
+ureq = { version = "3", features = ["json"] }
+
+[[bin]]
+name = "video"
+path = "src/main.rs"

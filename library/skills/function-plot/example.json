@@ -1,0 +1,62 @@
+{
+ "params": {},
+ "project": {
+  "style": "manim"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "plot",
+    "type": "plot",
+    "width": 1500,
+    "height": 860,
+    "xMin": -4,
+    "xMax": 4,
+    "yMin": -2.5,
+    "yMax": 2.5,
+    "items": [
+     {
+      "kind": "function",
+      "f": "sin(x)*1.6",
+      "progress": [
+       [
+        0.4,
+        0
+       ],
+       [
+        1.8,
+        1,
+        "inOutCubic"
+       ]
+      ]
+     },
+     {
+      "kind": "tangent",
+      "f": "sin(x)*1.6",
+      "from": "-3+t",
+      "color": "accent2",
+      "opacity": [
+       [
+        1.8,
+        0
+       ],
+       [
+        2.1,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "f",
+    "type": "math",
+    "tex": "f(x) = \\frac{8}{5}\\sin x",
+    "size": 62,
+    "x": "76%",
+    "y": "14%"
+   }
+  ]
+ }
+}

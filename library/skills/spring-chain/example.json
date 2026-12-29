@@ -1,0 +1,38 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "ch",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "130-i*9",
+      "height": "130-i*9",
+      "x": "960-i*62+330*sin((t-i*0.08)*1.5)",
+      "y": "540+250*sin((t-i*0.08)*2.6)",
+      "fill": "accent"
+     }
+    ],
+    "repeat": 12
+   },
+   {
+    "id": "eye",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 26,
+    "height": 26,
+    "x": "985+330*sin(t*1.5)",
+    "y": "520+250*sin(t*2.6)",
+    "fill": "bg"
+   }
+  ]
+ }
+}

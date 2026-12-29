@@ -1,0 +1,177 @@
+{
+ "params": {},
+ "project": {
+  "audio": {
+   "tracks": [
+    {
+     "id": "r",
+     "kind": "ambience",
+     "preset": "rain",
+     "gain": -14
+    }
+   ]
+  },
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 4,
+  "camera": {
+   "zoom": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     1.03,
+     "linear"
+    ]
+   ]
+  },
+  "layers": [
+   {
+    "id": "w",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#2c3440"
+   },
+   {
+    "id": "win",
+    "type": "shape",
+    "shape": "rect",
+    "width": 520,
+    "height": 640,
+    "x": 1260,
+    "y": 430,
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#8fa4b8",
+      "#c9d3da"
+     ],
+     "angle": 90
+    }
+   },
+   {
+    "id": "b1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 12,
+    "height": 640,
+    "x": 1260,
+    "y": 430,
+    "fill": "#1d232c"
+   },
+   {
+    "id": "b2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 520,
+    "height": 12,
+    "x": 1260,
+    "y": 430,
+    "fill": "#1d232c"
+   },
+   {
+    "id": "t",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 260,
+    "x": "50%",
+    "y": 980,
+    "fill": "#1d232c"
+   },
+   {
+    "id": "lt",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 620,
+    "height": 130,
+    "x": 1220,
+    "y": 930,
+    "fill": "#46525f",
+    "opacity": 0.6
+   },
+   {
+    "id": "cu",
+    "type": "shape",
+    "shape": "path",
+    "d": "M-70 -60 L70 -60 L56 70 L-56 70 Z",
+    "x": 620,
+    "y": 810,
+    "fill": "#d9cdb8"
+   },
+   {
+    "id": "st",
+    "type": "group",
+    "layers": [
+     {
+      "id": "v",
+      "type": "shape",
+      "shape": "curve",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -18,
+        -50
+       ],
+       [
+        18,
+        -110
+       ],
+       [
+        0,
+        -170
+       ]
+      ],
+      "x": "600+i*40",
+      "y": "730-50*((t*0.35+i*0.5)%1)",
+      "stroke": {
+       "color": "#ffffff/50",
+       "width": 7,
+       "cap": "round"
+      },
+      "opacity": "sin(((t*0.35+i*0.5)%1)*pi)"
+     }
+    ],
+    "repeat": 2
+   },
+   {
+    "id": "rn",
+    "type": "particles",
+    "preset": "rain",
+    "rate": 50,
+    "x": 1260,
+    "y": 120,
+    "width": 500,
+    "height": 20,
+    "life": 0.7,
+    "colors": [
+     "#ffffff"
+    ],
+    "mask": {
+     "layers": [
+      {
+       "id": "mk",
+       "type": "shape",
+       "shape": "rect",
+       "width": 508,
+       "height": 628,
+       "x": 1260,
+       "y": 430,
+       "fill": "#ffffff"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

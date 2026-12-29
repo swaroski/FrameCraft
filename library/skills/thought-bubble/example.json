@@ -1,0 +1,222 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "ola": {
+    "name": "Ola",
+    "hairStyle": "ponytail",
+    "top": "#5a3e9b",
+    "accessories": [
+     "glasses"
+    ]
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "dots",
+    "role": "decor",
+    "speed": 0.1,
+    "colors": [
+     "#e9e2f5",
+     "#dcd2ee"
+    ]
+   },
+   {
+    "id": "f",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 220,
+    "x": "50%",
+    "y": 1010,
+    "fill": "#b9a7d9"
+   },
+   {
+    "id": "c",
+    "type": "character",
+    "character": "ola",
+    "height": 720,
+    "x": 560,
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "acts": [
+     {
+      "t": 0,
+      "do": "think"
+     }
+    ],
+    "lookX": 0.5,
+    "lookY": -0.6
+   },
+   {
+    "id": "b1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 40,
+    "height": 40,
+    "x": 740,
+    "y": 330,
+    "fill": "#ffffff",
+    "start": 0.8,
+    "in": {
+     "preset": "pop",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "b2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 72,
+    "height": 72,
+    "x": 850,
+    "y": 270,
+    "fill": "#ffffff",
+    "start": 1,
+    "in": {
+     "preset": "pop",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "bb",
+    "type": "group",
+    "layers": [
+     {
+      "id": "a",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 560,
+      "height": 400,
+      "x": 1300,
+      "y": 360,
+      "fill": "#ffffff"
+     },
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 360,
+      "height": 330,
+      "x": 1080,
+      "y": 360,
+      "fill": "#ffffff"
+     },
+     {
+      "id": "c",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 360,
+      "height": 330,
+      "x": 1520,
+      "y": 360,
+      "fill": "#ffffff"
+     }
+    ],
+    "start": 1.2,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "is",
+    "type": "shape",
+    "shape": "rect",
+    "width": 330,
+    "height": 60,
+    "x": 1300,
+    "y": 450,
+    "fill": "#f0cf8e",
+    "radius": 30,
+    "start": 1.6,
+    "in": {
+     "preset": "pop",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "tk",
+    "type": "shape",
+    "shape": "curve",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      -14,
+      -80
+     ],
+     [
+      10,
+      -170
+     ]
+    ],
+    "x": 1300,
+    "y": 432,
+    "stroke": {
+     "color": "#8a5a34",
+     "width": 22
+    },
+    "anchor": [
+     0,
+     0
+    ],
+    "start": 1.8,
+    "in": {
+     "preset": "draw",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "lf",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "line",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        "cos(-pi/2+(i-2)*0.7+0.06*sin(t*2))*120",
+        "sin(-pi/2+(i-2)*0.7)*70+30"
+       ]
+      ],
+      "x": 1306,
+      "y": 258,
+      "stroke": {
+       "color": "#3c9a5f",
+       "width": 24,
+       "cap": "round"
+      },
+      "anchor": [
+       0,
+       0
+      ]
+     }
+    ],
+    "repeat": 5,
+    "start": 2,
+    "in": {
+     "preset": "fade",
+     "duration": 0.2
+    }
+   }
+  ]
+ }
+}

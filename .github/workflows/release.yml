@@ -1,0 +1,26 @@
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: ubuntu-22.04-arm, name: linux-arm64 }
+          - { os: macos-latest, name: macos-arm64 }
+          - { os: windows-latest, name: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked -p vf-app
+      - shell: bash
+        run: |
+          d=framecraft-${{ matrix.name }}; mkdir $d
+          cp target/release/video* $d/ 2>/dev/null || true
+          rm -f $d/*.d $d/*.pdb; cp LICENSE THIRD_PARTY.md README.md $d/; cp -r assets/fonts/*.txt assets/fonts/LICENSES.md $d/
+          tar czf $d.tar.gz $d
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" $d.tar.gz
+        env: { GH_TOKEN: "${{ github.token }}" }

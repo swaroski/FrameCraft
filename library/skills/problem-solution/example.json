@@ -1,0 +1,91 @@
+{
+ "params": {
+  "problem": {
+   "default": "Forty tabs, one deadline",
+   "about": "The problem"
+  },
+  "title": {
+   "default": "One page a day",
+   "about": "The answer",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "mess",
+    "type": "group",
+    "repeat": 26,
+    "repeatDelay": 0.03,
+    "end": 3,
+    "layers": [
+     {
+      "id": "note",
+      "type": "shape",
+      "shape": "rect",
+      "width": "150+90*random(i)",
+      "height": 110,
+      "x": "140+random(i+3)*1640+smoothstep(2.4,2.9,t)*2400",
+      "y": "100+random(i+9)*880",
+      "rotation": "(random(i+20)-0.5)*50",
+      "fill": "muted",
+      "in": {
+       "preset": "pop",
+       "duration": 0.25
+      }
+     }
+    ],
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 6,
+      "blur": 12
+     }
+    ]
+   },
+   {
+    "id": "p",
+    "type": "text",
+    "text": "{{problem}}",
+    "size": 96,
+    "x": "50%",
+    "y": "50%",
+    "weight": 700,
+    "end": 2.5,
+    "plate": {
+     "color": "bg"
+    },
+    "width": "70%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 150,
+    "x": "50%",
+    "y": "50%",
+    "weight": 700,
+    "start": 2.9,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 2.4,
+    "name": "whoosh"
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "params": {},
+ "project": {
+  "style": "arctic"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      "-6+t*0.6",
+      7.5,
+      36
+     ],
+     "target": [
+      0,
+      8,
+      -10
+     ],
+     "fov": 38
+    },
+    "sky": {
+     "kind": "sunset",
+     "sunElevation": 8,
+     "sunAzimuth": 70,
+     "clouds": 0.35,
+     "ambient": 0.75
+    },
+    "materials": {
+     "sn": {
+      "color": "#eef3fa",
+      "roughness": 0.8,
+      "pattern": "snow"
+     },
+     "rk": {
+      "color": "#5b6272",
+      "roughness": 0.95,
+      "pattern": "rock",
+      "scale": 1.4,
+      "bump": 0.8
+     }
+    },
+    "objects": [
+     {
+      "id": "pk",
+      "shape": "terrain",
+      "size": [
+       30,
+       19,
+       1
+      ],
+      "pos": [
+       4,
+       -3,
+       -34
+      ],
+      "material": "sn"
+     },
+     {
+      "id": "v",
+      "shape": "terrain",
+      "size": [
+       16,
+       3.2,
+       2
+      ],
+      "pos": [
+       0,
+       -1.6,
+       14
+      ],
+      "material": "rk"
+     }
+    ],
+    "fog": {
+     "color": "#9fb4d6",
+     "density": 0.009
+    },
+    "maxDistance": 160,
+    "samples": 24
+   }
+  ]
+ }
+}

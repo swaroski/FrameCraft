@@ -1,0 +1,236 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      [
+       [
+        0.3,
+        1.3
+       ],
+       [
+        5.6,
+        8.5,
+        "inOutCubic"
+       ]
+      ],
+      [
+       [
+        0.3,
+        4.2
+       ],
+       [
+        5.6,
+        10,
+        "inOutCubic"
+       ]
+      ]
+     ],
+     "target": [
+      0,
+      [
+       [
+        0,
+        1
+       ],
+       [
+        5.6,
+        0.4
+       ]
+      ],
+      0
+     ],
+     "fov": 40
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#dfe3ea",
+     "horizon": "#c9ced8",
+     "ground": "#9aa0ac",
+     "sun": 1,
+     "ambient": 0.8
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#cfc6ba",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.6
+     },
+     "ball": {
+      "color": "#e0693c",
+      "roughness": 0.35
+     },
+     "block": {
+      "color": "#e9dfcf",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "vase",
+      "profile": [
+       [
+        0.35,
+        0
+       ],
+       [
+        0.62,
+        0.35
+       ],
+       [
+        0.7,
+        0.8
+       ],
+       [
+        0.42,
+        1.35
+       ],
+       [
+        0.26,
+        1.6
+       ],
+       [
+        0.34,
+        1.8
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "shape": "sphere",
+      "size": [
+       0.38,
+       1,
+       1
+      ],
+      "pos": [
+       1.15,
+       0.38,
+       0.5
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "block",
+      "shape": "box",
+      "size": [
+       0.42,
+       0.42,
+       0.42
+      ],
+      "pos": [
+       -1.25,
+       0.42,
+       0.2
+      ],
+      "material": "block",
+      "round": 0.04,
+      "rot": [
+       0,
+       28,
+       0
+      ]
+     },
+     {
+      "id": "columns",
+      "shape": "cylinder",
+      "size": [
+       0.3,
+       0.8,
+       0
+      ],
+      "pos": [
+       0,
+       0.8,
+       0
+      ],
+      "material": "block",
+      "repeat": {
+       "every": [
+        2.6,
+        2.6
+       ],
+       "count": [
+        3,
+        3
+       ],
+       "gaps": 0.3
+      }
+     },
+     {
+      "id": "ring",
+      "shape": "torus",
+      "size": [
+       5.6,
+       0.09,
+       0
+      ],
+      "pos": [
+       0,
+       0.02,
+       0
+      ],
+      "material": "vase"
+     }
+    ],
+    "samples": 24
+   }
+  ]
+ }
+}

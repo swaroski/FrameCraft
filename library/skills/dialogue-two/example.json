@@ -1,0 +1,113 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook",
+  "characters": {
+   "mia": {
+    "name": "Mia",
+    "hairStyle": "bob",
+    "top": "#e4572e",
+    "bottom": "#22303c",
+    "voice": "af_heart"
+   },
+   "ben": {
+    "name": "Ben",
+    "hairStyle": "short",
+    "top": "#2f6f73",
+    "skin": "#8d5a3c",
+    "hair": "#17120f",
+    "accessories": [
+     "glasses"
+    ],
+    "voice": "am_michael"
+   }
+  }
+ },
+ "scene": {
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "colors": [
+     "#f4e3cf",
+     "#e8c9ab"
+    ]
+   },
+   {
+    "id": "ground",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 400,
+    "y": 1140,
+    "fill": "surface",
+    "role": "decor"
+   },
+   {
+    "id": "mia",
+    "type": "character",
+    "character": "mia",
+    "height": 620,
+    "x": "32%",
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "faces": [
+     {
+      "t": 0,
+      "face": "happy"
+     },
+     {
+      "t": 3.2,
+      "face": "surprised"
+     }
+    ]
+   },
+   {
+    "id": "ben",
+    "type": "character",
+    "character": "ben",
+    "height": 620,
+    "x": "68%",
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "left",
+    "faces": [
+     {
+      "t": 0,
+      "face": "neutral"
+     },
+     {
+      "t": 2.4,
+      "face": "smirk"
+     }
+    ]
+   }
+  ],
+  "pad": 0.8,
+  "speech": [
+   {
+    "who": "mia",
+    "text": "Did you move the ladder?"
+   },
+   {
+    "who": "ben",
+    "text": "What ladder?",
+    "gap": 0.4
+   },
+   {
+    "who": "mia",
+    "text": "The one you are standing on.",
+    "gap": 0.6
+   }
+  ]
+ }
+}

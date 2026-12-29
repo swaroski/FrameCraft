@@ -1,0 +1,45 @@
+{
+ "params": {
+  "word": {
+   "default": "AURORA",
+   "about": "One short word"
+  }
+ },
+ "project": {
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "pic",
+    "type": "backdrop",
+    "pattern": "aurora",
+    "colors": [
+     "#0b3d5c",
+     "#ff8a5c",
+     "#ffd166"
+    ],
+    "mask": {
+     "layers": [
+      {
+       "id": "w",
+       "type": "text",
+       "text": "{{word}}",
+       "size": 560,
+       "x": "50%",
+       "y": "50%",
+       "weight": 900,
+       "color": "#ffffff",
+       "width": "96%",
+       "in": {
+        "preset": "zoomIn",
+        "duration": 1.2
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

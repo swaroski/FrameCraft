@@ -1,0 +1,81 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight",
+  "audio": {
+   "tracks": [
+    {
+     "id": "music",
+     "kind": "music",
+     "preset": "documentary",
+     "duck": 11
+    }
+   ]
+  }
+ },
+ "scene": {
+  "layers": [
+   {
+    "id": "m",
+    "type": "waveform",
+    "track": "music",
+    "mode": "mirror",
+    "y": "36%",
+    "height": 240,
+    "width": 1500,
+    "bars": 80,
+    "color": "accent2"
+   },
+   {
+    "id": "s",
+    "type": "waveform",
+    "track": "speech",
+    "mode": "mirror",
+    "y": "68%",
+    "height": 240,
+    "width": 1500,
+    "bars": 80
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "music",
+    "size": 40,
+    "x": "6%",
+    "y": "20%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "voice",
+    "size": 40,
+    "x": "6%",
+    "y": "53%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "narration": "The music steps back while I speak. Then it returns when I stop.",
+  "pad": 2
+ }
+}

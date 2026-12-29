@@ -1,0 +1,305 @@
+{
+ "params": {},
+ "project": {
+  "style": "arctic"
+ },
+ "scene": {
+  "duration": 6.5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 28,
+    "camera": {
+     "pos": [
+      "5.4*sin(0.7+t*0.08)",
+      3.1,
+      "5.4*cos(0.7+t*0.08)"
+     ],
+     "target": [
+      0,
+      1.35,
+      0
+     ],
+     "fov": 34
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#dfe3ea",
+     "horizon": "#c9ced8",
+     "ground": "#9aa0ac",
+     "sun": 1,
+     "ambient": 0.8
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       2
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#d9dce2",
+      "roughness": 0.7
+     },
+     "shell": {
+      "color": "#22303f",
+      "roughness": 0.35,
+      "coat": 0.6
+     },
+     "board": {
+      "color": "#1f7a55",
+      "roughness": 0.5
+     },
+     "cell": {
+      "color": "#e8a13a",
+      "roughness": 0.4
+     },
+     "glass": {
+      "color": "#9fd4ea",
+      "roughness": 0.08,
+      "coat": 1
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "base",
+      "shape": "box",
+      "size": [
+       1.2,
+       0.09,
+       0.75
+      ],
+      "pos": [
+       0,
+       [
+        [
+         0.8,
+         0.3
+        ],
+        [
+         2.4,
+         0.35,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         0.35
+        ],
+        [
+         5.8,
+         0.3,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "material": "shell",
+      "round": 0.05
+     },
+     {
+      "id": "cell",
+      "shape": "box",
+      "size": [
+       0.9,
+       0.07,
+       0.5
+      ],
+      "pos": [
+       0,
+       [
+        [
+         0.8,
+         0.47
+        ],
+        [
+         2.4,
+         0.97,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         0.97
+        ],
+        [
+         5.8,
+         0.47,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "material": "cell",
+      "round": 0.05
+     },
+     {
+      "id": "board",
+      "shape": "box",
+      "size": [
+       1.05,
+       0.04,
+       0.62
+      ],
+      "pos": [
+       0,
+       [
+        [
+         0.8,
+         0.64
+        ],
+        [
+         2.4,
+         1.5899999999999999,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         1.5899999999999999
+        ],
+        [
+         5.8,
+         0.64,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "material": "board",
+      "round": 0.05
+     },
+     {
+      "id": "frame",
+      "shape": "box",
+      "size": [
+       1.2,
+       0.06,
+       0.75
+      ],
+      "pos": [
+       0,
+       [
+        [
+         0.8,
+         0.81
+        ],
+        [
+         2.4,
+         2.21,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         2.21
+        ],
+        [
+         5.8,
+         0.81,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "material": "shell",
+      "round": 0.05
+     },
+     {
+      "id": "screen",
+      "shape": "box",
+      "size": [
+       1.14,
+       0.03,
+       0.7
+      ],
+      "pos": [
+       0,
+       [
+        [
+         0.8,
+         0.98
+        ],
+        [
+         2.4,
+         2.83,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         2.83
+        ],
+        [
+         5.8,
+         0.98,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "material": "glass",
+      "round": 0.05
+     },
+     {
+      "id": "chip",
+      "shape": "box",
+      "size": [
+       0.2,
+       0.05,
+       0.2
+      ],
+      "pos": [
+       0.3,
+       [
+        [
+         0.8,
+         0.72
+        ],
+        [
+         2.4,
+         1.67,
+         "inOutCubic"
+        ],
+        [
+         4.6,
+         1.67
+        ],
+        [
+         5.8,
+         0.72,
+         "inOutCubic"
+        ]
+       ],
+       0.1
+      ],
+      "material": "shell"
+     }
+    ]
+   }
+  ]
+ }
+}

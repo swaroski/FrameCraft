@@ -1,0 +1,199 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -1.0
+       ],
+       [
+        5,
+        -0.4
+       ]
+      ],
+      1.5,
+      2.5
+     ],
+     "target": [
+      [
+       [
+        0,
+        -0.25
+       ],
+       [
+        5,
+        0.25
+       ]
+      ],
+      0.3,
+      0
+     ],
+     "fov": 32,
+     "aperture": 0.05
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#8f9bb0",
+     "horizon": "#5d6678",
+     "ground": "#9aa0ac",
+     "sun": 1,
+     "ambient": 0.6
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -3,
+       3,
+       2
+      ],
+      "intensity": 38,
+      "size": 1,
+      "color": "#ffe6c4",
+      "target": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       2.5,
+       -1.5
+      ],
+      "intensity": 30,
+      "size": 0.8,
+      "color": "#bcd7ff",
+      "target": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#20242b",
+      "roughness": 0.35,
+      "coat": 0.5
+     },
+     "brass": {
+      "color": "#d9a65a",
+      "roughness": 0.28,
+      "metal": 1
+     },
+     "steel": {
+      "color": "#b9c2cc",
+      "roughness": 0.3,
+      "metal": 1
+     },
+     "ruby": {
+      "color": "#c4122e",
+      "roughness": 0.05,
+      "coat": 1,
+      "emission": 0.3
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "gear",
+      "shape": "gear",
+      "size": [
+       0.95,
+       0.12,
+       0.7
+      ],
+      "pos": [
+       0,
+       0.2,
+       0
+      ],
+      "material": "brass",
+      "rot": [
+       0,
+       "t*10",
+       0
+      ]
+     },
+     {
+      "id": "hub",
+      "shape": "cylinder",
+      "size": [
+       0.24,
+       0.24,
+       0
+      ],
+      "pos": [
+       0,
+       0.24,
+       0
+      ],
+      "material": "steel",
+      "round": 0.03
+     },
+     {
+      "id": "gear2",
+      "shape": "gear",
+      "size": [
+       0.6,
+       0.12,
+       0.7
+      ],
+      "pos": [
+       1.62,
+       0.2,
+       -0.3
+      ],
+      "material": "steel",
+      "rot": [
+       0,
+       "-t*16+9",
+       0
+      ]
+     },
+     {
+      "id": "pin",
+      "shape": "sphere",
+      "size": [
+       0.09,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0.5,
+       0
+      ],
+      "material": "ruby"
+     }
+    ],
+    "samples": 24
+   }
+  ]
+ }
+}

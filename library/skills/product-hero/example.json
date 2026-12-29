@@ -1,0 +1,219 @@
+{
+ "params": {
+  "name": {
+   "default": "Vesper",
+   "about": "Product name"
+  },
+  "line": {
+   "default": "Amber, cedar, smoke",
+   "about": "Line under the name"
+  },
+  "glassColor": {
+   "default": "#5a2410",
+   "about": "Body colour"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "set",
+    "type": "world",
+    "samples": 32,
+    "bounces": 3,
+    "bloom": 0.4,
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -1.1
+       ],
+       [
+        6,
+        0.1,
+        "inOutSine"
+       ]
+      ],
+      1.5,
+      7.6
+     ],
+     "target": [
+      1.35,
+      1.15,
+      0
+     ],
+     "fov": 30,
+     "aperture": 0.03
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#0b0c10",
+     "horizon": "#15161c",
+     "ground": "#050506",
+     "sun": 0,
+     "ambient": 0.35
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       [
+        [
+         0,
+         -4
+        ],
+        [
+         6,
+         -2.2
+        ]
+       ],
+       4,
+       2.5
+      ],
+      "target": [
+       0,
+       1,
+       0
+      ],
+      "intensity": 70,
+      "size": 1.6,
+      "color": "#ffe2bd"
+     },
+     {
+      "kind": "area",
+      "pos": [
+       3.2,
+       2.6,
+       -2.6
+      ],
+      "target": [
+       0,
+       1.2,
+       0
+      ],
+      "intensity": 60,
+      "size": 1.2,
+      "color": "#9fc4ff"
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#101116",
+      "roughness": 0.22,
+      "coat": 0.4
+     },
+     "glass": {
+      "color": "{{glassColor}}",
+      "roughness": 0.06,
+      "coat": 1,
+      "metal": 0.25
+     },
+     "gold": {
+      "color": "#d9a45b",
+      "metal": 1,
+      "roughness": 0.2
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "material": "floor"
+     },
+     {
+      "id": "bottle",
+      "shape": "box",
+      "size": [
+       0.72,
+       1.0,
+       0.34
+      ],
+      "pos": [
+       0,
+       1.02,
+       0
+      ],
+      "round": 0.16,
+      "material": "glass"
+     },
+     {
+      "id": "neck",
+      "shape": "cylinder",
+      "size": [
+       0.2,
+       0.12,
+       0
+      ],
+      "pos": [
+       0,
+       2.12,
+       0
+      ],
+      "material": "gold"
+     },
+     {
+      "id": "cap",
+      "shape": "cylinder",
+      "size": [
+       0.3,
+       0.3,
+       0
+      ],
+      "pos": [
+       0,
+       2.5,
+       0
+      ],
+      "round": 0.03,
+      "material": "gold"
+     }
+    ]
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "size": 150,
+    "x": "53%",
+    "y": "44%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "42%",
+    "color": "#f6efe4",
+    "in": {
+     "preset": "focusPull",
+     "duration": 1.1,
+     "delay": 1.2
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 42,
+    "x": "53%",
+    "y": "57%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "38%",
+    "font": "body",
+    "color": "#b9b2a6",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.8,
+     "delay": 2
+    }
+   }
+  ]
+ }
+}

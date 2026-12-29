@@ -1,0 +1,118 @@
+{
+ "params": {
+  "title": {
+   "default": "Earth is 3.7 times as wide as the Moon",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 64,
+    "x": "50%",
+    "y": "11%",
+    "weight": 700,
+    "width": "86%",
+    "fixed": true,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "big",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 1000,
+    "height": 1000,
+    "x": 1500,
+    "y": 620,
+    "fill": "accent2",
+    "start": 0.2
+   },
+   {
+    "id": "small",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 273,
+    "height": 273,
+    "x": 640,
+    "y": 620,
+    "fill": "muted",
+    "start": 0.2
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "Moon",
+    "size": 44,
+    "x": 640,
+    "y": 830,
+    "font": "body",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "Earth",
+    "size": 60,
+    "x": 1500,
+    "y": 620,
+    "font": "body",
+    "color": "bg",
+    "weight": 700,
+    "start": 3,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "camera": {
+   "x": [
+    [
+     1,
+     -320
+    ],
+    [
+     3.2,
+     0,
+     "inOutCubic"
+    ]
+   ],
+   "y": [
+    [
+     1,
+     60
+    ],
+    [
+     3.2,
+     0,
+     "inOutCubic"
+    ]
+   ],
+   "zoom": [
+    [
+     1,
+     1.8
+    ],
+    [
+     3.2,
+     0.86,
+     "inOutCubic"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "params": {
+  "title": {
+   "default": "of every hundred trips are made by bicycle",
+   "about": "What the share means",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "w",
+    "type": "group",
+    "layers": [
+     {
+      "id": "c",
+      "type": "shape",
+      "shape": "rect",
+      "width": 60,
+      "height": 60,
+      "x": "560+(i%10-4.5)*74",
+      "y": "560-(floor(i/10)-4.5)*74",
+      "fill": "muted/35",
+      "radius": 10
+     }
+    ],
+    "repeat": 100
+   },
+   {
+    "id": "on",
+    "type": "group",
+    "layers": [
+     {
+      "id": "c",
+      "type": "shape",
+      "shape": "rect",
+      "width": 60,
+      "height": 60,
+      "x": "560+(i%10-4.5)*74",
+      "y": "560-(floor(i/10)-4.5)*74",
+      "fill": "accent",
+      "radius": 10,
+      "in": {
+       "preset": "pop",
+       "duration": 0.3
+      }
+     }
+    ],
+    "repeat": 23,
+    "repeatDelay": 0.05,
+    "start": 0.5
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "23",
+    "size": 260,
+    "x": 1400,
+    "y": 460,
+    "weight": 900,
+    "color": "accent",
+    "start": 0.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 62,
+    "x": 1400,
+    "y": 660,
+    "width": 760,
+    "start": 0.9,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

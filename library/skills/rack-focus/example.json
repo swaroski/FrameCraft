@@ -1,0 +1,172 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      -0.6,
+      1.15,
+      5.4
+     ],
+     "target": [
+      0.1,
+      0.8,
+      0
+     ],
+     "fov": 30,
+     "aperture": 0.11,
+     "focus": [
+      [
+       1.6,
+       2.5
+      ],
+      [
+       2.7,
+       5.6,
+       "inOutCubic"
+      ]
+     ]
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#dfe3ea",
+     "horizon": "#c9ced8",
+     "ground": "#9aa0ac",
+     "sun": 1,
+     "ambient": 0.8
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#cfc6ba",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.6
+     },
+     "ball": {
+      "color": "#e0693c",
+      "roughness": 0.35
+     },
+     "block": {
+      "color": "#e9dfcf",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "vase",
+      "profile": [
+       [
+        0.35,
+        0
+       ],
+       [
+        0.62,
+        0.35
+       ],
+       [
+        0.7,
+        0.8
+       ],
+       [
+        0.42,
+        1.35
+       ],
+       [
+        0.26,
+        1.6
+       ],
+       [
+        0.34,
+        1.8
+       ]
+      ]
+     },
+     {
+      "id": "near",
+      "shape": "sphere",
+      "size": [
+       0.34,
+       1,
+       1
+      ],
+      "pos": [
+       -1.05,
+       0.72,
+       2.95
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "stand",
+      "shape": "cylinder",
+      "size": [
+       0.2,
+       0.2,
+       0
+      ],
+      "pos": [
+       -1.05,
+       0.2,
+       2.95
+      ],
+      "material": "block"
+     }
+    ],
+    "samples": 24
+   }
+  ]
+ }
+}

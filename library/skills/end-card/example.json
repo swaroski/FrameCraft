@@ -1,0 +1,63 @@
+{
+ "params": {
+  "title": {
+   "default": "See the whole river",
+   "about": "Closing line",
+   "slot": "title"
+  },
+  "action": {
+   "default": "Watch part two",
+   "about": "What to do next",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 116,
+    "x": "50%",
+    "y": "40%",
+    "weight": 700,
+    "width": "84%",
+    "portrait": {
+     "size": 104
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "act",
+    "type": "text",
+    "text": "{{action}}",
+    "size": 52,
+    "x": "50%",
+    "y": "66%",
+    "font": "body",
+    "weight": 600,
+    "color": "bg",
+    "width": "70%",
+    "plate": {
+     "color": "fg",
+     "padX": 44,
+     "padY": 24,
+     "radius": 60
+    },
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.6,
+     "delay": 1
+    }
+   }
+  ]
+ }
+}

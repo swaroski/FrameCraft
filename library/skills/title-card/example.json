@@ -1,0 +1,100 @@
+{
+ "params": {
+  "title": {
+   "default": "The Long Way Home",
+   "about": "Film title",
+   "slot": "title"
+  },
+  "sub": {
+   "default": "A short film about migration",
+   "about": "Line under the title",
+   "slot": "blank"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "noise",
+    "role": "decor",
+    "size": 3,
+    "speed": 0.3,
+    "colors": [
+     "bg",
+     "surface/60"
+    ]
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 170,
+    "x": "50%",
+    "y": "44%",
+    "weight": 700,
+    "width": "86%",
+    "portrait": {
+     "size": 130,
+     "y": "42%"
+    },
+    "in": {
+     "preset": "focusPull",
+     "duration": 1.1,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "rule",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -160,
+      0
+     ],
+     [
+      160,
+      0
+     ]
+    ],
+    "y": "61%",
+    "stroke": {
+     "color": "accent",
+     "width": 6,
+     "trimEnd": [
+      [
+       0.9,
+       0
+      ],
+      [
+       1.7,
+       1,
+       "inOutCubic"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sub",
+    "type": "text",
+    "text": "{{sub}}",
+    "size": 46,
+    "x": "50%",
+    "y": "68%",
+    "font": "body",
+    "color": "muted",
+    "width": "80%",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.7,
+     "delay": 1.3
+    }
+   }
+  ]
+ }
+}

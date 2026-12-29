@@ -1,0 +1,175 @@
+{
+ "params": {
+  "title": {
+   "default": "Lithium: three electrons",
+   "about": "Element and what to notice",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "o0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 860,
+    "height": 280,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "rotation": 0,
+    "stroke": {
+     "color": "accent/50",
+     "width": 4
+    }
+   },
+   {
+    "id": "e0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 40,
+    "height": 40,
+    "x": "960+430*cos(t*2.4+0.0)*1.0000-140*sin(t*2.4+0.0)*0.0000",
+    "y": "540+430*cos(t*2.4+0.0)*0.0000+140*sin(t*2.4+0.0)*1.0000",
+    "fill": "accent2"
+   },
+   {
+    "id": "o1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 860,
+    "height": 280,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "rotation": 60,
+    "stroke": {
+     "color": "accent/50",
+     "width": 4
+    }
+   },
+   {
+    "id": "e1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 40,
+    "height": 40,
+    "x": "960+430*cos(t*2.4+2.1)*0.5000-140*sin(t*2.4+2.1)*0.8660",
+    "y": "540+430*cos(t*2.4+2.1)*0.8660+140*sin(t*2.4+2.1)*0.5000",
+    "fill": "accent2"
+   },
+   {
+    "id": "o2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 860,
+    "height": 280,
+    "x": 960,
+    "y": 540,
+    "fill": "#00000000",
+    "rotation": 120,
+    "stroke": {
+     "color": "accent/50",
+     "width": 4
+    }
+   },
+   {
+    "id": "e2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 40,
+    "height": 40,
+    "x": "960+430*cos(t*2.4+4.2)*-0.5000-140*sin(t*2.4+4.2)*0.8660",
+    "y": "540+430*cos(t*2.4+4.2)*0.8660+140*sin(t*2.4+4.2)*-0.5000",
+    "fill": "accent2"
+   },
+   {
+    "id": "n0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 926,
+    "y": 520,
+    "fill": "#e4572e"
+   },
+   {
+    "id": "n1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 992,
+    "y": 514,
+    "fill": "#8a93a6"
+   },
+   {
+    "id": "n2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 960,
+    "y": 574,
+    "fill": "#e4572e"
+   },
+   {
+    "id": "n3",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 916,
+    "y": 568,
+    "fill": "#8a93a6"
+   },
+   {
+    "id": "n4",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 1006,
+    "y": 570,
+    "fill": "#e4572e"
+   },
+   {
+    "id": "n5",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 962,
+    "y": 488,
+    "fill": "#8a93a6"
+   },
+   {
+    "id": "n6",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 74,
+    "height": 74,
+    "x": 956,
+    "y": 536,
+    "fill": "#b9c0cf"
+   },
+   {
+    "id": "l",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 64,
+    "x": "50%",
+    "y": 1000,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

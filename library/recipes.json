@@ -1,0 +1,9 @@
+{
+ "general": {"about": "A short film on any subject", "words": [], "music": "ambient", "beats": ["title-card", "*", "end-card"], "transition": "crossfade"},
+ "explainer": {"about": "Explains how or why something works", "words": ["explain", "explainer", "how", "why", "works", "learn", "lesson", "science", "educational"], "music": "wonder", "beats": ["question-hook", "three-points", "*", "statement"], "transition": "crossfade"},
+ "documentary": {"about": "A factual film with numbers and sources", "words": ["documentary", "history", "data", "statistics", "report", "facts"], "style": "editorial", "music": "documentary", "beats": ["title-card", "big-number", "quote-portrait", "split-headline", "statement"], "transition": "crossfade"},
+ "ad": {"about": "Sells one product with one action", "words": ["ad", "advert", "advertisement", "product", "launch", "promo", "brand", "commercial", "sale"], "music": "corporate", "beats": ["statement", "compare-two", "three-points", "end-card"], "transition": "push"},
+ "social": {"about": "Fast vertical film for phones", "words": ["tiktok", "reel", "reels", "shorts", "social", "ugc", "viral"], "style": "candy", "music": "electronic", "beats": ["question-hook", "kinetic-type", "checklist", "end-card"], "transition": ""},
+ "trailer": {"about": "Builds tension towards a title", "words": ["trailer", "teaser", "cinematic", "epic", "movie", "sci-fi"], "style": "noir", "music": "trailer", "beats": ["statement", "*", "title-card"], "transition": "fadeColor"},
+ "story": {"about": "A small story told in lines", "words": ["story", "tale", "fable", "bedtime", "once"], "style": "storybook", "music": "playful", "beats": ["title-card", "*", "statement"], "transition": "crossfade"}
+}

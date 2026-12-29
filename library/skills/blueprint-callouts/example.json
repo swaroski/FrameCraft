@@ -1,0 +1,220 @@
+{
+ "params": {
+  "a": {
+   "default": "Lift-back lid",
+   "about": "Left label",
+   "slot": "line"
+  },
+  "b": {
+   "default": "Sealed cabin",
+   "about": "Right label",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "blueprint"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "grid",
+    "role": "decor",
+    "size": 0.8,
+    "speed": 0,
+    "colors": [
+     "bg",
+     "accent2/25"
+    ]
+   },
+   {
+    "id": "body",
+    "type": "shape",
+    "shape": "path",
+    "scale": 2.6,
+    "d": "M-150 40 L-110 -30 L-20 -60 L90 -50 L150 10 L150 50 L-150 50 Z",
+    "stroke": {
+     "color": "fg",
+     "width": 3,
+     "trimEnd": [
+      [
+       0,
+       0
+      ],
+      [
+       1.2,
+       1,
+       "inOutCubic"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "wheel0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 170,
+    "height": 170,
+    "x": 720,
+    "y": 672,
+    "stroke": {
+     "color": "fg",
+     "width": 7,
+     "trimEnd": [
+      [
+       0.6,
+       0
+      ],
+      [
+       1.5,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "wheel1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 170,
+    "height": 170,
+    "x": 1200,
+    "y": 672,
+    "stroke": {
+     "color": "fg",
+     "width": 7,
+     "trimEnd": [
+      [
+       0.6,
+       0
+      ],
+      [
+       1.5,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "l1",
+    "type": "shape",
+    "shape": "polyline",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      -150,
+      -150
+     ],
+     [
+      -330,
+      -150
+     ]
+    ],
+    "x": 870,
+    "y": 400,
+    "anchor": [
+     0,
+     0
+    ],
+    "stroke": {
+     "color": "accent",
+     "width": 5,
+     "trimEnd": [
+      [
+       1.5,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{a}}",
+    "size": 44,
+    "x": 510,
+    "y": 250,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "font": "body",
+    "width": 420,
+    "in": {
+     "preset": "fade",
+     "duration": 0.4,
+     "delay": 1.9
+    }
+   },
+   {
+    "id": "l2",
+    "type": "shape",
+    "shape": "polyline",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      130,
+      -190
+     ],
+     [
+      300,
+      -190
+     ]
+    ],
+    "x": 1230,
+    "y": 440,
+    "anchor": [
+     0,
+     0
+    ],
+    "stroke": {
+     "color": "accent",
+     "width": 5,
+     "trimEnd": [
+      [
+       2.2,
+       0
+      ],
+      [
+       2.7,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{b}}",
+    "size": 44,
+    "x": 1560,
+    "y": 250,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "width": 320,
+    "in": {
+     "preset": "fade",
+     "duration": 0.4,
+     "delay": 2.6
+    }
+   }
+  ]
+ }
+}

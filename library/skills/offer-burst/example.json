@@ -1,0 +1,84 @@
+{
+ "params": {
+  "offer": {
+   "default": "30% off",
+   "about": "The offer"
+  },
+  "line": {
+   "default": "All boots until Sunday",
+   "about": "What and when"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "rays",
+    "role": "decor",
+    "speed": 0.6,
+    "colors": [
+     "accent",
+     "accent2"
+    ]
+   },
+   {
+    "id": "star",
+    "type": "shape",
+    "shape": "star",
+    "sides": 18,
+    "inner": 0.86,
+    "width": 820,
+    "height": 820,
+    "y": "45%",
+    "fill": "#ffffff",
+    "rotation": "sin(t*2)*3",
+    "in": {
+     "preset": "stamp",
+     "duration": 0.5,
+     "delay": 0.1
+    }
+   },
+   {
+    "id": "offer",
+    "type": "text",
+    "text": "{{offer}}",
+    "size": 170,
+    "x": "50%",
+    "y": "45%",
+    "weight": 900,
+    "width": 640,
+    "lineHeight": 0.95,
+    "color": "#141414",
+    "in": {
+     "preset": "slam",
+     "duration": 0.4,
+     "delay": 0.35
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 50,
+    "x": "50%",
+    "y": "92%",
+    "font": "body",
+    "weight": 700,
+    "color": "#141414",
+    "plate": {
+     "color": "#ffffff"
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5,
+     "delay": 0.9
+    }
+   }
+  ]
+ }
+}

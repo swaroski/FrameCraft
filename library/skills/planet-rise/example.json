@@ -1,0 +1,116 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      2.4,
+      16
+     ],
+     "target": [
+      0,
+      2.2,
+      0
+     ],
+     "fov": 44
+    },
+    "sky": {
+     "kind": "space",
+     "stars": 1,
+     "nebula": 0.25,
+     "ambient": 0.06
+    },
+    "materials": {
+     "pl": {
+      "color": "#24507e",
+      "roughness": 0.6,
+      "pattern": "noise",
+      "color2": "#3d79a8",
+      "scale": 0.25
+     },
+     "su": {
+      "color": "#fff2d0",
+      "roughness": 0.5,
+      "emission": 22,
+      "emissionColor": "#ffd890"
+     }
+    },
+    "objects": [
+     {
+      "id": "p",
+      "shape": "sphere",
+      "size": [
+       14,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       -13.2,
+       -4
+      ],
+      "material": "pl",
+      "rot": [
+       0,
+       "t*2",
+       0
+      ]
+     },
+     {
+      "id": "s",
+      "shape": "sphere",
+      "size": [
+       0.9,
+       1,
+       1
+      ],
+      "pos": [
+       1.5,
+       [
+        [
+         0.3,
+         -3.4
+        ],
+        [
+         4.5,
+         2.6,
+         "outSine"
+        ]
+       ],
+       -30
+      ],
+      "material": "su"
+     }
+    ],
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       1.5,
+       9,
+       -26
+      ],
+      "intensity": 900,
+      "size": 3,
+      "color": "#ffd9a0",
+      "target": [
+       0,
+       -2,
+       -4
+      ]
+     }
+    ],
+    "bloom": 0.8,
+    "samples": 24
+   }
+  ]
+ }
+}

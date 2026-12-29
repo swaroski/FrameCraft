@@ -1,0 +1,14 @@
+[package]
+name = "vf-core"
+description = "Project format, animation curves, expressions, validation and edit operations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+blake3.workspace = true
+include_dir = "0.7"

@@ -1,0 +1,466 @@
+{
+ "scenes": [
+  {
+   "id": "title-card",
+   "duration": 5,
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "noise",
+     "role": "decor",
+     "size": 3,
+     "speed": 0.3,
+     "colors": [
+      "bg",
+      "surface/60"
+     ]
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "text": "The place",
+     "size": 170,
+     "x": "50%",
+     "y": "44%",
+     "weight": 700,
+     "width": "86%",
+     "portrait": {
+      "size": 130,
+      "y": "42%"
+     },
+     "in": {
+      "preset": "focusPull",
+      "duration": 1.1,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "rule",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       -160,
+       0
+      ],
+      [
+       160,
+       0
+      ]
+     ],
+     "y": "61%",
+     "stroke": {
+      "color": "accent",
+      "width": 6,
+      "trimEnd": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.7,
+        1,
+        "inOutCubic"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sub",
+     "type": "text",
+     "text": "A line about it",
+     "size": 46,
+     "x": "50%",
+     "y": "68%",
+     "font": "body",
+     "color": "muted",
+     "width": "80%",
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.7,
+      "delay": 1.3
+     }
+    }
+   ],
+   "skills": [
+    "title-card"
+   ]
+  },
+  {
+   "id": "map-journey",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "map",
+     "type": "map",
+     "projection": "natural",
+     "width": "100%",
+     "height": "100%",
+     "lon": [
+      [
+       0,
+       20
+      ],
+      [
+       6,
+       45,
+       "inOutSine"
+      ]
+     ],
+     "lat": 25,
+     "zoom": 2.1,
+     "ocean": "bg",
+     "markers": [
+      {
+       "lon": 12.3,
+       "lat": 45.4,
+       "label": "Venice"
+      },
+      {
+       "lon": 51.4,
+       "lat": 35.7,
+       "label": "Tehran",
+       "start": 2
+      },
+      {
+       "lon": 116.4,
+       "lat": 39.9,
+       "label": "Beijing",
+       "start": 4
+      }
+     ],
+     "routes": [
+      {
+       "from": [
+        12.3,
+        45.4
+       ],
+       "to": [
+        51.4,
+        35.7
+       ],
+       "progress": [
+        [
+         0.4,
+         0
+        ],
+        [
+         2,
+         1,
+         "inOutSine"
+        ]
+       ]
+      },
+      {
+       "from": [
+        51.4,
+        35.7
+       ],
+       "to": [
+        116.4,
+        39.9
+       ],
+       "progress": [
+        [
+         2.1,
+         0
+        ],
+        [
+         4,
+         1,
+         "inOutSine"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "text": "Three thousand leagues east",
+     "size": 72,
+     "x": "6%",
+     "y": "88%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "weight": 700,
+     "width": "70%",
+     "in": {
+      "preset": "rise",
+      "duration": 0.7
+     }
+    }
+   ],
+   "skills": [
+    "map-journey"
+   ]
+  },
+  {
+   "id": "timeline-steps",
+   "duration": 6.5,
+   "layers": [
+    {
+     "id": "axis",
+     "type": "shape",
+     "shape": "line",
+     "points": [
+      [
+       -800,
+       0
+      ],
+      [
+       800,
+       0
+      ]
+     ],
+     "stroke": {
+      "color": "muted",
+      "width": 6,
+      "trimEnd": [
+       [
+        0.2,
+        0
+       ],
+       [
+        3.6,
+        1,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "dot1",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 34,
+     "height": 34,
+     "x": "14%",
+     "fill": "accent",
+     "in": {
+      "preset": "pop",
+      "duration": 0.4,
+      "delay": 0.45
+     }
+    },
+    {
+     "id": "d1",
+     "type": "text",
+     "text": "1903",
+     "size": 64,
+     "x": "14%",
+     "y": "41%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.5,
+      "delay": 0.6
+     }
+    },
+    {
+     "id": "e1",
+     "type": "text",
+     "text": "First powered flight",
+     "size": 38,
+     "x": "14%",
+     "y": "30%",
+     "font": "body",
+     "width": 400,
+     "lineHeight": 1.3,
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 0.8
+     }
+    },
+    {
+     "id": "dot2",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 34,
+     "height": 34,
+     "x": "38%",
+     "fill": "accent",
+     "in": {
+      "preset": "pop",
+      "duration": 0.4,
+      "delay": 1.4
+     }
+    },
+    {
+     "id": "d2",
+     "type": "text",
+     "text": "1927",
+     "size": 64,
+     "x": "38%",
+     "y": "59%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.5,
+      "delay": 1.5499999999999998
+     }
+    },
+    {
+     "id": "e2",
+     "type": "text",
+     "text": "Solo Atlantic crossing",
+     "size": 38,
+     "x": "38%",
+     "y": "70%",
+     "font": "body",
+     "width": 400,
+     "lineHeight": 1.3,
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 1.75
+     }
+    },
+    {
+     "id": "dot3",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 34,
+     "height": 34,
+     "x": "62%",
+     "fill": "accent",
+     "in": {
+      "preset": "pop",
+      "duration": 0.4,
+      "delay": 2.35
+     }
+    },
+    {
+     "id": "d3",
+     "type": "text",
+     "text": "1947",
+     "size": 64,
+     "x": "62%",
+     "y": "41%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeUp",
+      "duration": 0.5,
+      "delay": 2.5
+     }
+    },
+    {
+     "id": "e3",
+     "type": "text",
+     "text": "Sound barrier broken",
+     "size": 38,
+     "x": "62%",
+     "y": "30%",
+     "font": "body",
+     "width": 400,
+     "lineHeight": 1.3,
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 2.7
+     }
+    },
+    {
+     "id": "dot4",
+     "type": "shape",
+     "shape": "ellipse",
+     "width": 34,
+     "height": 34,
+     "x": "86%",
+     "fill": "accent",
+     "in": {
+      "preset": "pop",
+      "duration": 0.4,
+      "delay": 3.3
+     }
+    },
+    {
+     "id": "d4",
+     "type": "text",
+     "text": "1969",
+     "size": 64,
+     "x": "86%",
+     "y": "59%",
+     "weight": 700,
+     "in": {
+      "preset": "fadeDown",
+      "duration": 0.5,
+      "delay": 3.4499999999999997
+     }
+    },
+    {
+     "id": "e4",
+     "type": "text",
+     "text": "Crewed Moon landing",
+     "size": 38,
+     "x": "86%",
+     "y": "70%",
+     "font": "body",
+     "width": 400,
+     "lineHeight": 1.3,
+     "in": {
+      "preset": "fade",
+      "duration": 0.5,
+      "delay": 3.6499999999999995
+     }
+    }
+   ],
+   "skills": [
+    "timeline-steps"
+   ]
+  },
+  {
+   "id": "statement",
+   "duration": 4,
+   "layers": [
+    {
+     "id": "line",
+     "type": "text",
+     "text": "Every map leaves something out",
+     "size": 150,
+     "x": "50%",
+     "y": "50%",
+     "weight": 700,
+     "width": "82%",
+     "portrait": {
+      "size": 120
+     },
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 0.15,
+      "by": "word",
+      "stagger": 0.07
+     }
+    }
+   ],
+   "skills": [
+    "statement"
+   ]
+  }
+ ],
+ "title": "The place",
+ "style": "editorial",
+ "output": {
+  "width": 1920,
+  "height": 1080
+ },
+ "version": 2,
+ "description": "Map, photograph, timeline and a statement",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "documentary",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

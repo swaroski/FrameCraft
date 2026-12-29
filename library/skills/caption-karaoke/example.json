@@ -1,0 +1,57 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight",
+  "captions": {
+   "burn": true,
+   "style": "karaoke",
+   "size": 72,
+   "maxWords": 5,
+   "highlight": "#ffd23f",
+   "y": 0.86
+  },
+  "characters": {
+   "host": {
+    "name": "Host",
+    "hairStyle": "curly",
+    "top": "#5b3fd4",
+    "voice": "af_bella"
+   }
+  }
+ },
+ "scene": {
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.5,
+    "colors": [
+     "accent2/60",
+     "bg",
+     "accent/50"
+    ]
+   },
+   {
+    "id": "host",
+    "type": "character",
+    "character": "host",
+    "height": 1150,
+    "x": "50%",
+    "y": 1350,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "front"
+   }
+  ],
+  "speech": [
+   {
+    "who": "host",
+    "text": "Three things changed how I pack for a week away."
+   }
+  ]
+ }
+}

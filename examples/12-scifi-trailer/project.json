@@ -1,0 +1,2091 @@
+{
+ "version": 2,
+ "title": "The Quiet Orbit",
+ "description": "A trailer for a science fiction film that does not exist.",
+ "style": "noir",
+ "seed": 31,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "crf": 16
+ },
+ "brand": {
+  "fonts": {
+   "display": "Space Grotesk"
+  }
+ },
+ "audio": {
+  "voice": "am_michael",
+  "rate": 0.88,
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "trailer",
+    "gain": -2,
+    "duck": 7,
+    "intensity": [
+     [
+      0,
+      0.25
+     ],
+     [
+      14,
+      0.5
+     ],
+     [
+      26,
+      1
+     ],
+     [
+      38,
+      0.6
+     ]
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "planet",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         -3
+        ],
+        [
+         6.5,
+         1.5,
+         "inOutSine"
+        ]
+       ],
+       1.6,
+       [
+        [
+         0,
+         16
+        ],
+        [
+         6.5,
+         13
+        ]
+       ]
+      ],
+      "target": [
+       1,
+       0.4,
+       0
+      ],
+      "fov": 40
+     },
+     "sky": {
+      "kind": "space",
+      "nebula": 0.5,
+      "sun": 3,
+      "sunAzimuth": 60,
+      "sunElevation": 20,
+      "ambient": 0.25
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "pl",
+       "shape": "sphere",
+       "size": [
+        4.2,
+        0,
+        0
+       ],
+       "pos": [
+        4.5,
+        -1.6,
+        -9
+       ],
+       "material": "planet",
+       "rot": [
+        0,
+        "t*2",
+        12
+       ]
+      },
+      {
+       "id": "ring",
+       "shape": "torus",
+       "size": [
+        3.2,
+        0.26,
+        0
+       ],
+       "pos": [
+        -1.6,
+        1.2,
+        4
+       ],
+       "material": "hull",
+       "rot": [
+        70,
+        0,
+        "t*6"
+       ],
+       "scale": 0.45
+      },
+      {
+       "id": "ring2",
+       "shape": "torus",
+       "size": [
+        3.2,
+        0.07,
+        0
+       ],
+       "pos": [
+        -1.6,
+        1.2,
+        4
+       ],
+       "material": "lite",
+       "rot": [
+        70,
+        0,
+        0
+       ],
+       "scale": 0.49050000000000005
+      },
+      {
+       "id": "core",
+       "shape": "cylinder",
+       "size": [
+        0.55,
+        1.3,
+        0
+       ],
+       "pos": [
+        -1.6,
+        1.2,
+        4
+       ],
+       "material": "hull",
+       "rot": [
+        -20,
+        0,
+        0
+       ],
+       "round": 0.1,
+       "scale": 0.45
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 6.5,
+   "narration": "For eleven years, the station has heard nothing.",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "boom",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "layers": [
+    {
+     "id": "bg",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 1080,
+     "fill": "#000000",
+     "role": "decor"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "No signal",
+     "size": 104,
+     "x": "50%",
+     "y": "50%",
+     "width": "84%",
+     "tracking": 0.12,
+     "uppercase": true,
+     "weight": 600,
+     "color": "#f2ede4",
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.35
+     }
+    }
+   ],
+   "duration": 2.3,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "braam",
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "hall",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       "0.15*sin(t)",
+       1.6,
+       "9-t*1.5"
+      ],
+      "target": [
+       0,
+       1.5,
+       -10
+      ],
+      "fov": 58,
+      "shake": 0.15
+     },
+     "sky": {
+      "kind": "studio",
+      "top": "#0b0c10",
+      "horizon": "#14161d",
+      "ground": "#060608",
+      "sun": 0,
+      "ambient": 0.15
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "floor",
+       "shape": "box",
+       "size": [
+        2.2,
+        0.1,
+        40
+       ],
+       "pos": [
+        0,
+        -0.1,
+        -20
+       ],
+       "material": "dark"
+      },
+      {
+       "id": "roof",
+       "shape": "box",
+       "size": [
+        2.2,
+        0.1,
+        40
+       ],
+       "pos": [
+        0,
+        3.3,
+        -20
+       ],
+       "material": "dark"
+      },
+      {
+       "id": "rib",
+       "shape": "box",
+       "size": [
+        0.14,
+        1.7,
+        0.16
+       ],
+       "pos": [
+        -2.0,
+        1.6,
+        0
+       ],
+       "material": "hull",
+       "repeat": {
+        "every": [
+         400,
+         2.6
+        ],
+        "count": [
+         1,
+         14
+        ]
+       }
+      },
+      {
+       "id": "rib2",
+       "shape": "box",
+       "size": [
+        0.14,
+        1.7,
+        0.16
+       ],
+       "pos": [
+        2.0,
+        1.6,
+        0
+       ],
+       "material": "hull",
+       "repeat": {
+        "every": [
+         400,
+         2.6
+        ],
+        "count": [
+         1,
+         14
+        ]
+       }
+      },
+      {
+       "id": "wl",
+       "shape": "box",
+       "size": [
+        0.05,
+        1.7,
+        40
+       ],
+       "pos": [
+        -2.2,
+        1.6,
+        -20
+       ],
+       "material": "dark"
+      },
+      {
+       "id": "wr",
+       "shape": "box",
+       "size": [
+        0.05,
+        1.7,
+        40
+       ],
+       "pos": [
+        2.2,
+        1.6,
+        -20
+       ],
+       "material": "dark"
+      },
+      {
+       "id": "lamp",
+       "shape": "box",
+       "size": [
+        0.5,
+        0.03,
+        0.5
+       ],
+       "pos": [
+        0,
+        3.15,
+        0
+       ],
+       "material": "cool",
+       "repeat": {
+        "every": [
+         400,
+         5.2
+        ],
+        "count": [
+         1,
+         7
+        ]
+       }
+      },
+      {
+       "id": "man0-4.6",
+       "shape": "group",
+       "pos": [
+        0,
+        0,
+        -4.6
+       ],
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "scale": 1,
+       "material": "suit",
+       "children": [
+        {
+         "id": "body",
+         "shape": "capsule",
+         "size": [
+          0.24,
+          0.28,
+          0
+         ],
+         "pos": [
+          0,
+          0.98,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "pack",
+         "shape": "box",
+         "size": [
+          0.2,
+          0.3,
+          0.12
+         ],
+         "pos": [
+          0,
+          1.05,
+          -0.26
+         ],
+         "round": 0.05,
+         "material": "suit"
+        },
+        {
+         "id": "helm",
+         "shape": "sphere",
+         "size": [
+          0.23,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.58,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "vis",
+         "shape": "sphere",
+         "size": [
+          0.19,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.59,
+          0.075
+         ],
+         "material": "visor"
+        },
+        {
+         "id": "l1",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          -0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "l2",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a1",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          -0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          -12
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a2",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          12
+         ],
+         "material": "suit"
+        }
+       ]
+      }
+     ],
+     "lights": [
+      {
+       "kind": "point",
+       "pos": [
+        0,
+        2.7,
+        0
+       ],
+       "intensity": "16*(0.6+0.4*step(0.3,noise(t*7)))",
+       "color": "#a8e2ff"
+      },
+      {
+       "kind": "point",
+       "pos": [
+        0,
+        2.6,
+        -9
+       ],
+       "intensity": 20,
+       "color": "#ff8a4a"
+      }
+     ],
+     "fog": {
+      "color": "#0c1620",
+      "density": 0.05
+     },
+     "volumetrics": 0.4
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 5.5,
+   "transition": {
+    "type": "fadeColor",
+    "duration": 0.4,
+    "color": "#000000"
+   },
+   "narration": "Then, last night, [knock]something knocked.",
+   "sfx": [
+    {
+     "at": "cue:knock+0.7",
+     "name": "knock",
+     "gain": 2
+    },
+    {
+     "at": 0.2,
+     "name": "hum",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         -5
+        ],
+        [
+         5.5,
+         -3
+        ]
+       ],
+       [
+        [
+         0,
+         1.2
+        ],
+        [
+         5.5,
+         1.7
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         5.5,
+         7
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       2.2,
+       -6
+      ],
+      "fov": 44
+     },
+     "sky": {
+      "kind": "night",
+      "top": "#060a18",
+      "horizon": "#2c4a6a",
+      "ground": "#05080d",
+      "stars": 0.8,
+      "ambient": 0.6,
+      "sun": 1.2,
+      "sunElevation": 14,
+      "sunAzimuth": 150
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "land",
+       "shape": "terrain",
+       "size": [
+        8,
+        1.1,
+        8
+       ],
+       "pos": [
+        0,
+        -0.9,
+        -4
+       ],
+       "material": "ice"
+      },
+      {
+       "id": "mono",
+       "shape": "box",
+       "size": [
+        0.9,
+        3.2,
+        0.22
+       ],
+       "pos": [
+        1.2,
+        2.7,
+        -9
+       ],
+       "material": "mono",
+       "rot": [
+        0,
+        18,
+        0
+       ]
+      },
+      {
+       "id": "man-1.4-1.5",
+       "shape": "group",
+       "pos": [
+        -1.4,
+        0.05,
+        -1.5
+       ],
+       "rot": [
+        0,
+        165,
+        0
+       ],
+       "scale": 1,
+       "material": "suit",
+       "children": [
+        {
+         "id": "body",
+         "shape": "capsule",
+         "size": [
+          0.24,
+          0.28,
+          0
+         ],
+         "pos": [
+          0,
+          0.98,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "pack",
+         "shape": "box",
+         "size": [
+          0.2,
+          0.3,
+          0.12
+         ],
+         "pos": [
+          0,
+          1.05,
+          -0.26
+         ],
+         "round": 0.05,
+         "material": "suit"
+        },
+        {
+         "id": "helm",
+         "shape": "sphere",
+         "size": [
+          0.23,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.58,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "vis",
+         "shape": "sphere",
+         "size": [
+          0.19,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.59,
+          0.075
+         ],
+         "material": "visor"
+        },
+        {
+         "id": "l1",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          -0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "l2",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a1",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          -0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          -12
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a2",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          12
+         ],
+         "material": "suit"
+        }
+       ]
+      }
+     ],
+     "fog": {
+      "color": "#2a4764",
+      "density": 0.025,
+      "height": 6
+     },
+     "volumetrics": 0.5,
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        1.2,
+        5,
+        -13
+       ],
+       "target": [
+        0,
+        2,
+        0
+       ],
+       "intensity": 70,
+       "size": 1.6,
+       "color": "#ffb070"
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 5.5,
+   "narration": "It was standing on the ice.",
+   "transition": {
+    "type": "crossfade",
+    "duration": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "wind",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "layers": [
+    {
+     "id": "bg",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 1080,
+     "fill": "#000000",
+     "role": "decor"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "It knows the way home",
+     "size": 104,
+     "x": "50%",
+     "y": "50%",
+     "width": "84%",
+     "tracking": 0.12,
+     "uppercase": true,
+     "weight": 600,
+     "color": "#f2ede4",
+     "in": {
+      "preset": "blurIn",
+      "duration": 0.7
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.35
+     }
+    }
+   ],
+   "duration": 2.3,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "braam",
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       0,
+       1.62,
+       [
+        [
+         0,
+         1.9
+        ],
+        [
+         1.5,
+         1.5
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       1.5,
+       0
+      ],
+      "fov": 40,
+      "shake": 0.03
+     },
+     "sky": {
+      "kind": "studio",
+      "top": "#0b0c10",
+      "horizon": "#ff7a3a",
+      "ground": "#060608",
+      "sun": 0,
+      "ambient": 0.2
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "man00",
+       "shape": "group",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "scale": 1,
+       "material": "suit",
+       "children": [
+        {
+         "id": "body",
+         "shape": "capsule",
+         "size": [
+          0.24,
+          0.28,
+          0
+         ],
+         "pos": [
+          0,
+          0.98,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "pack",
+         "shape": "box",
+         "size": [
+          0.2,
+          0.3,
+          0.12
+         ],
+         "pos": [
+          0,
+          1.05,
+          -0.26
+         ],
+         "round": 0.05,
+         "material": "suit"
+        },
+        {
+         "id": "helm",
+         "shape": "sphere",
+         "size": [
+          0.23,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.58,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "vis",
+         "shape": "sphere",
+         "size": [
+          0.19,
+          0,
+          0
+         ],
+         "pos": [
+          0,
+          1.59,
+          0.075
+         ],
+         "material": "visor"
+        },
+        {
+         "id": "l1",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          -0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "l2",
+         "shape": "capsule",
+         "size": [
+          0.11,
+          0.32,
+          0
+         ],
+         "pos": [
+          0.14,
+          0.42,
+          0
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a1",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          -0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          -12
+         ],
+         "material": "suit"
+        },
+        {
+         "id": "a2",
+         "shape": "capsule",
+         "size": [
+          0.085,
+          0.27,
+          0
+         ],
+         "pos": [
+          0.35,
+          1,
+          0.03
+         ],
+         "rot": [
+          0,
+          0,
+          12
+         ],
+         "material": "suit"
+        }
+       ]
+      }
+     ],
+     "lights": [
+      {
+       "kind": "area",
+       "pos": [
+        [
+         [
+          0,
+          -3
+         ],
+         [
+          1.5,
+          3
+         ]
+        ],
+        2.4,
+        2.4
+       ],
+       "target": [
+        0,
+        1.5,
+        0
+       ],
+       "intensity": 30,
+       "size": 0.8,
+       "color": "#9fe0ff"
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 1.5,
+   "sfx": [
+    {
+     "at": 0,
+     "name": "impact",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       0,
+       0.6,
+       "6-t*3"
+      ],
+      "target": [
+       0,
+       2.4,
+       -6
+      ],
+      "fov": 60,
+      "shake": 0.6
+     },
+     "sky": {
+      "kind": "sunset",
+      "sunElevation": 2,
+      "clouds": 0.8,
+      "ambient": 0.4
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "land",
+       "shape": "terrain",
+       "size": [
+        6,
+        1,
+        6
+       ],
+       "pos": [
+        0,
+        -0.8,
+        0
+       ],
+       "material": "rock"
+      },
+      {
+       "id": "mono",
+       "shape": "box",
+       "size": [
+        0.9,
+        3.4,
+        0.22
+       ],
+       "pos": [
+        0,
+        3,
+        -6
+       ],
+       "material": "mono",
+       "rot": [
+        0,
+        "t*30",
+        0
+       ]
+      }
+     ],
+     "fog": {
+      "color": "#a04a2c",
+      "density": 0.03
+     },
+     "volumetrics": 0.4
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 1.5,
+   "sfx": [
+    {
+     "at": 0,
+     "name": "impact",
+     "gain": -4,
+     "pitch": 0.9
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       "3*cos(t*0.9)",
+       1,
+       "8*sin(t*0.4+1.3)"
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "fov": 50,
+      "roll": "t*14",
+      "shake": 0.5
+     },
+     "sky": {
+      "kind": "space",
+      "nebula": 0.9,
+      "sun": 3,
+      "sunAzimuth": 60,
+      "sunElevation": 20,
+      "ambient": 0.25
+     },
+     "materials": {
+      "hull": {
+       "color": "#aeb7c2",
+       "roughness": 0.35,
+       "metal": 0.7,
+       "bump": 0.2
+      },
+      "dark": {
+       "color": "#1a1f28",
+       "roughness": 0.4,
+       "metal": 0.5
+      },
+      "lite": {
+       "color": "#ffb070",
+       "emission": 6,
+       "emissionColor": "#ff9a4a"
+      },
+      "cool": {
+       "color": "#9fe4ff",
+       "emission": 7,
+       "emissionColor": "#8fdcff"
+      },
+      "rock": {
+       "color": "#5d4a44",
+       "roughness": 0.9,
+       "bump": 0.8
+      },
+      "ice": {
+       "color": "#b9d6e6",
+       "roughness": 0.25,
+       "coat": 0.6,
+       "bump": 0.5
+      },
+      "suit": {
+       "color": "#e8e6e0",
+       "roughness": 0.5
+      },
+      "visor": {
+       "color": "#d98a2c",
+       "roughness": 0.05,
+       "metal": 1
+      },
+      "mono": {
+       "color": "#050507",
+       "roughness": 0.04,
+       "coat": 1
+      },
+      "planet": {
+       "color": "#c98b62",
+       "color2": "#7a4a3a",
+       "pattern": "marble",
+       "roughness": 0.8,
+       "scale": 6
+      },
+      "ringm": {
+       "color": "#d9c3a4",
+       "roughness": 0.8
+      }
+     },
+     "objects": [
+      {
+       "id": "ring",
+       "shape": "torus",
+       "size": [
+        3.2,
+        0.26,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "hull",
+       "rot": [
+        70,
+        0,
+        "t*6"
+       ]
+      },
+      {
+       "id": "ring2",
+       "shape": "torus",
+       "size": [
+        3.2,
+        0.07,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "lite",
+       "rot": [
+        70,
+        0,
+        0
+       ],
+       "scale": 1.09
+      },
+      {
+       "id": "core",
+       "shape": "cylinder",
+       "size": [
+        0.55,
+        1.3,
+        0
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "hull",
+       "rot": [
+        -20,
+        0,
+        0
+       ],
+       "round": 0.1
+      },
+      {
+       "id": "dish",
+       "shape": "cone",
+       "size": [
+        0.9,
+        0.3,
+        0
+       ],
+       "pos": [
+        0,
+        1.6,
+        0.6
+       ],
+       "material": "dark",
+       "rot": [
+        160,
+        0,
+        0
+       ]
+      },
+      {
+       "id": "sp0",
+       "shape": "cylinder",
+       "size": [
+        0.09,
+        1.6,
+        0
+       ],
+       "pos": [
+        1.6,
+        0.0,
+        0.0
+       ],
+       "material": "hull",
+       "rot": [
+        70,
+        0,
+        -90
+       ]
+      },
+      {
+       "id": "sp2",
+       "shape": "cylinder",
+       "size": [
+        0.09,
+        1.6,
+        0
+       ],
+       "pos": [
+        -1.6,
+        6.701661980283189e-17,
+        1.8412664963645605e-16
+       ],
+       "material": "hull",
+       "rot": [
+        70,
+        0,
+        90
+       ]
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 1.6,
+   "sfx": [
+    {
+     "at": 0,
+     "name": "impact",
+     "gain": -4,
+     "pitch": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hole",
+   "layers": [
+    {
+     "id": "w",
+     "type": "world",
+     "samples": 16,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         -4
+        ],
+        [
+         5.5,
+         4,
+         "inOutSine"
+        ]
+       ],
+       2.4,
+       [
+        [
+         0,
+         30
+        ],
+        [
+         5.5,
+         17,
+         "inQuad"
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "fov": 38,
+      "roll": [
+       [
+        0,
+        -6
+       ],
+       [
+        5.5,
+        8
+       ]
+      ]
+     },
+     "sky": {
+      "kind": "space",
+      "nebula": 0.5
+     },
+     "blackHole": {
+      "radius": 1.2,
+      "tilt": 14,
+      "color": "#ff9a5a"
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 65.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 130,
+     "x": "50%",
+     "y": 1015.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 5.5,
+   "transition": {
+    "type": "flash",
+    "duration": 0.3
+   },
+   "narration": "And it wants us to follow.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "riser",
+     "gain": -8,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "layers": [
+    {
+     "id": "bg",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 1080,
+     "fill": "#000000",
+     "role": "decor"
+    },
+    {
+     "id": "st",
+     "type": "particles",
+     "preset": "stars",
+     "rate": 22,
+     "role": "decor"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "The Quiet Orbit",
+     "size": 150,
+     "x": "50%",
+     "y": "47%",
+     "tracking": [
+      [
+       0,
+       0.3
+      ],
+      [
+       5,
+       0.12,
+       "outCubic"
+      ]
+     ],
+     "uppercase": true,
+     "width": "96%",
+     "weight": 600,
+     "color": "#f2ede4",
+     "in": {
+      "preset": "focusPull",
+      "duration": 1.6,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "Listen carefully",
+     "size": 48,
+     "x": "50%",
+     "y": "62%",
+     "font": "body",
+     "color": "#c9bfae",
+     "tracking": 0.1,
+     "in": {
+      "preset": "fade",
+      "duration": 1,
+      "delay": 2.2
+     }
+    }
+   ],
+   "duration": 6,
+   "transition": {
+    "type": "fadeColor",
+    "duration": 0.5,
+    "color": "#000000"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "braam",
+     "gain": -4
+    },
+    {
+     "at": 3.4,
+     "name": "knock",
+     "gain": 0
+    }
+   ]
+  }
+ ]
+}

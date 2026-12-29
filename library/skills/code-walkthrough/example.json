@@ -1,0 +1,42 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "code",
+    "type": "code",
+    "lang": "python",
+    "title": "tides.py",
+    "size": 42,
+    "width": 1400,
+    "typed": [
+     [
+      0.3,
+      0
+     ],
+     [
+      2.4,
+      1
+     ]
+    ],
+    "focus": [
+     [
+      2.8,
+      2,
+      3
+     ],
+     [
+      4.4,
+      4,
+      4
+     ]
+    ],
+    "code": "def next_high(tides, now):\n    for t in sorted(tides):\n        if t > now:\n            return t\n    return None"
+   }
+  ]
+ }
+}

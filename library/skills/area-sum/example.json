@@ -1,0 +1,53 @@
+{
+ "params": {},
+ "project": {
+  "style": "manim"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "plot",
+    "type": "plot",
+    "width": 1500,
+    "height": 860,
+    "xMin": -0.5,
+    "xMax": 5,
+    "yMin": -0.5,
+    "yMax": 4,
+    "items": [
+     {
+      "kind": "riemann",
+      "f": "1+0.6*x-0.05*x*x*x+0.8*sin(x)",
+      "from": 0.4,
+      "to": 4.4,
+      "count": [
+       [
+        1,
+        4
+       ],
+       [
+        4.6,
+        60,
+        "inOutQuad"
+       ]
+      ],
+      "color": "accent2"
+     },
+     {
+      "kind": "function",
+      "f": "1+0.6*x-0.05*x*x*x+0.8*sin(x)"
+     }
+    ]
+   },
+   {
+    "id": "f",
+    "type": "math",
+    "tex": "\\int_a^b f(x)\\,dx",
+    "size": 88,
+    "x": "80%",
+    "y": "16%"
+   }
+  ]
+ }
+}

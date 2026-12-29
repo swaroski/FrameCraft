@@ -1,0 +1,45 @@
+{
+ "params": {},
+ "project": {
+  "style": "neon"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "tn",
+    "type": "group",
+    "layers": [
+     {
+      "id": "f",
+      "type": "shape",
+      "shape": "rect",
+      "width": "60*exp(3.6*((i/14+t*0.22)%1))",
+      "height": "60*exp(3.6*((i/14+t*0.22)%1))",
+      "x": 960,
+      "y": 540,
+      "fill": "#00000000",
+      "radius": 30,
+      "rotation": "((i/14+t*0.22)%1)*70",
+      "stroke": {
+       "color": "accent",
+       "width": "2+26*((i/14+t*0.22)%1)"
+      },
+      "opacity": "smoothstep(0,0.25,(i/14+t*0.22)%1)"
+     }
+    ],
+    "repeat": 14
+   },
+   {
+    "id": "core",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 70,
+    "height": 70,
+    "x": 960,
+    "y": 540,
+    "fill": "accent2"
+   }
+  ]
+ }
+}

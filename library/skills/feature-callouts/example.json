@@ -1,0 +1,245 @@
+{
+ "params": {},
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      1.15,
+      4.6
+     ],
+     "target": [
+      0,
+      0.82,
+      0
+     ],
+     "fov": 36
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#f3d9c5",
+     "horizon": "#edc7ac",
+     "ground": "#e2b496",
+     "sun": 1,
+     "ambient": 0.8
+    },
+    "materials": {
+     "b": {
+      "color": "#274c43",
+      "roughness": 0.3,
+      "coat": 0.8
+     },
+     "m": {
+      "color": "#d8dbe0",
+      "roughness": 0.2,
+      "metal": 1
+     },
+     "f": {
+      "color": "#e8bfa0",
+      "roughness": 0.8
+     },
+     "d": {
+      "color": "#1a1a1a",
+      "roughness": 0.6
+     }
+    },
+    "objects": [
+     {
+      "id": "fl",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "f"
+     },
+     {
+      "id": "g",
+      "shape": "group",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "b",
+      "rot": [
+       0,
+       "t*26",
+       0
+      ],
+      "children": [
+       {
+        "id": "bd",
+        "shape": "cylinder",
+        "size": [
+         0.4,
+         0.72,
+         0
+        ],
+        "pos": [
+         0,
+         0.74,
+         0
+        ],
+        "material": "b",
+        "round": 0.06
+       },
+       {
+        "id": "nk",
+        "shape": "cylinder",
+        "size": [
+         0.3,
+         0.07,
+         0
+        ],
+        "pos": [
+         0,
+         1.5,
+         0
+        ],
+        "material": "m"
+       },
+       {
+        "id": "cp",
+        "shape": "cylinder",
+        "size": [
+         0.33,
+         0.13,
+         0
+        ],
+        "pos": [
+         0,
+         1.68,
+         0
+        ],
+        "material": "d",
+        "round": 0.04
+       },
+       {
+        "id": "hd",
+        "shape": "torus",
+        "size": [
+         0.13,
+         0.03,
+         0
+        ],
+        "pos": [
+         0,
+         1.86,
+         0
+        ],
+        "material": "m",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "id": "lb",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.16,
+         0.02
+        ],
+        "pos": [
+         0,
+         0.8,
+         0.39
+        ],
+        "material": "m",
+        "round": 0.02
+       }
+      ]
+     }
+    ],
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -2.5,
+       3.5,
+       2.5
+      ],
+      "intensity": 30,
+      "size": 1.6,
+      "color": "#ffffff",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "samples": 24
+   },
+   {
+    "id": "c0",
+    "type": "text",
+    "text": "Hot for twelve hours",
+    "size": 58,
+    "x": 400,
+    "y": 330,
+    "width": 480,
+    "weight": 700,
+    "start": 0.6,
+    "color": "#2a1d14",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c1",
+    "type": "text",
+    "text": "Fits a bike cage",
+    "size": 58,
+    "x": 1530,
+    "y": 470,
+    "width": 480,
+    "weight": 700,
+    "start": 1.5,
+    "color": "#2a1d14",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c2",
+    "type": "text",
+    "text": "Repairable lid",
+    "size": 58,
+    "x": 400,
+    "y": 720,
+    "width": 480,
+    "weight": 700,
+    "start": 2.4,
+    "color": "#2a1d14",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

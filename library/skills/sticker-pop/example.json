@@ -1,0 +1,207 @@
+{
+ "params": {
+  "title": {
+   "default": "You did it",
+   "about": "Two to four words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 4.5,
+  "sfx": [
+   {
+    "at": 0.6,
+    "name": "pop",
+    "gain": -8,
+    "pitch": 1.0
+   },
+   {
+    "at": 0.82,
+    "name": "pop",
+    "gain": -8,
+    "pitch": 1.06
+   },
+   {
+    "at": 1.04,
+    "name": "pop",
+    "gain": -8,
+    "pitch": 1.12
+   },
+   {
+    "at": 1.26,
+    "name": "pop",
+    "gain": -8,
+    "pitch": 1.18
+   },
+   {
+    "at": 1.48,
+    "name": "pop",
+    "gain": -8,
+    "pitch": 1.24
+   }
+  ],
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 170,
+    "x": "50%",
+    "y": "50%",
+    "weight": 900,
+    "width": 1000,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "s0",
+    "type": "shape",
+    "shape": "heart",
+    "width": 210,
+    "height": 210,
+    "x": 290,
+    "y": 250,
+    "rotation": -14,
+    "fill": "#ff4d6d",
+    "start": 0.6,
+    "effects": [
+     {
+      "type": "outline",
+      "width": 14,
+      "color": "#ffffff"
+     },
+     {
+      "type": "shadow",
+      "y": 8,
+      "blur": 14
+     }
+    ],
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "s1",
+    "type": "shape",
+    "shape": "star",
+    "width": 230,
+    "height": 230,
+    "x": 1620,
+    "y": 260,
+    "rotation": 12,
+    "fill": "#ffc93c",
+    "start": 0.82,
+    "effects": [
+     {
+      "type": "outline",
+      "width": 14,
+      "color": "#ffffff"
+     },
+     {
+      "type": "shadow",
+      "y": 8,
+      "blur": 14
+     }
+    ],
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    },
+    "sides": 5,
+    "inner": 0.5
+   },
+   {
+    "id": "s2",
+    "type": "shape",
+    "shape": "polygon",
+    "width": 200,
+    "height": 200,
+    "x": 280,
+    "y": 830,
+    "rotation": 8,
+    "fill": "#22b573",
+    "start": 1.04,
+    "effects": [
+     {
+      "type": "outline",
+      "width": 14,
+      "color": "#ffffff"
+     },
+     {
+      "type": "shadow",
+      "y": 8,
+      "blur": 14
+     }
+    ],
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    },
+    "sides": 6
+   },
+   {
+    "id": "s3",
+    "type": "shape",
+    "shape": "bubble",
+    "width": 230,
+    "height": 230,
+    "x": 1640,
+    "y": 820,
+    "rotation": -8,
+    "fill": "#5b7cfa",
+    "start": 1.26,
+    "effects": [
+     {
+      "type": "outline",
+      "width": 14,
+      "color": "#ffffff"
+     },
+     {
+      "type": "shadow",
+      "y": 8,
+      "blur": 14
+     }
+    ],
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "s4",
+    "type": "shape",
+    "shape": "gear",
+    "width": 180,
+    "height": 180,
+    "x": 960,
+    "y": 190,
+    "rotation": 20,
+    "fill": "#ff8a3d",
+    "start": 1.48,
+    "effects": [
+     {
+      "type": "outline",
+      "width": 14,
+      "color": "#ffffff"
+     },
+     {
+      "type": "shadow",
+      "y": 8,
+      "blur": 14
+     }
+    ],
+    "in": {
+     "preset": "stamp",
+     "duration": 0.35
+    },
+    "sides": 9
+   }
+  ]
+ }
+}

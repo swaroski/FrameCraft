@@ -1,0 +1,1168 @@
+{
+ "version": 2,
+ "title": "First light, Meridian",
+ "description": "A cinematic flight through a city that does not exist yet.",
+ "style": "noir",
+ "seed": 21,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "crf": 18,
+  "variants": {
+   "vertical": {
+    "width": 1080,
+    "height": 1920
+   }
+  }
+ },
+ "audio": {
+  "voice": "am_michael",
+  "rate": 0.92,
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "cinematic",
+    "gain": -3,
+    "duck": 9,
+    "intensity": [
+     [
+      0,
+      0.35
+     ],
+     [
+      16,
+      0.6
+     ],
+     [
+      27,
+      1
+     ],
+     [
+      36,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "air",
+    "kind": "ambience",
+    "preset": "wind",
+    "gain": -16
+   },
+   {
+    "id": "hum",
+    "kind": "ambience",
+    "preset": "city",
+    "gain": -18
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "dawn",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.5,
+     "camera": {
+      "pos": [
+       [
+        [
+         0,
+         -14
+        ],
+        [
+         10,
+         2,
+         "inOutSine"
+        ]
+       ],
+       [
+        [
+         0,
+         46
+        ],
+        [
+         10,
+         24,
+         "inOutSine"
+        ]
+       ],
+       [
+        [
+         0,
+         48
+        ],
+        [
+         10,
+         24,
+         "inOutSine"
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       [
+        [
+         0,
+         16
+        ],
+        [
+         10,
+         14
+        ]
+       ],
+       -60
+      ],
+      "fov": [
+       [
+        0,
+        42
+       ],
+       [
+        10,
+        36
+       ]
+      ]
+     },
+     "sky": {
+      "kind": "sunset",
+      "sunElevation": [
+       [
+        0,
+        3
+       ],
+       [
+        14,
+        9
+       ]
+      ],
+      "sunAzimuth": 10,
+      "clouds": 0.55,
+      "sun": 2.6,
+      "ambient": 0.55
+     },
+     "fog": {
+      "color": "#c98a6a",
+      "density": 0.007,
+      "height": 20
+     },
+     "volumetrics": 0.35,
+     "materials": {
+      "ground": {
+       "color": "#0d1117",
+       "roughness": 0.16,
+       "coat": 0.6
+      },
+      "tower": {
+       "color": "#1a2333",
+       "color2": "#ffc27a",
+       "pattern": "windows",
+       "emission": 2.4,
+       "emissionColor": "#ffd9a0",
+       "roughness": 0.25,
+       "metal": 0.35
+      },
+      "block": {
+       "color": "#232b3a",
+       "roughness": 0.6
+      },
+      "red": {
+       "color": "#ff4030",
+       "emission": 9,
+       "emissionColor": "#ff5a3c"
+      },
+      "white": {
+       "color": "#cfe6ff",
+       "emission": 9,
+       "emissionColor": "#cfe6ff"
+      },
+      "spire": {
+       "color": "#aab6c8",
+       "roughness": 0.18,
+       "metal": 1
+      },
+      "ring": {
+       "color": "#7fe0ff",
+       "emission": 5,
+       "emissionColor": "#6fd8ff"
+      },
+      "pod": {
+       "color": "#e9eef6",
+       "roughness": 0.15,
+       "metal": 0.6,
+       "coat": 1
+      }
+     },
+     "objects": [
+      {
+       "id": "ground",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground"
+      },
+      {
+       "id": "towers",
+       "shape": "tower",
+       "size": [
+        2.1,
+        5,
+        2.1
+       ],
+       "pos": [
+        0,
+        5,
+        0
+       ],
+       "material": "tower",
+       "repeat": {
+        "every": [
+         7,
+         7
+        ],
+        "height": [
+         0.6,
+         3.4
+        ],
+        "jitter": 0.35,
+        "gaps": 0.1,
+        "corridor": 5
+       }
+      },
+      {
+       "id": "blocks",
+       "shape": "box",
+       "size": [
+        1.3,
+        1.4,
+        1.3
+       ],
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "material": "block",
+       "round": 0.05,
+       "repeat": {
+        "every": [
+         3.5,
+         3.5
+        ],
+        "height": [
+         0.5,
+         1.8
+        ],
+        "jitter": 0.3,
+        "gaps": 0.35,
+        "corridor": 4
+       }
+      },
+      {
+       "id": "spire",
+       "shape": "cone",
+       "size": [
+        2.6,
+        26,
+        0
+       ],
+       "pos": [
+        0,
+        26,
+        -90
+       ],
+       "material": "spire"
+      },
+      {
+       "id": "halo1",
+       "shape": "torus",
+       "size": [
+        7,
+        0.16,
+        0
+       ],
+       "pos": [
+        0,
+        20,
+        -90
+       ],
+       "material": "ring"
+      },
+      {
+       "id": "halo2",
+       "shape": "torus",
+       "size": [
+        5,
+        0.13,
+        0
+       ],
+       "pos": [
+        0,
+        30,
+        -90
+       ],
+       "material": "ring",
+       "rot": [
+        "8*sin(t*0.4)",
+        0,
+        6
+       ]
+      },
+      {
+       "id": "halo3",
+       "shape": "torus",
+       "size": [
+        3.4,
+        0.1,
+        0
+       ],
+       "pos": [
+        0,
+        39,
+        -90
+       ],
+       "material": "ring"
+      }
+     ]
+    },
+    {
+     "id": "place",
+     "type": "text",
+     "text": "MERIDIAN",
+     "size": 46,
+     "x": "7%",
+     "y": 1014,
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "weight": 600,
+     "tracking": 0.32,
+     "start": 2.4,
+     "end": 8.4,
+     "font": "body",
+     "in": {
+      "preset": "fade",
+      "duration": 1.2
+     },
+     "out": {
+      "preset": "fade",
+      "duration": 0.8
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 66.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 1014.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 10,
+   "narration": "Every city begins as a line that somebody drew.",
+   "pad": 5.5,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -20,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "id": "street",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.6,
+     "camera": {
+      "pos": [
+       "0.6*sin(t*0.5)",
+       [
+        [
+         0,
+         5.4
+        ],
+        [
+         9,
+         2.6,
+         "inOutSine"
+        ]
+       ],
+       "26-t*7.6"
+      ],
+      "target": [
+       "1.4*sin(t*0.5+0.7)",
+       [
+        [
+         0,
+         4
+        ],
+        [
+         9,
+         5
+        ]
+       ],
+       "8-t*7.6"
+      ],
+      "fov": 52,
+      "roll": "-5*sin(t*0.5+0.4)"
+     },
+     "sky": {
+      "kind": "night",
+      "top": "#0c1730",
+      "horizon": "#7a4a52",
+      "ground": "#05060a",
+      "ambient": 0.6,
+      "sun": 0.4,
+      "stars": 0.2
+     },
+     "fog": {
+      "color": "#5a3f52",
+      "density": 0.02,
+      "height": 30
+     },
+     "volumetrics": 0.35,
+     "materials": {
+      "ground": {
+       "color": "#0d1117",
+       "roughness": 0.16,
+       "coat": 0.6
+      },
+      "tower": {
+       "color": "#1a2333",
+       "color2": "#ffc27a",
+       "pattern": "windows",
+       "emission": 2.4,
+       "emissionColor": "#ffd9a0",
+       "roughness": 0.25,
+       "metal": 0.35
+      },
+      "block": {
+       "color": "#232b3a",
+       "roughness": 0.6
+      },
+      "red": {
+       "color": "#ff4030",
+       "emission": 9,
+       "emissionColor": "#ff5a3c"
+      },
+      "white": {
+       "color": "#cfe6ff",
+       "emission": 9,
+       "emissionColor": "#cfe6ff"
+      },
+      "spire": {
+       "color": "#aab6c8",
+       "roughness": 0.18,
+       "metal": 1
+      },
+      "ring": {
+       "color": "#7fe0ff",
+       "emission": 5,
+       "emissionColor": "#6fd8ff"
+      },
+      "pod": {
+       "color": "#e9eef6",
+       "roughness": 0.15,
+       "metal": 0.6,
+       "coat": 1
+      }
+     },
+     "objects": [
+      {
+       "id": "ground",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground"
+      },
+      {
+       "id": "towers",
+       "shape": "tower",
+       "size": [
+        2.1,
+        5,
+        2.1
+       ],
+       "pos": [
+        0,
+        5,
+        0
+       ],
+       "material": "tower",
+       "repeat": {
+        "every": [
+         7,
+         7
+        ],
+        "height": [
+         0.6,
+         3.4
+        ],
+        "jitter": 0.35,
+        "gaps": 0.1,
+        "corridor": 5
+       }
+      },
+      {
+       "id": "blocks",
+       "shape": "box",
+       "size": [
+        1.3,
+        1.4,
+        1.3
+       ],
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "material": "block",
+       "round": 0.05,
+       "repeat": {
+        "every": [
+         3.5,
+         3.5
+        ],
+        "height": [
+         0.5,
+         1.8
+        ],
+        "jitter": 0.3,
+        "gaps": 0.35,
+        "corridor": 4
+       }
+      },
+      {
+       "id": "lanesA",
+       "shape": "capsule",
+       "size": [
+        0.13,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        90
+       ],
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "material": "white",
+       "repeat": {
+        "every": [
+         5.5,
+         14
+        ],
+        "flow": 7,
+        "jitter": 0.7,
+        "gaps": 0.25
+       }
+      },
+      {
+       "id": "lanesB",
+       "shape": "capsule",
+       "size": [
+        0.13,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        90
+       ],
+       "pos": [
+        0,
+        5.6,
+        6
+       ],
+       "material": "red",
+       "repeat": {
+        "every": [
+         5.5,
+         14
+        ],
+        "flow": -9,
+        "jitter": 0.7,
+        "gaps": 0.25
+       }
+      },
+      {
+       "id": "spire",
+       "shape": "cone",
+       "size": [
+        2.6,
+        26,
+        0
+       ],
+       "pos": [
+        0,
+        26,
+        -90
+       ],
+       "material": "spire"
+      },
+      {
+       "id": "halo1",
+       "shape": "torus",
+       "size": [
+        7,
+        0.16,
+        0
+       ],
+       "pos": [
+        0,
+        20,
+        -90
+       ],
+       "material": "ring"
+      },
+      {
+       "id": "halo2",
+       "shape": "torus",
+       "size": [
+        5,
+        0.13,
+        0
+       ],
+       "pos": [
+        0,
+        30,
+        -90
+       ],
+       "material": "ring",
+       "rot": [
+        "8*sin(t*0.4)",
+        0,
+        6
+       ]
+      },
+      {
+       "id": "halo3",
+       "shape": "torus",
+       "size": [
+        3.4,
+        0.1,
+        0
+       ],
+       "pos": [
+        0,
+        39,
+        -90
+       ],
+       "material": "ring"
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 66.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 1014.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 9,
+   "transition": {
+    "type": "crossfade",
+    "duration": 1
+   },
+   "narration": "Then the streets learn to carry light.",
+   "pad": 5,
+   "sfx": [
+    {
+     "at": 2.1,
+     "name": "whooshLow",
+     "gain": -14
+    },
+    {
+     "at": 5.4,
+     "name": "whoosh",
+     "gain": -16,
+     "pan": 0.6
+    }
+   ]
+  },
+  {
+   "id": "climb",
+   "layers": [
+    {
+     "id": "world",
+     "type": "world",
+     "samples": 20,
+     "bloom": 0.6,
+     "camera": {
+      "pos": [
+       "3.6*sin(0.5+t*0.12)",
+       [
+        [
+         0,
+         7
+        ],
+        [
+         10,
+         44,
+         "inOutCubic"
+        ]
+       ],
+       "-90+19*cos(0.3-t*0.03)"
+      ],
+      "target": [
+       0,
+       [
+        [
+         0,
+         17
+        ],
+        [
+         10,
+         38,
+         "inOutCubic"
+        ]
+       ],
+       -90
+      ],
+      "fov": [
+       [
+        0,
+        56
+       ],
+       [
+        10,
+        48
+       ]
+      ]
+     },
+     "sky": {
+      "kind": "gradient",
+      "top": "#0a1430",
+      "horizon": "#d9835f",
+      "ground": "#0a0a10",
+      "sun": 1.6,
+      "sunElevation": 6,
+      "sunAzimuth": 200,
+      "ambient": 0.7,
+      "stars": 0.35,
+      "clouds": 0.3
+     },
+     "fog": {
+      "color": "#a8664f",
+      "density": 0.009,
+      "height": 16
+     },
+     "volumetrics": 0.3,
+     "materials": {
+      "ground": {
+       "color": "#0d1117",
+       "roughness": 0.16,
+       "coat": 0.6
+      },
+      "tower": {
+       "color": "#1a2333",
+       "color2": "#ffc27a",
+       "pattern": "windows",
+       "emission": 2.4,
+       "emissionColor": "#ffd9a0",
+       "roughness": 0.25,
+       "metal": 0.35
+      },
+      "block": {
+       "color": "#232b3a",
+       "roughness": 0.6
+      },
+      "red": {
+       "color": "#ff4030",
+       "emission": 9,
+       "emissionColor": "#ff5a3c"
+      },
+      "white": {
+       "color": "#cfe6ff",
+       "emission": 9,
+       "emissionColor": "#cfe6ff"
+      },
+      "spire": {
+       "color": "#aab6c8",
+       "roughness": 0.18,
+       "metal": 1
+      },
+      "ring": {
+       "color": "#7fe0ff",
+       "emission": 5,
+       "emissionColor": "#6fd8ff"
+      },
+      "pod": {
+       "color": "#e9eef6",
+       "roughness": 0.15,
+       "metal": 0.6,
+       "coat": 1
+      }
+     },
+     "objects": [
+      {
+       "id": "ground",
+       "shape": "plane",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "material": "ground"
+      },
+      {
+       "id": "towers",
+       "shape": "tower",
+       "size": [
+        2.1,
+        5,
+        2.1
+       ],
+       "pos": [
+        0,
+        5,
+        0
+       ],
+       "material": "tower",
+       "repeat": {
+        "every": [
+         7,
+         7
+        ],
+        "height": [
+         0.6,
+         3.4
+        ],
+        "jitter": 0.35,
+        "gaps": 0.1,
+        "corridor": 5
+       }
+      },
+      {
+       "id": "blocks",
+       "shape": "box",
+       "size": [
+        1.3,
+        1.4,
+        1.3
+       ],
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "material": "block",
+       "round": 0.05,
+       "repeat": {
+        "every": [
+         3.5,
+         3.5
+        ],
+        "height": [
+         0.5,
+         1.8
+        ],
+        "jitter": 0.3,
+        "gaps": 0.35,
+        "corridor": 4
+       }
+      },
+      {
+       "id": "spire",
+       "shape": "cone",
+       "size": [
+        2.6,
+        26,
+        0
+       ],
+       "pos": [
+        0,
+        26,
+        -90
+       ],
+       "material": "spire"
+      },
+      {
+       "id": "halo1",
+       "shape": "torus",
+       "size": [
+        7,
+        0.16,
+        0
+       ],
+       "pos": [
+        0,
+        20,
+        -90
+       ],
+       "material": "ring"
+      },
+      {
+       "id": "halo2",
+       "shape": "torus",
+       "size": [
+        5,
+        0.13,
+        0
+       ],
+       "pos": [
+        0,
+        30,
+        -90
+       ],
+       "material": "ring",
+       "rot": [
+        "8*sin(t*0.4)",
+        0,
+        6
+       ]
+      },
+      {
+       "id": "halo3",
+       "shape": "torus",
+       "size": [
+        3.4,
+        0.1,
+        0
+       ],
+       "pos": [
+        0,
+        39,
+        -90
+       ],
+       "material": "ring"
+      },
+      {
+       "id": "pod",
+       "shape": "ellipsoid",
+       "size": [
+        0.5,
+        0.62,
+        0.5
+       ],
+       "pos": [
+        "2.6*sin(t*0.9)",
+        [
+         [
+          0,
+          8
+         ],
+         [
+          10,
+          42,
+          "inOutCubic"
+         ]
+        ],
+        "-90+2.6*cos(t*0.9)"
+       ],
+       "material": "pod"
+      }
+     ]
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 66.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 1014.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 10,
+   "transition": {
+    "type": "zoom",
+    "duration": 0.8
+   },
+   "narration": "And one morning, [up]somebody looks up, and it is finished.",
+   "pad": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whooshLow",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "layers": [
+    {
+     "id": "back",
+     "type": "backdrop",
+     "pattern": "gradient",
+     "role": "decor",
+     "angle": 90,
+     "colors": [
+      "#05070d",
+      "#1b2238"
+     ]
+    },
+    {
+     "id": "dust",
+     "type": "particles",
+     "preset": "dust",
+     "rate": 26,
+     "colors": [
+      "#ffd9a0"
+     ],
+     "role": "decor"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "text": "First Light",
+     "size": 210,
+     "x": "50%",
+     "y": "47%",
+     "color": "#fff4e4",
+     "width": "90%",
+     "in": {
+      "preset": "focusPull",
+      "duration": 1.4,
+      "delay": 0.3
+     }
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "Meridian, an imagined city",
+     "size": 44,
+     "x": "50%",
+     "y": "62%",
+     "font": "body",
+     "color": "#c9b9a6",
+     "in": {
+      "preset": "fade",
+      "duration": 1,
+      "delay": 1.4
+     }
+    },
+    {
+     "id": "barTop",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 66.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    },
+    {
+     "id": "barBottom",
+     "type": "shape",
+     "shape": "rect",
+     "width": 1920,
+     "height": 132,
+     "x": "50%",
+     "y": 1014.0,
+     "fill": "#000000",
+     "role": "decor",
+     "fixed": true
+    }
+   ],
+   "duration": 7,
+   "transition": {
+    "type": "fadeColor",
+    "duration": 1.2,
+    "color": "#fff1de"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "boom",
+     "gain": -6
+    },
+    {
+     "at": 0.6,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  }
+ ]
+}

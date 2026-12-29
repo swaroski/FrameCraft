@@ -1,0 +1,342 @@
+{
+ "params": {
+  "title": {
+   "default": "The train is the fastest door to door",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "h0",
+    "type": "text",
+    "text": "Route",
+    "size": 42,
+    "x": 240,
+    "y": 250,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "h1",
+    "type": "text",
+    "text": "Time",
+    "size": 42,
+    "x": 1150,
+    "y": 250,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "h2",
+    "type": "text",
+    "text": "Price",
+    "size": 42,
+    "x": 1640,
+    "y": 250,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "hl",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1520,
+    "height": 110,
+    "x": 960,
+    "y": 590,
+    "fill": "accent/25",
+    "radius": 16,
+    "start": 2.6,
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "c00",
+    "type": "text",
+    "text": "Bus",
+    "size": 58,
+    "x": 240,
+    "y": 350,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 600,
+    "start": 0.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c01",
+    "type": "text",
+    "text": "2 h 40",
+    "size": 58,
+    "x": 1150,
+    "y": 350,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 0.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c02",
+    "type": "text",
+    "text": "€9.00",
+    "size": 58,
+    "x": 1640,
+    "y": 350,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 0.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c10",
+    "type": "text",
+    "text": "Car",
+    "size": 58,
+    "x": 240,
+    "y": 470,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 600,
+    "start": 0.8,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c11",
+    "type": "text",
+    "text": "1 h 55",
+    "size": 58,
+    "x": 1150,
+    "y": 470,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 0.8,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c12",
+    "type": "text",
+    "text": "€31.50",
+    "size": 58,
+    "x": 1640,
+    "y": 470,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 0.8,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c20",
+    "type": "text",
+    "text": "Train",
+    "size": 58,
+    "x": 240,
+    "y": 590,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 600,
+    "start": 1.2000000000000002,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c21",
+    "type": "text",
+    "text": "1 h 20",
+    "size": 58,
+    "x": 1150,
+    "y": 590,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 1.2000000000000002,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c22",
+    "type": "text",
+    "text": "€14.00",
+    "size": 58,
+    "x": 1640,
+    "y": 590,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 1.2000000000000002,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c30",
+    "type": "text",
+    "text": "Plane",
+    "size": 58,
+    "x": 240,
+    "y": 710,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 600,
+    "start": 1.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c31",
+    "type": "text",
+    "text": "2 h 10",
+    "size": 58,
+    "x": 1150,
+    "y": 710,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 1.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "c32",
+    "type": "text",
+    "text": "€68.00",
+    "size": 58,
+    "x": 1640,
+    "y": 710,
+    "anchor": [
+     1,
+     0.5
+    ],
+    "align": "right",
+    "weight": 600,
+    "start": 1.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "source",
+    "type": "component",
+    "use": "sourceNote",
+    "params": {
+     "text": "Example values. Replace with your data and its source."
+    }
+   }
+  ]
+ }
+}

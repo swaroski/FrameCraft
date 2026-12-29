@@ -1,0 +1,85 @@
+{
+ "params": {},
+ "project": {
+  "style": "storybook",
+  "characters": {
+   "mia": {
+    "name": "Mia",
+    "hairStyle": "bob",
+    "top": "#e4572e",
+    "bottom": "#22303c"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "colors": [
+     "#bfe0e6",
+     "#f3efe2"
+    ]
+   },
+   {
+    "id": "houses",
+    "type": "group",
+    "repeat": 7,
+    "layers": [
+     {
+      "id": "h",
+      "type": "shape",
+      "shape": "rect",
+      "width": 250,
+      "height": "260+90*sin(i*3)",
+      "x": "i*330-t*60+60",
+      "y": 950,
+      "anchor": [
+       0.5,
+       1
+      ],
+      "fill": "accent2/40",
+      "role": "decor"
+     }
+    ]
+   },
+   {
+    "id": "ground",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 400,
+    "y": 1140,
+    "fill": "surface",
+    "role": "decor"
+   },
+   {
+    "id": "walker",
+    "type": "character",
+    "character": "mia",
+    "height": 620,
+    "x": "260+t*225",
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "walk"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "happy"
+     }
+    ]
+   }
+  ]
+ }
+}

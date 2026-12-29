@@ -1,0 +1,226 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "r0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 860,
+    "height": 860,
+    "x": "34%",
+    "fill": "#5f7f5a",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.5,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "k0",
+    "type": "shape",
+    "shape": "rect",
+    "width": 46,
+    "height": 46,
+    "x": "60%",
+    "y": "29%",
+    "fill": "#5f7f5a",
+    "in": {
+     "preset": "pop",
+     "duration": 0.3,
+     "delay": 0.4
+    }
+   },
+   {
+    "id": "n0",
+    "type": "text",
+    "text": "Crust",
+    "size": 60,
+    "x": "64%",
+    "y": "29%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.4,
+     "delay": 0.45
+    }
+   },
+   {
+    "id": "r1",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 810,
+    "height": 810,
+    "x": "34%",
+    "fill": "#c8553d",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.5,
+     "delay": 0.8
+    }
+   },
+   {
+    "id": "k1",
+    "type": "shape",
+    "shape": "rect",
+    "width": 46,
+    "height": 46,
+    "x": "60%",
+    "y": "43%",
+    "fill": "#c8553d",
+    "in": {
+     "preset": "pop",
+     "duration": 0.3,
+     "delay": 1.0
+    }
+   },
+   {
+    "id": "n1",
+    "type": "text",
+    "text": "Mantle",
+    "size": 60,
+    "x": "64%",
+    "y": "43%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.4,
+     "delay": 1.05
+    }
+   },
+   {
+    "id": "r2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 470,
+    "height": 470,
+    "x": "34%",
+    "fill": "#e89a3c",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.5,
+     "delay": 1.4
+    }
+   },
+   {
+    "id": "k2",
+    "type": "shape",
+    "shape": "rect",
+    "width": 46,
+    "height": 46,
+    "x": "60%",
+    "y": "57%",
+    "fill": "#e89a3c",
+    "in": {
+     "preset": "pop",
+     "duration": 0.3,
+     "delay": 1.6
+    }
+   },
+   {
+    "id": "n2",
+    "type": "text",
+    "text": "Outer core",
+    "size": 60,
+    "x": "64%",
+    "y": "57%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.4,
+     "delay": 1.65
+    }
+   },
+   {
+    "id": "r3",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 190,
+    "height": 190,
+    "x": "34%",
+    "fill": "#ffe08a",
+    "in": {
+     "preset": "zoomIn",
+     "duration": 0.5,
+     "delay": 1.9999999999999998
+    }
+   },
+   {
+    "id": "k3",
+    "type": "shape",
+    "shape": "rect",
+    "width": 46,
+    "height": 46,
+    "x": "60%",
+    "y": "71%",
+    "fill": "#ffe08a",
+    "in": {
+     "preset": "pop",
+     "duration": 0.3,
+     "delay": 2.1999999999999997
+    }
+   },
+   {
+    "id": "n3",
+    "type": "text",
+    "text": "Inner core",
+    "size": 60,
+    "x": "64%",
+    "y": "71%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "weight": 600,
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.4,
+     "delay": 2.25
+    }
+   },
+   {
+    "id": "note",
+    "type": "text",
+    "text": "Crust drawn thicker than scale",
+    "size": 32,
+    "x": "64%",
+    "y": "88%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "body",
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

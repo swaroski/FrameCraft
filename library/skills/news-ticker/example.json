@@ -1,0 +1,101 @@
+{
+ "params": {
+  "title": {
+   "default": "Water back below the bridge",
+   "about": "Main headline",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.4,
+    "colors": [
+     "surface",
+     "bg",
+     "accent/30"
+    ]
+   },
+   {
+    "id": "h",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 120,
+    "x": 140,
+    "y": 440,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 1500,
+    "weight": 800,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "bar",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 110,
+    "x": "50%",
+    "y": 1000,
+    "fill": "accent",
+    "in": {
+     "preset": "slideUp",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "tk",
+    "type": "text",
+    "text": "Ferries return on Monday        River falls for a third day        Library opens at nine        Ferries return on Monday        River falls for a third day",
+    "size": 52,
+    "x": "1960-t*230",
+    "y": 1000,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "bg",
+    "role": "decor"
+   },
+   {
+    "id": "tag",
+    "type": "shape",
+    "shape": "rect",
+    "width": 300,
+    "height": 110,
+    "x": 150,
+    "y": 1000,
+    "fill": "fg"
+   },
+   {
+    "id": "live",
+    "type": "text",
+    "text": "LIVE",
+    "size": 52,
+    "x": 150,
+    "y": 1000,
+    "color": "bg",
+    "weight": 800,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

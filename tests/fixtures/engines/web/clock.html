@@ -1,0 +1,2 @@
+<!doctype html><style>body{margin:0;background:#fff7e8;font:700 90px sans-serif}#b{position:absolute;top:40%;width:200px;height:200px;background:#e4572e;animation:m 2s linear forwards}@keyframes m{to{transform:translateX(1500px)}}</style>
+<div id=b></div><div id=t></div><script>let n=0;setInterval(()=>n++,100);(function f(){t.textContent="tick "+n+"  "+Math.round(performance.now())+" ms";requestAnimationFrame(f)})();fetch("https://example.com").catch(()=>{});</script>

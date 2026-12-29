@@ -1,0 +1,660 @@
+{
+ "editorial": {
+  "description": "Warm paper, ink and one signal red. Reads like a printed feature.",
+  "colors": {
+   "bg": "#f3efe6",
+   "fg": "#1b1a17",
+   "muted": "#656056",
+   "accent": "#c8321f",
+   "accent2": "#1f4e5f",
+   "surface": "#e4ddcd"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c8321f",
+   "#1f4e5f",
+   "#b98a2f",
+   "#4f6d4a",
+   "#6a4c7d",
+   "#3b3a36"
+  ],
+  "tags": [
+   "documentary",
+   "data",
+   "light"
+  ]
+ },
+ "midnight": {
+  "description": "Deep blue black with ice and amber. Science and space.",
+  "colors": {
+   "bg": "#070b17",
+   "fg": "#eef3ff",
+   "muted": "#8b9ac0",
+   "accent": "#ffb454",
+   "accent2": "#5ec8ff",
+   "surface": "#141c33"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb454",
+   "#5ec8ff",
+   "#ff6f7d",
+   "#7be0a3",
+   "#c49bff",
+   "#f2e06b"
+  ],
+  "tags": [
+   "science",
+   "dark",
+   "tech"
+  ]
+ },
+ "noir": {
+  "description": "Near black, bone white, brass. Title sequences and luxury.",
+  "colors": {
+   "bg": "#0a0a0b",
+   "fg": "#f1ece2",
+   "muted": "#8d877b",
+   "accent": "#c9a35c",
+   "accent2": "#7a2e2a",
+   "surface": "#191817"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c9a35c",
+   "#f1ece2",
+   "#7a2e2a",
+   "#5f7a78",
+   "#8d877b",
+   "#a96f48"
+  ],
+  "tags": [
+   "luxury",
+   "cinematic",
+   "dark"
+  ]
+ },
+ "swiss": {
+  "description": "White, black and one red on a strict grid.",
+  "colors": {
+   "bg": "#ffffff",
+   "fg": "#111111",
+   "muted": "#6a6a6a",
+   "accent": "#e4002b",
+   "accent2": "#0050d8",
+   "surface": "#efefef"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#e4002b",
+   "#111111",
+   "#0050d8",
+   "#f0a500",
+   "#2f8f5b",
+   "#8a8a8a"
+  ],
+  "tags": [
+   "corporate",
+   "minimal",
+   "light"
+  ]
+ },
+ "chalk": {
+  "description": "Green board and dusty chalk.",
+  "colors": {
+   "bg": "#20352d",
+   "fg": "#f4f1e4",
+   "muted": "#a9bbae",
+   "accent": "#ffd66b",
+   "accent2": "#8fd3e8",
+   "surface": "#2b463b"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Caveat",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd66b",
+   "#8fd3e8",
+   "#f49ac1",
+   "#a8e08a",
+   "#ffb27a",
+   "#f4f1e4"
+  ],
+  "tags": [
+   "education",
+   "whiteboard",
+   "hand"
+  ]
+ },
+ "whiteboard": {
+  "description": "Marker on a clean board.",
+  "colors": {
+   "bg": "#fbfbf8",
+   "fg": "#22252b",
+   "muted": "#626872",
+   "accent": "#e2452f",
+   "accent2": "#2468d8",
+   "surface": "#e9ebee"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Caveat",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2468d8",
+   "#e2452f",
+   "#2c9a55",
+   "#e59a16",
+   "#7c4dcc",
+   "#22252b"
+  ],
+  "tags": [
+   "education",
+   "light",
+   "hand"
+  ]
+ },
+ "blueprint": {
+  "description": "Cyanotype drafting sheet.",
+  "colors": {
+   "bg": "#0d3b66",
+   "fg": "#f4f9ff",
+   "muted": "#a4c3df",
+   "accent": "#ffd166",
+   "accent2": "#7fd8ff",
+   "surface": "#14507f"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "JetBrains Mono",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffd166",
+   "#7fd8ff",
+   "#ff8a72",
+   "#9df0c0",
+   "#d7b8ff",
+   "#f4f9ff"
+  ],
+  "tags": [
+   "engineering",
+   "education"
+  ]
+ },
+ "manim": {
+  "description": "Black stage with soft primaries for mathematics.",
+  "colors": {
+   "bg": "#0e1013",
+   "fg": "#f5f5f5",
+   "muted": "#8a8f98",
+   "accent": "#58c4dd",
+   "accent2": "#ffff00",
+   "surface": "#20242b"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#58c4dd",
+   "#ffff00",
+   "#fc6255",
+   "#83c167",
+   "#9a72ac",
+   "#ff862f"
+  ],
+  "tags": [
+   "math",
+   "education",
+   "dark"
+  ]
+ },
+ "candy": {
+  "description": "Loud, friendly social colours.",
+  "colors": {
+   "bg": "#fff4e6",
+   "fg": "#24123a",
+   "muted": "#705f80",
+   "accent": "#ff3d7f",
+   "accent2": "#5b3df5",
+   "surface": "#ffe0c7"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff3d7f",
+   "#5b3df5",
+   "#ffb800",
+   "#00b88f",
+   "#ff7a1a",
+   "#2aa8ff"
+  ],
+  "tags": [
+   "social",
+   "ugc",
+   "light"
+  ]
+ },
+ "acid": {
+  "description": "Black and acid green with hot violet.",
+  "colors": {
+   "bg": "#0b0c0a",
+   "fg": "#f4ffe8",
+   "muted": "#8b9583",
+   "accent": "#c6ff33",
+   "accent2": "#b14dff",
+   "surface": "#1a1d17"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Space Grotesk",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c6ff33",
+   "#b14dff",
+   "#33e0ff",
+   "#ff5470",
+   "#ffd23d",
+   "#f4ffe8"
+  ],
+  "tags": [
+   "social",
+   "music",
+   "dark"
+  ]
+ },
+ "terracotta": {
+  "description": "Baked clay, sand and olive.",
+  "colors": {
+   "bg": "#efe2cf",
+   "fg": "#3a241a",
+   "muted": "#6c5243",
+   "accent": "#c4552d",
+   "accent2": "#6b7a3a",
+   "surface": "#e0cdb2"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#c4552d",
+   "#6b7a3a",
+   "#d99a3d",
+   "#35606b",
+   "#8c3b3b",
+   "#3a241a"
+  ],
+  "tags": [
+   "history",
+   "nature",
+   "light"
+  ]
+ },
+ "arctic": {
+  "description": "Pale ice and deep teal.",
+  "colors": {
+   "bg": "#e8f1f4",
+   "fg": "#0f2a33",
+   "muted": "#48656f",
+   "accent": "#0e7c86",
+   "accent2": "#f26b4e",
+   "surface": "#d2e3e8"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#0e7c86",
+   "#f26b4e",
+   "#2b4c7e",
+   "#e0a526",
+   "#7a5aa6",
+   "#5c7a84"
+  ],
+  "tags": [
+   "science",
+   "climate",
+   "light"
+  ]
+ },
+ "ember": {
+  "description": "Charcoal with furnace orange.",
+  "colors": {
+   "bg": "#120c0a",
+   "fg": "#ffeee2",
+   "muted": "#a58a7d",
+   "accent": "#ff5a1f",
+   "accent2": "#ffc14d",
+   "surface": "#241814"
+  },
+  "fonts": {
+   "display": "Bebas Neue",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff5a1f",
+   "#ffc14d",
+   "#e8354a",
+   "#7fb7be",
+   "#d98cff",
+   "#ffeee2"
+  ],
+  "tags": [
+   "trailer",
+   "sport",
+   "dark"
+  ]
+ },
+ "neon": {
+  "description": "Rain-slick city night.",
+  "colors": {
+   "bg": "#08061a",
+   "fg": "#f3f0ff",
+   "muted": "#8d87b8",
+   "accent": "#ff2e88",
+   "accent2": "#21e6ff",
+   "surface": "#17133a"
+  },
+  "fonts": {
+   "display": "Orbitron",
+   "body": "Space Grotesk",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff2e88",
+   "#21e6ff",
+   "#ffd319",
+   "#8c5bff",
+   "#2bffa0",
+   "#ff8a3d"
+  ],
+  "tags": [
+   "scifi",
+   "trailer",
+   "dark"
+  ]
+ },
+ "forest": {
+  "description": "Moss, bark and fog.",
+  "colors": {
+   "bg": "#12201a",
+   "fg": "#eef3e6",
+   "muted": "#8fa596",
+   "accent": "#d9a441",
+   "accent2": "#7fbf7f",
+   "surface": "#1e3329"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#7fbf7f",
+   "#d9a441",
+   "#c96f4a",
+   "#6fb3c4",
+   "#b9c46a",
+   "#eef3e6"
+  ],
+  "tags": [
+   "nature",
+   "documentary",
+   "dark"
+  ]
+ },
+ "newsroom": {
+  "description": "Navy, white and alert red for bulletins.",
+  "colors": {
+   "bg": "#0c1a33",
+   "fg": "#ffffff",
+   "muted": "#9aacc9",
+   "accent": "#e3262f",
+   "accent2": "#2f8cff",
+   "surface": "#16294d"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2f8cff",
+   "#e3262f",
+   "#ffc233",
+   "#35c28b",
+   "#a07bff",
+   "#ffffff"
+  ],
+  "tags": [
+   "news",
+   "broadcast"
+  ]
+ },
+ "arcade": {
+  "description": "Eight-bit palette.",
+  "colors": {
+   "bg": "#1a1c2c",
+   "fg": "#f4f4f4",
+   "muted": "#94b0c2",
+   "accent": "#ffcd75",
+   "accent2": "#ef7d57",
+   "surface": "#333c57"
+  },
+  "fonts": {
+   "display": "Press Start 2P",
+   "body": "Press Start 2P",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffcd75",
+   "#ef7d57",
+   "#38b764",
+   "#41a6f6",
+   "#b13e53",
+   "#73eff7"
+  ],
+  "tags": [
+   "pixel",
+   "game",
+   "dark"
+  ]
+ },
+ "fintech": {
+  "description": "Off-white with forest green for finance.",
+  "colors": {
+   "bg": "#f6f7f3",
+   "fg": "#10231c",
+   "muted": "#5a6b62",
+   "accent": "#0b7a53",
+   "accent2": "#d97a1e",
+   "surface": "#e6eae1"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#0b7a53",
+   "#d97a1e",
+   "#2f5fd0",
+   "#b3363e",
+   "#7b5ba7",
+   "#64756c"
+  ],
+  "tags": [
+   "finance",
+   "corporate",
+   "light"
+  ]
+ },
+ "porcelain": {
+  "description": "Soft studio neutrals for products.",
+  "colors": {
+   "bg": "#eceae6",
+   "fg": "#1f1f21",
+   "muted": "#5e5c61",
+   "accent": "#2d4bd8",
+   "accent2": "#c26a4a",
+   "surface": "#dddad4"
+  },
+  "fonts": {
+   "display": "Space Grotesk",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#2d4bd8",
+   "#c26a4a",
+   "#1f1f21",
+   "#6f9a7e",
+   "#b59a57",
+   "#8d7aa8"
+  ],
+  "tags": [
+   "product",
+   "saas",
+   "light"
+  ]
+ },
+ "storybook": {
+  "description": "Gouache night and warm lamplight.",
+  "colors": {
+   "bg": "#20304f",
+   "fg": "#fff3dc",
+   "muted": "#a9b4cd",
+   "accent": "#ffb347",
+   "accent2": "#e8637a",
+   "surface": "#2f4470"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Caveat",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ffb347",
+   "#e8637a",
+   "#7fc8a9",
+   "#8ab6f9",
+   "#f7dd8b",
+   "#c79bd8"
+  ],
+  "tags": [
+   "children",
+   "story",
+   "animation"
+  ]
+ },
+ "risograph": {
+  "description": "Two-ink print: blue and coral on cream.",
+  "colors": {
+   "bg": "#f7f1e1",
+   "fg": "#1d3fbb",
+   "muted": "#435cba",
+   "accent": "#ff5c5c",
+   "accent2": "#1d3fbb",
+   "surface": "#ece2c8"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Space Grotesk",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#ff5c5c",
+   "#1d3fbb",
+   "#f2b134",
+   "#2a9d8f",
+   "#8d5bd6",
+   "#1c2747"
+  ],
+  "tags": [
+   "poster",
+   "music",
+   "light"
+  ]
+ },
+ "clinical": {
+  "description": "Clean medical blue and coral.",
+  "colors": {
+   "bg": "#f4f8fb",
+   "fg": "#12303f",
+   "muted": "#4e6b7b",
+   "accent": "#d9485f",
+   "accent2": "#1580a8",
+   "surface": "#dfeaf1"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "mono": "JetBrains Mono",
+   "hand": "Caveat"
+  },
+  "series": [
+   "#1580a8",
+   "#d9485f",
+   "#2f9e77",
+   "#e0962a",
+   "#7566b8",
+   "#12303f"
+  ],
+  "tags": [
+   "medical",
+   "education",
+   "light"
+  ]
+ }
+}

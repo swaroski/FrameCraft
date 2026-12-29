@@ -1,0 +1,72 @@
+{
+ "params": {
+  "title": {
+   "default": "Aurum",
+   "about": "A name, up to 9 letters",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 1.3,
+    "name": "shimmer",
+    "gain": -8
+   }
+  ],
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 240,
+    "x": "50%",
+    "y": "50%",
+    "weight": 700,
+    "effects": [
+     {
+      "type": "shine",
+      "at": [
+       [
+        1.2,
+        -0.3
+       ],
+       [
+        2.3,
+        1.3,
+        "inOutSine"
+       ]
+      ],
+      "width": 0.16,
+      "strength": 0.9,
+      "angle": 20
+     }
+    ],
+    "color": "accent",
+    "in": {
+     "preset": "blurIn",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "u",
+    "type": "shape",
+    "shape": "rect",
+    "width": 700,
+    "height": 4,
+    "x": "50%",
+    "y": 700,
+    "fill": "accent",
+    "start": 0.8,
+    "in": {
+     "preset": "stretchIn",
+     "duration": 0.6
+    }
+   }
+  ]
+ }
+}

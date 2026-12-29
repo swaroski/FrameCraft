@@ -1,0 +1,391 @@
+{
+ "scenes": [
+  {
+   "id": "chapter-break",
+   "duration": 3.5,
+   "background": "surface",
+   "layers": [
+    {
+     "id": "sweep",
+     "type": "shape",
+     "shape": "rect",
+     "width": "100%",
+     "height": "100%",
+     "x": [
+      [
+       0,
+       -1000
+      ],
+      [
+       0.55,
+       960,
+       "inOutCubic"
+      ],
+      [
+       0.75,
+       960
+      ],
+      [
+       1.4,
+       2920,
+       "inOutCubic"
+      ]
+     ],
+     "y": "50%",
+     "fill": "accent",
+     "role": "decor"
+    },
+    {
+     "id": "label",
+     "type": "text",
+     "text": "Part 2",
+     "size": 44,
+     "x": "50%",
+     "y": "40%",
+     "font": "mono",
+     "color": "muted",
+     "tracking": 0.12,
+     "in": {
+      "preset": "fade",
+      "duration": 0.4,
+      "delay": 1
+     }
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "text": "The crossing",
+     "size": 140,
+     "x": "50%",
+     "y": "54%",
+     "weight": 700,
+     "width": "84%",
+     "portrait": {
+      "size": 112
+     },
+     "in": {
+      "preset": "rise",
+      "duration": 0.7,
+      "delay": 1
+     }
+    }
+   ],
+   "skills": [
+    "chapter-break"
+   ]
+  },
+  {
+   "id": "equation-steps",
+   "duration": 5.5,
+   "layers": [
+    {
+     "id": "e0",
+     "type": "math",
+     "tex": "x^2 - 6x + 5 = 0",
+     "size": 92,
+     "y": "28%",
+     "color": "fg",
+     "progress": [
+      [
+       0.3,
+       0
+      ],
+      [
+       1.1,
+       1
+      ]
+     ],
+     "opacity": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.5,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "e1",
+     "type": "math",
+     "tex": "(x-1)(x-5) = 0",
+     "size": 92,
+     "y": "50%",
+     "color": "fg",
+     "progress": [
+      [
+       1.7,
+       0
+      ],
+      [
+       2.5,
+       1
+      ]
+     ],
+     "opacity": [
+      [
+       1.7,
+       0
+      ],
+      [
+       1.9,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "type": "math",
+     "tex": "x = 1 \\text{ or } x = 5",
+     "size": 92,
+     "y": "72%",
+     "color": "fg",
+     "progress": [
+      [
+       3.0999999999999996,
+       0
+      ],
+      [
+       3.9,
+       1
+      ]
+     ],
+     "opacity": [
+      [
+       3.0999999999999996,
+       0
+      ],
+      [
+       3.3,
+       1
+      ]
+     ]
+    }
+   ],
+   "skills": [
+    "equation-steps"
+   ]
+  },
+  {
+   "id": "function-plot",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "plot",
+     "type": "plot",
+     "width": 1500,
+     "height": 860,
+     "xMin": -4,
+     "xMax": 4,
+     "yMin": -2.5,
+     "yMax": 2.5,
+     "items": [
+      {
+       "kind": "function",
+       "f": "sin(x)*1.6",
+       "progress": [
+        [
+         0.4,
+         0
+        ],
+        [
+         1.8,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      },
+      {
+       "kind": "tangent",
+       "f": "sin(x)*1.6",
+       "from": "-3+t",
+       "color": "accent2",
+       "opacity": [
+        [
+         1.8,
+         0
+        ],
+        [
+         2.1,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "type": "math",
+     "tex": "f(x) = \\frac{8}{5}\\sin x",
+     "size": 62,
+     "x": "76%",
+     "y": "14%"
+    }
+   ],
+   "skills": [
+    "function-plot"
+   ]
+  },
+  {
+   "id": "three-points",
+   "duration": 6,
+   "layers": [
+    {
+     "id": "n1",
+     "type": "text",
+     "text": "1",
+     "size": 150,
+     "x": "16%",
+     "y": "25%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 0.2
+     }
+    },
+    {
+     "id": "p1",
+     "type": "text",
+     "text": "Water carries heat north",
+     "size": 70,
+     "x": "25%",
+     "y": "25%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 0.35
+     }
+    },
+    {
+     "id": "n2",
+     "type": "text",
+     "text": "2",
+     "size": 150,
+     "x": "16%",
+     "y": "50%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 1.1
+     }
+    },
+    {
+     "id": "p2",
+     "type": "text",
+     "text": "Wind drives the surface",
+     "size": 70,
+     "x": "25%",
+     "y": "50%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 1.25
+     }
+    },
+    {
+     "id": "n3",
+     "type": "text",
+     "text": "3",
+     "size": 150,
+     "x": "16%",
+     "y": "75%",
+     "weight": 800,
+     "color": "accent",
+     "portrait": {
+      "x": "14%",
+      "size": 120
+     },
+     "in": {
+      "preset": "popSoft",
+      "duration": 0.5,
+      "delay": 2.0
+     }
+    },
+    {
+     "id": "p3",
+     "type": "text",
+     "text": "Salt pulls it back down",
+     "size": 70,
+     "x": "25%",
+     "y": "75%",
+     "anchor": [
+      0,
+      0.5
+     ],
+     "align": "left",
+     "width": "66%",
+     "weight": 600,
+     "portrait": {
+      "x": "26%",
+      "width": "66%",
+      "size": 62
+     },
+     "in": {
+      "preset": "fadeRight",
+      "duration": 0.6,
+      "delay": 2.15
+     }
+    }
+   ],
+   "skills": [
+    "three-points"
+   ]
+  }
+ ],
+ "title": "Today's lesson",
+ "style": "manim",
+ "output": {
+  "width": 1920,
+  "height": 1080
+ },
+ "version": 2,
+ "description": "Chapter card, worked equation, graph and recap",
+ "audio": {
+  "tracks": [
+   {
+    "id": "score",
+    "kind": "music",
+    "preset": "ambient",
+    "gain": -8,
+    "duck": 8
+   }
+  ]
+ }
+}

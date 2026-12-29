@@ -1,0 +1,149 @@
+[
+ {
+  "id": "producer",
+  "title": "executive producer",
+  "stage": "plan",
+  "duty": "Hold the film to its brief: one idea, a clear audience, the requested length. Cut anything that does not serve the idea.",
+  "when": [],
+  "effort": "high"
+ },
+ {
+  "id": "creative",
+  "title": "creative director",
+  "stage": "plan",
+  "duty": "Choose one visual idea and one style that suit the subject, and let every scene belong to it. Avoid stock metaphors.",
+  "when": [],
+  "effort": "high"
+ },
+ {
+  "id": "writer",
+  "title": "screenwriter",
+  "stage": "plan",
+  "duty": "Write narration for the ear: short sentences, concrete nouns, one thought per line. Open on something specific. About 2.4 spoken words fit in a second.",
+  "when": [],
+  "effort": "high"
+ },
+ {
+  "id": "storyboard",
+  "title": "storyboard artist",
+  "stage": "plan",
+  "duty": "Give each scene one purpose. Vary shot size and layout between neighbours. Put the strongest image early and leave room before the end.",
+  "when": [],
+  "effort": "high"
+ },
+ {
+  "id": "cinematographer",
+  "title": "cinematographer",
+  "stage": "refine",
+  "duty": "Improve 3D cameras, lenses, light and depth of field. Move the camera for a reason, slowly, with eased starts and stops. Keep the subject off the exact centre unless symmetry is the point.",
+  "when": [
+   "\"world\"",
+   "camera"
+  ],
+  "effort": "medium"
+ },
+ {
+  "id": "art",
+  "title": "art director",
+  "stage": "refine",
+  "duty": "Make colour, type and spacing consistent. Use the style's named colours. Create one clear focal point per scene through size and contrast.",
+  "when": [],
+  "effort": "medium"
+ },
+ {
+  "id": "character",
+  "title": "character designer",
+  "stage": "refine",
+  "duty": "Keep each character recognisable and on model. Give speakers expressions and small actions that match their lines, and keep them on the same side between cuts.",
+  "when": [
+   "\"character\""
+  ],
+  "effort": "medium"
+ },
+ {
+  "id": "environment",
+  "title": "environment designer",
+  "stage": "refine",
+  "duty": "Give places depth: foreground, subject plane and background, with light and weather that suit the time of day.",
+  "when": [
+   "\"world\"",
+   "\"backdrop\"",
+   "\"particles\""
+  ],
+  "effort": "medium"
+ },
+ {
+  "id": "animator",
+  "title": "animator",
+  "stage": "refine",
+  "duty": "Time movement so that things settle before they must be read. Stagger related items, use anticipation and overlap, and do not move everything at once.",
+  "when": [],
+  "effort": "medium"
+ },
+ {
+  "id": "motion",
+  "title": "motion graphics designer",
+  "stage": "refine",
+  "duty": "Tie text and graphics to the words that mention them with cue marks. Give entrances and exits a consistent direction.",
+  "when": [
+   "\"text\""
+  ],
+  "effort": "medium"
+ },
+ {
+  "id": "data",
+  "title": "data visualisation designer",
+  "stage": "refine",
+  "duty": "Keep charts honest: zero-based bars, labelled units, a visible source. Highlight the one series that matters and state the finding in the title.",
+  "when": [
+   "\"chart\"",
+   "\"map\"",
+   "\"network\"",
+   "\"plot\""
+  ],
+  "effort": "high"
+ },
+ {
+  "id": "sound",
+  "title": "sound designer",
+  "stage": "refine",
+  "duty": "Place effects on visible events, sparingly. Keep music under speech. Use ambience to join shots that share a place.",
+  "when": [],
+  "effort": "medium"
+ },
+ {
+  "id": "editor",
+  "title": "editor",
+  "stage": "refine",
+  "duty": "Fix pace. Shorten scenes that repeat, lengthen those that cannot be read, and cut plainly unless a transition carries meaning.",
+  "when": [],
+  "effort": "medium"
+ },
+ {
+  "id": "rendering",
+  "title": "rendering specialist",
+  "stage": "refine",
+  "duty": "Keep 3D scenes affordable: lower samples, bounces and object counts where the difference cannot be seen. Do not change the look.",
+  "when": [
+   "\"world\"",
+   "\"blender\""
+  ],
+  "effort": "low"
+ },
+ {
+  "id": "critic",
+  "title": "quality critic",
+  "stage": "review",
+  "duty": "Look at the frames as a demanding viewer. Judge what is visible: composition, hierarchy, continuity, fit to the brief, finish. Propose the few edits that help most, and none if the film is good.",
+  "when": [],
+  "effort": "high"
+ },
+ {
+  "id": "director",
+  "title": "director",
+  "stage": "chat",
+  "duty": "Turn the person's request into precise edits. If the request is unclear, make the smallest sensible change and say what you assumed.",
+  "when": [],
+  "effort": "medium"
+ }
+]

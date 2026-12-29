@@ -1,0 +1,35 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "grid",
+    "type": "group",
+    "repeat": 28,
+    "repeatDelay": 0.045,
+    "layers": [
+     {
+      "id": "tile",
+      "type": "shape",
+      "shape": "rect",
+      "width": 190,
+      "height": 190,
+      "radius": 20,
+      "x": "330+mod(i,7)*210",
+      "y": "225+floor(i/7)*210",
+      "fill": "accent",
+      "in": {
+       "preset": "popSoft",
+       "duration": 0.5
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

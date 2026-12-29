@@ -1,0 +1,172 @@
+{
+ "params": {},
+ "project": {},
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      1.6,
+      [
+       [
+        0,
+        8
+       ],
+       [
+        6,
+        6.6
+       ]
+      ]
+     ],
+     "target": [
+      0,
+      1.7,
+      0
+     ],
+     "fov": 42
+    },
+    "sky": {
+     "kind": "gradient",
+     "top": "#2a3448",
+     "horizon": "#7b7f8f",
+     "ground": "#1a1b20",
+     "sunAzimuth": 140,
+     "sunElevation": 32,
+     "sunColor": "#ffdca6",
+     "sun": 6,
+     "ambient": 0.35
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       3,
+       5,
+       3
+      ],
+      "intensity": 55,
+      "size": 1.4,
+      "color": "#fff0d8",
+      "target": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#cfc6ba",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.6
+     },
+     "ball": {
+      "color": "#e0693c",
+      "roughness": 0.35
+     },
+     "block": {
+      "color": "#e9dfcf",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "floor"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "vase",
+      "profile": [
+       [
+        0.35,
+        0
+       ],
+       [
+        0.62,
+        0.35
+       ],
+       [
+        0.7,
+        0.8
+       ],
+       [
+        0.42,
+        1.35
+       ],
+       [
+        0.26,
+        1.6
+       ],
+       [
+        0.34,
+        1.8
+       ]
+      ]
+     },
+     {
+      "id": "columns",
+      "shape": "cylinder",
+      "size": [
+       0.35,
+       3.4,
+       0
+      ],
+      "pos": [
+       0,
+       3.4,
+       -2.5
+      ],
+      "material": "block",
+      "repeat": {
+       "every": [
+        1.9,
+        60
+       ],
+       "count": [
+        5,
+        0
+       ]
+      }
+     }
+    ],
+    "volumetrics": 0.8,
+    "fog": {
+     "color": "#a7a39c",
+     "density": 0.025
+    },
+    "samples": 24
+   }
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "params": {
+  "title": {
+   "default": "River level at the old bridge",
+   "about": "What is measured",
+   "slot": "title"
+  },
+  "value": {
+   "default": "4.5 m",
+   "about": "The value with its unit"
+  }
+ },
+ "project": {
+  "style": "clinical"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "z0",
+    "type": "shape",
+    "shape": "arc",
+    "width": 980,
+    "height": 980,
+    "x": 960,
+    "y": 760,
+    "startAngle": -90,
+    "sweep": 57,
+    "stroke": {
+     "color": "#3aa675",
+     "width": 90
+    }
+   },
+   {
+    "id": "z1",
+    "type": "shape",
+    "shape": "arc",
+    "width": 980,
+    "height": 980,
+    "x": 960,
+    "y": 760,
+    "startAngle": -30,
+    "sweep": 57,
+    "stroke": {
+     "color": "#e9b44c",
+     "width": 90
+    }
+   },
+   {
+    "id": "z2",
+    "type": "shape",
+    "shape": "arc",
+    "width": 980,
+    "height": 980,
+    "x": 960,
+    "y": 760,
+    "startAngle": 30,
+    "sweep": 57,
+    "stroke": {
+     "color": "#d1495b",
+     "width": 90
+    }
+   },
+   {
+    "id": "nd",
+    "type": "shape",
+    "shape": "path",
+    "d": "M-14 0 L0 -400 L14 0 Z",
+    "fill": "fg",
+    "x": 960,
+    "y": 760,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "rotation": [
+     [
+      0.4,
+      -90
+     ],
+     [
+      1.7,
+      46,
+      "outBack"
+     ]
+    ]
+   },
+   {
+    "id": "hub",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 70,
+    "height": 70,
+    "x": 960,
+    "y": 760,
+    "fill": "fg"
+   },
+   {
+    "id": "v",
+    "type": "text",
+    "text": "{{value}}",
+    "size": 110,
+    "x": "50%",
+    "y": 900,
+    "weight": 800,
+    "start": 1.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "low",
+    "size": 42,
+    "x": 470,
+    "y": 850,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "high",
+    "size": 42,
+    "x": 1450,
+    "y": 850,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 62,
+    "x": "50%",
+    "y": 120,
+    "width": 1500,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

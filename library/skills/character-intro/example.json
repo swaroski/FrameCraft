@@ -1,0 +1,153 @@
+{
+ "params": {
+  "title": {
+   "default": "Nora",
+   "about": "Name",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "characters": {
+   "nora": {
+    "name": "Nora",
+    "hairStyle": "long",
+    "top": "#7a3e9d",
+    "accessories": [
+     "glasses"
+    ]
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "rays",
+    "role": "decor",
+    "speed": 0.3,
+    "colors": [
+     "#f7d08a",
+     "#f3c06b"
+    ]
+   },
+   {
+    "id": "c",
+    "type": "character",
+    "character": "nora",
+    "height": 900,
+    "x": 560,
+    "y": 1040,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "acts": [
+     {
+      "t": 0,
+      "do": "wave"
+     },
+     {
+      "t": 2,
+      "do": "idle"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "happy"
+     }
+    ]
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 190,
+    "x": 960,
+    "y": 300,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 900,
+    "color": "#2a1c10",
+    "width": 880,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "f0",
+    "type": "text",
+    "text": "repairs clocks",
+    "size": 64,
+    "x": 970,
+    "y": 500,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "#2a1c10",
+    "start": 1.0,
+    "font": "body",
+    "weight": 600,
+    "width": 880,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "f1",
+    "type": "text",
+    "text": "is afraid of birds",
+    "size": 64,
+    "x": 970,
+    "y": 620,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "#2a1c10",
+    "start": 1.5,
+    "font": "body",
+    "weight": 600,
+    "width": 880,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "f2",
+    "type": "text",
+    "text": "owns the only key",
+    "size": 64,
+    "x": 970,
+    "y": 740,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "color": "#2a1c10",
+    "start": 2.0,
+    "font": "body",
+    "weight": 600,
+    "width": 880,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

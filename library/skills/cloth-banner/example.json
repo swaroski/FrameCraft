@@ -1,0 +1,52 @@
+{
+ "params": {
+  "text": {
+   "default": "Harbour RC",
+   "about": "Words on the cloth"
+  }
+ },
+ "project": {
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "colors": [
+     "#9cc9e8",
+     "#eaf4fa"
+    ]
+   },
+   {
+    "id": "pole",
+    "type": "shape",
+    "shape": "rect",
+    "width": 22,
+    "height": 900,
+    "x": 420,
+    "y": 620,
+    "fill": "#55606b"
+   },
+   {
+    "id": "flag",
+    "type": "cloth",
+    "x": 870,
+    "y": 430,
+    "width": 880,
+    "height": 500,
+    "pin": "left",
+    "wind": 1,
+    "colors": [
+     "#b3202c",
+     "#f7f3ea"
+    ],
+    "pattern": "solid",
+    "text": "{{text}}"
+   }
+  ]
+ }
+}

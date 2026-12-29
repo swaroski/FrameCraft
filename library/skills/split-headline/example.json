@@ -1,0 +1,103 @@
+{
+ "params": {
+  "title": {
+   "default": "Cities grow at night",
+   "about": "Headline",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Most repairs happen while everyone sleeps",
+   "about": "Supporting line",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "editorial",
+  "brand": {
+   "colors": {
+    "accent": "#a82a19"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "block",
+    "type": "shape",
+    "shape": "rect",
+    "width": "62%",
+    "height": "100%",
+    "x": "31%",
+    "y": "50%",
+    "fill": "accent",
+    "portrait": {
+     "width": "100%",
+     "height": "58%",
+     "x": "50%",
+     "y": "29%"
+    },
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.8
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 138,
+    "x": "5%",
+    "y": "50%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "52%",
+    "weight": 800,
+    "color": "#ffffff",
+    "lineHeight": 1.02,
+    "portrait": {
+     "x": "7%",
+     "y": "30%",
+     "width": "86%",
+     "size": 120
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "delay": 0.45,
+     "by": "line",
+     "stagger": 0.12
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 50,
+    "x": "67%",
+    "y": "50%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "28%",
+    "font": "body",
+    "lineHeight": 1.35,
+    "portrait": {
+     "x": "7%",
+     "y": "76%",
+     "width": "82%"
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.7,
+     "delay": 1
+    }
+   }
+  ]
+ }
+}

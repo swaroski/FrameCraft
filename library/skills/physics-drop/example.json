@@ -1,0 +1,264 @@
+{
+ "params": {
+  "word": {
+   "default": "Enough",
+   "about": "Word that lands last"
+  }
+ },
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "sim",
+    "type": "physics",
+    "walls": [
+     "floor",
+     "left",
+     "right"
+    ],
+    "bounce": 0.3,
+    "bodies": [
+     {
+      "shape": "box",
+      "x": 260,
+      "y": -120,
+      "width": 120,
+      "height": 120,
+      "start": 0.0,
+      "spin": -2,
+      "color": "accent"
+     },
+     {
+      "shape": "ball",
+      "x": 643,
+      "y": -210,
+      "width": 150,
+      "height": 150,
+      "start": 0.07,
+      "spin": -1,
+      "color": "accent2"
+     },
+     {
+      "shape": "box",
+      "x": 1026,
+      "y": -300,
+      "width": 180,
+      "height": 180,
+      "start": 0.14,
+      "spin": 0,
+      "color": "fg"
+     },
+     {
+      "shape": "ball",
+      "x": 1409,
+      "y": -390,
+      "width": 120,
+      "height": 120,
+      "start": 0.21000000000000002,
+      "spin": 1,
+      "color": "accent"
+     },
+     {
+      "shape": "box",
+      "x": 392,
+      "y": -480,
+      "width": 150,
+      "height": 150,
+      "start": 0.28,
+      "spin": 2,
+      "color": "accent2"
+     },
+     {
+      "shape": "ball",
+      "x": 775,
+      "y": -120,
+      "width": 180,
+      "height": 180,
+      "start": 0.35000000000000003,
+      "spin": -2,
+      "color": "fg"
+     },
+     {
+      "shape": "box",
+      "x": 1158,
+      "y": -210,
+      "width": 120,
+      "height": 120,
+      "start": 0.42000000000000004,
+      "spin": -1,
+      "color": "accent"
+     },
+     {
+      "shape": "ball",
+      "x": 1541,
+      "y": -300,
+      "width": 150,
+      "height": 150,
+      "start": 0.49000000000000005,
+      "spin": 0,
+      "color": "accent2"
+     },
+     {
+      "shape": "box",
+      "x": 524,
+      "y": -390,
+      "width": 180,
+      "height": 180,
+      "start": 0.56,
+      "spin": 1,
+      "color": "fg"
+     },
+     {
+      "shape": "ball",
+      "x": 907,
+      "y": -480,
+      "width": 120,
+      "height": 120,
+      "start": 0.6300000000000001,
+      "spin": 2,
+      "color": "accent"
+     },
+     {
+      "shape": "box",
+      "x": 1290,
+      "y": -120,
+      "width": 150,
+      "height": 150,
+      "start": 0.7000000000000001,
+      "spin": -2,
+      "color": "accent2"
+     },
+     {
+      "shape": "ball",
+      "x": 273,
+      "y": -210,
+      "width": 180,
+      "height": 180,
+      "start": 0.77,
+      "spin": -1,
+      "color": "fg"
+     },
+     {
+      "shape": "box",
+      "x": 656,
+      "y": -300,
+      "width": 120,
+      "height": 120,
+      "start": 0.8400000000000001,
+      "spin": 0,
+      "color": "accent"
+     },
+     {
+      "shape": "ball",
+      "x": 1039,
+      "y": -390,
+      "width": 150,
+      "height": 150,
+      "start": 0.9100000000000001,
+      "spin": 1,
+      "color": "accent2"
+     },
+     {
+      "shape": "box",
+      "x": 1422,
+      "y": -480,
+      "width": 180,
+      "height": 180,
+      "start": 0.9800000000000001,
+      "spin": 2,
+      "color": "fg"
+     },
+     {
+      "shape": "ball",
+      "x": 405,
+      "y": -120,
+      "width": 120,
+      "height": 120,
+      "start": 1.05,
+      "spin": -2,
+      "color": "accent"
+     },
+     {
+      "shape": "box",
+      "x": 788,
+      "y": -210,
+      "width": 150,
+      "height": 150,
+      "start": 1.12,
+      "spin": -1,
+      "color": "accent2"
+     },
+     {
+      "shape": "ball",
+      "x": 1171,
+      "y": -300,
+      "width": 180,
+      "height": 180,
+      "start": 1.1900000000000002,
+      "spin": 0,
+      "color": "fg"
+     },
+     {
+      "shape": "box",
+      "x": 1554,
+      "y": -390,
+      "width": 120,
+      "height": 120,
+      "start": 1.2600000000000002,
+      "spin": 1,
+      "color": "accent"
+     },
+     {
+      "shape": "ball",
+      "x": 537,
+      "y": -480,
+      "width": 150,
+      "height": 150,
+      "start": 1.33,
+      "spin": 2,
+      "color": "accent2"
+     },
+     {
+      "shape": "box",
+      "x": 920,
+      "y": -120,
+      "width": 180,
+      "height": 180,
+      "start": 1.4000000000000001,
+      "spin": -2,
+      "color": "fg"
+     },
+     {
+      "shape": "ball",
+      "x": 1303,
+      "y": -210,
+      "width": 120,
+      "height": 120,
+      "start": 1.4700000000000002,
+      "spin": -1,
+      "color": "accent"
+     },
+     {
+      "shape": "text",
+      "text": "{{word}}",
+      "x": 960,
+      "y": -140,
+      "height": 190,
+      "width": 700,
+      "start": 1.9,
+      "color": "accent"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "at": 2.5,
+    "name": "thud"
+   }
+  ]
+ }
+}

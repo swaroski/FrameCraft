@@ -1,0 +1,124 @@
+{
+ "params": {},
+ "project": {
+  "audio": {
+   "tracks": [
+    {
+     "id": "r",
+     "kind": "ambience",
+     "preset": "rain",
+     "gain": -6
+    }
+   ]
+  },
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "bg",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#0d1626",
+      "#25304a"
+     ],
+     "angle": 90
+    }
+   },
+   {
+    "id": "bk",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "70+90*random(i)",
+      "height": "70+90*random(i)",
+      "x": "1920*random(i+11)",
+      "y": "260+620*random(i+23)",
+      "fill": "#ffb765",
+      "opacity": "0.35+0.4*random(i+5)"
+     }
+    ],
+    "repeat": 10,
+    "effects": [
+     {
+      "type": "blur",
+      "amount": 22
+     }
+    ]
+   },
+   {
+    "id": "bk2",
+    "type": "group",
+    "layers": [
+     {
+      "id": "l",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "60+80*random(i+50)",
+      "height": "60+80*random(i+50)",
+      "x": "1920*random(i+61)",
+      "y": "200+640*random(i+73)",
+      "fill": "#5fb4ff",
+      "opacity": "0.3+0.35*random(i+55)"
+     }
+    ],
+    "repeat": 9,
+    "effects": [
+     {
+      "type": "blur",
+      "amount": 22
+     }
+    ]
+   },
+   {
+    "id": "dr",
+    "type": "group",
+    "layers": [
+     {
+      "id": "d",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "9+9*random(i)",
+      "height": "14+16*random(i)",
+      "x": "1920*random(i+101)+6*sin(t*2+i)",
+      "y": "-60+1240*fract(random(i+131)+t*(0.03+0.16*random(i+151)))",
+      "fill": "#dfeaff/75"
+     }
+    ],
+    "repeat": 70
+   },
+   {
+    "id": "tr",
+    "type": "group",
+    "layers": [
+     {
+      "id": "d",
+      "type": "shape",
+      "shape": "rect",
+      "width": 4,
+      "height": "120+160*random(i+7)",
+      "x": "1920*random(i+101)",
+      "y": "-60+1240*fract(random(i+131)+t*(0.03+0.16*random(i+151)))",
+      "fill": "#dfeaff/14",
+      "anchor": [
+       0.5,
+       1
+      ]
+     }
+    ],
+    "repeat": 26
+   }
+  ]
+ }
+}

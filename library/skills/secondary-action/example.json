@@ -1,0 +1,86 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "ground",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -960,
+      0
+     ],
+     [
+      960,
+      0
+     ]
+    ],
+    "y": 880,
+    "stroke": {
+     "color": "fg",
+     "width": 6
+    }
+   },
+   {
+    "id": "ball",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 260,
+    "height": 260,
+    "fill": "accent",
+    "x": "960+sin(t*1.6)*420",
+    "y": 750,
+    "rotation": "sin(t*1.6)*90"
+   },
+   {
+    "id": "stripe",
+    "type": "shape",
+    "shape": "rect",
+    "width": 260,
+    "height": 34,
+    "x": "960+sin(t*1.6)*420",
+    "y": 750,
+    "rotation": "sin(t*1.6)*185",
+    "fill": "bg"
+   },
+   {
+    "id": "birds",
+    "type": "group",
+    "repeat": 3,
+    "layers": [
+     {
+      "id": "bird",
+      "type": "shape",
+      "shape": "curve",
+      "points": [
+       [
+        -34,
+        "-14-10*sin(t*9+i)"
+       ],
+       [
+        0,
+        8
+       ],
+       [
+        34,
+        "-14-10*sin(t*9+i)"
+       ]
+      ],
+      "x": "1920-t*190-i*120",
+      "y": "230+i*46",
+      "stroke": {
+       "color": "fg",
+       "width": 7
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

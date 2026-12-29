@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="__LANG__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1b1c1f,#ececea);--soft:light-dark(#5d6068,#a3a6ae);--bg:light-dark(#fafaf7,#131417);--line:light-dark(#d9d9d2,#2c2e34)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,48px)}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:0 0 20px;text-wrap:balance}
+#stage{position:relative;background:#000;border-radius:8px;overflow:hidden}
+video{display:block;width:100%;max-height:78vh}
+#choices{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;align-content:center;background:#000a}
+#choices[hidden]{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+#choices button{background:#fff;color:#16171a;padding:14px 22px;border-radius:6px;font-weight:600}
+button:focus-visible{outline:3px solid #4b7bec;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:16px}
+nav button{padding:6px 0;color:var(--soft)}
+nav button[aria-current=true]{color:var(--ink);font-weight:600}
+#transcript{display:grid;gap:2px;margin:0;padding:0;list-style:none;max-width:68ch}
+#transcript button{padding:4px 0;color:var(--soft)}
+#transcript button[aria-current=true]{color:var(--ink)}
+</style>
+<main>
+<h1>__TITLE__</h1>
+<div id="stage"><video controls playsinline preload="metadata" poster="poster.png" src="video.mp4"><track kind="captions" src="captions.vtt" srclang="__LANG__" label="Captions" default></video><div id="choices" role="group" aria-label="Choose what happens next" hidden></div></div>
+<nav aria-label="Scenes"></nav>
+<ol id="transcript" aria-label="Transcript"></ol>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const d=JSON.parse(document.getElementById('data').textContent),v=document.querySelector('video'),c=document.getElementById('choices'),n=document.querySelector('nav'),t=document.getElementById('transcript');
+let asked=null;
+const go=s=>{c.hidden=true;asked=null;v.currentTime=s;v.play()};
+const add=(p,label,at)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(at);p.append(b);return b};
+const nav=d.scenes.map(s=>add(n,s.name,s.start+.01));
+const lines=d.transcript.map(([at,who,text])=>{const li=document.createElement('li');t.append(li);return [at,add(li,(who&&who!=='narrator'?who+': ':'')+text,at)]});
+v.ontimeupdate=()=>{const x=v.currentTime,i=d.scenes.findLastIndex(s=>s.start<=x),s=d.scenes[i];
+nav.forEach((b,k)=>b.setAttribute('aria-current',k===i));const l=lines.findLastIndex(q=>q[0]<=x);lines.forEach((q,k)=>q[1].setAttribute('aria-current',k===l));
+if(s&&s.choices.length&&asked!==s.id&&x>s.end-.3&&!v.paused){asked=s.id;v.pause();c.replaceChildren();s.choices.forEach(o=>add(c,o.label,(d.scenes.find(z=>z.id===o.to)||s).start+.01));c.hidden=false;c.firstChild.focus()}};
+v.onseeking=()=>{c.hidden=true;asked=null};
+</script>
+</html>

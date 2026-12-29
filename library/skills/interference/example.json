@@ -1,0 +1,18 @@
+{
+ "params": {},
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 7,
+  "layers": [
+   {
+    "id": "s",
+    "type": "shader",
+    "width": 1920,
+    "height": 1080,
+    "code": "fn image(uv: vec2f, px: vec2f) -> vec4f { let t = u.time; let p = (uv - 0.5) * vec2f(1.7778, 1.0); let a = length(p - vec2f(-0.28, 0.0)); let b = length(p - vec2f(0.28, 0.0)); let on = smoothstep(1.5, 2.2, t); let h = sin(a * 60.0 - t * 7.0) * smoothstep(0.0, 0.15, t * 0.5 - a) + on * sin(b * 60.0 - t * 7.0) * smoothstep(0.0, 0.15, (t - 1.5) * 0.5 - b); let c = mix(vec3f(0.02, 0.10, 0.18), vec3f(0.55, 0.88, 1.0), 0.5 + 0.25 * h); return vec4f(c, 1.0); }"
+   }
+  ]
+ }
+}

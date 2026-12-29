@@ -1,0 +1,114 @@
+{
+ "params": {
+  "title": {
+   "default": "Harbour Nights",
+   "about": "Event name",
+   "slot": "title"
+  },
+  "date": {
+   "default": "14 to 16 August",
+   "about": "Date",
+   "slot": "line"
+  },
+  "place": {
+   "default": "Pier 9, from 19:00",
+   "about": "Place and time"
+  }
+ },
+ "project": {
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "waves",
+    "role": "decor",
+    "speed": 0.8,
+    "colors": [
+     "#142850",
+     "#27496d",
+     "#0c7b93"
+    ]
+   },
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 165,
+    "x": "50%",
+    "y": 330,
+    "weight": 900,
+    "color": "#ffffff",
+    "width": 1700,
+    "in": {
+     "preset": "whipUp",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "d",
+    "type": "text",
+    "text": "{{date}}",
+    "size": 130,
+    "x": "50%",
+    "y": 590,
+    "weight": 800,
+    "color": "#ffd166",
+    "start": 0.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "p",
+    "type": "text",
+    "text": "{{place}}",
+    "size": 70,
+    "x": "50%",
+    "y": 780,
+    "color": "#ffffff",
+    "start": 1,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "rect",
+    "width": 560,
+    "height": 100,
+    "x": "50%",
+    "y": 940,
+    "fill": "#ffd166",
+    "radius": 50,
+    "start": 1.4,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "c",
+    "type": "text",
+    "text": "Tickets at the door",
+    "size": 46,
+    "x": "50%",
+    "y": 940,
+    "color": "#142850",
+    "weight": 700,
+    "start": 1.5,
+    "font": "body",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "params": {
+  "title": {
+   "default": "Summer, 1981",
+   "about": "Place or year",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 5,
+  "effects": [
+   {
+    "type": "grade",
+    "saturation": 0.6,
+    "temperature": 0.25,
+    "lift": 0.06
+   },
+   {
+    "type": "grain",
+    "amount": 0.25
+   },
+   {
+    "type": "vignette",
+    "amount": 0.5
+   },
+   {
+    "type": "lightLeak",
+    "amount": 0.4
+   }
+  ],
+  "layers": [
+   {
+    "id": "sky",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#e7d2a4"
+   },
+   {
+    "id": "sun",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 300,
+    "height": 300,
+    "x": 1420,
+    "y": 300,
+    "fill": "#fff2cf"
+   },
+   {
+    "id": "hl",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 2400,
+    "height": 700,
+    "y": 1130,
+    "fill": "#a88d55"
+   },
+   {
+    "id": "tr",
+    "type": "shape",
+    "shape": "rect",
+    "width": 34,
+    "height": 300,
+    "x": 560,
+    "y": 690,
+    "fill": "#6d5532"
+   },
+   {
+    "id": "tc",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 420,
+    "height": 420,
+    "x": 560,
+    "y": 470,
+    "fill": "#8a8b4c"
+   },
+   {
+    "id": "r1",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "60*sin(t*1.8)",
+      300
+     ]
+    ],
+    "x": 690,
+    "y": 520,
+    "stroke": {
+     "color": "#4e3d24",
+     "width": 5
+    },
+    "anchor": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "r2",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "60*sin(t*1.8)",
+      300
+     ]
+    ],
+    "x": 760,
+    "y": 520,
+    "stroke": {
+     "color": "#4e3d24",
+     "width": 5
+    },
+    "anchor": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "st",
+    "type": "shape",
+    "shape": "rect",
+    "width": 110,
+    "height": 16,
+    "x": "725+60*sin(t*1.8)",
+    "y": 822,
+    "fill": "#4e3d24"
+   },
+   {
+    "id": "br",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      250,
+      40
+     ]
+    ],
+    "x": 670,
+    "y": 500,
+    "stroke": {
+     "color": "#6d5532",
+     "width": 20
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 80,
+    "x": 1300,
+    "y": 880,
+    "color": "#3b2c17",
+    "font": "hand",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

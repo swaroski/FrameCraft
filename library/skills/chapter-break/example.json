@@ -1,0 +1,87 @@
+{
+ "params": {
+  "title": {
+   "default": "The crossing",
+   "about": "Section title",
+   "slot": "title"
+  },
+  "label": {
+   "default": "Part 2",
+   "about": "Marker above the title",
+   "slot": "blank"
+  }
+ },
+ "project": {
+  "style": "newsroom"
+ },
+ "scene": {
+  "duration": 3.5,
+  "background": "surface",
+  "layers": [
+   {
+    "id": "sweep",
+    "type": "shape",
+    "shape": "rect",
+    "width": "100%",
+    "height": "100%",
+    "x": [
+     [
+      0,
+      -1000
+     ],
+     [
+      0.55,
+      960,
+      "inOutCubic"
+     ],
+     [
+      0.75,
+      960
+     ],
+     [
+      1.4,
+      2920,
+      "inOutCubic"
+     ]
+    ],
+    "y": "50%",
+    "fill": "accent",
+    "role": "decor"
+   },
+   {
+    "id": "label",
+    "type": "text",
+    "text": "{{label}}",
+    "size": 44,
+    "x": "50%",
+    "y": "40%",
+    "font": "mono",
+    "color": "muted",
+    "tracking": 0.12,
+    "in": {
+     "preset": "fade",
+     "duration": 0.4,
+     "delay": 1
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 140,
+    "x": "50%",
+    "y": "54%",
+    "weight": 700,
+    "width": "84%",
+    "portrait": {
+     "size": 112
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "delay": 1
+    }
+   }
+  ]
+ }
+}

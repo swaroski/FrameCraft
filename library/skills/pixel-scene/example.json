@@ -1,0 +1,82 @@
+{
+ "params": {
+  "title": {
+   "default": "LEVEL 3",
+   "about": "Label",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "arcade"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "stars",
+    "type": "particles",
+    "preset": "stars",
+    "rate": 12,
+    "role": "decor"
+   },
+   {
+    "id": "ship",
+    "type": "pixelArt",
+    "size": 18,
+    "x": "floor((420+t*150)/18)*18",
+    "y": "floor((520+sin(t*3)*70)/18)*18",
+    "palette": {
+     "w": "#ffffff",
+     "r": "#ff3860",
+     "c": "#39d0ff",
+     "y": "#ffd23f"
+    },
+    "fps": 8,
+    "frames": [
+     [
+      "...ww......",
+      "..wwww.....",
+      "yywccwwww..",
+      "yyrwwwwwwww",
+      "yywccwwww..",
+      "..wwww.....",
+      "...ww......"
+     ],
+     [
+      "...ww......",
+      "..wwww.....",
+      ".ywccwwww..",
+      "yrrwwwwwwww",
+      ".ywccwwww..",
+      "..wwww.....",
+      "...ww......"
+     ]
+    ]
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 64,
+    "x": "50%",
+    "y": "16%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.3,
+    "name": "powerUp",
+    "gain": -8
+   },
+   {
+    "at": 2.5,
+    "name": "coin",
+    "gain": -8
+   }
+  ]
+ }
+}

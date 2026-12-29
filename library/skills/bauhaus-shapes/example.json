@@ -1,0 +1,121 @@
+{
+ "params": {
+  "title": {
+   "default": "Form follows people",
+   "about": "Title",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "bg",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": "#f2e8d5"
+   },
+   {
+    "id": "c",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 640,
+    "height": 640,
+    "x": [
+     [
+      0,
+      -400
+     ],
+     [
+      0.9,
+      440,
+      "outCubic"
+     ]
+    ],
+    "y": 540,
+    "fill": "#d62828"
+   },
+   {
+    "id": "q",
+    "type": "shape",
+    "shape": "rect",
+    "width": 320,
+    "height": 640,
+    "x": 920,
+    "y": [
+     [
+      0.3,
+      -400
+     ],
+     [
+      1.1,
+      540,
+      "outCubic"
+     ]
+    ],
+    "fill": "#1d4e89"
+   },
+   {
+    "id": "tr",
+    "type": "shape",
+    "shape": "path",
+    "d": "M0 0 L0 640 L-640 640 Z",
+    "x": [
+     [
+      0.6,
+      2400
+     ],
+     [
+      1.4,
+      1400,
+      "outCubic"
+     ]
+    ],
+    "y": 540,
+    "fill": "#fcbf49"
+   },
+   {
+    "id": "bar",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 30,
+    "x": "50%",
+    "y": 875,
+    "fill": "#1a1a1a",
+    "start": 1.2,
+    "in": {
+     "preset": "stretchIn",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 100,
+    "x": 120,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 800,
+    "color": "#1a1a1a",
+    "start": 1.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

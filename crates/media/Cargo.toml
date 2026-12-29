@@ -1,0 +1,23 @@
+[package]
+name = "vf-media"
+description = "Render pipeline, ffmpeg, external engines and speech"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vf-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+vf-render.workspace = true
+vf-audio.workspace = true
+rayon.workspace = true
+blake3.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+tungstenite = "0.30"
+ureq = { version = "3", features = ["json"] }
+base64 = "0.22"
+sha2 = "0.10"
+flate2 = "1"

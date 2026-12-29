@@ -1,0 +1,92 @@
+{
+ "params": {},
+ "project": {
+  "style": "whiteboard",
+  "characters": {
+   "fig": {
+    "name": "Fig",
+    "style": "line"
+   }
+  }
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "paper",
+    "role": "decor",
+    "colors": [
+     "bg",
+     "muted/20"
+    ]
+   },
+   {
+    "id": "fig",
+    "type": "character",
+    "character": "fig",
+    "height": 560,
+    "x": "38%",
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "do": "think"
+     },
+     {
+      "t": 2.2,
+      "do": "cheer"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "worried"
+     },
+     {
+      "t": 2.2,
+      "face": "happy"
+     }
+    ],
+    "sketch": {
+     "amount": 2
+    }
+   },
+   {
+    "id": "idea",
+    "type": "shape",
+    "shape": "star",
+    "sides": 8,
+    "inner": 0.55,
+    "width": 190,
+    "height": 190,
+    "x": "56%",
+    "y": "30%",
+    "stroke": {
+     "color": "accent",
+     "width": 8
+    },
+    "sketch": {
+     "amount": 3
+    },
+    "start": 2.2,
+    "in": {
+     "preset": "pop",
+     "duration": 0.4
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 2.2,
+    "name": "ding",
+    "gain": -6
+   }
+  ]
+ }
+}

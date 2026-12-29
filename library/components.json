@@ -1,0 +1,608 @@
+{
+ "lowerThird": {
+  "description": "Name and role with an accent bar, bottom left.",
+  "params": {
+   "name": "Name",
+   "role": "Role",
+   "y": 880,
+   "color": "accent"
+  },
+  "layers": [
+   {
+    "id": "bar",
+    "type": "shape",
+    "shape": "rect",
+    "width": 10,
+    "height": 118,
+    "x": 146,
+    "y": "{{y}}",
+    "fill": "{{color}}",
+    "in": {
+     "preset": "shutter",
+     "duration": 0.5
+    },
+    "out": {
+     "preset": "shutter",
+     "duration": 0.3
+    }
+   },
+   {
+    "id": "plate",
+    "type": "shape",
+    "shape": "rect",
+    "width": 760,
+    "height": 118,
+    "x": 156,
+    "y": "{{y}}",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "fill": "surface/92",
+    "in": {
+     "preset": "wipeRight",
+     "duration": 0.6,
+     "delay": 0.15
+    },
+    "out": {
+     "preset": "wipeRight",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "font": "display",
+    "weight": 700,
+    "size": 46,
+    "x": 188,
+    "y": "({{y}})-22",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.5,
+     "delay": 0.35
+    },
+    "out": {
+     "preset": "fade",
+     "duration": 0.2
+    }
+   },
+   {
+    "id": "role",
+    "type": "text",
+    "text": "{{role}}",
+    "font": "body",
+    "size": 28,
+    "color": "muted",
+    "x": 188,
+    "y": "({{y}})+30",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": {
+     "preset": "fadeRight",
+     "duration": 0.5,
+     "delay": 0.45
+    },
+    "out": {
+     "preset": "fade",
+     "duration": 0.2
+    }
+   }
+  ]
+ },
+ "sourceNote": {
+  "description": "Small source credit, bottom left. Use on every data scene.",
+  "params": {
+   "text": "Source"
+  },
+  "layers": [
+   {
+    "id": "src",
+    "type": "text",
+    "text": "{{text}}",
+    "font": "body",
+    "size": 24,
+    "color": "muted",
+    "x": "4%",
+    "y": "95.5%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": {
+     "preset": "fade",
+     "duration": 0.6,
+     "delay": 0.4
+    }
+   }
+  ]
+ },
+ "bigNumber": {
+  "description": "Counting number with a caption.",
+  "params": {
+   "value": 100,
+   "text": "#",
+   "caption": "caption",
+   "decimals": 0,
+   "duration": 1.6,
+   "color": "accent"
+  },
+  "layers": [
+   {
+    "id": "n",
+    "type": "text",
+    "text": "{{text}}",
+    "value": [
+     [
+      0.2,
+      0
+     ],
+     [
+      "{{duration}}",
+      "{{value}}",
+      "outExpo"
+     ]
+    ],
+    "decimals": "{{decimals}}",
+    "font": "display",
+    "weight": 700,
+    "size": 300,
+    "color": "{{color}}",
+    "y": "46%",
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "c",
+    "type": "text",
+    "text": "{{caption}}",
+    "font": "body",
+    "size": 46,
+    "y": "66%",
+    "width": "70%",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.4
+    }
+   }
+  ]
+ },
+ "chapter": {
+  "description": "Chapter card: index, title and a drawn rule.",
+  "params": {
+   "index": "1",
+   "title": "Title"
+  },
+  "layers": [
+   {
+    "id": "i",
+    "type": "text",
+    "text": "{{index}}",
+    "font": "mono",
+    "size": 34,
+    "color": "accent",
+    "x": "8%",
+    "y": "42%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "r",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "84%",
+      0
+     ]
+    ],
+    "x": "8%",
+    "y": "47%",
+    "stroke": {
+     "color": "fg/40",
+     "width": 2
+    },
+    "in": {
+     "preset": "draw",
+     "duration": 0.9
+    }
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "font": "display",
+    "weight": 700,
+    "size": 118,
+    "x": "8%",
+    "y": "57%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.8,
+     "delay": 0.25,
+     "by": "word",
+     "stagger": 0.07
+    }
+   }
+  ]
+ },
+ "callout": {
+  "description": "Label with a leader line to a point.",
+  "params": {
+   "text": "Label",
+   "x": 960,
+   "y": 540,
+   "dx": 220,
+   "dy": -140,
+   "color": "accent"
+  },
+  "layers": [
+   {
+    "id": "dot",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 16,
+    "height": 16,
+    "x": "{{x}}",
+    "y": "{{y}}",
+    "fill": "{{color}}",
+    "in": {
+     "preset": "pop",
+     "duration": 0.35
+    }
+   },
+   {
+    "id": "line",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "{{dx}}",
+      "{{dy}}"
+     ]
+    ],
+    "x": "{{x}}",
+    "y": "{{y}}",
+    "stroke": {
+     "color": "{{color}}",
+     "width": 3
+    },
+    "in": {
+     "preset": "draw",
+     "duration": 0.45,
+     "delay": 0.15
+    }
+   },
+   {
+    "id": "txt",
+    "type": "text",
+    "text": "{{text}}",
+    "font": "body",
+    "weight": 600,
+    "size": 34,
+    "x": "({{x}})+({{dx}})",
+    "y": "({{y}})+({{dy}})-30",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.4,
+     "delay": 0.45
+    }
+   }
+  ]
+ },
+ "cta": {
+  "description": "End card: headline, button and address.",
+  "params": {
+   "headline": "Headline",
+   "button": "Try it",
+   "address": "example.com"
+  },
+  "layers": [
+   {
+    "id": "h",
+    "type": "text",
+    "text": "{{headline}}",
+    "font": "display",
+    "weight": 700,
+    "size": 120,
+    "y": "38%",
+    "width": "82%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7,
+     "by": "word",
+     "stagger": 0.06
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{button}}",
+    "font": "body",
+    "weight": 600,
+    "size": 50,
+    "color": "bg",
+    "y": "61%",
+    "plate": {
+     "color": "accent",
+     "padX": 56,
+     "padY": 28,
+     "radius": 60
+    },
+    "in": {
+     "preset": "pop",
+     "duration": 0.5,
+     "delay": 0.5
+    },
+    "loop": {
+     "preset": "pulse",
+     "speed": 0.8,
+     "amount": 0.5
+    }
+   },
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{address}}",
+    "font": "body",
+    "size": 36,
+    "color": "muted",
+    "y": "74%",
+    "in": {
+     "preset": "fade",
+     "duration": 0.6,
+     "delay": 0.9
+    }
+   }
+  ]
+ },
+ "phone": {
+  "description": "Phone mock-up that shows an image or video asset.",
+  "params": {
+   "src": "screen",
+   "kind": "image",
+   "height": 860
+  },
+  "layers": [
+   {
+    "id": "body",
+    "type": "shape",
+    "shape": "rect",
+    "width": "({{height}})*0.49",
+    "height": "{{height}}",
+    "radius": "({{height}})*0.07",
+    "fill": "#101114",
+    "stroke": {
+     "color": "#3a3d44",
+     "width": 4
+    },
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 30,
+      "blur": 60
+     }
+    ]
+   },
+   {
+    "id": "screen",
+    "type": "{{kind}}",
+    "src": "{{src}}",
+    "width": "({{height}})*0.455",
+    "height": "({{height}})*0.965",
+    "radius": "({{height}})*0.052"
+   },
+   {
+    "id": "notch",
+    "type": "shape",
+    "shape": "rect",
+    "width": "({{height}})*0.13",
+    "height": "({{height}})*0.026",
+    "radius": 40,
+    "fill": "#101114",
+    "y": "h/2-({{height}})*0.45"
+   }
+  ]
+ },
+ "browser": {
+  "description": "Browser window frame around an image or video asset.",
+  "params": {
+   "src": "screen",
+   "kind": "image",
+   "url": "example.com",
+   "width": 1360
+  },
+  "layers": [
+   {
+    "id": "frame",
+    "type": "shape",
+    "shape": "rect",
+    "width": "{{width}}",
+    "height": "({{width}})*0.6",
+    "radius": 18,
+    "fill": "surface",
+    "effects": [
+     {
+      "type": "shadow",
+      "y": 26,
+      "blur": 60
+     }
+    ]
+   },
+   {
+    "id": "page",
+    "type": "{{kind}}",
+    "src": "{{src}}",
+    "width": "({{width}})-16",
+    "height": "({{width}})*0.6-72",
+    "y": "h/2+28",
+    "radius": 10
+   },
+   {
+    "id": "url",
+    "type": "text",
+    "text": "{{url}}",
+    "font": "body",
+    "size": 24,
+    "color": "muted",
+    "y": "h/2-({{width}})*0.3+32"
+   },
+   {
+    "id": "dots",
+    "type": "group",
+    "repeat": 3,
+    "layers": [
+     {
+      "id": "d",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 14,
+      "height": 14,
+      "fill": "muted/60",
+      "x": "w/2-({{width}})/2+32+i*24",
+      "y": "h/2-({{width}})*0.3+32"
+     }
+    ]
+   }
+  ]
+ },
+ "quote": {
+  "description": "Pull quote with attribution.",
+  "params": {
+   "text": "Quote",
+   "by": "Author"
+  },
+  "layers": [
+   {
+    "id": "m",
+    "type": "text",
+    "text": "“",
+    "font": "display",
+    "size": 360,
+    "color": "accent",
+    "x": "14%",
+    "y": "36%",
+    "role": "decor",
+    "in": {
+     "preset": "fadeDown",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "q",
+    "type": "text",
+    "text": "{{text}}",
+    "font": "display",
+    "size": 76,
+    "width": "68%",
+    "y": "48%",
+    "lineHeight": 1.25,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "by": "line",
+     "stagger": 0.16
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{by}}",
+    "font": "body",
+    "size": 34,
+    "color": "muted",
+    "y": "74%",
+    "in": {
+     "preset": "fade",
+     "duration": 0.6,
+     "delay": 0.9
+    }
+   }
+  ]
+ },
+ "ticker": {
+  "description": "Scrolling news ticker.",
+  "params": {
+   "text": "Headline one   •   Headline two",
+   "speed": 180,
+   "label": "NEWS"
+  },
+  "layers": [
+   {
+    "id": "strip",
+    "type": "shape",
+    "shape": "rect",
+    "width": "100%",
+    "height": 76,
+    "y": "93%",
+    "fill": "surface"
+   },
+   {
+    "id": "run",
+    "type": "text",
+    "text": "{{text}}",
+    "font": "body",
+    "weight": 600,
+    "size": 36,
+    "x": "w-t*({{speed}})",
+    "y": "93%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "role": "decor"
+   },
+   {
+    "id": "tag",
+    "type": "text",
+    "text": "{{label}}",
+    "font": "display",
+    "size": 34,
+    "color": "white",
+    "x": "5.2%",
+    "y": "93%",
+    "plate": {
+     "color": "accent",
+     "padX": 34,
+     "padY": 19,
+     "radius": 0
+    }
+   }
+  ]
+ }
+}

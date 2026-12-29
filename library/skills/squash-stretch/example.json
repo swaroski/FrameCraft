@@ -1,0 +1,54 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "ground",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -960,
+      0
+     ],
+     [
+      960,
+      0
+     ]
+    ],
+    "y": 880,
+    "stroke": {
+     "color": "fg",
+     "width": 6
+    }
+   },
+   {
+    "id": "ball",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 170,
+    "height": 170,
+    "fill": "accent",
+    "x": "960",
+    "y": "795-520*abs(cos(t*pi/0.9))",
+    "scaleY": "1.18-0.55*pow(1-abs(cos(t*pi/0.9)),8)",
+    "scaleX": "0.88+0.6*pow(1-abs(cos(t*pi/0.9)),8)"
+   },
+   {
+    "id": "shade",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": "120+160*(1-abs(cos(t*pi/0.9)))",
+    "height": 20,
+    "y": 900,
+    "fill": "fg/25",
+    "role": "decor"
+   }
+  ]
+ }
+}

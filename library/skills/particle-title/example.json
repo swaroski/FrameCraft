@@ -1,0 +1,77 @@
+{
+ "params": {
+  "title": {
+   "default": "We did it",
+   "about": "Title",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "ember"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "sparks",
+    "type": "particles",
+    "preset": "burst",
+    "burst": 0.5,
+    "rate": 260,
+    "life": 1.6,
+    "size": 9,
+    "colors": [
+     "accent",
+     "accent2",
+     "#ffffff"
+    ],
+    "role": "decor"
+   },
+   {
+    "id": "embers",
+    "type": "particles",
+    "preset": "embers",
+    "rate": 26,
+    "colors": [
+     "accent"
+    ],
+    "role": "decor"
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 210,
+    "x": "50%",
+    "y": "50%",
+    "weight": 800,
+    "width": "88%",
+    "effects": [
+     {
+      "type": "glow",
+      "radius": 30,
+      "color": "accent",
+      "strength": 0.6
+     }
+    ],
+    "in": {
+     "preset": "zoomOut",
+     "duration": 0.5,
+     "delay": 0.5
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.45,
+    "name": "impact",
+    "gain": -6
+   },
+   {
+    "at": 0.5,
+    "name": "shimmer",
+    "gain": -8
+   }
+  ]
+ }
+}

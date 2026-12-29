@@ -1,0 +1,151 @@
+{
+ "params": {},
+ "project": {
+  "characters": {
+   "eli": {
+    "name": "Eli",
+    "hairStyle": "short",
+    "top": "#7d2e3b",
+    "bottom": "#222b38"
+   }
+  },
+  "audio": {
+   "tracks": [
+    {
+     "id": "r",
+     "kind": "ambience",
+     "preset": "rain",
+     "gain": -6
+    }
+   ]
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "s",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 1080,
+    "x": "50%",
+    "y": "50%",
+    "fill": {
+     "kind": "linear",
+     "colors": [
+      "#5d6f86",
+      "#93a3b3"
+     ],
+     "angle": 90
+    }
+   },
+   {
+    "id": "fr",
+    "type": "group",
+    "layers": [
+     {
+      "id": "b",
+      "type": "shape",
+      "shape": "rect",
+      "width": "170+60*random(i)",
+      "height": "380+260*random(i+3)",
+      "x": "i*230-t*18",
+      "y": 880,
+      "fill": "#4e5f75",
+      "anchor": [
+       0.5,
+       1
+      ]
+     }
+    ],
+    "repeat": 11
+   },
+   {
+    "id": "nr",
+    "type": "group",
+    "layers": [
+     {
+      "id": "p",
+      "type": "shape",
+      "shape": "rect",
+      "width": 14,
+      "height": 460,
+      "x": "i*560-t*150",
+      "y": 900,
+      "fill": "#2f3b4b",
+      "anchor": [
+       0.5,
+       1
+      ]
+     },
+     {
+      "id": "lm",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": 70,
+      "height": 70,
+      "x": "i*560-t*150",
+      "y": 440,
+      "fill": "#ffd88a",
+      "effects": [
+       {
+        "type": "glow",
+        "radius": 60,
+        "color": "#ffcf70",
+        "strength": 1
+       }
+      ]
+     }
+    ],
+    "repeat": 6
+   },
+   {
+    "id": "g",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1920,
+    "height": 190,
+    "x": "50%",
+    "y": 985,
+    "fill": "#39465a"
+   },
+   {
+    "id": "c",
+    "type": "character",
+    "character": "eli",
+    "height": 640,
+    "x": 960,
+    "y": 930,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "acts": [
+     {
+      "t": 0,
+      "do": "walk"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "sad"
+     }
+    ],
+    "holding": "umbrella"
+   },
+   {
+    "id": "r",
+    "type": "particles",
+    "preset": "rain",
+    "rate": 170,
+    "colors": [
+     "#dbe6f2"
+    ]
+   }
+  ]
+ }
+}

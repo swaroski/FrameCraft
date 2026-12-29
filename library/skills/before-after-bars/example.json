@@ -1,0 +1,184 @@
+{
+ "params": {
+  "title": {
+   "default": "The new line halved the commute",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "11%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "84%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "g",
+    "type": "shape",
+    "shape": "rect",
+    "width": 1300,
+    "height": 4,
+    "x": 860,
+    "y": 880,
+    "fill": "muted"
+   },
+   {
+    "id": "a",
+    "type": "shape",
+    "shape": "rect",
+    "width": 300,
+    "height": 560,
+    "x": 620,
+    "y": 878,
+    "fill": "muted/60",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "in": {
+     "preset": "wipeUp",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "va",
+    "type": "text",
+    "text": "56 min",
+    "size": 64,
+    "x": 620,
+    "y": 270,
+    "weight": 700,
+    "start": 0.6,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "la",
+    "type": "text",
+    "text": "2019",
+    "size": 44,
+    "x": 620,
+    "y": 930,
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "rect",
+    "width": 300,
+    "height": 310,
+    "x": 1080,
+    "y": 878,
+    "fill": "accent",
+    "anchor": [
+     0.5,
+     1
+    ],
+    "start": 1.2,
+    "in": {
+     "preset": "wipeUp",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "vb",
+    "type": "text",
+    "text": "31 min",
+    "size": 64,
+    "x": 1080,
+    "y": 520,
+    "weight": 700,
+    "start": 1.7,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "lb",
+    "type": "text",
+    "text": "2024",
+    "size": 44,
+    "x": 1080,
+    "y": 930,
+    "color": "muted",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "ar",
+    "type": "shape",
+    "shape": "arrow",
+    "points": [
+     [
+      0,
+      -120
+     ],
+     [
+      0,
+      120
+     ]
+    ],
+    "x": 1360,
+    "y": 440,
+    "stroke": {
+     "color": "accent",
+     "width": 12
+    },
+    "start": 2.2,
+    "in": {
+     "preset": "draw",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "d",
+    "type": "text",
+    "text": "25 minutes less",
+    "size": 62,
+    "x": 1420,
+    "y": 440,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 400,
+    "weight": 700,
+    "color": "accent",
+    "start": 2.4,
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

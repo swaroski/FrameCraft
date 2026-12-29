@@ -1,0 +1,90 @@
+{
+ "params": {
+  "one": {
+   "default": "Less talk",
+   "about": "First line, up to 10 letters"
+  },
+  "two": {
+   "default": "More work",
+   "about": "Second line, up to 10 letters"
+  },
+  "title": {
+   "default": "Show it",
+   "about": "Third line, up to 10 letters",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "acid"
+ },
+ "scene": {
+  "duration": 4,
+  "sfx": [
+   {
+    "at": 0.15,
+    "name": "thud",
+    "gain": -6
+   },
+   {
+    "at": 0.65,
+    "name": "thud",
+    "gain": -6
+   },
+   {
+    "at": 1.15,
+    "name": "thud",
+    "gain": -6
+   }
+  ],
+  "layers": [
+   {
+    "id": "a",
+    "type": "text",
+    "text": "{{one}}",
+    "size": 160,
+    "x": "50%",
+    "y": 250,
+    "weight": 900,
+    "uppercase": true,
+    "width": 1800,
+    "in": {
+     "preset": "slideRight",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "b",
+    "type": "text",
+    "text": "{{two}}",
+    "size": 160,
+    "x": "50%",
+    "y": 540,
+    "weight": 900,
+    "uppercase": true,
+    "color": "accent",
+    "width": 1800,
+    "start": 0.5,
+    "in": {
+     "preset": "slideLeft",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "c",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 160,
+    "x": "50%",
+    "y": 830,
+    "weight": 900,
+    "uppercase": true,
+    "width": 1800,
+    "start": 1,
+    "in": {
+     "preset": "slideRight",
+     "duration": 0.4
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "params": {
+  "name": {
+   "default": "Amara Diallo",
+   "about": "Person"
+  },
+  "role": {
+   "default": "River engineer",
+   "about": "Role"
+  }
+ },
+ "project": {
+  "style": "newsroom",
+  "characters": {
+   "guest": {
+    "name": "Guest",
+    "top": "#5b6f4e",
+    "hair": "#1d1716",
+    "skin": "#7a4b34",
+    "hairStyle": "bun"
+   }
+  }
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "mesh",
+    "role": "decor",
+    "speed": 0.4,
+    "colors": [
+     "surface",
+     "accent2/45",
+     "bg"
+    ]
+   },
+   {
+    "id": "person",
+    "type": "character",
+    "character": "guest",
+    "height": 1500,
+    "x": "64%",
+    "y": 1700,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "left",
+    "acts": [
+     {
+      "t": 0,
+      "do": "talk"
+     }
+    ]
+   },
+   {
+    "id": "name",
+    "type": "component",
+    "use": "lowerThird",
+    "params": {
+     "name": "{{name}}",
+     "role": "{{role}}"
+    },
+    "start": 0.6,
+    "end": 4.7
+   }
+  ]
+ }
+}

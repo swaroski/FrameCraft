@@ -1,0 +1,93 @@
+{
+ "params": {
+  "title": {
+   "default": "We looked for a shortcut and found a coastline.",
+   "about": "The words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Expedition diary",
+   "about": "Speaker or source",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "mark",
+    "type": "text",
+    "text": "“",
+    "size": 420,
+    "x": "13%",
+    "y": "35%",
+    "color": "accent",
+    "portrait": {
+     "x": "16%",
+     "y": "25%"
+    },
+    "role": "decor",
+    "in": {
+     "preset": "fade",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "quote",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 86,
+    "x": "20%",
+    "y": "46%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "66%",
+    "lineHeight": 1.25,
+    "portrait": {
+     "x": "9%",
+     "width": "82%",
+     "size": 84
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.4,
+     "by": "line",
+     "stagger": 0.18
+    }
+   },
+   {
+    "id": "who",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 40,
+    "x": "20%",
+    "y": "77%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": "66%",
+    "font": "body",
+    "color": "muted",
+    "portrait": {
+     "x": "9%",
+     "y": "74%",
+     "width": "82%"
+    },
+    "in": {
+     "preset": "fade",
+     "duration": 0.6,
+     "delay": 1.5
+    }
+   }
+  ]
+ }
+}

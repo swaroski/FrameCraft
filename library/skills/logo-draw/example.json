@@ -1,0 +1,97 @@
+{
+ "params": {
+  "d": {
+   "default": "M0 -80 L70 -40 L70 40 L0 80 L-70 40 L-70 -40 Z M0 -34 L30 -17 L30 17 L0 34 L-30 17 L-30 -17 Z",
+   "about": "SVG path of the mark"
+  },
+  "name": {
+   "default": "Hexaline",
+   "about": "Brand name"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "line",
+    "type": "shape",
+    "shape": "path",
+    "scale": 2.2,
+    "x": "50%",
+    "y": "42%",
+    "d": "{{d}}",
+    "stroke": {
+     "color": "accent",
+     "width": 4,
+     "trimEnd": [
+      [
+       0.2,
+       0
+      ],
+      [
+       1.4,
+       1,
+       "inOutCubic"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "fill",
+    "type": "shape",
+    "shape": "path",
+    "scale": [
+     [
+      1.3,
+      2
+     ],
+     [
+      1.7,
+      2.2,
+      "outBack"
+     ]
+    ],
+    "x": "50%",
+    "y": "42%",
+    "d": "{{d}}",
+    "fill": "accent",
+    "opacity": [
+     [
+      1.3,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "size": 120,
+    "x": "50%",
+    "y": "76%",
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.6,
+     "delay": 1.5,
+     "by": "char",
+     "stagger": 0.03
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "at": 1.35,
+    "name": "chime",
+    "gain": -6
+   }
+  ]
+ }
+}

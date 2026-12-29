@@ -1,0 +1,283 @@
+{
+ "params": {
+  "title": {
+   "default": "One harbour, eight sea routes",
+   "about": "The finding, as a sentence",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "midnight"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "m",
+    "type": "map",
+    "projection": "natural",
+    "width": "100%",
+    "height": "100%",
+    "lon": 20,
+    "lat": 20,
+    "zoom": 1.35,
+    "markers": [
+     {
+      "lon": 4.5,
+      "lat": 51.9,
+      "color": "accent2",
+      "size": 16
+     },
+     {
+      "lon": -74,
+      "lat": 40.7,
+      "start": 1.0
+     },
+     {
+      "lon": -46,
+      "lat": -23.9,
+      "start": 1.25
+     },
+     {
+      "lon": 31,
+      "lat": 30,
+      "start": 1.5
+     },
+     {
+      "lon": 55,
+      "lat": 25,
+      "start": 1.75
+     },
+     {
+      "lon": 72.8,
+      "lat": 19,
+      "start": 2.0
+     },
+     {
+      "lon": 103.8,
+      "lat": 1.3,
+      "start": 2.25
+     },
+     {
+      "lon": 121.5,
+      "lat": 31.2,
+      "start": 2.5
+     },
+     {
+      "lon": 18.4,
+      "lat": -33.9,
+      "start": 2.75
+     }
+    ],
+    "routes": [
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       -74,
+       40.7
+      ],
+      "progress": [
+       [
+        0.3,
+        0
+       ],
+       [
+        1.3,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       -46,
+       -23.9
+      ],
+      "progress": [
+       [
+        0.55,
+        0
+       ],
+       [
+        1.55,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       31,
+       30
+      ],
+      "progress": [
+       [
+        0.8,
+        0
+       ],
+       [
+        1.8,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       55,
+       25
+      ],
+      "progress": [
+       [
+        1.05,
+        0
+       ],
+       [
+        2.05,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       72.8,
+       19
+      ],
+      "progress": [
+       [
+        1.3,
+        0
+       ],
+       [
+        2.3,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       103.8,
+       1.3
+      ],
+      "progress": [
+       [
+        1.55,
+        0
+       ],
+       [
+        2.55,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       121.5,
+       31.2
+      ],
+      "progress": [
+       [
+        1.8,
+        0
+       ],
+       [
+        2.8,
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     {
+      "from": [
+       4.5,
+       51.9
+      ],
+      "to": [
+       18.4,
+       -33.9
+      ],
+      "progress": [
+       [
+        2.05,
+        0
+       ],
+       [
+        3.05,
+        1,
+        "inOutSine"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hub",
+    "type": "text",
+    "text": "Rotterdam",
+    "size": 46,
+    "x": 875,
+    "y": 190,
+    "weight": 700,
+    "plate": {
+     "color": "bg",
+     "padX": 18,
+     "padY": 10,
+     "radius": 12
+    },
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 66,
+    "x": "6%",
+    "y": "90%",
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "weight": 700,
+    "width": "70%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "params": {},
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 8,
+  "background": "#0b0b0c",
+  "layers": [
+   {
+    "id": "c",
+    "type": "text",
+    "text": "Written by\nIlse Marten\n\nDrawings\nPaulo Reyes\n\nMusic\nSana Qadir\n\nThank you\nThe harbour crew",
+    "size": 64,
+    "x": 960,
+    "y": "1500-t*190",
+    "width": 1400,
+    "lineHeight": 1.5,
+    "font": "heading",
+    "role": "decor",
+    "in": {
+     "preset": "fade",
+     "duration": 0.2
+    }
+   }
+  ]
+ }
+}

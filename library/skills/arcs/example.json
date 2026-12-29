@@ -1,0 +1,50 @@
+{
+ "params": {},
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 4,
+  "background": "bg",
+  "layers": [
+   {
+    "id": "ground",
+    "type": "shape",
+    "shape": "line",
+    "points": [
+     [
+      -960,
+      0
+     ],
+     [
+      960,
+      0
+     ]
+    ],
+    "y": 880,
+    "stroke": {
+     "color": "fg",
+     "width": 6
+    }
+   },
+   {
+    "id": "trail",
+    "type": "group",
+    "repeat": 10,
+    "layers": [
+     {
+      "id": "ball",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "150-i*9",
+      "height": "150-i*9",
+      "fill": "accent",
+      "opacity": "i<0.5 ? 1 : 0.32-i*0.03",
+      "x": "220+1480*clamp((t-0.4-i*0.05)/2,0,1)",
+      "y": "800-2200*clamp((t-0.4-i*0.05)/2,0,1)*(1-clamp((t-0.4-i*0.05)/2,0,1))"
+     }
+    ]
+   }
+  ]
+ }
+}

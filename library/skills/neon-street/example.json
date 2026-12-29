@@ -1,0 +1,210 @@
+{
+ "params": {},
+ "project": {
+  "audio": {
+   "tracks": [
+    {
+     "id": "r",
+     "kind": "ambience",
+     "preset": "rain",
+     "gain": -8
+    }
+   ]
+  },
+  "style": "neon"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "w",
+    "type": "world",
+    "camera": {
+     "pos": [
+      0,
+      0.7,
+      "9-t*0.5"
+     ],
+     "target": [
+      0,
+      1.7,
+      -10
+     ],
+     "fov": 46
+    },
+    "sky": {
+     "kind": "night",
+     "ambient": 0.15,
+     "stars": 0
+    },
+    "materials": {
+     "road": {
+      "color": "#16181d",
+      "roughness": 0.12,
+      "coat": 1,
+      "pattern": "noise",
+      "scale": 2,
+      "bump": 0.15
+     },
+     "wall": {
+      "color": "#23262e",
+      "roughness": 0.8,
+      "pattern": "windows",
+      "scale": 1
+     },
+     "pk": {
+      "color": "#ff2f8f",
+      "roughness": 0.5,
+      "emission": 7,
+      "emissionColor": "#ff2f8f"
+     },
+     "cy": {
+      "color": "#22d0ff",
+      "roughness": 0.5,
+      "emission": 6,
+      "emissionColor": "#22d0ff"
+     },
+     "am": {
+      "color": "#ffb347",
+      "roughness": 0.5,
+      "emission": 5,
+      "emissionColor": "#ffb347"
+     }
+    },
+    "objects": [
+     {
+      "id": "rd",
+      "shape": "plane",
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "material": "road"
+     },
+     {
+      "id": "l",
+      "shape": "box",
+      "size": [
+       2,
+       7,
+       20
+      ],
+      "pos": [
+       -6,
+       7,
+       -8
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "r",
+      "shape": "box",
+      "size": [
+       2,
+       7,
+       20
+      ],
+      "pos": [
+       6,
+       7,
+       -8
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "s0",
+      "shape": "box",
+      "size": [
+       0.07,
+       1.1,
+       0.35
+      ],
+      "pos": [
+       -3.8,
+       3,
+       1
+      ],
+      "material": "pk",
+      "round": 0.03
+     },
+     {
+      "id": "s1",
+      "shape": "box",
+      "size": [
+       0.07,
+       0.4,
+       1.3
+      ],
+      "pos": [
+       3.8,
+       3.6,
+       -2
+      ],
+      "material": "cy",
+      "round": 0.03
+     },
+     {
+      "id": "s2",
+      "shape": "box",
+      "size": [
+       0.07,
+       0.35,
+       1.6
+      ],
+      "pos": [
+       -3.8,
+       4.2,
+       -6
+      ],
+      "material": "am",
+      "round": 0.03
+     },
+     {
+      "id": "s3",
+      "shape": "box",
+      "size": [
+       0.07,
+       1.3,
+       0.3
+      ],
+      "pos": [
+       3.8,
+       2.6,
+       -9
+      ],
+      "material": "pk",
+      "round": 0.03
+     },
+     {
+      "id": "s4",
+      "shape": "box",
+      "size": [
+       0.07,
+       0.9,
+       0.4
+      ],
+      "pos": [
+       -3.8,
+       2.6,
+       -12
+      ],
+      "material": "cy",
+      "round": 0.03
+     }
+    ],
+    "fog": {
+     "color": "#1a1430",
+     "density": 0.03
+    },
+    "bloom": 0.6,
+    "samples": 24
+   }
+  ]
+ }
+}

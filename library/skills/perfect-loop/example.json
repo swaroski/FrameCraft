@@ -1,0 +1,38 @@
+{
+ "params": {},
+ "project": {
+  "style": "candy"
+ },
+ "scene": {
+  "duration": 4,
+  "layers": [
+   {
+    "id": "o",
+    "type": "group",
+    "layers": [
+     {
+      "id": "d",
+      "type": "shape",
+      "shape": "ellipse",
+      "width": "70+36*sin(t/4*tau+i*0.524)",
+      "height": "70+36*sin(t/4*tau+i*0.524)",
+      "x": "960+cos(t/4*tau/12*2+i*0.5236)*320",
+      "y": "540+sin(t/4*tau/12*2+i*0.5236)*320",
+      "fill": "accent"
+     }
+    ],
+    "repeat": 12
+   },
+   {
+    "id": "c",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": "150+30*sin(t/4*tau*2)",
+    "height": "150+30*sin(t/4*tau*2)",
+    "x": 960,
+    "y": 540,
+    "fill": "accent2"
+   }
+  ]
+ }
+}

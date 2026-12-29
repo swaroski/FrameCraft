@@ -1,0 +1,108 @@
+{
+ "params": {
+  "title": {
+   "default": "Hello again",
+   "about": "A greeting",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "characters": {
+   "sam": {
+    "name": "Sam",
+    "hairStyle": "curly",
+    "top": "#e2703a"
+   }
+  },
+  "style": "storybook"
+ },
+ "scene": {
+  "duration": 4.5,
+  "layers": [
+   {
+    "id": "back",
+    "type": "backdrop",
+    "pattern": "gradient",
+    "role": "decor",
+    "speed": 0,
+    "colors": [
+     "#cfe9e4",
+     "#f7f0dc"
+    ]
+   },
+   {
+    "id": "f",
+    "type": "shape",
+    "shape": "rect",
+    "width": 2400,
+    "height": 240,
+    "x": "50%",
+    "y": 1010,
+    "fill": "#8dbfa5"
+   },
+   {
+    "id": "c",
+    "type": "character",
+    "character": "sam",
+    "height": 760,
+    "x": [
+     [
+      0,
+      -150
+     ],
+     [
+      1.5,
+      900,
+      "linear"
+     ]
+    ],
+    "y": 950,
+    "anchor": [
+     0.5,
+     1
+    ],
+    "facing": "right",
+    "acts": [
+     {
+      "t": 0,
+      "do": "walk"
+     },
+     {
+      "t": 1.5,
+      "do": "wave"
+     },
+     {
+      "t": 3.4,
+      "do": "idle"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0,
+      "face": "neutral"
+     },
+     {
+      "t": 1.4,
+      "face": "happy"
+     }
+    ]
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 130,
+    "x": 1420,
+    "y": 360,
+    "width": 700,
+    "weight": 800,
+    "color": "#1f4037",
+    "start": 1.8,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.4
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "params": {
+  "title": {
+   "default": "Night market",
+   "about": "Title",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "risograph"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "a0",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 420,
+    "height": 420,
+    "x": 520,
+    "y": 470,
+    "fill": "#ff5c5c",
+    "sides": 3,
+    "blend": "multiply",
+    "rotation": "t*6"
+   },
+   {
+    "id": "a1",
+    "type": "shape",
+    "shape": "polygon",
+    "width": 420,
+    "height": 420,
+    "x": 770,
+    "y": 600,
+    "fill": "#1d3fbb",
+    "sides": 3,
+    "blend": "multiply",
+    "rotation": "t*-5"
+   },
+   {
+    "id": "a2",
+    "type": "shape",
+    "shape": "ellipse",
+    "width": 420,
+    "height": 420,
+    "x": 1020,
+    "y": 430,
+    "fill": "#ff5c5c",
+    "sides": 3,
+    "blend": "multiply",
+    "rotation": "t*4"
+   },
+   {
+    "id": "a3",
+    "type": "shape",
+    "shape": "polygon",
+    "width": 420,
+    "height": 420,
+    "x": 1270,
+    "y": 580,
+    "fill": "#1d3fbb",
+    "sides": 3,
+    "blend": "multiply",
+    "rotation": "t*-7"
+   },
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 130,
+    "x": "50%",
+    "y": "86%",
+    "weight": 800,
+    "color": "#1d3fbb",
+    "blend": "multiply",
+    "width": "88%",
+    "in": {
+     "preset": "rise",
+     "duration": 0.7
+    }
+   }
+  ],
+  "effects": [
+   {
+    "type": "grain",
+    "amount": 0.6
+   },
+   {
+    "type": "stepTime",
+    "amount": 8
+   }
+  ]
+ }
+}

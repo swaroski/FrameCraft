@@ -1,0 +1,85 @@
+{
+ "params": {
+  "title": {
+   "default": "No signal",
+   "about": "Up to three words",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 4.5,
+  "sfx": [
+   {
+    "at": 0.2,
+    "name": "glitch"
+   },
+   {
+    "at": 3.1,
+    "name": "glitch",
+    "gain": -6
+   }
+  ],
+  "effects": [
+   {
+    "type": "scanlines",
+    "amount": 0.25
+   }
+  ],
+  "layers": [
+   {
+    "id": "t",
+    "type": "text",
+    "text": "{{title}}",
+    "size": 210,
+    "x": "50%",
+    "y": "50%",
+    "weight": 900,
+    "uppercase": true,
+    "width": "90%",
+    "effects": [
+     {
+      "type": "chromatic",
+      "amount": "2+22*(gauss((t-0.3)/0.14)+gauss((t-3.2)/0.1))"
+     },
+     {
+      "type": "glitch",
+      "amount": "0.9*(gauss((t-0.3)/0.16)+gauss((t-3.2)/0.1))"
+     }
+    ],
+    "in": {
+     "preset": "fade",
+     "duration": 0.1
+    }
+   },
+   {
+    "id": "s",
+    "type": "text",
+    "text": "signal lost 03:14:07",
+    "size": 42,
+    "x": "50%",
+    "y": 700,
+    "font": "mono",
+    "color": "accent",
+    "start": 0.9,
+    "typed": [
+     [
+      0.9,
+      0
+     ],
+     [
+      1.6,
+      1,
+      "linear"
+     ]
+    ],
+    "in": {
+     "preset": "fade",
+     "duration": 0.01
+    }
+   }
+  ]
+ }
+}
