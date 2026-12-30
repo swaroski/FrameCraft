@@ -35,6 +35,14 @@ pub struct Preset {
     pub by: Option<String>,
 }
 
+/// A small drawing that `add_asset` copies into a project.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Sticker {
+    pub name: String,
+    pub keywords: Vec<String>,
+    pub svg: String,
+}
+
 fn file<T: for<'a> Deserialize<'a>>(name: &str) -> T {
     let f = DIR.get_file(name).unwrap_or_else(|| panic!("library/{name} is missing"));
     serde_json::from_slice(f.contents()).unwrap_or_else(|e| panic!("library/{name}: {e}"))
@@ -51,6 +59,10 @@ pub fn presets() -> &'static BTreeMap<String, Preset> {
 pub fn components() -> &'static BTreeMap<String, Component> {
     static S: OnceLock<BTreeMap<String, Component>> = OnceLock::new();
     S.get_or_init(|| file("components.json"))
+}
+pub fn stickers() -> &'static BTreeMap<String, Sticker> {
+    static S: OnceLock<BTreeMap<String, Sticker>> = OnceLock::new();
+    S.get_or_init(|| file("stickers.json"))
 }
 /// Names of project templates.
 pub fn templates() -> Vec<String> {
@@ -162,6 +174,10 @@ mod tests {
                 assert!(s.fonts.contains_key(f), "style {n} lacks font {f}");
             }
             assert!(s.series.len() >= 5);
+        }
+        for (n, s) in stickers() {
+            // The renderer has no fonts for SVG text, and would leave it out without a word.
+            assert!(s.svg.starts_with("<svg ") && !s.svg.contains("<text") && !s.name.is_empty(), "sticker {n}");
         }
         assert!(!components().is_empty());
     }

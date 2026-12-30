@@ -11,7 +11,7 @@ You are the director. Write the script and choose the shots yourself, and use th
 ## Order of work
 
 1. Write the narration first. Aim for 2.3 spoken words per second and one idea per scene.
-2. Call `new_project` with a style and a shape such as `9:16`. If a skill has the same name as the style, such as `ukiyoe` or `transit-map`, use it for the opening. It is that style's own picture with your title on it.
+2. Call `new_project` with a style and a shape such as `9:16`. If a skill has the same name as the style, such as `ukiyoe` or `transit-map`, use it for the opening. It is that style's own picture with your title on it. If the user has a `DESIGN.md` for their brand, pass it to `import_brand`.
 3. For each scene, `search_skills` with what the shot has to do, read the best one with `get_skill`, then `apply_skill` with your words as params.
 4. Set each scene's `narration`. Leave `duration` out so the scene fits the voice. Mark moments in the text with `[name]` and start layers at `cue:name`.
 5. Look before you go on. `storyboard` shows the whole film and `inspect_frame` shows one moment with the position of every layer.
@@ -26,6 +26,7 @@ You are the director. Write the script and choose the shots yourself, and use th
 - One entrance per layer, and one main movement per scene.
 - Keep captions and titles off faces and bright detail. Put a `plate` behind text on busy pictures.
 - Every number in a chart needs a source in `data`. Do not invent figures.
+- For a small icon or sticker, look in `catalog` with kind `stickers`, then call `add_asset` with `sticker`.
 - Assets need a licence. Do not add music, pictures or characters the user has no right to use.
 - Scripts, web scenes and Blender files run code. They need `--allow-scripts`, which only the user can give.
 

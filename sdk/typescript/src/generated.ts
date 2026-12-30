@@ -1258,7 +1258,7 @@ export type Project = {
 }
 
 export type CatalogArgs = {
-  /** styles, motion, components, voices, music, sfx, ambience, models, templates, recipes, roles, checks, webLibraries or formats. Omit for all names. */
+  /** styles, motion, components, voices, music, sfx, ambience, models, templates, stickers, recipes, roles, checks, webLibraries or formats. Omit for all names. */
   kind?: string
   /** Only entries containing this text. */
   query?: string
@@ -1516,8 +1516,10 @@ export type ExportArgs = {
 
 export type AddAssetArgs = {
   project?: string
-  /** Id used in layers. */
+  /** Id used in layers. Defaults to the sticker's. */
   id?: string
+  /** A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in. */
+  sticker?: string | null
   /** File on this computer; it is copied into the project. */
   file?: string | null
   /** File content as base64, with `name`. */
@@ -1529,6 +1531,14 @@ export type AddAssetArgs = {
   source?: string
   author?: string
   alt?: string
+}
+
+export type ImportBrandArgs = {
+  project?: string
+  /** DESIGN.md on this computer. */
+  file?: string | null
+  /** The text of a DESIGN.md, instead of `file`. */
+  text?: string | null
 }
 
 export type ListAssetsArgs = {
@@ -1579,7 +1589,7 @@ export type DoctorArgs = {
 }
 
 export interface Actions {
-  /** List built-in styles, motion presets, components, voices, music, sound effects, models, templates and checks. */
+  /** List built-in styles, motion presets, components, voices, music, sound effects, stickers, models, templates and checks. */
   catalog(args: CatalogArgs): Promise<any>
   /** Explain the project format: scenes, layers, animation, expressions, cues and edit operations, with the fields of the layer types you name. */
   describeFormat(args: DescribeFormatArgs): Promise<any>
@@ -1629,8 +1639,10 @@ export interface Actions {
   render(args: RenderArgs, o?: JobOptions): Promise<any>
   /** Write extra files: subtitles (SRT and VTT), audio stems, a poster image, the portable source archive, or a playable HTML page. */
   export(args: ExportArgs, o?: JobOptions): Promise<any>
-  /** Copy a file into the project and register it with its licence and source. */
+  /** Copy a file or a built-in sticker into the project and register it with its licence and source. */
   addAsset(args: AddAssetArgs): Promise<any>
+  /** Take a brand's colours and fonts from a DESIGN.md file. They go on top of the project's style. */
+  importBrand(args: ImportBrandArgs): Promise<any>
   /** List project assets with licence, source and whether the file is present. */
   listAssets(args: ListAssetsArgs): Promise<any>
   /** Record the hash of every asset, so later changes to a file are noticed. */
@@ -1755,6 +1767,10 @@ export const ACTIONS: Record<keyof Actions, [name: string, job: boolean]> = {
   ],
   "addAsset": [
     "add_asset",
+    false
+  ],
+  "importBrand": [
+    "import_brand",
     false
   ],
   "listAssets": [

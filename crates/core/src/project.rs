@@ -603,7 +603,8 @@ fn validate(l: &Loaded, p: &Project, out: &mut Vec<Issue>) {
             Ok(f) if !f.is_file() => push(Error, "asset.missing", format!("assets.{k}"), format!("file {} does not exist", a.src)),
             Ok(f) => {
                 if let Some(h) = &a.hash {
-                    if std::fs::read(&f).map(|b| blake3::hash(&b).to_hex().to_string() != *h).unwrap_or(true) {
+                    // Saved hashes are the first 24 digits; a full one also works.
+                    if std::fs::read(&f).map(|b| h.len() < 24 || !blake3::hash(&b).to_hex().starts_with(h.as_str())).unwrap_or(true) {
                         push(Error, "asset.changed", format!("assets.{k}"), format!("{} no longer matches its locked hash", a.src));
                     }
                 }

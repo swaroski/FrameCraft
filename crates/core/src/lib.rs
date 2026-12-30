@@ -1,5 +1,6 @@
 //! Shared core: every interface (CLI, REST, MCP, studio, SDKs) goes through these types.
 pub mod anim;
+pub mod brand;
 pub mod expr;
 pub mod library;
 pub mod ops;

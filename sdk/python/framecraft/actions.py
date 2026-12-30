@@ -9,9 +9,9 @@ class Actions:
         raise NotImplementedError
 
     def catalog(self, *, kind: Optional[str] = None, query: Optional[str] = None) -> Any:
-        """List built-in styles, motion presets, components, voices, music, sound effects, models, templates and checks.
+        """List built-in styles, motion presets, components, voices, music, sound effects, stickers, models, templates and checks.
         
-        kind: styles, motion, components, voices, music, sfx, ambience, models, templates, recipes, roles, checks, webLibraries or formats. Omit for all names.
+        kind: styles, motion, components, voices, music, sfx, ambience, models, templates, stickers, recipes, roles, checks, webLibraries or formats. Omit for all names.
         query: Only entries containing this text.
         """
         return self._call("catalog", False, {"kind": kind, "query": query})
@@ -202,16 +202,25 @@ class Actions:
         """
         return self._call("export", True, {"project": project, "what": what, "output": output, "time": time, "variant": variant, "locale": locale}, on_progress)
 
-    def add_asset(self, project: str = "", *, id: Optional[str] = None, file: Optional[str] = None, data: Optional[str] = None, name: Optional[str] = None, license: Optional[str] = None, source: Optional[str] = None, author: Optional[str] = None, alt: Optional[str] = None) -> Any:
-        """Copy a file into the project and register it with its licence and source.
+    def add_asset(self, project: str = "", *, id: Optional[str] = None, sticker: Optional[str] = None, file: Optional[str] = None, data: Optional[str] = None, name: Optional[str] = None, license: Optional[str] = None, source: Optional[str] = None, author: Optional[str] = None, alt: Optional[str] = None) -> Any:
+        """Copy a file or a built-in sticker into the project and register it with its licence and source.
         
-        id: Id used in layers.
+        id: Id used in layers. Defaults to the sticker's.
+        sticker: A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in.
         file: File on this computer; it is copied into the project.
         data: File content as base64, with `name`.
         name: File name when sending data.
         license: SPDX id or licence statement.
         """
-        return self._call("add_asset", False, {"project": project, "id": id, "file": file, "data": data, "name": name, "license": license, "source": source, "author": author, "alt": alt})
+        return self._call("add_asset", False, {"project": project, "id": id, "sticker": sticker, "file": file, "data": data, "name": name, "license": license, "source": source, "author": author, "alt": alt})
+
+    def import_brand(self, project: str = "", *, file: Optional[str] = None, text: Optional[str] = None) -> Any:
+        """Take a brand's colours and fonts from a DESIGN.md file. They go on top of the project's style.
+        
+        file: DESIGN.md on this computer.
+        text: The text of a DESIGN.md, instead of `file`.
+        """
+        return self._call("import_brand", False, {"project": project, "file": file, "text": text})
 
     def list_assets(self, project: str = "") -> Any:
         """List project assets with licence, source and whether the file is present.

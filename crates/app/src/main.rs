@@ -119,6 +119,8 @@ enum Cmd {
     /// Manage the project's files and their licences
     #[command(subcommand)]
     Assets(Assets),
+    /// Take colours and fonts from a DESIGN.md
+    Brand { /** The DESIGN.md file */ file: String, #[arg(default_value = ".")] project: String },
     /// List generation models
     Models { #[arg(long)] task: Option<String> },
     /// Generate media with a registered model
@@ -171,7 +173,7 @@ enum Skills {
 #[derive(Subcommand)]
 enum Assets {
     List { #[arg(default_value = ".")] project: String },
-    Add { id: String, file: String, #[arg(long, default_value = ".")] project: String, #[arg(long)] license: String, #[arg(long, default_value = "")] source: String, #[arg(long, default_value = "")] author: String, #[arg(long, default_value = "")] alt: String },
+    Add { id: String, #[arg(required_unless_present = "sticker")] file: Option<String>, /** A built-in drawing instead of a file; see `video catalog stickers` */ #[arg(long, conflicts_with = "file")] sticker: Option<String>, #[arg(long, default_value = ".")] project: String, #[arg(long, required_unless_present = "sticker")] license: Option<String>, #[arg(long, default_value = "")] source: String, #[arg(long, default_value = "")] author: String, #[arg(long, default_value = "")] alt: String },
     /// Record file hashes so later changes are noticed
     Lock { #[arg(default_value = ".")] project: String },
 }
@@ -311,9 +313,10 @@ fn go(cli: Cli) -> Result<bool> {
         Cmd::Restore { project, revision } => ("restore", json!({"project": project, "revision": revision})),
         Cmd::Assets(a) => match a {
             Assets::List { project } => ("list_assets", json!({"project": project})),
-            Assets::Add { id, file, project, license, source, author, alt } => ("add_asset", json!({"project": project, "id": id, "file": file, "license": license, "source": source, "author": author, "alt": alt})),
+            Assets::Add { id, file, sticker, project, license, source, author, alt } => ("add_asset", json!({"project": project, "id": id, "file": file, "sticker": sticker, "license": license, "source": source, "author": author, "alt": alt})),
             Assets::Lock { project } => ("lock_assets", json!({"project": project})),
         },
+        Cmd::Brand { file, project } => ("import_brand", json!({"project": project, "file": file})),
         Cmd::Models { task } => ("list_models", json!({"task": task})),
         Cmd::Generate { model, prompt, project, set, input, asset, max_cost } => ("generate", json!({"project": project, "model": model, "prompt": prompt, "params": pairs(&set)?, "inputs": input.iter().map(|s| s.split_once('=').with_context(|| format!("write inputs as name=asset, not \"{s}\""))).collect::<Result<std::collections::BTreeMap<_, _>>>()?, "asset": asset, "maxCost": max_cost})),
         Cmd::Catalog { kind, query } => ("catalog", json!({"kind": kind, "query": query})),

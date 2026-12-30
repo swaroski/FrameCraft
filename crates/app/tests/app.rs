@@ -50,6 +50,21 @@ fn edits_are_checked_and_reversible() {
 }
 
 #[test]
+fn a_brand_file_and_a_sticker_reach_the_project() {
+    let d = folder("brand");
+    project(&d);
+    std::fs::write(d.join("DESIGN.md"), "---\ncolors:\n  primary: \"#ff0055\"\n  background: \"#101010\"\n  text: \"#fafafa\"\ntypography:\n  body:\n    fontFamily: No Such Face, Inter\n---\n").unwrap();
+    let (ok, v) = video(&d, &["brand", "DESIGN.md", "p"]);
+    assert!(ok && v["notes"][0].as_str().unwrap().contains("No Such Face"), "{v}");
+    let (ok, v) = video(&d, &["assets", "add", "cup", "--sticker", "food-coffee", "--project", "p"]);
+    assert!(ok && v["src"] == "assets/food-coffee.svg", "{v}");
+    let raw = video(&d, &["call", "get_project", r#"{"project":"p"}"#]).1["content"].clone();
+    assert_eq!((&raw["brand"]["colors"]["bg"], &raw["brand"]["fonts"]["body"], &raw["assets"]["cup"]["license"]), (&json!("#101010"), &json!("Inter"), &json!("MIT")));
+    assert!(!video(&d, &["assets", "add", "x", "--sticker", "nope", "--project", "p"]).0);
+    std::fs::remove_dir_all(d).unwrap();
+}
+
+#[test]
 fn rest_api_runs_jobs_and_keeps_strangers_out() {
     let d = folder("rest");
     project(&d);

@@ -177,4 +177,4 @@ Nothing here needs a paid service. If you want one, [OpenAI, Higgsfield, Replica
 
 ## Licence
 
-Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies. The names and colours of 96 styles come from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), under [its MIT licence](library/styles.LICENSE.txt).
+Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies. The names and colours of 96 styles come from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), under [its MIT licence](library/styles.LICENSE.txt). The stickers come from [Canvix](https://github.com/mir-ashiq/canvix) by Ashiq Hussain Mir, under [its MIT licence](library/stickers.LICENSE.txt).

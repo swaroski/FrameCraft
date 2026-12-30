@@ -182,7 +182,7 @@ macro_rules! args {
 args! {
     Empty {}
     Of { /** Project folder. */ project: String }
-    Catalog { /** styles, motion, components, voices, music, sfx, ambience, models, templates, recipes, roles, checks, webLibraries or formats. Omit for all names. */ kind: String, /** Only entries containing this text. */ query: String }
+    Catalog { /** styles, motion, components, voices, music, sfx, ambience, models, templates, stickers, recipes, roles, checks, webLibraries or formats. Omit for all names. */ kind: String, /** Only entries containing this text. */ query: String }
     Reference { /** Layer types to describe, such as text, chart or world. Omit for the overview. */ layers: Vec<String> }
     Search { /** What the shot has to do, in plain words. */ query: String, /** cinematography, animation, character, design, motion-graphics, storytelling, editing, audio, data, education or advertising */ category: Option<String>, limit: usize = 12, /** Also search this project's own skills. */ project: String }
     Skill { id: String, project: String }
@@ -201,7 +201,8 @@ args! {
     Board { project: String, /** Only this scene */ scene: Option<String>, count: usize = 9, width: u32 = 480, #[serde(flatten)] look: Look }
     Render { project: String, /** mp4, hevc, webm, mov, gif, png or wav */ format: String = "mp4".into(), /** Output file. Default: renders/<name> in the project. */ output: Option<String>, /** Half size with fewer samples. */ preview: bool, /** Only this scene. */ scene: Option<String>, scale: Option<f32>, samples: Option<f32>, fps: Option<f64>, crf: Option<u32>, /** Use a hardware encoder when one works. */ hardware: bool, motion_blur: Option<bool>, #[serde(flatten)] look: Look }
     Export { project: String, /** subtitles, stems, poster, source or page */ what: String, /** Output folder. Default: renders in the project. */ output: Option<String>, /** Time of the poster in seconds. */ time: Option<f64>, #[serde(flatten)] look: Look }
-    AddAsset { project: String, /** Id used in layers. */ id: String, /** File on this computer; it is copied into the project. */ file: Option<String>, /** File content as base64, with `name`. */ data: Option<String>, /** File name when sending data. */ name: Option<String>, /** SPDX id or licence statement. */ license: String, source: String, author: String, alt: String }
+    AddAsset { project: String, /** Id used in layers. Defaults to the sticker's. */ id: String, /** A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in. */ sticker: Option<String>, /** File on this computer; it is copied into the project. */ file: Option<String>, /** File content as base64, with `name`. */ data: Option<String>, /** File name when sending data. */ name: Option<String>, /** SPDX id or licence statement. */ license: String, source: String, author: String, alt: String }
+    ImportBrand { project: String, /** DESIGN.md on this computer. */ file: Option<String>, /** The text of a DESIGN.md, instead of `file`. */ text: Option<String> }
     Models { /** image, video, speech, music, sfx, model3d, upscale ... */ task: Option<String> }
     Generate { project: String, #[serde(flatten)] request: gen::Request, /** Add the result to the project's assets under this id. */ asset: Option<String> }
     Cache { project: String, /** Delete cached frames, speech and bakes. */ clear: bool }
@@ -212,7 +213,7 @@ pub fn all() -> &'static [Action] {
     static A: OnceLock<Vec<Action>> = OnceLock::new();
     use Mode::*;
     A.get_or_init(|| vec![
-        act("catalog", Read, "List built-in styles, motion presets, components, voices, music, sound effects, models, templates and checks.", catalog),
+        act("catalog", Read, "List built-in styles, motion presets, components, voices, music, sound effects, stickers, models, templates and checks.", catalog),
         act("describe_format", Read, "Explain the project format: scenes, layers, animation, expressions, cues and edit operations, with the fields of the layer types you name.", |_, a: Reference| { let v: Vec<&str> = a.layers.iter().map(|s| s.as_str()).collect(); Ok(json!({"text": crew::reference((!v.is_empty()).then_some(&v))}).into()) }),
         act("project_schema", Read, "The JSON Schema of the project file, for editors and form builders.", |_, _: Empty| { static V: OnceLock<Value> = OnceLock::new(); Ok(V.get_or_init(|| serde_json::to_value(schemars::schema_for!(vf_core::Project)).unwrap()).clone().into()) }),
         act("search_skills", Read, "Find production skills that fit a shot. Returns ids and descriptions; read one with get_skill before using it.", search),
@@ -247,7 +248,8 @@ pub fn all() -> &'static [Action] {
         act("storyboard", Read, "Render evenly spread stills of the film or one scene.", |cx, a: Board| { let l = cx.open(&a.project)?; let p = cx.ready(&l, &cx.options(&look(&a.look, true)))?; let v = crew::stills(&p, a.scene.as_deref(), a.count.clamp(1, 60), a.width.clamp(64, 1920))?; Ok(Out { value: json!({"frames": v.iter().map(|x| &x.0).collect::<Vec<_>>()}), images: v }) }),
         act("render", Job, "Render the film to a file. Unchanged parts are reused from the last render.", render),
         act("export", Job, "Write extra files: subtitles (SRT and VTT), audio stems, a poster image, the portable source archive, or a playable HTML page.", crate::export::export),
-        act("add_asset", Edit, "Copy a file into the project and register it with its licence and source.", add_asset),
+        act("add_asset", Edit, "Copy a file or a built-in sticker into the project and register it with its licence and source.", add_asset),
+        act("import_brand", Edit, "Take a brand's colours and fonts from a DESIGN.md file. They go on top of the project's style.", import_brand),
         act("list_assets", Read, "List project assets with licence, source and whether the file is present.", |cx, a: Of| { let l = cx.open(&a.project)?; Ok(json!({"assets": assets(&l)?}).into()) }),
         act("lock_assets", Edit, "Record the hash of every asset, so later changes to a file are noticed.", |cx, a: Of| cx.edit(&a.project, |l| { let p = l.project()?; let mut ops = vec![]; for k in p.assets.keys() { ops.push(Op::Set { path: format!("assets.{k}.hash"), value: vf_media::engine::file_hash(&l.file(&p, k)?)?.into() }) } l.edit(&ops)?; Ok(json!({"locked": ops.len(), "revision": l.commit("Lock assets")?}).into()) })),
         act("list_models", Read, "List generation models with their inputs, settings, price and whether they are ready to use.", models),
@@ -291,17 +293,18 @@ fn catalog(_: &Cx, a: Catalog) -> Result<Out> {
             "ambience" => pairs(vf_audio::sfx::AMBIENCE).into(),
             "models" => gen::registry()?.models.iter().map(|(k, m)| (k.clone(), json!(m.about))).collect::<serde_json::Map<_, _>>().into(),
             "templates" => Value::Object(library::templates().into_iter().map(|t| { let v: Value = library::template(&t).ok().and_then(|x| serde_json::from_str(x).ok()).unwrap_or_default(); (t, v["description"].as_str().unwrap_or("An empty project").into()) }).collect()),
+            "stickers" => library::stickers().iter().map(|(k, s)| (k.clone(), json!(format!("{}: {}", s.name, s.keywords.join(", "))))).collect::<serde_json::Map<_, _>>().into(),
             "recipes" => serde_json::to_value(vf_agent::board::recipes())?,
             "roles" => serde_json::to_value(crew::roles())?,
             "checks" => pairs(vf_qa::CHECKS).into(),
             "webLibraries" => vf_media::web::libraries().into_iter().map(|(k, v)| (k, json!(v))).collect::<serde_json::Map<_, _>>().into(),
             "formats" => json!(["mp4", "hevc", "webm", "mov", "gif", "png", "wav"]),
-            o => bail!("unknown list \"{o}\". Use styles, motion, components, voices, music, sfx, ambience, models, templates, recipes, roles, checks, webLibraries or formats"),
+            o => bail!("unknown list \"{o}\". Use styles, motion, components, voices, music, sfx, ambience, models, templates, stickers, recipes, roles, checks, webLibraries or formats"),
         })
     };
     if a.kind.is_empty() {
         let mut o = serde_json::Map::new();
-        for k in ["styles", "motion", "components", "voices", "music", "sfx", "ambience", "models", "templates", "recipes", "roles", "checks", "webLibraries", "formats"] {
+        for k in ["styles", "motion", "components", "voices", "music", "sfx", "ambience", "models", "templates", "stickers", "recipes", "roles", "checks", "webLibraries", "formats"] {
             let v = one(k)?;
             o.insert(k.into(), match v { Value::Object(m) => json!(m.keys().collect::<Vec<_>>()), v => v });
         }
@@ -507,21 +510,43 @@ fn render(cx: &Cx, a: Render) -> Result<Out> {
 }
 
 const TYPES: [&str; 28] = ["png", "jpg", "jpeg", "webp", "svg", "gif", "mp4", "mov", "webm", "mkv", "wav", "mp3", "m4a", "ogg", "flac", "glb", "gltf", "obj", "stl", "blend", "ttf", "otf", "json", "csv", "lottie", "hdr", "tsx", "html"];
-fn add_asset(cx: &Cx, a: AddAsset) -> Result<Out> {
+fn add_asset(cx: &Cx, mut a: AddAsset) -> Result<Out> {
+    let sticker = a.sticker.as_ref().map(|k| library::stickers().get(k).with_context(|| format!("no sticker \"{k}\". `catalog` with kind stickers lists them"))).transpose()?;
+    if let (Some(s), Some(k)) = (sticker, &a.sticker) {
+        for (f, v) in [(&mut a.id, k.as_str()), (&mut a.alt, &s.name)] { if f.is_empty() { *f = v.into() } }
+        (a.license, a.source, a.author) = ("MIT".into(), "https://github.com/mir-ashiq/canvix".into(), "Ashiq Hussain Mir".into());
+    }
     if a.id.is_empty() || !a.id.chars().all(|c| c.is_ascii_alphanumeric() || "-_".contains(c)) { bail!("the asset id may only use letters, digits, - and _") }
     if a.license.trim().is_empty() { bail!("say under which licence the file may be used, for example CC0-1.0, or \"own work\"") }
-    let (name, bytes) = match (&a.file, &a.data) {
-        (Some(f), None) => {
+    let (name, bytes) = match (&a.file, &a.data, sticker) {
+        (None, None, Some(s)) => (format!("{}.svg", a.sticker.as_deref().unwrap_or_default()), s.svg.clone().into_bytes()),
+        (Some(f), None, None) => {
             if !cx.local { bail!("send the file content as `data`, or upload it first") }
             (Path::new(f).file_name().context("not a file")?.to_string_lossy().to_string(), std::fs::read(f).with_context(|| format!("cannot read {f}"))?)
         }
-        (None, Some(d)) => (a.name.clone().context("give the file a `name`")?, base64::engine::general_purpose::STANDARD.decode(d).context("data is not valid base64")?),
-        _ => bail!("give either `file` or `data`"),
+        (None, Some(d), None) => (a.name.clone().context("give the file a `name`")?, base64::engine::general_purpose::STANDARD.decode(d).context("data is not valid base64")?),
+        _ => bail!("give one of `file`, `data` or `sticker`"),
     };
     cx.edit(&a.project, |l| {
         let rel = store(l, &name, &bytes)?;
         l.edit(&[Op::Set { path: format!("assets.{}", a.id), value: json!({"src": rel, "license": a.license, "source": a.source, "author": a.author, "alt": a.alt, "hash": vf_media::engine::file_hash(&l.dir.join(&rel))?}) }])?;
         Ok(json!({"id": a.id, "src": rel, "revision": l.commit(&format!("Add asset {}", a.id))?, "stamp": stamp(&l.raw)}).into())
+    })
+}
+fn import_brand(cx: &Cx, a: ImportBrand) -> Result<Out> {
+    let md = match (&a.file, a.text) {
+        (Some(f), None) => {
+            if !cx.local { bail!("send the content of the file as `text`") }
+            std::fs::read_to_string(f).with_context(|| format!("cannot read {f}"))?
+        }
+        (None, Some(t)) => t,
+        _ => bail!("give either `file` or `text`"),
+    };
+    let b = vf_core::brand::design_md(&md, &vf_render::text::has_font)?;
+    cx.edit(&a.project, |l| {
+        let ops: Vec<Op> = [("colors", &b.colors), ("fonts", &b.fonts)].into_iter().flat_map(|(k, m)| m.iter().map(move |(n, v)| (k, n, v))).map(|(k, n, v)| Op::Set { path: format!("brand.{k}.{n}"), value: v.as_str().into() }).collect();
+        let issues = l.edit(&ops)?;
+        Ok(json!({"colors": b.colors, "fonts": b.fonts, "notes": b.notes, "issues": issues, "revision": l.commit("Import brand")?, "stamp": stamp(&l.raw)}).into())
     })
 }
 /// Writes a file under `assets/` without replacing a different one.
