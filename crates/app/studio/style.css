@@ -52,7 +52,7 @@ input::placeholder,textarea::placeholder{color:var(--soft)}
 .pane{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px}
 
 .pane>*{flex:none}.pane>.chat{flex:1}
-.pane>h2,.ins h2{font-size:13px;font-weight:600}
+.pane>h2,.prop h2,.ins h2{font-size:13px;font-weight:600}
 .ins{grid-row:2/4;grid-column:3;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:12px}
 .ins .tabs,.pane .tabs{display:flex;flex-wrap:wrap;gap:2px;margin:-4px -4px 0}
 .tabs .b{padding:0 8px}
@@ -68,6 +68,7 @@ input::placeholder,textarea::placeholder{color:var(--soft)}
 .hit{position:absolute;cursor:pointer}
 .hit:hover{outline:1px solid #fffa}
 .hit.on{outline:2px solid var(--accent);cursor:move}
+.versus{position:absolute;top:12px;right:12px;display:flex;gap:2px;padding:3px;border-radius:7px;background:var(--panel)}
 .msg{position:absolute;inset:auto 12px 12px;padding:8px 12px;border-radius:6px;background:var(--panel);color:var(--bad);max-width:70ch}
 .transport{grid-column:2;grid-row:3;display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--panel);border-block:1px solid var(--line)}
 .tc{font:15px/1 var(--mono);padding:0 8px}.tc small{color:var(--soft);font-size:12px}
@@ -122,6 +123,7 @@ input::placeholder,textarea::placeholder{color:var(--soft)}
 .chat{flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:80px}
 .chat p{padding:8px 10px;border-radius:8px;background:var(--raised);white-space:pre-wrap;overflow-wrap:anywhere}
 .chat p.me{background:var(--ink);color:var(--ground);align-self:flex-end;max-width:92%}
+.prop .li{align-items:flex-start}.prop .li input{margin-top:2px;flex:none}.prop .li small{overflow-wrap:anywhere;white-space:pre-line}
 .bar2{height:4px;border-radius:2px;background:var(--well);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);transition:width .3s}
 pre{white-space:pre-wrap;font:12px/1.5 var(--mono);margin:0}
 /* storyboard and code take the stage */

@@ -256,9 +256,8 @@ impl<'a> Gen<'a> {
         };
         let tile = polys.map(|p| {
             let _ = write!(self.keys, "{:?}{:?}{:?}{:?}{:?};", o.text, o.d, o.profile, o.size, cx.r.project.font(&o.font));
-            self.tiles.push(p);
             self.n += 2;
-            (self.n - 2, self.tiles.len() - 1)
+            (self.n - 2, share(&mut self.tiles, p))
         });
         let tile = match &o.src {
             Some(src) if o.shape == Solid::Mesh => {
@@ -458,6 +457,10 @@ impl<'a> Gen<'a> {
     }
 }
 
+/// The tile of an outline. Copies of one outline share it.
+fn share(tiles: &mut Vec<Vec<Poly>>, p: Vec<Poly>) -> usize {
+    tiles.iter().position(|x| *x == p).unwrap_or_else(|| { tiles.push(p); tiles.len() - 1 })
+}
 /// Centre and half-extents of a tile, with a margin around the outline.
 fn tile_box(p: &[Poly]) -> (Pt, Pt) {
     let b = p.iter().flat_map(|x| &x.0).fold([f32::MAX, f32::MAX, f32::MIN, f32::MIN], |b, q| [b[0].min(q[0]), b[1].min(q[1]), b[2].max(q[0]), b[3].max(q[1])]);
@@ -520,7 +523,7 @@ fn half(v: f32) -> u16 {
 pub fn world(cx: &Cx, l: &Layer, w: &World, pw: u32, ph: u32) -> Result<Pixmap> {
     let gen = Gen::new(cx, w)?;
     if gen.tiles.len() > 16 {
-        bail!("a world can hold at most 16 extruded or turned solids");
+        bail!("a world can hold at most 16 different extruded or turned outlines; copies of one size are free, so vary `scale`");
     }
     // Structure is generated once per layer; motion only changes uniforms.
     let c0 = Ctx { t: l.common.start, ..cx.c };
@@ -596,6 +599,13 @@ pub fn shader(cx: &Cx, s: &vf_core::Shader, w: u32, h: u32) -> Result<Pixmap> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn copies_of_an_outline_share_a_tile() {
+        let tri = |h: f32| vec![(vec![[0.0, h], [1.0, 0.0], [-1.0, 0.0]], true)];
+        let mut t = vec![];
+        assert_eq!([1.0, 2.0, 1.0, 2.0].map(|h| share(&mut t, tri(h))), [0, 1, 0, 1]);
+        assert_eq!(t.len(), 2);
+    }
     #[test]
     fn outline_distances_and_half_floats() {
         let sq = vec![(vec![[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]], true)];

@@ -42,7 +42,7 @@ mod tests {
         let mut l = vf_core::Loaded::new(t.0.clone(), json!({"scenes": [{"id": "a", "duration": 2, "layers": [{"id": "t", "type": "text", "text": "Hi"}]}]})).unwrap();
         l.save().unwrap();
         let c = Crew { model: Some(&m), limits: Default::default(), log: &vf_media::quiet, cancel: &AtomicBool::new(false) };
-        let n = c.direct(&mut l, "make the title bigger", None).unwrap();
+        let (n, _) = c.direct(&mut l, "make the title bigger", None, false).unwrap();
         assert_eq!((n.applied, n.rejected.len(), &l.raw["scenes"][0]["layers"][0]["size"]), (1, 2, &json!(150)));
         let q = api.last_request().json();
         assert_eq!(q["model"], llm::DEFAULT_MODEL);
@@ -51,7 +51,7 @@ mod tests {
         assert!(State::load(&t.0).unwrap().usage.len() == 1);
         // A spent budget stops further requests.
         let c = Crew { limits: Limits { cost: 0.0, ..Default::default() }, ..c };
-        assert!(c.direct(&mut l, "again", None).unwrap_err().to_string().contains("cost limit"));
+        assert!(c.direct(&mut l, "again", None, false).unwrap_err().to_string().contains("cost limit"));
     }
     #[test]
     fn roles_follow_the_material() {

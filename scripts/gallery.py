@@ -72,7 +72,7 @@ def style(id):
 
 def hero(_):
     """The README's opening: one scene, with the style changing on each beat."""
-    names = ["candy", "blueprint", "swiss", "art-deco", "arcade", "terracotta", "neon", "chalk", "arctic", "stained-glass", "acid", "editorial"]
+    names = ["candy", "blueprint", "swiss", "grand-foyer", "arcade", "terracotta", "neon", "chalk", "arctic", "leaded-window", "acid", "editorial"]
     fonts = json.loads((ROOT / "library/styles.json").read_text())
     sizes = {"Press Start 2P": 60, "Archivo Black": 100, "Orbitron": 84, "Syne": 88, "JetBrains Mono": 100, "Bebas Neue": 170, "Caveat": 160, "Cormorant Garamond": 140}
     beat, w, h = 0.75, 1280, 520

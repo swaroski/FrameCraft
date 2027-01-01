@@ -1,0 +1,547 @@
+{
+ "params": {
+  "title": {
+   "default": "Hi, I'm Pip",
+   "about": "What the mascot says, up to 4 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "I find the things you lost",
+   "about": "What it does for people",
+   "slot": "body"
+  },
+  "body": {
+   "default": "#e8603c",
+   "about": "Clay colour of the body"
+  },
+  "leaf": {
+   "default": "#4f8a4b",
+   "about": "Clay colour of the sprout"
+  },
+  "set": {
+   "default": "#8fc3c4",
+   "about": "Colour of the table and wall"
+  }
+ },
+ "project": {
+  "style": "terracotta"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 28,
+    "bloom": 0.1,
+    "alt": "A small clay figure with a sprout on its head lands, squashes and waves",
+    "camera": {
+     "pos": [
+      "(w>h?-1.55:0)",
+      1.9,
+      "w>h?8.2:13.5"
+     ],
+     "target": [
+      "(w>h?-1.55:0)",
+      "w>h?1.35:2.3",
+      0
+     ],
+     "fov": 30
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "{{set}}",
+     "horizon": "{{set}}",
+     "ground": "{{set}}",
+     "sun": 0.5,
+     "sunAzimuth": -35,
+     "sunElevation": 48,
+     "ambient": 0.75
+    },
+    "fog": {
+     "color": "{{set}}",
+     "density": 0.005
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -3.5,
+       5,
+       4.5
+      ],
+      "target": [
+       0,
+       1.2,
+       0
+      ],
+      "intensity": 62,
+      "size": 1.1,
+      "color": "#fff1dc"
+     }
+    ],
+    "materials": {
+     "set": {
+      "color": "{{set}}",
+      "roughness": 0.95
+     },
+     "clay": {
+      "color": "{{body}}",
+      "roughness": 0.62,
+      "pattern": "leather",
+      "scale": 0.5,
+      "bump": 0.18,
+      "color2": "{{body}}"
+     },
+     "leaf": {
+      "color": "{{leaf}}",
+      "roughness": 0.65
+     },
+     "dark": {
+      "color": "#5b2a20",
+      "roughness": 0.7
+     },
+     "cheek": {
+      "color": "#d9533f",
+      "roughness": 0.8
+     },
+     "eye": {
+      "color": "#1d1413",
+      "roughness": 0.3,
+      "coat": 0.5
+     }
+    },
+    "objects": [
+     {
+      "id": "cove",
+      "shape": "group",
+      "material": "set",
+      "children": [
+       {
+        "id": "table",
+        "shape": "box",
+        "size": [
+         40,
+         1,
+         24
+        ],
+        "pos": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "id": "wall",
+        "shape": "box",
+        "size": [
+         40,
+         20,
+         1
+        ],
+        "pos": [
+         0,
+         10,
+         -8
+        ],
+        "op": "smooth",
+        "blend": 5
+       }
+      ]
+     },
+     {
+      "id": "body",
+      "shape": "group",
+      "material": "clay",
+      "displace": 0.018,
+      "displaceScale": 0.22,
+      "children": [
+       {
+        "id": "belly",
+        "shape": "ellipsoid",
+        "pos": [
+         "0*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*0.82",
+         "0.82*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+         0
+        ],
+        "size": [
+         "0.88*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))",
+         "0.8*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))",
+         0.78
+        ]
+       },
+       {
+        "id": "head",
+        "shape": "ellipsoid",
+        "pos": [
+         "0*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.62",
+         "1.62*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+         0.02
+        ],
+        "size": [
+         "0.7*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))",
+         "0.62*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))",
+         0.64
+        ],
+        "op": "smooth",
+        "blend": 0.42
+       },
+       {
+        "id": "arm0",
+        "shape": "sphere",
+        "pos": [
+         "0.72*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0+0.0*cos((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         "1.0*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)+0.0*sin((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         0.12
+        ],
+        "size": [
+         0.2,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "arm1",
+        "shape": "sphere",
+        "pos": [
+         "0.72*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0+0.22*cos((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         "1.0*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)+0.22*sin((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         0.12
+        ],
+        "size": [
+         0.185,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "arm2",
+        "shape": "sphere",
+        "pos": [
+         "0.72*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0+0.44*cos((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         "1.0*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)+0.44*sin((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         0.12
+        ],
+        "size": [
+         0.18,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "arm3",
+        "shape": "sphere",
+        "pos": [
+         "0.72*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0+0.66*cos((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         "1.0*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)+0.66*sin((-0.75+smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))*(1.75+0.38*sin(((floor(t*12)/12)-1.8)*9))))",
+         0.12
+        ],
+        "size": [
+         0.215,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "rest0",
+        "shape": "sphere",
+        "pos": [
+         "-0.72*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0",
+         "1.0*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+         0.16
+        ],
+        "size": [
+         0.2,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "rest1",
+        "shape": "sphere",
+        "pos": [
+         "-0.885*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0",
+         "0.745*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+         0.16
+        ],
+        "size": [
+         0.185,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       },
+       {
+        "id": "rest2",
+        "shape": "sphere",
+        "pos": [
+         "-1.05*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.0",
+         "0.49*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+         0.16
+        ],
+        "size": [
+         0.215,
+         1,
+         1
+        ],
+        "op": "smooth",
+        "blend": 0.28
+       }
+      ]
+     },
+     {
+      "id": "footL",
+      "shape": "ellipsoid",
+      "pos": [
+       "-0.4*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*0.15",
+       "0.15*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.3
+      ],
+      "size": [
+       "0.3*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))",
+       "0.17*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))",
+       0.4
+      ],
+      "material": "dark"
+     },
+     {
+      "id": "footR",
+      "shape": "ellipsoid",
+      "pos": [
+       "0.4*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*0.15",
+       "0.15*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.3
+      ],
+      "size": [
+       "0.3*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))",
+       "0.17*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))",
+       0.4
+      ],
+      "material": "dark"
+     },
+     {
+      "id": "eyeL",
+      "shape": "ellipsoid",
+      "pos": [
+       "-0.25*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.7",
+       "1.72*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.63
+      ],
+      "size": [
+       0.1,
+       "0.145*(mod((floor(t*12)/12),2.6)>2.42?0.14:1)",
+       0.08
+      ],
+      "material": "eye"
+     },
+     {
+      "id": "eyeR",
+      "shape": "ellipsoid",
+      "pos": [
+       "0.25*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.7",
+       "1.72*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.63
+      ],
+      "size": [
+       0.1,
+       "0.145*(mod((floor(t*12)/12),2.6)>2.42?0.14:1)",
+       0.08
+      ],
+      "material": "eye"
+     },
+     {
+      "id": "cheekL",
+      "shape": "ellipsoid",
+      "pos": [
+       "-0.43*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.5",
+       "1.5*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.56
+      ],
+      "size": [
+       0.12,
+       0.08,
+       0.07
+      ],
+      "rot": [
+       0,
+       -40,
+       0
+      ],
+      "material": "cheek"
+     },
+     {
+      "id": "cheekR",
+      "shape": "ellipsoid",
+      "pos": [
+       "0.43*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.5",
+       "1.5*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.56
+      ],
+      "size": [
+       0.12,
+       0.08,
+       0.07
+      ],
+      "rot": [
+       0,
+       40,
+       0
+      ],
+      "material": "cheek"
+     },
+     {
+      "id": "mouth",
+      "shape": "ellipsoid",
+      "pos": [
+       "0*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*1.47",
+       "1.46*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0.68
+      ],
+      "size": [
+       0.13,
+       "0.03+0.07*smoothstep(1.3,1.8,(floor(t*12)/12))*(1-smoothstep(4.7,5.2,(floor(t*12)/12)))",
+       0.06
+      ],
+      "material": "eye"
+     },
+     {
+      "id": "stem",
+      "shape": "capsule",
+      "pos": [
+       "0*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*2.3",
+       "2.3*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0
+      ],
+      "size": [
+       0.055,
+       0.13,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       "-8+14*sin((floor(t*12)/12)*3.1)"
+      ],
+      "material": "leaf"
+     },
+     {
+      "id": "leafL",
+      "shape": "ellipsoid",
+      "pos": [
+       "-0.24*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*2.5",
+       "2.5*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0
+      ],
+      "size": [
+       0.28,
+       0.07,
+       0.15
+      ],
+      "rot": [
+       0,
+       0,
+       "-24+9*sin((floor(t*12)/12)*3.1)"
+      ],
+      "material": "leaf"
+     },
+     {
+      "id": "leafR",
+      "shape": "ellipsoid",
+      "pos": [
+       "0.22*(2-((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75))))+(0.05*sin((floor(t*12)/12)*1.7))*2.53",
+       "2.53*((floor(t*12)/12)<0.75?1.06:1-0.3*exp(-5*((floor(t*12)/12)-0.75))*cos(13*((floor(t*12)/12)-0.75)))+((floor(t*12)/12)<0.75?3.6*(1-pow((floor(t*12)/12)/0.75,2)):0)",
+       0
+      ],
+      "size": [
+       0.25,
+       0.07,
+       0.14
+      ],
+      "rot": [
+       0,
+       0,
+       "30+9*sin((floor(t*12)/12)*3.1)"
+      ],
+      "material": "leaf"
+     }
+    ]
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 130,
+    "y": 540,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 138,
+    "width": 820,
+    "maxLines": 2,
+    "lineHeight": 1.02,
+    "weight": 700,
+    "color": "#3a1a12",
+    "start": 1.5,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.5
+    },
+    "portrait": {
+     "x": "50%",
+     "y": "20%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "width": "86%"
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "body",
+    "x": 134,
+    "y": 580,
+    "anchor": [
+     0,
+     0
+    ],
+    "align": "left",
+    "size": 46,
+    "width": 720,
+    "maxLines": 2,
+    "color": "#3a1a12",
+    "start": 2.1,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5
+    },
+    "portrait": {
+     "x": "50%",
+     "y": "22%",
+     "anchor": [
+      0.5,
+      0
+     ],
+     "align": "center",
+     "width": "80%"
+    }
+   }
+  ]
+ }
+}

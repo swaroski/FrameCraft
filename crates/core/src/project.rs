@@ -76,6 +76,8 @@ pub struct SceneTiming {
 pub struct Loaded {
     pub dir: PathBuf,
     pub raw: Value,
+    /// The one changing this is a model, an agent or automatic repair, so locked items stay as they are.
+    pub guarded: bool,
 }
 
 /// Splits narration into plain text and marks. Returns (text, [(mark, word index)]).
@@ -127,10 +129,10 @@ impl Loaded {
         }
         let raw: Value = serde_json::from_slice(&std::fs::read(&file)?).with_context(|| format!("{} is not valid JSON", file.display()))?;
         let dir = file.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).canonicalize().map(plain)?;
-        Ok(Loaded { dir, raw: migrate(raw)? })
+        Ok(Loaded { dir, raw: migrate(raw)?, guarded: false })
     }
     pub fn new(dir: PathBuf, raw: Value) -> Result<Self> {
-        Ok(Loaded { dir, raw: migrate(raw)? })
+        Ok(Loaded { dir, raw: migrate(raw)?, guarded: false })
     }
     /// Writes atomically so an interrupted save cannot lose the project.
     pub fn save(&self) -> Result<()> {
@@ -254,7 +256,7 @@ pub fn migrate(mut v: Value) -> Result<Value> {
 
 fn apply_style(root: &mut JMap<String, Value>) -> Result<()> {
     let name = root.get("style").and_then(Value::as_str).unwrap_or("editorial").to_string();
-    let st = library::styles().get(&name).with_context(|| format!("unknown style \"{name}\". Available: {}", library::styles().keys().cloned().collect::<Vec<_>>().join(", ")))?;
+    let st = library::styles().get(library::renamed(&name)).with_context(|| format!("unknown style \"{name}\". Available: {}", library::styles().keys().cloned().collect::<Vec<_>>().join(", ")))?;
     let b = root.entry("brand").or_insert_with(|| json!({}));
     for (k, src) in [("colors", &st.colors), ("fonts", &st.fonts)] {
         let m = b.as_object_mut().context("brand must be an object")?.entry(k).or_insert_with(|| json!({}));

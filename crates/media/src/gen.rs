@@ -58,6 +58,8 @@ pub struct Model {
     pub prompt_field: Option<String>,
     /// US dollars per call, when known.
     pub cost: Option<f64>,
+    /// US dollars by `resolution`. For a model with a `duration`, the price of one second.
+    pub prices: BTreeMap<String, f64>,
     pub license: String,
     pub workflow: Option<Value>,
     /// Setting name to workflow pointer.
@@ -102,7 +104,7 @@ pub struct Request {
     pub model: String,
     pub prompt: String,
     pub params: Map<String, Value>,
-    /// Input name to asset id or project file, including earlier results.
+    /// Input name to asset id or project file, including earlier results. Write film@12.5 for the film's own picture at 12.5 seconds. A clip given as a picture lends its last frame, or its first one for `end`.
     pub inputs: BTreeMap<String, String>,
     /// Refuse when the known price is higher.
     pub max_cost: Option<f64>,
@@ -123,6 +125,11 @@ pub struct Generation {
     /// Project-relative output.
     pub output: String,
     pub error: String,
+    /// Where the provider reports on this job. Kept until the file is here, so a paid job is picked up again and never sent twice.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub poll: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub result_url: Option<String>,
 }
 
 pub fn config_file() -> PathBuf {
@@ -155,6 +162,13 @@ fn expand(s: &str) -> Result<String> {
         r = &r[b + 1..];
     }
     Ok(o + r)
+}
+
+/// What a call costs with these settings, when known.
+pub fn price(m: &Model, params: &Map<String, Value>) -> Option<f64> {
+    if m.prices.is_empty() { return m.cost }
+    let each = m.prices.get(params.get("resolution").and_then(Value::as_str).unwrap_or_default())?;
+    Some(each * params.get("duration").and_then(Value::as_f64).unwrap_or(1.0))
 }
 
 /// Fills defaults and checks every setting against the model's limits.
@@ -192,7 +206,7 @@ pub fn validate(name: &str, m: &Model, q: &Request) -> Result<Map<String, Value>
     if let Some(k) = q.inputs.keys().find(|k| !m.inputs.contains_key(*k)) {
         bail!("\"{name}\" has no input \"{k}\"");
     }
-    if let (Some(c), Some(x)) = (m.cost, q.max_cost) {
+    if let (Some(c), Some(x)) = (price(m, &out), q.max_cost) {
         if c > x {
             bail!("\"{name}\" costs about ${c:.3} per call, above the limit of ${x:.3}");
         }
@@ -226,20 +240,27 @@ pub fn generate(l: &Loaded, q: &Request, log: Log) -> Result<PathBuf> {
     let reg = registry()?;
     let m = reg.models.get(&q.model).with_context(|| format!("unknown model \"{}\". Available: {}", q.model, reg.models.keys().cloned().collect::<Vec<_>>().join(", ")))?;
     let p = reg.providers.get(&m.provider).with_context(|| format!("model \"{}\" names unknown provider \"{}\"", q.model, m.provider))?;
-    let params = validate(&q.model, m, q)?;
     let proj = l.project().ok();
+    let mut fitted = q.clone();
+    if let (Some(p), Some(a)) = (&proj, m.params.get("aspect_ratio")) {
+        // The film's own shape, where the model offers it.
+        let film = p.output.width as f64 / p.output.height as f64;
+        let same = |v: &&Value| v.as_str().and_then(|s| s.split_once(':')).and_then(|(a, b)| Some(a.parse::<f64>().ok()? / b.parse::<f64>().ok()?)).is_some_and(|r| (r / film - 1.0).abs() < 0.02);
+        if let Some(v) = a.r#enum.iter().find(same) { fitted.params.entry("aspect_ratio").or_insert(v.clone()); }
+    }
+    let q = &fitted;
+    let params = validate(&q.model, m, q)?;
     let files: Vec<(String, PathBuf)> = q.inputs.iter().map(|(k, r)| {
         let f = match &proj { Some(p) => l.file(p, r)?, None => safe_join(&l.dir, r)? };
         if !f.is_file() { bail!("input \"{k}\": {r} does not exist") }
         Ok((k.clone(), f))
     }).collect::<Result<_>>()?;
     let id = key(m, q, &params, &files)?;
-    if let Some(g) = std::fs::read(l.dir.join(format!(".video/generations/{id}.json"))).ok().and_then(|b| serde_json::from_slice::<Generation>(&b).ok()) {
-        if g.status == "done" && l.dir.join(&g.output).is_file() {
-            return Ok(l.dir.join(g.output));
-        }
+    let old = std::fs::read(l.dir.join(format!(".video/generations/{id}.json"))).ok().and_then(|b| serde_json::from_slice::<Generation>(&b).ok()).unwrap_or_default();
+    if old.status == "done" && l.dir.join(&old.output).is_file() {
+        return Ok(l.dir.join(old.output));
     }
-    let mut g = Generation { id: id.clone(), status: "running".into(), request: q.clone(), task: m.task.clone(), provider: m.provider.clone(), remote: m.remote.clone(), created: SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(), cost: m.cost, ..Default::default() };
+    let mut g = Generation { id: id.clone(), status: "running".into(), request: q.clone(), task: m.task.clone(), provider: m.provider.clone(), remote: m.remote.clone(), created: SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(), cost: price(m, &params), poll: old.poll, result_url: old.result_url, ..Default::default() };
     record(l, &g)?;
     stage(log, format!("generating with {}", q.model));
     let t0 = Instant::now();
@@ -247,10 +268,11 @@ pub fn generate(l: &Loaded, q: &Request, log: Log) -> Result<PathBuf> {
     let r = (|| {
         std::fs::create_dir_all(&dir)?;
         let t = tools::tempdir(&dir)?;
+        let files = files.iter().map(|(k, f)| Ok((k.clone(), if m.inputs[k].kind == "image" { still(f, k == "end", &t.0.join(format!("in-{k}.png")))? } else { f.clone() }))).collect::<Result<Vec<_>>>()?;
         let f = match p.kind.as_str() {
             "builtin" => builtin(&q.model, &params, &files, &t.0)?,
             "comfyui" => comfy(p, m, q, &params, &files, &t.0)?,
-            "http" => http(p, m, q, &params, &files, &t.0)?,
+            "http" => http(p, m, q, &params, &files, &t.0, &mut g, &|g| record(l, g))?,
             k => bail!("provider \"{}\" has unknown kind \"{k}\"", m.provider),
         };
         let out = dir.join(format!("{id}.{}", f.extension().and_then(|e| e.to_str()).unwrap_or("bin")));
@@ -259,11 +281,25 @@ pub fn generate(l: &Loaded, q: &Request, log: Log) -> Result<PathBuf> {
     })();
     g.seconds = (t0.elapsed().as_secs_f64() * 100.0).round() / 100.0;
     match &r {
-        Ok(f) => { g.status = "done".into(); g.output = f.strip_prefix(&l.dir)?.to_string_lossy().replace('\\', "/") }
+        Ok(f) => { g.poll.clear(); g.result_url = None; g.status = "done".into(); g.output = f.strip_prefix(&l.dir)?.to_string_lossy().replace('\\', "/") }
         Err(e) => { g.status = "failed".into(); g.cost = None; g.error = format!("{e:#}") }
     }
     record(l, &g)?;
     r
+}
+
+/// A picture as it is, or one frame of a clip.
+fn still(f: &Path, first: bool, out: &Path) -> Result<PathBuf> {
+    let ext = f.extension().and_then(|e| e.to_str()).unwrap_or_default().to_lowercase();
+    if !["mp4", "mov", "webm", "mkv", "m4v", "gif"].contains(&ext.as_str()) { return Ok(f.into()) }
+    let mut c = ffmpeg::cmd()?;
+    c.args(ffmpeg::LOCAL);
+    if !first { c.args(["-sseof", "-1"]); }
+    c.arg("-i").arg(f).args(["-an", "-update", "1"]);
+    if first { c.args(["-frames:v", "1"]); }
+    ffmpeg::run({ c.arg(out); c }, "taking a frame")?;
+    if !out.is_file() { bail!("{} has no picture to take", f.display()) }
+    Ok(out.into())
 }
 
 fn builtin(name: &str, q: &Map<String, Value>, files: &[(String, PathBuf)], t: &Path) -> Result<PathBuf> {
@@ -302,6 +338,13 @@ fn origin(u: &str) -> &str {
     let s = u.find("://").map(|i| i + 3).unwrap_or(0);
     &u[..u[s..].find('/').map(|i| i + s).unwrap_or(u.len())]
 }
+/// The provider's own refusal, unlike a lost connection.
+#[derive(Debug)]
+struct Refused(u16, String);
+impl std::fmt::Display for Refused {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { f.write_str(&self.1) }
+}
+impl std::error::Error for Refused {}
 enum Reply {
     Json(Value),
     File(Vec<u8>, String),
@@ -324,7 +367,7 @@ fn send(p: &Provider, url: &str, body: Option<&Value>) -> Result<Reply> {
     let ty = r.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default().split(';').next().unwrap_or_default().to_lowercase();
     let b = r.body_mut().with_config().limit(MAX_BYTES).read_to_vec()?;
     if !r.status().is_success() {
-        bail!("{} answered {}: {}", origin(url), r.status(), String::from_utf8_lossy(&b).chars().take(300).collect::<String>());
+        bail!(Refused(r.status().as_u16(), format!("{} answered {}: {}", origin(url), r.status(), String::from_utf8_lossy(&b).chars().take(300).collect::<String>())));
     }
     if ty.contains("json") { Ok(Reply::Json(serde_json::from_slice(&b)?)) } else { Ok(Reply::File(b, ty)) }
 }
@@ -348,16 +391,42 @@ fn media(v: &Value) -> Option<String> {
         _ => None,
     }
 }
+/// Writes a request from its template. `$input` and `*` stand for every setting that has no place of its own,
+/// `$name` for one of them. A part that needs a missing one is left out.
 fn fill(t: &Value, input: &Map<String, Value>, remote: &str) -> Value {
-    match t {
-        Value::String(s) if s == "$input" => Value::Object(input.clone()),
-        Value::String(s) if s == "$remote" => remote.into(),
-        Value::Object(o) => {
-            let mut m = Map::new();
-            for (k, v) in o { if k == "*" { m.extend(input.clone()) } else { m.insert(k.clone(), fill(v, input, remote)); } }
-            Value::Object(m)
+    fn named(t: &Value, out: &mut Vec<String>) {
+        match t {
+            Value::String(s) => out.extend(s.strip_prefix('$').map(String::from)),
+            Value::Array(a) => a.iter().for_each(|v| named(v, out)),
+            Value::Object(o) => o.values().for_each(|v| named(v, out)),
+            _ => {}
         }
-        v => v.clone(),
+    }
+    fn go(t: &Value, input: &Map<String, Value>, rest: &Map<String, Value>, remote: &str) -> Option<Value> {
+        Some(match t {
+            Value::String(s) if s == "$input" => Value::Object(rest.clone()),
+            Value::String(s) if s == "$remote" => remote.into(),
+            Value::String(s) if s.starts_with('$') => input.get(&s[1..])?.clone(),
+            Value::Array(a) => {
+                let v: Vec<Value> = a.iter().filter_map(|v| go(v, input, rest, remote)).collect();
+                if v.is_empty() && !a.is_empty() { return None }
+                v.into()
+            }
+            Value::Object(o) => {
+                let mut m = Map::new();
+                for (k, v) in o { if k == "*" { m.extend(rest.clone()) } else { m.insert(k.clone(), go(v, input, rest, remote)?); } }
+                Value::Object(m)
+            }
+            v => v.clone(),
+        })
+    }
+    let mut own = vec![];
+    named(t, &mut own);
+    let rest: Map<String, Value> = input.iter().filter(|(k, _)| !own.contains(k)).map(|(k, v)| (k.clone(), v.clone())).collect();
+    match t {
+        // At the top, only the part that lacks something goes.
+        Value::Object(o) => o.iter().flat_map(|(k, v)| if k == "*" { rest.clone() } else { go(v, input, &rest, remote).map(|v| (k.clone(), v)).into_iter().collect() }).collect(),
+        t => go(t, input, &rest, remote).unwrap_or_default(),
     }
 }
 fn data_uri(f: &Path) -> Result<String> {
@@ -365,7 +434,8 @@ fn data_uri(f: &Path) -> Result<String> {
     Ok(format!("data:{};base64,{}", crate::web::mime(&f.to_string_lossy()), B64.encode(std::fs::read(f)?)))
 }
 
-fn http(p: &Provider, m: &Model, q: &Request, params: &Map<String, Value>, files: &[(String, PathBuf)], t: &Path) -> Result<PathBuf> {
+#[allow(clippy::too_many_arguments)]
+fn http(p: &Provider, m: &Model, q: &Request, params: &Map<String, Value>, files: &[(String, PathBuf)], t: &Path, g: &mut Generation, save: &dyn Fn(&Generation) -> Result<()>) -> Result<PathBuf> {
     let mut input = params.clone();
     if !q.prompt.is_empty() { input.insert(m.prompt_field.clone().unwrap_or("prompt".into()), q.prompt.clone().into()); }
     for (k, f) in files { input.insert(k.clone(), data_uri(f)?.into()); }
@@ -374,22 +444,35 @@ fn http(p: &Provider, m: &Model, q: &Request, params: &Map<String, Value>, files
     let pick = |a: &Option<String>, b: &Option<String>| a.clone().or(b.clone());
     let path = pick(&c.submit, &d.submit).context("the provider has no submit address")?.replace("{remote}", &m.remote);
     let body = fill(c.body.as_ref().or(d.body.as_ref()).unwrap_or(&json!({"*": "$input"})), &input, &m.remote);
-    let mut v = match send(p, &format!("{}{path}", p.url.trim_end_matches('/')), Some(&body))? { Reply::File(b, ty) => return store(b, &ty, "", t), Reply::Json(v) => v };
+    let resumed = !g.poll.is_empty();
+    let mut v = if resumed { Value::Null } else { match send(p, &format!("{}{path}", p.url.trim_end_matches('/')), Some(&body))? { Reply::File(b, ty) => return store(b, &ty, "", t), Reply::Json(v) => v } };
     if let Some(ptr) = pick(&c.poll, &d.poll) {
-        let url = v.pointer(&ptr).and_then(Value::as_str).context("the provider gave no address to follow")?.to_string();
-        let result = pick(&c.result_url, &d.result_url).and_then(|r| v.pointer(&r)?.as_str().map(String::from));
+        if !resumed {
+            g.poll = v.pointer(&ptr).and_then(Value::as_str).context("the provider gave no address to follow")?.to_string();
+            g.result_url = pick(&c.result_url, &d.result_url).and_then(|r| v.pointer(&r)?.as_str().map(String::from));
+            save(g)?;
+        }
+        let (url, result) = (g.poll.clone(), g.result_url.clone());
         let st = pick(&c.status, &d.status).unwrap_or("/status".into());
         let (done, failed) = (if c.done.is_empty() { &d.done } else { &c.done }, if c.failed.is_empty() { &d.failed } else { &c.failed });
-        let (t0, mut wait) = (Instant::now(), 400u64);
+        let (t0, mut wait, mut lost) = (Instant::now(), 400u64, 0);
         loop {
             let s = v.pointer(&st).and_then(Value::as_str).unwrap_or_default().to_string();
             if done.contains(&s) { break }
-            if failed.contains(&s) { bail!("the provider reported: {}", v.get("error").map(|e| e.to_string()).unwrap_or(s)) }
+            if failed.contains(&s) { g.poll.clear(); bail!("the provider reported: {}", v.get("error").map(|e| e.to_string()).unwrap_or(s)) }
             if t0.elapsed() > Duration::from_secs(1800) { bail!("no result after 30 minutes") }
             std::thread::sleep(Duration::from_millis(wait));
             wait = (wait * 3 / 2).min(8000);
-            let Reply::Json(n) = send(p, &url, None)? else { bail!("unexpected reply while waiting") };
-            v = n;
+            match send(p, &url, None) {
+                Ok(Reply::Json(n)) => { v = n; lost = 0 }
+                Ok(_) => bail!("unexpected reply while waiting"),
+                Err(e) => {
+                    let gone = e.downcast_ref::<Refused>().is_some_and(|r| (400..500).contains(&r.0) && r.0 != 429);
+                    if gone { g.poll.clear() }
+                    lost += 1;
+                    if gone || lost > 5 { return Err(e) }
+                }
+            }
         }
         if let Some(u) = result {
             v = match send(p, &u, None)? { Reply::Json(v) => v, Reply::File(b, ty) => return store(b, &ty, &u, t) };
@@ -552,6 +635,67 @@ mod tests {
         assert!(c.is_file() && log.lock().unwrap().iter().any(|r| r.0 == "/view?filename=a%20b.png&subfolder=&type=output"));
         assert!(!std::fs::read_to_string(d.0.join(".video/generations").join(format!("{}.json", history(&l)[0].id))).unwrap().contains("k1"));
         assert_eq!(history(&l).iter().filter(|g| g.status == "done").count(), 2);
+    }
+    #[test]
+    fn a_template_places_pictures_and_leaves_out_what_is_missing() {
+        let pic = |n: &str, f: &str| json!({"type": "image_url", "frame_type": f, "image_url": {"url": n}});
+        let body = json!({"*": "$input", "model": "$remote", "frame_images": [pic("$start", "first_frame"), pic("$end", "last_frame")]});
+        let input = |v: Value| v.as_object().unwrap().clone();
+        assert_eq!(fill(&body, &input(json!({"prompt": "x", "start": "data:a"})), "m"), json!({"prompt": "x", "model": "m", "frame_images": [pic("data:a", "first_frame")]}));
+        assert_eq!(fill(&body, &input(json!({"prompt": "$5 off"})), "m"), json!({"prompt": "$5 off", "model": "m"}));
+    }
+    #[test]
+    fn built_in_models_are_complete_and_priced() {
+        let r: Registry = serde_json::from_str(include_str!("../../../library/models.json")).unwrap();
+        for (k, m) in &r.models {
+            assert!(r.providers.contains_key(&m.provider), "{k}");
+            // Every picture an OpenRouter model takes has a place in its request.
+            if m.provider == "openrouter" { let b = m.call.body.as_ref().unwrap().to_string(); assert!(m.inputs.keys().all(|i| b.contains(&format!("\"${i}\""))), "{k}") }
+        }
+        let q = |p: Value, max| Request { params: p.as_object().unwrap().clone(), max_cost: Some(max), ..Default::default() };
+        let m = &r.models["openrouter-omni"];
+        let p = validate("omni", m, &q(json!({"duration": 10}), 0.7)).unwrap();
+        assert!((price(m, &p).unwrap() - 0.695).abs() < 1e-9);
+        assert!(validate("omni", m, &q(json!({"duration": 10, "resolution": "4K"}), 0.7)).unwrap_err().to_string().contains("above the limit"));
+    }
+    #[test]
+    fn a_paid_job_is_picked_up_again() {
+        use std::sync::{Arc, Mutex};
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let seen: Arc<Mutex<Vec<String>>> = Default::default();
+        let (b, log) = (base.clone(), seen.clone());
+        std::thread::spawn(move || for s in l.incoming() {
+            let mut s = s.unwrap();
+            let mut r = BufReader::new(s.try_clone().unwrap());
+            let (mut first, mut len) = (String::new(), 0);
+            r.read_line(&mut first).unwrap();
+            loop {
+                let mut h = String::new();
+                r.read_line(&mut h).unwrap();
+                if let Some(v) = h.to_lowercase().strip_prefix("content-length:") { len = v.trim().parse().unwrap() }
+                if h.trim().is_empty() { break }
+            }
+            r.read_exact(&mut vec![0; len]).unwrap();
+            let path = first.split(' ').nth(1).unwrap().to_string();
+            let n = { let mut g = log.lock().unwrap(); g.push(path.clone()); g.iter().filter(|p| **p == path).count() };
+            // The first download breaks, as a lost connection would.
+            let (code, ty, out) = match path.as_str() {
+                "/make" => (200, "application/json", json!({"poll": format!("{b}/job"), "status": "wait"}).to_string()),
+                "/job" => (200, "application/json", json!({"status": "ok", "out": [format!("{b}/file.mp3")]}).to_string()),
+                _ if n == 1 => (500, "text/plain", "later".into()),
+                _ => (200, "audio/mpeg", "sound".into()),
+            };
+            let _ = write!(s, "HTTP/1.1 {code} X\r\nContent-Type: {ty}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{out}", out.len());
+        });
+        let p: Provider = serde_json::from_value(json!({"kind": "http", "url": base, "submit": "/make", "poll": "/poll", "status": "/status", "done": ["ok"], "result": "/out"})).unwrap();
+        let (m, q, d) = (Model::default(), Request::default(), tools::tempdir(&std::env::temp_dir()).unwrap());
+        let (mut g, saved) = (Generation::default(), Mutex::new(String::new()));
+        let mut go = || http(&p, &m, &q, &Map::new(), &[], &d.0, &mut g, &|g| { *saved.lock().unwrap() = g.poll.clone(); Ok(()) });
+        assert!(format!("{:#}", go().unwrap_err()).contains("500"));
+        assert!(saved.lock().unwrap().ends_with("/job"), "the job must be on record before we wait for it");
+        assert_eq!(std::fs::read(go().unwrap()).unwrap(), b"sound");
+        assert_eq!(seen.lock().unwrap().iter().filter(|p| *p == "/make").count(), 1, "the job must not be paid for twice");
     }
     #[test]
     fn schema_import_exposes_settings() {

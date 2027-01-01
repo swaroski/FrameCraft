@@ -240,7 +240,10 @@ pub fn describe(l: &Loaded, p: &Project, s: &Scene) -> Result<Vec<String>> {
             Kind::Blender(b) => b.script.iter().chain(&b.file).for_each(|f| add(f)),
             Kind::Command(k) => k.run.iter().filter(|a| l.file(p, a).is_ok_and(|f| f.is_file())).for_each(|a| add(a)),
             Kind::Web(w) => match vf_core::project::safe_join(&l.dir, &w.src).and_then(|f| if f.parent() == Some(&l.dir) { file_hash(&f) } else { dir_hash(f.parent().unwrap()) }) { Ok(h) => out.push(h), Err(e) => err = Some(e) },
-            Kind::Generated(g) => out.push(json!([g.provider, g.prompt, g.params]).to_string()),
+            Kind::Generated(g) => {
+                g.params.values().filter_map(|v| v.as_str()).filter(|r| l.file(p, r).is_ok_and(|f| f.is_file())).for_each(&mut add);
+                out.push(json!([g.provider, g.prompt, g.params]).to_string())
+            }
             _ => {}
         }
     });

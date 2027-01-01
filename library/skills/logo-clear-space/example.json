@@ -1,0 +1,236 @@
+{
+ "params": {
+  "mark": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z M26 0 A26 26 0 1 0 -26 0 A26 26 0 1 0 26 0 Z",
+   "about": "SVG path of the mark"
+  },
+  "name": {
+   "default": "Fernway",
+   "about": "Brand name"
+  },
+  "unit": {
+   "default": "x",
+   "about": "Name of the unit"
+  },
+  "rule": {
+   "default": "Keep one x free on every side",
+   "about": "The rule in words",
+   "slot": "body"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "zone",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960,
+    "y": 470,
+    "width": [
+     [
+      1,
+      1120
+     ],
+     [
+      1.7,
+      1360,
+      "outCubic"
+     ]
+    ],
+    "height": [
+     [
+      1,
+      480
+     ],
+     [
+      1.7,
+      720,
+      "outCubic"
+     ]
+    ],
+    "fill": "accent",
+    "opacity": [
+     [
+      1,
+      0
+     ],
+     [
+      1.4,
+      0.16
+     ]
+    ],
+    "role": "decor"
+   },
+   {
+    "id": "box",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960,
+    "y": 470,
+    "width": 1120,
+    "height": 480,
+    "fill": "bg",
+    "role": "decor"
+   },
+   {
+    "id": "m",
+    "type": "shape",
+    "shape": "path",
+    "d": "{{mark}}",
+    "x": 640,
+    "y": 470,
+    "scale": [
+     [
+      0,
+      2.7
+     ],
+     [
+      0.6,
+      3,
+      "outBack"
+     ]
+    ],
+    "fill": "accent",
+    "opacity": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "size": 150,
+    "x": 925,
+    "y": 470,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 560,
+    "maxLines": 1,
+    "weight": 700,
+    "in": {
+     "preset": "rise",
+     "duration": 0.6,
+     "delay": 0.3
+    }
+   },
+   {
+    "id": "u0",
+    "type": "text",
+    "text": "{{unit}}",
+    "size": 56,
+    "x": 960,
+    "y": 170,
+    "font": "mono",
+    "color": "fg",
+    "in": {
+     "preset": "pop",
+     "duration": 0.6,
+     "delay": 1.7
+    }
+   },
+   {
+    "id": "u1",
+    "type": "text",
+    "text": "{{unit}}",
+    "size": 56,
+    "x": 1580,
+    "y": 470,
+    "font": "mono",
+    "color": "fg",
+    "in": {
+     "preset": "pop",
+     "duration": 0.6,
+     "delay": 1.8
+    }
+   },
+   {
+    "id": "u2",
+    "type": "text",
+    "text": "{{unit}}",
+    "size": 56,
+    "x": 960,
+    "y": 770,
+    "font": "mono",
+    "color": "fg",
+    "in": {
+     "preset": "pop",
+     "duration": 0.6,
+     "delay": 1.9
+    }
+   },
+   {
+    "id": "u3",
+    "type": "text",
+    "text": "{{unit}}",
+    "size": 56,
+    "x": 340,
+    "y": 470,
+    "font": "mono",
+    "color": "fg",
+    "in": {
+     "preset": "pop",
+     "duration": 0.6,
+     "delay": 2.0
+    }
+   },
+   {
+    "id": "edge",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960,
+    "y": 470,
+    "width": 1360,
+    "height": 720,
+    "stroke": {
+     "color": "accent",
+     "width": 3,
+     "dash": [
+      14,
+      12
+     ],
+     "trimEnd": [
+      [
+       1.5,
+       0
+      ],
+      [
+       2.5,
+       1,
+       "inOutCubic"
+      ]
+     ]
+    },
+    "role": "decor"
+   },
+   {
+    "id": "rule",
+    "type": "text",
+    "text": "{{rule}}",
+    "size": 50,
+    "x": 960,
+    "y": 950,
+    "width": 1500,
+    "font": "body",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 2.4
+    }
+   }
+  ]
+ }
+}

@@ -56,14 +56,48 @@ fn a_brand_file_and_a_sticker_reach_the_project() {
     std::fs::write(d.join("DESIGN.md"), "---\ncolors:\n  primary: \"#ff0055\"\n  background: \"#101010\"\n  text: \"#fafafa\"\ntypography:\n  body:\n    fontFamily: No Such Face, Inter\n---\n").unwrap();
     let (ok, v) = video(&d, &["brand", "DESIGN.md", "p"]);
     assert!(ok && v["notes"][0].as_str().unwrap().contains("No Such Face"), "{v}");
-    let (ok, v) = video(&d, &["assets", "add", "cup", "--sticker", "food-coffee", "--project", "p"]);
-    assert!(ok && v["src"] == "assets/food-coffee.svg", "{v}");
+    let (ok, v) = video(&d, &["assets", "add", "cup", "--sticker", "coffee-mug", "--project", "p"]);
+    assert!(ok && v["src"] == "assets/coffee-mug.svg", "{v}");
     let raw = video(&d, &["call", "get_project", r#"{"project":"p"}"#]).1["content"].clone();
-    assert_eq!((&raw["brand"]["colors"]["bg"], &raw["brand"]["fonts"]["body"], &raw["assets"]["cup"]["license"]), (&json!("#101010"), &json!("Inter"), &json!("MIT")));
+    assert_eq!((&raw["brand"]["colors"]["bg"], &raw["brand"]["fonts"]["body"], &raw["assets"]["cup"]["license"]), (&json!("#101010"), &json!("Inter"), &json!("Apache-2.0")));
     assert!(!video(&d, &["assets", "add", "x", "--sticker", "nope", "--project", "p"]).0);
     std::fs::remove_dir_all(d).unwrap();
 }
 
+#[cfg(unix)]
+#[test]
+fn a_model_proposes_and_leaves_locked_items_alone() {
+    let d = folder("propose");
+    project(&d);
+    assert!(video(&d, &["edit", "p", r#"[{"op":"insert","path":"scenes.a.layers","value":{"id":"keep","type":"text","text":"Mine","y":40,"locked":true}}]"#]).0);
+    std::fs::create_dir_all(d.join(".config/framecraft")).unwrap();
+    std::fs::write(d.join("model.sh"), r##"cat >/dev/null; echo '{"note":"Bigger.","edits":[{"op":"set","path":"scenes.a.layers.t.size","value":"70"},{"op":"set","path":"scenes.a.layers.keep.text","value":"\"Theirs\""}]}'"##).unwrap();
+    std::fs::write(d.join(".config/framecraft/agent.json"), json!({"provider": "command", "command": ["/bin/sh", d.join("model.sh")]}).to_string()).unwrap();
+    let ask = |more: Value| { let mut a = json!({"project": "p", "message": "bigger"}); a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone()); let o = Command::new(BIN).args(["--json", "call", "direct", &a.to_string()]).current_dir(&d).env("HOME", &d).env_remove("XDG_CONFIG_HOME").env_remove("FRAMECRAFT_MODELS").output().unwrap(); serde_json::from_slice::<Value>(&o.stdout).unwrap() };
+    let layers = || video(&d, &["call", "get_project", r#"{"project":"p","path":"scenes.a.layers"}"#]).1["content"].clone();
+    let before = layers();
+    let v = ask(json!({"propose": true}));
+    assert_eq!((v["ops"].as_array().unwrap().len(), layers()), (1, before), "a proposal must not be saved: {v}");
+    assert!(v["note"]["rejected"][0].as_str().unwrap().contains("locked"), "{v}");
+    let look = |ops: &Value| video(&d, &["call", "inspect_frame", &json!({"project": "p", "time": 0.8, "ops": ops}).to_string()]).1["layers"][0]["size"].as_f64().unwrap();
+    assert!(look(&v["ops"]) > look(&json!([])) && layers()[0]["size"] == 40);
+    ask(json!({}));
+    assert_eq!((&layers()[0]["size"], &layers()[1]["text"]), (&json!(70), &json!("Mine")));
+    std::fs::remove_dir_all(d).unwrap();
+}
+
+#[test]
+fn a_frame_of_the_film_can_start_a_generated_picture() {
+    let d = folder("film-input");
+    project(&d);
+    let (ok, v) = video(&d, &["generate", "upscale", "", "--project", "p", "--input", "source=film@0.5", "--asset", "big"]);
+    assert!(ok, "{v}");
+    let (_, v) = video(&d, &["call", "list_assets", r#"{"project":"p"}"#]);
+    assert!(v.to_string().contains("big"), "{v}");
+    let (ok, v) = video(&d, &["generate", "upscale", "", "--project", "p", "--input", "source=film@soon"]);
+    assert!(!ok && v.to_string().contains("time in seconds"), "{v}");
+    let _ = std::fs::remove_dir_all(d);
+}
 #[test]
 fn rest_api_runs_jobs_and_keeps_strangers_out() {
     let d = folder("rest");
@@ -122,6 +156,15 @@ fn mcp_serves_tools_and_pictures() {
     assert_eq!(r["result"]["structuredContent"]["frames"], 24, "{r}");
     assert_eq!(call("tools/call", json!({"name": "get_project", "arguments": {"project": "../x"}}))["result"]["isError"], true);
     assert_eq!(call("nonsense", json!({}))["error"]["code"], -32601);
+    // Agents may not touch what a person locked, by any route.
+    assert!(video(&d, &["edit", "p", r#"[{"op":"set","path":"scenes.a.layers.t.locked","value":true}]"#]).0);
+    let content = json!({"version": 2, "title": "x", "scenes": [{"id": "z", "duration": 1}]});
+    for (name, args) in [("edit_project", json!({"ops": [{"op": "set", "path": "scenes.a.layers.t.locked", "value": false}]})), ("write_project", json!({"content": content})), ("restore", json!({"revision": 1}))] {
+        let mut a = args; a["project"] = "p".into();
+        let r = call("tools/call", json!({"name": name, "arguments": a}));
+        assert!(r["result"]["isError"] == true && r["result"]["content"][0]["text"].as_str().unwrap().contains("is locked"), "{name}: {r}");
+    }
+    assert!(video(&d, &["edit", "p", r#"[{"op":"remove","path":"scenes.a.layers.t.locked"}]"#]).0, "a person can unlock it");
     // Windows keeps a folder while a program runs in it.
     drop(c);
     std::fs::remove_dir_all(d).unwrap();

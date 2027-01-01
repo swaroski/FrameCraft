@@ -346,6 +346,11 @@
      "type": "number",
      "format": "double",
      "default": 1.0
+    },
+    "locked": {
+     "description": "Models, agents and automatic repair leave a locked item as it is.",
+     "type": "boolean",
+     "default": false
     }
    }
   },
@@ -437,6 +442,11 @@
     "name": {
      "type": "string",
      "default": ""
+    },
+    "locked": {
+     "description": "Models, agents and automatic repair leave a locked item as it is.",
+     "type": "boolean",
+     "default": false
     },
     "duration": {
      "description": "Seconds. Omit to fit the scene to its speech.",
@@ -867,6 +877,7 @@
      "default": false
     },
     "locked": {
+     "description": "Models, agents and automatic repair leave a locked item as it is.",
      "type": "boolean",
      "default": false
     },
@@ -5124,6 +5135,11 @@
     "id": {
      "type": "string",
      "default": ""
+    },
+    "locked": {
+     "description": "Models, agents and automatic repair leave a locked item as it is.",
+     "type": "boolean",
+     "default": false
     },
     "kind": {
      "description": "\"music\" (generated score), \"ambience\" (generated) or \"file\".",

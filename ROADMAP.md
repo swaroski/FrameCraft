@@ -8,7 +8,7 @@
 - Generated voices, music and sound effects, with captions and ducking
 - MP4, HEVC, WebM, MOV, GIF, PNG and WAV output, subtitles, stems and a playable page
 - Quality checks and automatic repair of simple faults
-- 324 skills, each rendered and checked, and 10 starter templates
+- 351 skills, each rendered and checked, and 10 starter templates
 - Command line, REST API, MCP server, studio, TypeScript and Python clients
 - Render workers with output identical to a local render
 - `video connect` for Claude Code, Codex, Gemini CLI, OpenCode and Cursor

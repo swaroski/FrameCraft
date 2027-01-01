@@ -1,0 +1,161 @@
+{
+ "params": {
+  "glow": {
+   "default": "#ff8a3d",
+   "about": "Colour of the light behind"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 24,
+    "camera": {
+     "pos": [
+      0,
+      1.25,
+      [
+       [
+        0,
+        5.6
+       ],
+       [
+        5.5,
+        4.9,
+        "inOutSine"
+       ]
+      ]
+     ],
+     "target": [
+      0,
+      0.95,
+      0
+     ],
+     "fov": 32
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#050506",
+     "horizon": "#08080a",
+     "ground": "#060608",
+     "sun": 0,
+     "ambient": 0.05
+    },
+    "lights": [
+     {
+      "kind": "point",
+      "pos": [
+       0,
+       1.2,
+       -1.5
+      ],
+      "color": "{{glow}}",
+      "intensity": 26,
+      "size": 0.3
+     },
+     {
+      "kind": "area",
+      "pos": [
+       -2.6,
+       2.8,
+       3
+      ],
+      "target": [
+       0,
+       0.9,
+       0
+      ],
+      "intensity": [
+       [
+        2.6,
+        0
+       ],
+       [
+        4,
+        46,
+        "inOutSine"
+       ]
+      ],
+      "size": 1.2,
+      "color": "#fff0dc"
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#1a1a1e",
+      "roughness": 0.25,
+      "coat": 0.4
+     },
+     "wall": {
+      "color": "#d9d2c8",
+      "roughness": 0.95
+     },
+     "body": {
+      "color": "#2f6f73",
+      "roughness": 0.25,
+      "coat": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "material": "floor"
+     },
+     {
+      "id": "wall",
+      "shape": "box",
+      "size": [
+       8,
+       5,
+       0.1
+      ],
+      "pos": [
+       0,
+       4,
+       -3
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "material": "body",
+      "profile": [
+       [
+        0.4,
+        0
+       ],
+       [
+        0.72,
+        0.4
+       ],
+       [
+        0.8,
+        0.85
+       ],
+       [
+        0.48,
+        1.4
+       ],
+       [
+        0.28,
+        1.68
+       ],
+       [
+        0.38,
+        1.95
+       ]
+      ]
+     }
+    ],
+    "bloom": 0.7
+   }
+  ]
+ }
+}

@@ -69,6 +69,8 @@ export type Character = {
   voice?: string | null
   /** Speaking speed. */
   rate?: number
+  /** Models, agents and automatic repair leave a locked item as it is. */
+  locked?: boolean
 }
 
 export type CharStyle = "flat" | "line" | "paper"
@@ -95,6 +97,8 @@ export type Component = {
 export type Scene = {
   id?: string
   name?: string
+  /** Models, agents and automatic repair leave a locked item as it is. */
+  locked?: boolean
   /** Seconds. Omit to fit the scene to its speech. */
   duration?: number | null
   /** Seconds added after speech when the duration is automatic. */
@@ -186,6 +190,7 @@ export type Common = {
   /** Ignore the scene camera. */
   fixed?: boolean
   hidden?: boolean
+  /** Models, agents and automatic repair leave a locked item as it is. */
   locked?: boolean
   /** "decor" layers are skipped by readability checks. */
   role?: string | null
@@ -1188,6 +1193,8 @@ export type Audio = {
 
 export type AudioTrack = {
   id?: string
+  /** Models, agents and automatic repair leave a locked item as it is. */
+  locked?: boolean
   /** "music" (generated score), "ambience" (generated) or "file". */
   kind?: TrackKind
   /** Generator preset for music or ambience. */
@@ -1418,6 +1425,8 @@ export type DirectArgs = {
   /** Model name for that provider. */
   model?: string | null
   maxCost?: number
+  /** Return the edits as `ops` without saving them. Save the ones you want with edit_project. */
+  propose?: boolean
 }
 
 export type HistoryArgs = {
@@ -1463,6 +1472,28 @@ export type InspectFrameArgs = {
   full?: boolean
   /** List what is drawn, with its position. */
   layers?: boolean
+  /** Show the frame as it would be after these edits. Nothing is saved. */
+  ops?: Array<{
+    op: "set"
+    path: string
+    value: unknown
+  } | {
+    op: "remove"
+    path: string
+  } | {
+    op: "insert"
+    path: string
+    value: unknown
+    index?: number | null
+  } | {
+    op: "move"
+    path: string
+    index: number
+  } | {
+    op: "duplicate"
+    path: string
+    id: string
+  }>
   /** Named size from output.variants. */
   variant?: string | null
   locale?: string | null
@@ -1518,7 +1549,7 @@ export type AddAssetArgs = {
   project?: string
   /** Id used in layers. Defaults to the sticker's. */
   id?: string
-  /** A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in. */
+  /** A built-in drawing from `catalog` stickers, such as coffee-mug. Its licence is filled in. */
   sticker?: string | null
   /** File on this computer; it is copied into the project. */
   file?: string | null
@@ -1561,7 +1592,7 @@ export type GenerateArgs = {
   model?: string
   prompt?: string
   params?: Record<string, unknown>
-  /** Input name to asset id or project file, including earlier results. */
+  /** Input name to asset id or project file, including earlier results. Write film@12.5 for the film's own picture at 12.5 seconds. A clip given as a picture lends its last frame, or its first one for `end`. */
   inputs?: Record<string, string>
   /** Refuse when the known price is higher. */
   maxCost?: number | null

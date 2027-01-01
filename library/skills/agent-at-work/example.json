@@ -1,0 +1,1239 @@
+{
+ "params": {
+  "task": {
+   "default": "Pay this week's invoices",
+   "about": "The job the person gave, up to 6 words",
+   "slot": "title"
+  },
+  "step1": {
+   "default": "Match the orders",
+   "about": "First thing the agent does"
+  },
+  "step2": {
+   "default": "Check the amounts",
+   "about": "Second thing"
+  },
+  "step3": {
+   "default": "Fill in the bank details",
+   "about": "Third thing"
+  },
+  "agent": {
+   "default": "Agent",
+   "about": "Name on the agent's cursor"
+  },
+  "person": {
+   "default": "You",
+   "about": "Name on the person's cursor"
+  },
+  "approve": {
+   "default": "Approve payment",
+   "about": "Button the person presses"
+  },
+  "done": {
+   "default": "Approved by you",
+   "about": "What the button says after"
+  }
+ },
+ "project": {
+  "style": "porcelain",
+  "brand": {
+   "colors": {
+    "bg": "#e7e9ee",
+    "fg": "#171a21",
+    "muted": "#555c6a",
+    "accent": "#2450d8",
+    "surface": "#ffffff"
+   }
+  }
+ },
+ "scene": {
+  "duration": 7.5,
+  "layers": [
+   {
+    "id": "task",
+    "type": "text",
+    "text": "{{task}}",
+    "x": 130,
+    "y": 240,
+    "size": 76,
+    "width": 500,
+    "maxLines": 4,
+    "portrait": {
+     "y": 200,
+     "width": 820,
+     "size": 92
+    },
+    "weight": 700,
+    "lineHeight": 1.08,
+    "anchor": [
+     0,
+     0
+    ],
+    "align": "left",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "s1",
+    "type": "group",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.4,
+     "delay": 0.3
+    },
+    "layers": [
+     {
+      "id": "ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 640,
+      "width": 44,
+      "height": 44,
+      "fill": "#00000000",
+      "stroke": {
+       "color": "#9aa1ae",
+       "width": 4
+      },
+      "role": "decor"
+     },
+     {
+      "id": "fill",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 640,
+      "width": 48,
+      "height": 48,
+      "fill": "#1f7a4d",
+      "opacity": [
+       [
+        1.65,
+        0
+       ],
+       [
+        1.8499999999999999,
+        1
+       ]
+      ],
+      "role": "decor"
+     },
+     {
+      "id": "tick",
+      "type": "shape",
+      "shape": "check",
+      "x": 154,
+      "y": 640,
+      "width": 24,
+      "height": 24,
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 5,
+       "trimEnd": [
+        [
+         1.7,
+         0
+        ],
+        [
+         1.95,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "t",
+      "type": "text",
+      "text": "{{step1}}",
+      "x": 202,
+      "y": 640,
+      "size": 38,
+      "font": "body",
+      "width": 440,
+      "maxLines": 1,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "type": "group",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.4,
+     "delay": 0.42
+    },
+    "layers": [
+     {
+      "id": "ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 724,
+      "width": 44,
+      "height": 44,
+      "fill": "#00000000",
+      "stroke": {
+       "color": "#9aa1ae",
+       "width": 4
+      },
+      "role": "decor"
+     },
+     {
+      "id": "fill",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 724,
+      "width": 48,
+      "height": 48,
+      "fill": "#1f7a4d",
+      "opacity": [
+       [
+        2.65,
+        0
+       ],
+       [
+        2.85,
+        1
+       ]
+      ],
+      "role": "decor"
+     },
+     {
+      "id": "tick",
+      "type": "shape",
+      "shape": "check",
+      "x": 154,
+      "y": 724,
+      "width": 24,
+      "height": 24,
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 5,
+       "trimEnd": [
+        [
+         2.7,
+         0
+        ],
+        [
+         2.95,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "t",
+      "type": "text",
+      "text": "{{step2}}",
+      "x": 202,
+      "y": 724,
+      "size": 38,
+      "font": "body",
+      "width": 440,
+      "maxLines": 1,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left"
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "type": "group",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.4,
+     "delay": 0.54
+    },
+    "layers": [
+     {
+      "id": "ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 808,
+      "width": 44,
+      "height": 44,
+      "fill": "#00000000",
+      "stroke": {
+       "color": "#9aa1ae",
+       "width": 4
+      },
+      "role": "decor"
+     },
+     {
+      "id": "fill",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 154,
+      "y": 808,
+      "width": 48,
+      "height": 48,
+      "fill": "#1f7a4d",
+      "opacity": [
+       [
+        3.65,
+        0
+       ],
+       [
+        3.85,
+        1
+       ]
+      ],
+      "role": "decor"
+     },
+     {
+      "id": "tick",
+      "type": "shape",
+      "shape": "check",
+      "x": 154,
+      "y": 808,
+      "width": 24,
+      "height": 24,
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 5,
+       "trimEnd": [
+        [
+         3.7,
+         0
+        ],
+        [
+         3.95,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "t",
+      "type": "text",
+      "text": "{{step3}}",
+      "x": 202,
+      "y": 808,
+      "size": 38,
+      "font": "body",
+      "width": 440,
+      "maxLines": 1,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left"
+     }
+    ]
+   },
+   {
+    "id": "stage",
+    "type": "group",
+    "portrait": {
+     "x": -94,
+     "y": 1670,
+     "scale": 0.88
+    },
+    "layers": [
+     {
+      "id": "window",
+      "type": "group",
+      "layers": [
+       {
+        "id": "plate",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1260,
+        "y": 560,
+        "width": 1120,
+        "height": 860,
+        "fill": "surface",
+        "radius": 22,
+        "role": "decor",
+        "effects": [
+         {
+          "type": "shadow",
+          "y": 14,
+          "blur": 40,
+          "color": "#171a2130"
+         }
+        ]
+       },
+       {
+        "id": "bar",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1260,
+        "y": 215,
+        "width": 1120,
+        "height": 2,
+        "fill": "#d9dce3",
+        "role": "decor"
+       },
+       {
+        "id": "b0",
+        "type": "shape",
+        "shape": "ellipse",
+        "x": 740,
+        "y": 172,
+        "width": 16,
+        "height": 16,
+        "fill": "#c6cad3",
+        "role": "decor"
+       },
+       {
+        "id": "b1",
+        "type": "shape",
+        "shape": "ellipse",
+        "x": 770,
+        "y": 172,
+        "width": 16,
+        "height": 16,
+        "fill": "#c6cad3",
+        "role": "decor"
+       },
+       {
+        "id": "b2",
+        "type": "shape",
+        "shape": "ellipse",
+        "x": 800,
+        "y": 172,
+        "width": 16,
+        "height": 16,
+        "fill": "#c6cad3",
+        "role": "decor"
+       },
+       {
+        "id": "head",
+        "type": "text",
+        "text": "Invoices",
+        "x": 750,
+        "y": 290,
+        "size": 50,
+        "font": "body",
+        "weight": 700,
+        "anchor": [
+         0,
+         0.5
+        ],
+        "align": "left"
+       },
+       {
+        "id": "row1",
+        "type": "group",
+        "layers": [
+         {
+          "id": "tint",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1260,
+          "y": 430,
+          "width": 1040,
+          "height": 108,
+          "fill": "#e3f1e8",
+          "radius": 14,
+          "opacity": [
+           [
+            1.55,
+            0
+           ],
+           [
+            1.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "name",
+          "type": "text",
+          "text": "Harbour Cafe",
+          "x": 780,
+          "y": 430,
+          "size": 38,
+          "font": "body",
+          "weight": 600,
+          "anchor": [
+           0,
+           0.5
+          ],
+          "align": "left"
+         },
+         {
+          "id": "sum",
+          "type": "text",
+          "text": "€ 420",
+          "x": 1400,
+          "y": 430,
+          "size": 38,
+          "font": "body",
+          "anchor": [
+           1,
+           0.5
+          ],
+          "align": "right"
+         },
+         {
+          "id": "pill",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 430,
+          "width": 220,
+          "height": 60,
+          "fill": "#eceef3",
+          "radius": 30,
+          "role": "decor"
+         },
+         {
+          "id": "pill2",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 430,
+          "width": 220,
+          "height": 60,
+          "fill": "#1f7a4d",
+          "radius": 30,
+          "opacity": [
+           [
+            1.55,
+            0
+           ],
+           [
+            1.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "open",
+          "type": "text",
+          "text": "Open",
+          "x": 1610,
+          "y": 430,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "muted",
+          "end": 1.6
+         },
+         {
+          "id": "ready",
+          "type": "text",
+          "text": "Ready",
+          "x": 1610,
+          "y": 430,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "#ffffff",
+          "start": 1.75
+         }
+        ]
+       },
+       {
+        "id": "row2",
+        "type": "group",
+        "layers": [
+         {
+          "id": "tint",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1260,
+          "y": 560,
+          "width": 1040,
+          "height": 108,
+          "fill": "#e3f1e8",
+          "radius": 14,
+          "opacity": [
+           [
+            2.55,
+            0
+           ],
+           [
+            2.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "name",
+          "type": "text",
+          "text": "Linden Books",
+          "x": 780,
+          "y": 560,
+          "size": 38,
+          "font": "body",
+          "weight": 600,
+          "anchor": [
+           0,
+           0.5
+          ],
+          "align": "left"
+         },
+         {
+          "id": "sum",
+          "type": "text",
+          "text": "€ 1,180",
+          "x": 1400,
+          "y": 560,
+          "size": 38,
+          "font": "body",
+          "anchor": [
+           1,
+           0.5
+          ],
+          "align": "right"
+         },
+         {
+          "id": "pill",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 560,
+          "width": 220,
+          "height": 60,
+          "fill": "#eceef3",
+          "radius": 30,
+          "role": "decor"
+         },
+         {
+          "id": "pill2",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 560,
+          "width": 220,
+          "height": 60,
+          "fill": "#1f7a4d",
+          "radius": 30,
+          "opacity": [
+           [
+            2.55,
+            0
+           ],
+           [
+            2.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "open",
+          "type": "text",
+          "text": "Open",
+          "x": 1610,
+          "y": 560,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "muted",
+          "end": 2.6
+         },
+         {
+          "id": "ready",
+          "type": "text",
+          "text": "Ready",
+          "x": 1610,
+          "y": 560,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "#ffffff",
+          "start": 2.75
+         }
+        ]
+       },
+       {
+        "id": "row3",
+        "type": "group",
+        "layers": [
+         {
+          "id": "tint",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1260,
+          "y": 690,
+          "width": 1040,
+          "height": 108,
+          "fill": "#e3f1e8",
+          "radius": 14,
+          "opacity": [
+           [
+            3.55,
+            0
+           ],
+           [
+            3.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "name",
+          "type": "text",
+          "text": "Otto Cycles",
+          "x": 780,
+          "y": 690,
+          "size": 38,
+          "font": "body",
+          "weight": 600,
+          "anchor": [
+           0,
+           0.5
+          ],
+          "align": "left"
+         },
+         {
+          "id": "sum",
+          "type": "text",
+          "text": "€ 265",
+          "x": 1400,
+          "y": 690,
+          "size": 38,
+          "font": "body",
+          "anchor": [
+           1,
+           0.5
+          ],
+          "align": "right"
+         },
+         {
+          "id": "pill",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 690,
+          "width": 220,
+          "height": 60,
+          "fill": "#eceef3",
+          "radius": 30,
+          "role": "decor"
+         },
+         {
+          "id": "pill2",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1610,
+          "y": 690,
+          "width": 220,
+          "height": 60,
+          "fill": "#1f7a4d",
+          "radius": 30,
+          "opacity": [
+           [
+            3.55,
+            0
+           ],
+           [
+            3.75,
+            1
+           ]
+          ],
+          "role": "decor"
+         },
+         {
+          "id": "open",
+          "type": "text",
+          "text": "Open",
+          "x": 1610,
+          "y": 690,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "muted",
+          "end": 3.6
+         },
+         {
+          "id": "ready",
+          "type": "text",
+          "text": "Ready",
+          "x": 1610,
+          "y": 690,
+          "size": 30,
+          "font": "body",
+          "weight": 600,
+          "color": "#ffffff",
+          "start": 3.75
+         }
+        ]
+       },
+       {
+        "id": "ask",
+        "type": "group",
+        "start": 4.0,
+        "in": {
+         "preset": "fadeUp",
+         "duration": 0.4
+        },
+        "layers": [
+         {
+          "id": "btn",
+          "type": "shape",
+          "shape": "rect",
+          "x": 1260,
+          "y": 870,
+          "width": 480,
+          "height": 100,
+          "fill": [
+           [
+            1.5999999999999996,
+            "#2450d8"
+           ],
+           [
+            1.7499999999999996,
+            "#1f7a4d"
+           ]
+          ],
+          "radius": 18,
+          "role": "decor",
+          "scale": [
+           [
+            1.5,
+            1
+           ],
+           [
+            1.5999999999999996,
+            0.95
+           ],
+           [
+            1.7999999999999998,
+            1,
+            "outBack"
+           ]
+          ]
+         },
+         {
+          "id": "label",
+          "type": "text",
+          "text": "{{approve}}",
+          "x": 1260,
+          "y": 870,
+          "size": 40,
+          "font": "body",
+          "weight": 700,
+          "color": "#ffffff",
+          "width": 440,
+          "maxLines": 1,
+          "end": 1.5999999999999996
+         },
+         {
+          "id": "after",
+          "type": "text",
+          "text": "{{done}}",
+          "x": 1260,
+          "y": 870,
+          "size": 40,
+          "font": "body",
+          "weight": 700,
+          "color": "#ffffff",
+          "width": 440,
+          "maxLines": 1,
+          "start": 1.5999999999999996
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c0",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1690,
+      "y": 444,
+      "width": [
+       [
+        1.5,
+        20
+       ],
+       [
+        1.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "height": [
+       [
+        1.5,
+        20
+       ],
+       [
+        1.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "fill": "#1f7a4d55",
+      "role": "decor",
+      "opacity": [
+       [
+        1.48,
+        0
+       ],
+       [
+        1.5,
+        1
+       ],
+       [
+        1.9,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "c1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1690,
+      "y": 574,
+      "width": [
+       [
+        2.5,
+        20
+       ],
+       [
+        2.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "height": [
+       [
+        2.5,
+        20
+       ],
+       [
+        2.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "fill": "#1f7a4d55",
+      "role": "decor",
+      "opacity": [
+       [
+        2.48,
+        0
+       ],
+       [
+        2.5,
+        1
+       ],
+       [
+        2.9,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "c2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1690,
+      "y": 704,
+      "width": [
+       [
+        3.5,
+        20
+       ],
+       [
+        3.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "height": [
+       [
+        3.5,
+        20
+       ],
+       [
+        3.9,
+        110,
+        "outCubic"
+       ]
+      ],
+      "fill": "#1f7a4d55",
+      "role": "decor",
+      "opacity": [
+       [
+        3.48,
+        0
+       ],
+       [
+        3.5,
+        1
+       ],
+       [
+        3.9,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "agent",
+      "type": "group",
+      "x": [
+       [
+        0.5,
+        1300
+       ],
+       [
+        1.3,
+        1690,
+        "inOutCubic"
+       ]
+      ],
+      "y": [
+       [
+        0.5,
+        1000
+       ],
+       [
+        1.3,
+        444,
+        "inOutCubic"
+       ],
+       [
+        1.75,
+        444
+       ],
+       [
+        2.3,
+        574,
+        "inOutCubic"
+       ],
+       [
+        2.75,
+        574
+       ],
+       [
+        3.3,
+        704,
+        "inOutCubic"
+       ],
+       [
+        3.9,
+        704
+       ],
+       [
+        4.6,
+        850,
+        "inOutCubic"
+       ]
+      ],
+      "opacity": [
+       [
+        0.4,
+        0
+       ],
+       [
+        0.7,
+        1
+       ]
+      ],
+      "layers": [
+       {
+        "id": "tip",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": "w/2",
+        "y": "h/2",
+        "d": "M0,0L0,46L13,35L22,55L32,51L23,31L40,31Z",
+        "fill": "#1f7a4d",
+        "stroke": {
+         "color": "#ffffff",
+         "width": 4
+        },
+        "role": "decor"
+       },
+       {
+        "id": "tag",
+        "type": "text",
+        "text": "{{agent}}",
+        "x": "w/2+44",
+        "y": "h/2+74",
+        "anchor": [
+         0,
+         0.5
+        ],
+        "align": "left",
+        "size": 28,
+        "weight": 700,
+        "font": "body",
+        "color": "#ffffff",
+        "plate": {
+         "color": "#1f7a4d",
+         "padX": 16,
+         "padY": 8,
+         "radius": 10
+        }
+       }
+      ]
+     },
+     {
+      "id": "person",
+      "type": "group",
+      "x": [
+       [
+        4.5,
+        1000
+       ],
+       [
+        5.4,
+        1472,
+        "inOutCubic"
+       ]
+      ],
+      "y": [
+       [
+        4.5,
+        1060
+       ],
+       [
+        5.4,
+        892,
+        "inOutCubic"
+       ]
+      ],
+      "opacity": [
+       [
+        4.5,
+        0
+       ],
+       [
+        4.8,
+        1
+       ]
+      ],
+      "layers": [
+       {
+        "id": "tip",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": "w/2",
+        "y": "h/2",
+        "d": "M0,0L0,46L13,35L22,55L32,51L23,31L40,31Z",
+        "fill": "#171a21",
+        "stroke": {
+         "color": "#ffffff",
+         "width": 4
+        },
+        "role": "decor"
+       },
+       {
+        "id": "tag",
+        "type": "text",
+        "text": "{{person}}",
+        "x": "w/2+44",
+        "y": "h/2+74",
+        "anchor": [
+         0,
+         0.5
+        ],
+        "align": "left",
+        "size": 28,
+        "weight": 700,
+        "font": "body",
+        "color": "#ffffff",
+        "plate": {
+         "color": "#171a21",
+         "padX": 16,
+         "padY": 8,
+         "radius": 10
+        }
+       }
+      ]
+     },
+     {
+      "id": "ok",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1472,
+      "y": 892,
+      "width": [
+       [
+        5.6,
+        20
+       ],
+       [
+        6.0,
+        110,
+        "outCubic"
+       ]
+      ],
+      "height": [
+       [
+        5.6,
+        20
+       ],
+       [
+        6.0,
+        110,
+        "outCubic"
+       ]
+      ],
+      "fill": "#171a2155",
+      "role": "decor",
+      "opacity": [
+       [
+        5.58,
+        0
+       ],
+       [
+        5.6,
+        1
+       ],
+       [
+        6.0,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "at": 1.5,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 2.5,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 3.5,
+    "name": "click",
+    "gain": -10
+   },
+   {
+    "at": 5.6,
+    "name": "click",
+    "gain": -4
+   }
+  ]
+ }
+}

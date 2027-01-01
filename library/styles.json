@@ -657,15 +657,15 @@
    "light"
   ]
  },
- "archive-lighttable": {
-  "description": "Old photographs on a light table, with thin captions and one orange mark. Pan slowly across black and white pictures.",
+ "photo-loupe": {
+  "description": "Old photographs on a light table, with thin captions and one red mark. Pan slowly across black and white pictures.",
   "colors": {
-   "bg": "#d6d5cf",
-   "fg": "#15171a",
-   "muted": "#55565a",
-   "accent": "#a52e04",
-   "accent2": "#3a5a78",
-   "surface": "#bebdb9"
+   "bg": "#dadfe1",
+   "fg": "#121f25",
+   "muted": "#55595a",
+   "accent": "#a9352f",
+   "accent2": "#046484",
+   "surface": "#c7cfd4"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -674,11 +674,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a52e04",
-   "#3a5a78",
-   "#8a7a55",
-   "#6a6966",
-   "#55565a"
+   "#a9352f",
+   "#046484",
+   "#95b871",
+   "#936eae",
+   "#b38b41",
+   "#69d4c0"
   ],
   "tags": [
    "history",
@@ -697,15 +698,15 @@
    }
   ]
  },
- "art-deco": {
-  "description": "Black and gold with fans, stepped frames and strict symmetry. Draw lines outwards from the centre.",
+ "grand-foyer": {
+  "description": "Midnight blue and brass with fans, stepped frames and strict symmetry. Draw lines outwards from the centre.",
   "colors": {
-   "bg": "#0a0806",
-   "fg": "#f3d98b",
-   "muted": "#b09a63",
-   "accent": "#c9a24b",
-   "accent2": "#d4485c",
-   "surface": "#2a1d10"
+   "bg": "#0c1323",
+   "fg": "#f7f3eb",
+   "muted": "#8c92a0",
+   "accent": "#f5ca7b",
+   "accent2": "#cf8888",
+   "surface": "#1b253b"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -714,11 +715,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c9a24b",
-   "#d4485c",
-   "#ffcf7a",
-   "#8e1b2e",
-   "#5f8a80"
+   "#f5ca7b",
+   "#cf8888",
+   "#67a8c7",
+   "#528f70",
+   "#d2bff8",
+   "#8e5c7d"
   ],
   "tags": [
    "luxury",
@@ -737,15 +739,15 @@
    }
   ]
  },
- "ascii-crt": {
+ "typed-screen": {
   "description": "Amber characters on a curved black screen. Build pictures from typed symbols and reveal them line by line.",
   "colors": {
-   "bg": "#0a0703",
-   "fg": "#ffc65c",
-   "muted": "#b08a45",
-   "accent": "#ffb020",
-   "accent2": "#8fd0c8",
-   "surface": "#231606"
+   "bg": "#110a03",
+   "fg": "#f9f2eb",
+   "muted": "#97918a",
+   "accent": "#fba953",
+   "accent2": "#7ec98e",
+   "surface": "#241a0d"
   },
   "fonts": {
    "display": "JetBrains Mono",
@@ -754,11 +756,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffb020",
-   "#8fd0c8",
-   "#d8791e",
-   "#6a6040",
-   "#f3e2b0"
+   "#fba953",
+   "#7ec98e",
+   "#9d93da",
+   "#1a8eab",
+   "#ffb1c8",
+   "#737320"
   ],
   "tags": [
    "terminal",
@@ -781,15 +784,15 @@
    }
   ]
  },
- "assembly-line-diagram": {
-  "description": "A cutaway factory in cream, navy and coral. Parts ride belts from one labelled station to the next.",
+ "conveyor-cutaway": {
+  "description": "A cutaway factory in mint, navy and rust. Parts ride belts from one labelled station to the next.",
   "colors": {
-   "bg": "#f2ece0",
-   "fg": "#18233e",
-   "muted": "#5a5e70",
-   "accent": "#b2462f",
-   "accent2": "#2f4270",
-   "surface": "#dccfb8"
+   "bg": "#e4f1e8",
+   "fg": "#181d27",
+   "muted": "#5c625e",
+   "accent": "#a24100",
+   "accent2": "#3b579a",
+   "surface": "#d0e2d5"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -798,11 +801,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b2462f",
-   "#2f4270",
-   "#c99a5a",
-   "#3f8a86",
-   "#e0a83a"
+   "#a24100",
+   "#3b579a",
+   "#7abd88",
+   "#a3699e",
+   "#2ca3b5",
+   "#cdc06e"
   ],
   "tags": [
    "process",
@@ -811,15 +815,15 @@
    "light"
   ]
  },
- "backrooms": {
+ "empty-corridors": {
   "description": "A home video of empty yellow corridors, with a date stamp and a low hum. Walk slowly and hold on doorways.",
   "colors": {
-   "bg": "#3a321a",
-   "fg": "#f4f4ee",
-   "muted": "#cfc08a",
-   "accent": "#f3e6ad",
-   "accent2": "#b6cf8c",
-   "surface": "#5c5225"
+   "bg": "#312c0f",
+   "fg": "#f5f4eb",
+   "muted": "#a29f8c",
+   "accent": "#dfd38b",
+   "accent2": "#9bc093",
+   "surface": "#453f1a"
   },
   "fonts": {
    "display": "JetBrains Mono",
@@ -828,11 +832,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f3e6ad",
-   "#b6cf8c",
-   "#d5bd66",
-   "#8c763c",
-   "#9f986a"
+   "#dfd38b",
+   "#9bc093",
+   "#a595c4",
+   "#a6706f",
+   "#98d6ea",
+   "#8d6545"
   ],
   "tags": [
    "horror",
@@ -859,15 +864,15 @@
    }
   ]
  },
- "bauhaus-shapes": {
-  "description": "Circles, bars and quarter arcs in blue, yellow and green on white. Let each shape carry one idea.",
+ "plain-geometry": {
+  "description": "Circles, bars and quarter arcs in red, blue and yellow on cream. Let each shape carry one idea.",
   "colors": {
-   "bg": "#f8f7f3",
-   "fg": "#161c3a",
-   "muted": "#555b75",
-   "accent": "#2138c8",
-   "accent2": "#c4305a",
-   "surface": "#f5e8e1"
+   "bg": "#f4f0e5",
+   "fg": "#161d27",
+   "muted": "#65635e",
+   "accent": "#b61d1e",
+   "accent2": "#2259a6",
+   "surface": "#e5dfd0"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -876,12 +881,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#2138c8",
-   "#c4305a",
-   "#0e9f7a",
-   "#f6b12f",
-   "#e9476b",
-   "#94d3bf"
+   "#b61d1e",
+   "#2259a6",
+   "#7ebe70",
+   "#a165af",
+   "#0da6ad",
+   "#e8b456"
   ],
   "tags": [
    "design",
@@ -890,15 +895,15 @@
    "light"
   ]
  },
- "brick-toy": {
+ "stud-bricks": {
   "description": "Studded plastic bricks on a tabletop in primary colours. Snap things together piece by piece.",
   "colors": {
-   "bg": "#fff6ee",
-   "fg": "#0f2036",
-   "muted": "#56637a",
-   "accent": "#c91a09",
-   "accent2": "#1268b3",
-   "surface": "#cfeaff"
+   "bg": "#e1f3ff",
+   "fg": "#161d27",
+   "muted": "#5b656b",
+   "accent": "#bc0012",
+   "accent2": "#0859ac",
+   "surface": "#cce4f3"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -907,11 +912,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c91a09",
-   "#1268b3",
-   "#f2cd37",
-   "#2f8a3a",
-   "#ff8a3a"
+   "#bc0012",
+   "#0859ac",
+   "#eec804",
+   "#a462b3",
+   "#02a6ad",
+   "#ecb347"
   ],
   "tags": [
    "toy",
@@ -926,15 +932,15 @@
    }
   ]
  },
- "briefing-board": {
+ "engineers-pinboard": {
   "description": "An engineer's pinboard with measured drawings, grey rules, blue lines and red pencil. Add dimensions as the argument grows.",
   "colors": {
-   "bg": "#f3f1eb",
-   "fg": "#23272e",
-   "muted": "#5f666f",
-   "accent": "#c1341d",
-   "accent2": "#1f4fc8",
-   "surface": "#dedcd4"
+   "bg": "#f5f5f1",
+   "fg": "#171d27",
+   "muted": "#666663",
+   "accent": "#b02b27",
+   "accent2": "#3258a0",
+   "surface": "#e5e5dd"
   },
   "fonts": {
    "display": "Inter",
@@ -943,11 +949,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c1341d",
-   "#1f4fc8",
-   "#8f8b83",
-   "#5f86da",
-   "#4a7a5a"
+   "#b02b27",
+   "#3258a0",
+   "#83bd76",
+   "#079298",
+   "#b17abe",
+   "#e5b562"
   ],
   "tags": [
    "engineering",
@@ -962,15 +969,15 @@
    }
   ]
  },
- "caption-news": {
-  "description": "Heavy captions over dark footage, with key figures in red and yellow. Put one number on screen at a time.",
+ "loud-captions": {
+  "description": "Heavy captions over dark footage, with key figures in yellow and orange. Put one number on screen at a time.",
   "colors": {
-   "bg": "#0e0e0c",
-   "fg": "#f7f5ef",
-   "muted": "#a5a399",
-   "accent": "#ffc21a",
-   "accent2": "#ff4a3d",
-   "surface": "#23221e"
+   "bg": "#110f08",
+   "fg": "#f6f3eb",
+   "muted": "#94928c",
+   "accent": "#f9cc1f",
+   "accent2": "#fc9667",
+   "surface": "#242015"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -979,11 +986,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffc21a",
-   "#ff4a3d",
-   "#e0573f",
-   "#8fb8d8",
-   "#a9503d"
+   "#f9cc1f",
+   "#fc9667",
+   "#5ca3ea",
+   "#029675",
+   "#f9acf2",
+   "#057d8c"
   ],
   "tags": [
    "news",
@@ -998,15 +1006,15 @@
    }
   ]
  },
- "cel-anime-80s": {
+ "night-cels": {
   "description": "Night city drawn on cels with hot pink, cyan and chrome lettering. Use speed lines, skylines and hard shadows.",
   "colors": {
-   "bg": "#0f0a2f",
-   "fg": "#ffffff",
-   "muted": "#b7a6d8",
-   "accent": "#ff3fa4",
-   "accent2": "#35e7ff",
-   "surface": "#241447"
+   "bg": "#1b0739",
+   "fg": "#faf0f4",
+   "muted": "#948cb0",
+   "accent": "#f457ad",
+   "accent2": "#00ccdc",
+   "surface": "#2d1655"
   },
   "fonts": {
    "display": "Syne",
@@ -1015,11 +1023,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff3fa4",
-   "#35e7ff",
-   "#ffd28a",
-   "#ff2a40",
-   "#ff6ab0"
+   "#f457ad",
+   "#00ccdc",
+   "#b1a033",
+   "#7276ca",
+   "#feb79e",
+   "#298245"
   ],
   "tags": [
    "anime",
@@ -1042,15 +1051,15 @@
    }
   ]
  },
- "chalkboard": {
+ "slate-lesson": {
   "description": "A school blackboard in a wooden frame with cream and soft coloured chalk. Write, underline and rub out in lesson order.",
   "colors": {
-   "bg": "#14241c",
-   "fg": "#f6f3ea",
-   "muted": "#b3b5a4",
-   "accent": "#f2d377",
-   "accent2": "#9fc7d9",
-   "surface": "#1f3529"
+   "bg": "#1a2e25",
+   "fg": "#f6f3eb",
+   "muted": "#929f98",
+   "accent": "#e9cf89",
+   "accent2": "#7ac1d2",
+   "surface": "#284237"
   },
   "fonts": {
    "display": "Caveat",
@@ -1059,11 +1068,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f2d377",
-   "#9fc7d9",
-   "#e79a8b",
-   "#a9c98f",
-   "#d9d4c6"
+   "#e9cf89",
+   "#7ac1d2",
+   "#b88fb3",
+   "#a67168",
+   "#abd8b3",
+   "#5f6d97"
   ],
   "tags": [
    "education",
@@ -1082,15 +1092,15 @@
    }
   ]
  },
- "circuit-board": {
+ "copper-traces": {
   "description": "Green solder mask, copper traces and pale printed labels. Send light along the traces to show flow.",
   "colors": {
-   "bg": "#0f3a26",
-   "fg": "#f7f4ea",
-   "muted": "#a8c9b4",
-   "accent": "#e6c068",
-   "accent2": "#7fe0b0",
-   "surface": "#1c6a44"
+   "bg": "#0a3723",
+   "fg": "#f9f2eb",
+   "muted": "#8fa99a",
+   "accent": "#eeaf70",
+   "accent2": "#7dc6a6",
+   "surface": "#144d33"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -1099,11 +1109,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#e6c068",
-   "#7fe0b0",
-   "#d9b25b",
-   "#4aa977",
-   "#f08a5a"
+   "#eeaf70",
+   "#7dc6a6",
+   "#9d96ce",
+   "#a86c7e",
+   "#93d5f5",
+   "#717338"
   ],
   "tags": [
    "electronics",
@@ -1118,15 +1129,15 @@
    }
   ]
  },
- "city-symphony": {
-  "description": "Documentary streets in grey dusk with small figures on the picture. Cut the city to the music.",
+ "dusk-streets": {
+  "description": "Documentary streets in blue grey dusk with small figures on the picture. Cut the city to the music.",
   "colors": {
-   "bg": "#0e0c0e",
-   "fg": "#f1f2f2",
-   "muted": "#a3aaaf",
-   "accent": "#d8c4a0",
-   "accent2": "#8fb0c4",
-   "surface": "#2e292b"
+   "bg": "#16181e",
+   "fg": "#f8f2eb",
+   "muted": "#909297",
+   "accent": "#dbb785",
+   "accent2": "#9ab7dc",
+   "surface": "#272a33"
   },
   "fonts": {
    "display": "Inter",
@@ -1135,11 +1146,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#d8c4a0",
-   "#8fb0c4",
-   "#6d757c",
-   "#b0aaa0",
-   "#c98a5a"
+   "#dbb785",
+   "#9ab7dc",
+   "#80aa92",
+   "#98738b",
+   "#eebdb5",
+   "#447881"
   ],
   "tags": [
    "city",
@@ -1158,15 +1170,15 @@
    }
   ]
  },
- "colored-pencil": {
+ "field-pencils": {
   "description": "A field guide page in layered pencil, with roots, leaves and strata in cross section. Colour areas in with short strokes.",
   "colors": {
-   "bg": "#f8f4ea",
-   "fg": "#3a3426",
-   "muted": "#676149",
-   "accent": "#4f7a2c",
-   "accent2": "#a3562a",
-   "surface": "#e6e1cc"
+   "bg": "#f2f0e7",
+   "fg": "#261915",
+   "muted": "#64635f",
+   "accent": "#447225",
+   "accent2": "#844833",
+   "surface": "#e2e0d3"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1175,12 +1187,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#4f7a2c",
-   "#a3562a",
-   "#8b9564",
-   "#b29b81",
-   "#5f8aa6",
-   "#c9a23f"
+   "#447225",
+   "#844833",
+   "#97a9de",
+   "#3b8f93",
+   "#af80aa",
+   "#d2bc81"
   ],
   "tags": [
    "nature",
@@ -1199,15 +1211,15 @@
    }
   ]
  },
- "comic-history": {
+ "parchment-quarrel": {
   "description": "Cartoon rulers and generals arguing over a parchment map. Use speech bubbles, border changes and quick gags.",
   "colors": {
-   "bg": "#f3ead6",
-   "fg": "#1d1a17",
-   "muted": "#5a4a3a",
-   "accent": "#b8322a",
-   "accent2": "#3d5a92",
-   "surface": "#e2d3b0"
+   "bg": "#ece0c8",
+   "fg": "#161d27",
+   "muted": "#605a4e",
+   "accent": "#a23d36",
+   "accent2": "#355b92",
+   "surface": "#decfb1"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -1216,11 +1228,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b8322a",
-   "#3d5a92",
-   "#b9a27e",
-   "#5a8a4a",
-   "#d9962a"
+   "#a23d36",
+   "#355b92",
+   "#8cb982",
+   "#996ea2",
+   "#3ea3a8",
+   "#ddb878"
   ],
   "tags": [
    "history",
@@ -1235,15 +1248,15 @@
    }
   ]
  },
- "countdown": {
+ "launch-clock": {
   "description": "A split screen of live feeds, bars and a ticking clock in orange on near black. Every panel answers to the clock.",
   "colors": {
-   "bg": "#0b0e11",
-   "fg": "#f2f5f7",
-   "muted": "#93a0a8",
-   "accent": "#ff5b1f",
-   "accent2": "#ffc04a",
-   "surface": "#1a2026"
+   "bg": "#121319",
+   "fg": "#fbf1ee",
+   "muted": "#919297",
+   "accent": "#fe612a",
+   "accent2": "#f0c554",
+   "surface": "#23252e"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -1252,11 +1265,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff5b1f",
-   "#ffc04a",
-   "#ff3b30",
-   "#5fb0d8",
-   "#7c878d"
+   "#fe612a",
+   "#f0c554",
+   "#48a8e5",
+   "#a165af",
+   "#79e4ae",
+   "#077e83"
   ],
   "tags": [
    "live",
@@ -1265,15 +1279,15 @@
    "dark"
   ]
  },
- "crayon-book": {
+ "bedtime-wax": {
   "description": "A bedtime page in waxy crayon with a purple night, a yellow moon and red roofs. Leave the scribbles visible.",
   "colors": {
-   "bg": "#2d3263",
-   "fg": "#fbfaf5",
-   "muted": "#b9bde0",
-   "accent": "#f6c945",
-   "accent2": "#ee8ea4",
-   "surface": "#3d4480"
+   "bg": "#33285d",
+   "fg": "#f7f3eb",
+   "muted": "#a7a2c8",
+   "accent": "#f5cc62",
+   "accent2": "#db858c",
+   "surface": "#47397b"
   },
   "fonts": {
    "display": "Caveat",
@@ -1282,11 +1296,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f6c945",
-   "#ee8ea4",
-   "#ec8a3c",
-   "#8cc3a0",
-   "#d4483c"
+   "#f5cc62",
+   "#db858c",
+   "#57aad0",
+   "#44926c",
+   "#d3bdfe",
+   "#9c5c37"
   ],
   "tags": [
    "kids",
@@ -1309,15 +1324,15 @@
    }
   ]
  },
- "crayon-world": {
+ "wobbly-fields": {
   "description": "A child's crayon drawing you can walk through, with green fields, a red roof and blue scribbled sky. Keep every edge wobbly.",
   "colors": {
-   "bg": "#eef6fb",
-   "fg": "#2b2f5e",
-   "muted": "#59608c",
-   "accent": "#c0422d",
-   "accent2": "#2f7a35",
-   "surface": "#cfe6f3"
+   "bg": "#e3f4f8",
+   "fg": "#162017",
+   "muted": "#5d6567",
+   "accent": "#b02b27",
+   "accent2": "#0b6d32",
+   "surface": "#cee4ea"
   },
   "fonts": {
    "display": "Caveat",
@@ -1326,12 +1341,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c0422d",
-   "#2f7a35",
-   "#f2d43a",
-   "#d9932f",
-   "#8a5a35",
-   "#ec8a9a"
+   "#b02b27",
+   "#0b6d32",
+   "#ebc831",
+   "#9b7c19",
+   "#09a4b8",
+   "#e8a2e1"
   ],
   "tags": [
    "kids",
@@ -1354,15 +1369,15 @@
    }
   ]
  },
- "dark-documentary": {
+ "single-lamp": {
   "description": "One light sweeping across a black scene, with grey type and long silences. Reveal the subject a little at a time.",
   "colors": {
-   "bg": "#030405",
-   "fg": "#e6e6e6",
-   "muted": "#8a8a8a",
-   "accent": "#cfcfcf",
-   "accent2": "#8fa8c0",
-   "surface": "#161718"
+   "bg": "#08090b",
+   "fg": "#f6f3ed",
+   "muted": "#909295",
+   "accent": "#ddd0b5",
+   "accent2": "#9fb9c2",
+   "surface": "#161a1e"
   },
   "fonts": {
    "display": "Inter",
@@ -1371,11 +1386,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#cfcfcf",
-   "#8fa8c0",
-   "#5e5e5e",
-   "#a9a9a9",
-   "#c9b48a"
+   "#ddd0b5",
+   "#9fb9c2",
+   "#a998a7",
+   "#758577",
+   "#ddc4c0",
+   "#686e80"
   ],
   "tags": [
    "space",
@@ -1394,15 +1410,15 @@
    }
   ]
  },
- "dark-keynote": {
-  "description": "A product launch on near black with a lime accent and soft interface panels. One claim fills the stage at a time.",
+ "launch-stage": {
+  "description": "A product launch on near black with a coral accent and soft interface panels. One claim fills the stage at a time.",
   "colors": {
-   "bg": "#0a0b0f",
-   "fg": "#ffffff",
-   "muted": "#8a90a0",
-   "accent": "#b7f34a",
-   "accent2": "#5b7cfa",
-   "surface": "#1a1e28"
+   "bg": "#0f0c1d",
+   "fg": "#fbf1ee",
+   "muted": "#92909f",
+   "accent": "#fe612a",
+   "accent2": "#b3a6ff",
+   "surface": "#201c34"
   },
   "fonts": {
    "display": "Inter",
@@ -1411,11 +1427,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b7f34a",
-   "#5b7cfa",
-   "#2fb6a6",
-   "#f2a65a",
-   "#4c9be8"
+   "#fe612a",
+   "#b3a6ff",
+   "#49b683",
+   "#928101",
+   "#65dcff",
+   "#9e4e86"
   ],
   "tags": [
    "product",
@@ -1430,15 +1447,15 @@
    }
   ]
  },
- "data-physical": {
+ "thread-and-card": {
   "description": "Figures made from card, wood and thread, photographed from above in warm light. Count objects where you would draw bars.",
   "colors": {
-   "bg": "#efebe4",
-   "fg": "#1c1d20",
-   "muted": "#67625a",
-   "accent": "#ba3e0b",
-   "accent2": "#3f6f7d",
-   "surface": "#d8d0c4"
+   "bg": "#ede7df",
+   "fg": "#162017",
+   "muted": "#605d59",
+   "accent": "#a33d3a",
+   "accent2": "#296a3b",
+   "surface": "#dfd6cb"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1447,11 +1464,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ba3e0b",
-   "#3f6f7d",
-   "#a88d78",
-   "#c9a24b",
-   "#6f8a6a"
+   "#a33d3a",
+   "#296a3b",
+   "#94a8e6",
+   "#967e3a",
+   "#41a1b1",
+   "#e0a8da"
   ],
   "tags": [
    "data",
@@ -1470,15 +1488,15 @@
    }
   ]
  },
- "dataviz": {
-  "description": "A calm chart page with a serif headline, thin axes and one red series. Draw the line, then say what it means.",
+ "quiet-chart": {
+  "description": "A calm chart page with a serif headline, thin axes and one purple series. Draw the line, then say what it means.",
   "colors": {
-   "bg": "#f6f3ec",
-   "fg": "#2b2723",
-   "muted": "#6e665c",
-   "accent": "#a8283a",
-   "accent2": "#2f5d8a",
-   "surface": "#e4ddcf"
+   "bg": "#f1f4f6",
+   "fg": "#10201f",
+   "muted": "#646669",
+   "accent": "#7d489a",
+   "accent2": "#056965",
+   "surface": "#dfe3e9"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -1487,11 +1505,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a8283a",
-   "#2f5d8a",
-   "#c9a774",
-   "#5b8a6a",
-   "#7a5a8a"
+   "#7d489a",
+   "#056965",
+   "#d0a169",
+   "#6e8b4f",
+   "#6696c9",
+   "#f2a5b0"
   ],
   "tags": [
    "data",
@@ -1500,15 +1519,15 @@
    "light"
   ]
  },
- "desktop-flythrough": {
+ "desk-flight": {
   "description": "Phones, cards and stickers on a pastel desk under a low sun. Fly the camera from one screen to the next.",
   "colors": {
-   "bg": "#e2e8f5",
-   "fg": "#171c2e",
-   "muted": "#58627c",
-   "accent": "#2b53ea",
-   "accent2": "#9e4b0b",
-   "surface": "#ffffff"
+   "bg": "#dfe4f6",
+   "fg": "#261a14",
+   "muted": "#585a63",
+   "accent": "#3755cc",
+   "accent2": "#953b02",
+   "surface": "#cdd3ea"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -1517,12 +1536,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#2b53ea",
-   "#9e4b0b",
-   "#f2c14e",
-   "#aab2c3",
-   "#e07a8a",
-   "#3fa98a"
+   "#3755cc",
+   "#953b02",
+   "#57c38f",
+   "#b16098",
+   "#a59323",
+   "#39d3ea"
   ],
   "tags": [
    "app",
@@ -1531,15 +1550,15 @@
    "light"
   ]
  },
- "double-exposure": {
+ "filled-silhouette": {
   "description": "One silhouette filled with a second scene, in greys with warm city lights. Let the two pictures drift apart and meet.",
   "colors": {
-   "bg": "#0b0d10",
-   "fg": "#ecebe6",
-   "muted": "#9a9a96",
-   "accent": "#e8c98a",
-   "accent2": "#8fa6b8",
-   "surface": "#28282a"
+   "bg": "#111213",
+   "fg": "#f8f2eb",
+   "muted": "#909295",
+   "accent": "#d9b88c",
+   "accent2": "#92bbd3",
+   "surface": "#202327"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1548,11 +1567,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#e8c98a",
-   "#8fa6b8",
-   "#8c8981",
-   "#c98a5a",
-   "#5f6f7a"
+   "#d9b88c",
+   "#92bbd3",
+   "#b293ae",
+   "#6a8970",
+   "#ebbebd",
+   "#686c8d"
   ],
   "tags": [
    "poetic",
@@ -1571,15 +1591,15 @@
    }
   ]
  },
- "engraving": {
+ "burin-plate": {
   "description": "A natural history plate in fine brown line on aged paper, with numbered figures. Hatch the shadows and label the parts.",
   "colors": {
-   "bg": "#efe6d0",
-   "fg": "#1c1510",
-   "muted": "#6b4a35",
-   "accent": "#93560f",
-   "accent2": "#2f5f6f",
-   "surface": "#dccfb0"
+   "bg": "#efe1c9",
+   "fg": "#111f25",
+   "muted": "#615a4e",
+   "accent": "#8f5222",
+   "accent2": "#21637a",
+   "surface": "#e1d0b2"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -1588,11 +1608,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#93560f",
-   "#2f5f6f",
-   "#d9962a",
-   "#8a6242",
-   "#5f7a4a"
+   "#8f5222",
+   "#21637a",
+   "#bf9dc6",
+   "#6a8b63",
+   "#b88188",
+   "#acbceb"
   ],
   "tags": [
    "nature",
@@ -1611,15 +1632,15 @@
    }
   ]
  },
- "firefly-pointillism": {
+ "firefly-field": {
   "description": "Thousands of small green and gold lights that gather into figures at night. Form a shape, hold it, scatter it.",
   "colors": {
-   "bg": "#050708",
-   "fg": "#e9efd8",
-   "muted": "#8f9a80",
-   "accent": "#c8e86a",
-   "accent2": "#ffd98a",
-   "surface": "#141a12"
+   "bg": "#050904",
+   "fg": "#f2f5ec",
+   "muted": "#8f948e",
+   "accent": "#b0cb66",
+   "accent2": "#eac577",
+   "surface": "#121a10"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1628,11 +1649,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c8e86a",
-   "#ffd98a",
-   "#6fbf6a",
-   "#f0a85a",
-   "#7fb8b0"
+   "#b0cb66",
+   "#eac577",
+   "#9298da",
+   "#b0667e",
+   "#75dee4",
+   "#9e5a41"
   ],
   "tags": [
    "night",
@@ -1647,15 +1669,15 @@
    }
   ]
  },
- "flat-space-explainer": {
+ "pocket-cosmos": {
   "description": "Flat planets, probes and galaxies in indigo with friendly round type. Zoom out by powers of ten.",
   "colors": {
-   "bg": "#1d2052",
-   "fg": "#ffffff",
-   "muted": "#a9afe0",
-   "accent": "#ffb03a",
-   "accent2": "#7fa2ff",
-   "surface": "#30367c"
+   "bg": "#291b63",
+   "fg": "#f9f2eb",
+   "muted": "#9999ca",
+   "accent": "#f8ab4f",
+   "accent2": "#a6acfb",
+   "surface": "#3b2b84"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -1664,11 +1686,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffb03a",
-   "#7fa2ff",
-   "#3fd8ae",
-   "#ff7a6a",
-   "#e2c9a6"
+   "#f8ab4f",
+   "#a6acfb",
+   "#51b395",
+   "#ae6589",
+   "#c2d587",
+   "#047b96"
   ],
   "tags": [
    "space",
@@ -1677,15 +1700,15 @@
    "dark"
   ]
  },
- "flow-field": {
+ "wind-lines": {
   "description": "Fine contour lines on sand paper that move like wind, with a red marker for the event. Show strength by line density.",
   "colors": {
-   "bg": "#efe3c6",
-   "fg": "#26221f",
-   "muted": "#5f5344",
-   "accent": "#a83d26",
-   "accent2": "#3d4a52",
-   "surface": "#dacbac"
+   "bg": "#eee4cf",
+   "fg": "#131e26",
+   "muted": "#5f5a50",
+   "accent": "#a23d36",
+   "accent2": "#13618d",
+   "surface": "#e0d3b8"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1694,11 +1717,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a83d26",
-   "#3d4a52",
-   "#9c886a",
-   "#c98a2f",
-   "#5f8a86"
+   "#a23d36",
+   "#13618d",
+   "#98b779",
+   "#9170a9",
+   "#b08c4d",
+   "#76d1c0"
   ],
   "tags": [
    "weather",
@@ -1713,15 +1737,15 @@
    }
   ]
  },
- "game-show": {
+ "big-buzzer": {
   "description": "A bouncing cartoon stage in violet and yellow with chunky lettering. Land every cheer, score and jump on the beat.",
   "colors": {
-   "bg": "#2b1f55",
-   "fg": "#ffffff",
-   "muted": "#c3b8ec",
-   "accent": "#ffd23f",
-   "accent2": "#5cf2ff",
-   "surface": "#44318a"
+   "bg": "#2f0661",
+   "fg": "#f6f3eb",
+   "muted": "#9c8ec7",
+   "accent": "#f9cc1f",
+   "accent2": "#0eccd5",
+   "surface": "#441683"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -1730,11 +1754,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffd23f",
-   "#5cf2ff",
-   "#ff8fb1",
-   "#5bd68a",
-   "#ff8a3a"
+   "#f9cc1f",
+   "#0eccd5",
+   "#ca80c4",
+   "#c06051",
+   "#adccfe",
+   "#298245"
   ],
   "tags": [
    "game",
@@ -1743,15 +1768,15 @@
    "dark"
   ]
  },
- "gilded-illumination": {
+ "gold-leaf-page": {
   "description": "A medieval manuscript with gold leaf, ultramarine and vine borders. Open on a large initial and let gold catch the light.",
   "colors": {
-   "bg": "#132a6e",
-   "fg": "#f7ecd0",
-   "muted": "#b9bfdc",
-   "accent": "#e9b949",
-   "accent2": "#e58a6a",
-   "surface": "#1f3f9a"
+   "bg": "#152569",
+   "fg": "#f7f3eb",
+   "muted": "#8ea0cf",
+   "accent": "#f4cb73",
+   "accent2": "#e7a182",
+   "surface": "#22378b"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -1760,11 +1785,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#e9b949",
-   "#e58a6a",
-   "#3a7a44",
-   "#a83226",
-   "#eef0f8"
+   "#f4cb73",
+   "#e7a182",
+   "#6ba6cf",
+   "#976fa0",
+   "#98dcb7",
+   "#97596d"
   ],
   "tags": [
    "medieval",
@@ -1783,15 +1809,15 @@
    }
   ]
  },
- "glass-product": {
+ "rim-light": {
   "description": "A clear object on black with thin cyan and violet rims of light. Turn it slowly and let the highlights travel.",
   "colors": {
-   "bg": "#020409",
-   "fg": "#f3f8fb",
-   "muted": "#93a0ac",
-   "accent": "#62dcff",
-   "accent2": "#a98bff",
-   "surface": "#0e151e"
+   "bg": "#08090e",
+   "fg": "#ebf5fa",
+   "muted": "#919297",
+   "accent": "#53cefa",
+   "accent2": "#b8a8ee",
+   "surface": "#171922"
   },
   "fonts": {
    "display": "Inter",
@@ -1800,11 +1826,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#62dcff",
-   "#a98bff",
-   "#cfd8e0",
-   "#c9a25a",
-   "#ff8fb8"
+   "#53cefa",
+   "#b8a8ee",
+   "#bd9859",
+   "#af6874",
+   "#9fdcab",
+   "#077f7a"
   ],
   "tags": [
    "product",
@@ -1823,15 +1850,15 @@
    }
   ]
  },
- "halftone-dossier": {
+ "dot-profile": {
   "description": "A cut-out character file with dot screens, pink and yellow labels and thick navy outlines. Stamp facts beside the portrait.",
   "colors": {
-   "bg": "#f4ecdd",
-   "fg": "#1d2340",
-   "muted": "#5a5f78",
-   "accent": "#cc2338",
-   "accent2": "#2e55d6",
-   "surface": "#ffe3a3"
+   "bg": "#ebe7f5",
+   "fg": "#181d27",
+   "muted": "#5e5c64",
+   "accent": "#ab1e6e",
+   "accent2": "#3a54a7",
+   "surface": "#dbd5e9"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -1840,11 +1867,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#cc2338",
-   "#2e55d6",
-   "#ffc628",
-   "#ff5a87",
-   "#f58a34"
+   "#ab1e6e",
+   "#3a54a7",
+   "#90bb62",
+   "#b66b22",
+   "#0da6ad",
+   "#d7a6fb"
   ],
   "tags": [
    "profile",
@@ -1863,15 +1891,15 @@
    }
   ]
  },
- "hardcore-info": {
-  "description": "A technical cutaway in grey line on white with one orange part. Dim everything else while you explain it.",
+ "cutaway-line": {
+  "description": "A technical cutaway in grey line on white with one blue part. Dim everything else while you explain it.",
   "colors": {
-   "bg": "#f6f5f0",
-   "fg": "#141414",
-   "muted": "#5a5955",
-   "accent": "#cd3709",
-   "accent2": "#4a4a49",
-   "surface": "#e0e0dc"
+   "bg": "#f1f4f6",
+   "fg": "#091e34",
+   "muted": "#646669",
+   "accent": "#0064b5",
+   "accent2": "#535c65",
+   "surface": "#dee4e8"
   },
   "fonts": {
    "display": "Inter",
@@ -1880,11 +1908,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#cd3709",
-   "#4a4a49",
-   "#8f8e8a",
-   "#2f6f9f",
-   "#b08a3a"
+   "#0064b5",
+   "#535c65",
+   "#d99d54",
+   "#329568",
+   "#c175a8",
+   "#50d2e6"
   ],
   "tags": [
    "engineering",
@@ -1893,15 +1922,15 @@
    "light"
   ]
  },
- "hd-2d": {
+ "lantern-sprites": {
   "description": "Pixel figures lit by lanterns inside a deep miniature set. Blur the near and far planes and let the lights glow.",
   "colors": {
-   "bg": "#0a0f1f",
-   "fg": "#fff0c8",
-   "muted": "#b8a88a",
-   "accent": "#ffb45a",
-   "accent2": "#6fb0e8",
-   "surface": "#2a1a18"
+   "bg": "#0d142c",
+   "fg": "#f9f2eb",
+   "muted": "#8b92a5",
+   "accent": "#f2ae60",
+   "accent2": "#89b7f3",
+   "surface": "#1c2546"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1910,11 +1939,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffb45a",
-   "#6fb0e8",
-   "#e8907a",
-   "#591a0c",
-   "#7fae8a"
+   "#f2ae60",
+   "#89b7f3",
+   "#68b08b",
+   "#a56a91",
+   "#7ddbec",
+   "#72732d"
   ],
   "tags": [
    "game",
@@ -1933,15 +1963,15 @@
    }
   ]
  },
- "hologram-hud": {
+ "wireframe-deck": {
   "description": "A cyan wireframe turning above a dark deck with thin readouts. Scan it, split it and measure each part.",
   "colors": {
-   "bg": "#03090b",
-   "fg": "#dffaff",
-   "muted": "#7fb3ba",
-   "accent": "#4fe3f0",
-   "accent2": "#ffb35a",
-   "surface": "#0c1c1f"
+   "bg": "#040f13",
+   "fg": "#ebf6f7",
+   "muted": "#8b9497",
+   "accent": "#3ad5dd",
+   "accent2": "#e1a76e",
+   "surface": "#0e2127"
   },
   "fonts": {
    "display": "Orbitron",
@@ -1950,11 +1980,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#4fe3f0",
-   "#ffb35a",
-   "#43858d",
-   "#8ff0c0",
-   "#ff6f6f"
+   "#3ad5dd",
+   "#e1a76e",
+   "#b08eca",
+   "#6e8b4f",
+   "#ffb2bd",
+   "#4272a2"
   ],
   "tags": [
    "technology",
@@ -1973,15 +2004,15 @@
    }
   ]
  },
- "impasto": {
+ "palette-knife": {
   "description": "Thick oil paint with violet shadows and gold evening light. Lay the picture down in broad strokes, then find the figures.",
   "colors": {
-   "bg": "#2f2835",
-   "fg": "#fdf0d8",
-   "muted": "#c4b3bd",
-   "accent": "#f8c850",
-   "accent2": "#e0905a",
-   "surface": "#403c4e"
+   "bg": "#342742",
+   "fg": "#f7f3eb",
+   "muted": "#a69db1",
+   "accent": "#f9ca63",
+   "accent2": "#eba076",
+   "surface": "#49385b"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -1990,11 +2021,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f8c850",
-   "#e0905a",
-   "#777487",
-   "#a97e6c",
-   "#5f8ab0"
+   "#f9ca63",
+   "#eba076",
+   "#6ea3d9",
+   "#369377",
+   "#efb4e9",
+   "#9f5562"
   ],
   "tags": [
    "painting",
@@ -2013,15 +2045,15 @@
    }
   ]
  },
- "ink-wash": {
+ "mist-and-seal": {
   "description": "Black ink and mist on rice paper with a single red seal. Leave most of the frame empty.",
   "colors": {
-   "bg": "#f2ecde",
-   "fg": "#2f2b27",
-   "muted": "#6d6558",
-   "accent": "#b02e22",
-   "accent2": "#5a4634",
-   "surface": "#e2d9c4"
+   "bg": "#eeebe0",
+   "fg": "#241c00",
+   "muted": "#62605b",
+   "accent": "#a23d36",
+   "accent2": "#5f5b4b",
+   "surface": "#dfdbcb"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -2030,11 +2062,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b02e22",
-   "#5a4634",
-   "#8f8a80",
-   "#a59a80",
-   "#4f6a6a"
+   "#a23d36",
+   "#5f5b4b",
+   "#73b3df",
+   "#3d9278",
+   "#a482bd",
+   "#eca6c6"
   ],
   "tags": [
    "asia",
@@ -2049,15 +2082,15 @@
    }
   ]
  },
- "instruction-manual": {
+ "step-sheet": {
   "description": "Black outline parts on white with step numbers, arrows and no spare words. Show one action in each panel.",
   "colors": {
-   "bg": "#ffffff",
-   "fg": "#1e1d1b",
-   "muted": "#5f5c57",
-   "accent": "#996700",
-   "accent2": "#1f6fb0",
-   "surface": "#f1eee7"
+   "bg": "#fcfcfc",
+   "fg": "#261a14",
+   "muted": "#6b6869",
+   "accent": "#00783b",
+   "accent2": "#904100",
+   "surface": "#eeeaeb"
   },
   "fonts": {
    "display": "Inter",
@@ -2066,11 +2099,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#996700",
-   "#1f6fb0",
-   "#f2c230",
-   "#cfcbc2",
-   "#c8412f"
+   "#00783b",
+   "#904100",
+   "#9da2f2",
+   "#018fad",
+   "#c175a8",
+   "#cfbf63"
   ],
   "tags": [
    "howto",
@@ -2079,15 +2113,15 @@
    "light"
   ]
  },
- "ipad-sketch": {
-  "description": "Loose tablet drawing on cream with handwriting, arrows and small swatches. Draw the thing while you talk about it.",
+ "tablet-doodle": {
+  "description": "Loose tablet drawing on pale green with handwriting, arrows and small swatches. Draw the thing while you talk about it.",
   "colors": {
-   "bg": "#f8f1e2",
-   "fg": "#43362e",
-   "muted": "#75665a",
-   "accent": "#c0392b",
-   "accent2": "#617028",
-   "surface": "#f3eadb"
+   "bg": "#eaf3eb",
+   "fg": "#162017",
+   "muted": "#606561",
+   "accent": "#9f3f44",
+   "accent2": "#2e693e",
+   "surface": "#d7e4d9"
   },
   "fonts": {
    "display": "Caveat",
@@ -2096,12 +2130,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c0392b",
-   "#617028",
-   "#e9c85a",
-   "#c98a4b",
-   "#dc6a4c",
-   "#5f8a9a"
+   "#9f3f44",
+   "#2e693e",
+   "#8bace2",
+   "#9b7a40",
+   "#aa81b3",
+   "#75cfd4"
   ],
   "tags": [
    "food",
@@ -2116,15 +2150,15 @@
    }
   ]
  },
- "iso-infographic": {
+ "cut-block": {
   "description": "A cut block of landscape in isometric view with tiny people and tidy labels. Follow one item across the block.",
   "colors": {
-   "bg": "#f3ecdd",
-   "fg": "#3a3432",
-   "muted": "#6f675f",
-   "accent": "#b3352b",
-   "accent2": "#2f6d9e",
-   "surface": "#fbf4e6"
+   "bg": "#e0f0f5",
+   "fg": "#151e27",
+   "muted": "#5a6265",
+   "accent": "#a43e14",
+   "accent2": "#245e94",
+   "surface": "#cbe1e8"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -2133,12 +2167,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b3352b",
-   "#2f6d9e",
-   "#d9a53a",
-   "#5e8c4a",
-   "#9c6644",
-   "#9cc3dd"
+   "#a43e14",
+   "#245e94",
+   "#8aba7f",
+   "#9a6ca5",
+   "#a98f46",
+   "#6ad2cc"
   ],
   "tags": [
    "process",
@@ -2147,15 +2181,15 @@
    "light"
   ]
  },
- "isometric-picture-book": {
-  "description": "Small crowds moving through a cutaway building or train on pale cream. Keep the camera fixed and let the people explain.",
+ "busy-cutaway": {
+  "description": "Small crowds moving through a cutaway building or train on pale pink. Keep the camera fixed and let the people explain.",
   "colors": {
-   "bg": "#f2e6d0",
-   "fg": "#231a2c",
-   "muted": "#5e6660",
-   "accent": "#a14e28",
-   "accent2": "#2b705f",
-   "surface": "#fff7e6"
+   "bg": "#f4e5eb",
+   "fg": "#10201f",
+   "muted": "#635b5e",
+   "accent": "#a13b4e",
+   "accent2": "#056965",
+   "surface": "#e7d3db"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -2164,12 +2198,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a14e28",
-   "#2b705f",
-   "#e9c46a",
-   "#cfc2aa",
-   "#c86a6a",
-   "#5f86a8"
+   "#a13b4e",
+   "#056965",
+   "#9fa5e4",
+   "#8d813b",
+   "#b27dad",
+   "#eab081"
   ],
   "tags": [
    "people",
@@ -2178,15 +2212,15 @@
    "light"
   ]
  },
- "kino-montage": {
+ "slanted-wedge": {
   "description": "Red wedges, black bars and cut-out photographs set on a slant. Cut hard and make the numbers huge.",
   "colors": {
-   "bg": "#ede4d0",
-   "fg": "#141210",
-   "muted": "#5a5348",
-   "accent": "#bb2518",
-   "accent2": "#3a4a52",
-   "surface": "#d8ccb0"
+   "bg": "#ebe3cd",
+   "fg": "#030101",
+   "muted": "#5f5b50",
+   "accent": "#b61d1e",
+   "accent2": "#4e5d68",
+   "surface": "#dcd2b7"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -2195,11 +2229,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#bb2518",
-   "#3a4a52",
-   "#8a8272",
-   "#b08a3a",
-   "#141210"
+   "#b61d1e",
+   "#4e5d68",
+   "#90bb62",
+   "#9769b8",
+   "#ba8821",
+   "#47d8c1"
   ],
   "tags": [
    "history",
@@ -2218,15 +2253,15 @@
    }
   ]
  },
- "lidar-survey": {
+ "point-survey": {
   "description": "A landscape made of green points on black with amber measurements. Sweep the scan and let hidden shapes appear.",
   "colors": {
-   "bg": "#05080a",
-   "fg": "#e2f3dc",
-   "muted": "#8fa89a",
-   "accent": "#83c495",
-   "accent2": "#ffb347",
-   "surface": "#17201e"
+   "bg": "#070c0d",
+   "fg": "#edf6f0",
+   "muted": "#8e9393",
+   "accent": "#8cd0a4",
+   "accent2": "#d3ac80",
+   "surface": "#131e1f"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -2235,11 +2270,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#83c495",
-   "#ffb347",
-   "#5c9a7a",
-   "#d4fff0",
-   "#c8b38c"
+   "#8cd0a4",
+   "#d3ac80",
+   "#9d98c7",
+   "#a36f7e",
+   "#98d6ea",
+   "#717242"
   ],
   "tags": [
    "science",
@@ -2254,15 +2290,15 @@
    }
   ]
  },
- "living-screencast": {
-  "description": "A software window on warm white with a small guide who points and reacts. Keep the cursor slow and the clicks obvious.",
+ "window-guide": {
+  "description": "A software window on cool white with a small guide who points and reacts. Keep the cursor slow and the clicks obvious.",
   "colors": {
-   "bg": "#faf9f5",
-   "fg": "#1f1e1c",
-   "muted": "#6a665c",
-   "accent": "#a8573a",
-   "accent2": "#2f6f8f",
-   "surface": "#eeeae2"
+   "bg": "#f4f6fa",
+   "fg": "#102020",
+   "muted": "#656669",
+   "accent": "#5d51b5",
+   "accent2": "#006969",
+   "surface": "#e2e5ed"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -2271,11 +2307,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a8573a",
-   "#2f6f8f",
-   "#f2c14e",
-   "#e0543a",
-   "#7a9a6a"
+   "#5d51b5",
+   "#006969",
+   "#db9b66",
+   "#6b8c47",
+   "#c2779b",
+   "#7dc7fa"
   ],
   "tags": [
    "software",
@@ -2284,15 +2321,15 @@
    "light"
   ]
  },
- "lowpoly-island": {
+ "facet-island": {
   "description": "A small faceted island floating in a violet night with warm windows. Grow it one building at a time.",
   "colors": {
-   "bg": "#120f45",
-   "fg": "#eef6fb",
-   "muted": "#aab2d8",
-   "accent": "#ffc676",
-   "accent2": "#86e0d2",
-   "surface": "#2a2768"
+   "bg": "#1b0f49",
+   "fg": "#f9f2eb",
+   "muted": "#8e8eb6",
+   "accent": "#e9b26c",
+   "accent2": "#71c7b6",
+   "surface": "#2c2067"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -2301,11 +2338,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffc676",
-   "#86e0d2",
-   "#d9544a",
-   "#3aa3b8",
-   "#f5c2b0"
+   "#e9b26c",
+   "#71c7b6",
+   "#ae91c4",
+   "#aa6c75",
+   "#9ad2fa",
+   "#5f7845"
   ],
   "tags": [
    "game",
@@ -2320,15 +2358,15 @@
    }
   ]
  },
- "manga-panels": {
-  "description": "Black ink, screentone and one orange red in slanted panels. Push in on eyes, hands and sound effects.",
+ "slanted-panels": {
+  "description": "Black ink, screentone and one strong red in slanted panels. Push in on eyes, hands and sound effects.",
   "colors": {
-   "bg": "#f3f0e8",
-   "fg": "#121212",
-   "muted": "#55524c",
-   "accent": "#c72e0e",
-   "accent2": "#3a3a3a",
-   "surface": "#d9d5cc"
+   "bg": "#f5f3ed",
+   "fg": "#191a34",
+   "muted": "#646360",
+   "accent": "#b61b25",
+   "accent2": "#5a5a5e",
+   "surface": "#e6e3d9"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -2337,11 +2375,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c72e0e",
-   "#3a3a3a",
-   "#f03c1e",
-   "#8a867c",
-   "#b89a6a"
+   "#b61b25",
+   "#5a5a5e",
+   "#6bc17f",
+   "#9d7c00",
+   "#0ca4b8",
+   "#ec9fe4"
   ],
   "tags": [
    "comic",
@@ -2356,15 +2395,15 @@
    }
   ]
  },
- "map-explainer": {
+ "night-route": {
   "description": "A dark satellite map with a glowing route and short place names. Fly along the route and stop where it matters.",
   "colors": {
-   "bg": "#10171a",
-   "fg": "#fff1dc",
-   "muted": "#a9b6bc",
-   "accent": "#ffc36b",
-   "accent2": "#9fe3ea",
-   "surface": "#263034"
+   "bg": "#0e181a",
+   "fg": "#f8f2eb",
+   "muted": "#8c9495",
+   "accent": "#e7b46b",
+   "accent2": "#6bc6c5",
+   "surface": "#1b2b2d"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -2373,11 +2412,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffc36b",
-   "#9fe3ea",
-   "#af986b",
-   "#ff8a4a",
-   "#5f8a72"
+   "#e7b46b",
+   "#6bc6c5",
+   "#ae91c4",
+   "#aa6c75",
+   "#b9d69e",
+   "#49729c"
   ],
   "tags": [
    "map",
@@ -2396,15 +2436,15 @@
    }
   ]
  },
- "marker-paper": {
+ "felt-tip": {
   "description": "Black marker figures on plain paper, with red and blue for emphasis. Draw one line for each sentence.",
   "colors": {
-   "bg": "#faf9f5",
-   "fg": "#1b1c20",
-   "muted": "#5f6066",
-   "accent": "#c42f23",
-   "accent2": "#2456d6",
-   "surface": "#e8e6de"
+   "bg": "#fbfaf7",
+   "fg": "#181d27",
+   "muted": "#696966",
+   "accent": "#b02b27",
+   "accent2": "#3856a0",
+   "surface": "#ebeae3"
   },
   "fonts": {
    "display": "Caveat",
@@ -2413,11 +2453,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c42f23",
-   "#2456d6",
-   "#e0a52a",
-   "#3f8a5a",
-   "#8a5a9a"
+   "#b02b27",
+   "#3856a0",
+   "#e6ad00",
+   "#9b7c19",
+   "#ba77b4",
+   "#50d2e6"
   ],
   "tags": [
    "explainer",
@@ -2426,15 +2467,15 @@
    "light"
   ]
  },
- "memphis-diorama": {
+ "squiggle-town": {
   "description": "A paper town in loud pink, yellow and blue with squiggles and drop shadows. Pop each building up on a bounce.",
   "colors": {
-   "bg": "#fff8ec",
-   "fg": "#22264a",
-   "muted": "#5d6080",
-   "accent": "#cd3067",
-   "accent2": "#2f5bff",
-   "surface": "#ffe9a8"
+   "bg": "#e5f8f6",
+   "fg": "#191d27",
+   "muted": "#5f6867",
+   "accent": "#b21955",
+   "accent2": "#3e53a7",
+   "surface": "#d0e9e7"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -2443,12 +2484,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#cd3067",
-   "#2f5bff",
-   "#ffd234",
-   "#3cbe7e",
-   "#ff9c6b",
-   "#14b8a0"
+   "#b21955",
+   "#3e53a7",
+   "#7ebe70",
+   "#af710d",
+   "#0da6ad",
+   "#e2a2f0"
   ],
   "tags": [
    "playful",
@@ -2457,15 +2498,15 @@
    "light"
   ]
  },
- "microgame": {
+ "five-second-game": {
   "description": "Five-second challenges on a neon arcade stage with a timer and one-word orders. Flash the result and move on.",
   "colors": {
-   "bg": "#2a0f63",
-   "fg": "#ffffff",
-   "muted": "#c9b5f5",
-   "accent": "#ffd23f",
-   "accent2": "#ff7a8a",
-   "surface": "#3d168f"
+   "bg": "#2c006a",
+   "fg": "#f6f3eb",
+   "muted": "#978ed0",
+   "accent": "#f9cc1f",
+   "accent2": "#e6778b",
+   "surface": "#400891"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -2474,11 +2515,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffd23f",
-   "#ff7a8a",
-   "#ff7a1a",
-   "#5cf2a0",
-   "#5fc8ff"
+   "#f9cc1f",
+   "#e6778b",
+   "#2facde",
+   "#8c6dc0",
+   "#79e4ae",
+   "#a7551e"
   ],
   "tags": [
    "game",
@@ -2487,15 +2529,15 @@
    "dark"
   ]
  },
- "microscope": {
+ "stained-slide": {
   "description": "A stained sample on a pale stage with a scale bar and quiet labels. Zoom in and give the size at every stop.",
   "colors": {
-   "bg": "#efece7",
-   "fg": "#15191c",
-   "muted": "#596066",
-   "accent": "#9a3560",
-   "accent2": "#2f5f9f",
-   "surface": "#dddad5"
+   "bg": "#ebeaed",
+   "fg": "#181d27",
+   "muted": "#616063",
+   "accent": "#9c3677",
+   "accent2": "#40569a",
+   "surface": "#dbd9e0"
   },
   "fonts": {
    "display": "Inter",
@@ -2504,11 +2546,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#9a3560",
-   "#2f5f9f",
-   "#5d4254",
-   "#c98a4b",
-   "#5f8a7a"
+   "#9c3677",
+   "#40569a",
+   "#95b871",
+   "#ad703b",
+   "#28a5ab",
+   "#f9a3a2"
   ],
   "tags": [
    "science",
@@ -2523,15 +2566,15 @@
    }
   ]
  },
- "midcentury-toon": {
-  "description": "Flat 1950s shapes in mustard, salmon and teal with loose ink lines. Keep people simple and backgrounds bare.",
+ "loose-fifties": {
+  "description": "Flat 1950s shapes in lilac, teal and rust with loose ink lines. Keep people simple and backgrounds bare.",
   "colors": {
-   "bg": "#f4ead5",
-   "fg": "#2b2420",
-   "muted": "#665a50",
-   "accent": "#b23d26",
-   "accent2": "#1b706a",
-   "surface": "#fbf6ea"
+   "bg": "#f0e4c7",
+   "fg": "#261916",
+   "muted": "#605a4c",
+   "accent": "#036f69",
+   "accent2": "#8c422f",
+   "surface": "#e2d3af"
   },
   "fonts": {
    "display": "Syne",
@@ -2540,12 +2583,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b23d26",
-   "#1b706a",
-   "#e8b43a",
-   "#f0b4a8",
-   "#7f9cc0",
-   "#a7ae5b"
+   "#036f69",
+   "#8c422f",
+   "#aaa0e5",
+   "#84853a",
+   "#569ac8",
+   "#e9a5d2"
   ],
   "tags": [
    "retro",
@@ -2564,15 +2607,15 @@
    }
   ]
  },
- "neon-tubes": {
+ "bent-glass": {
   "description": "Bent glass signs on a dark wall with visible wire and brackets. Light each tube in turn, with a flicker.",
   "colors": {
-   "bg": "#07080b",
-   "fg": "#eafcff",
-   "muted": "#93a3ab",
-   "accent": "#5ff0e0",
-   "accent2": "#ff7a5c",
-   "surface": "#1a1f24"
+   "bg": "#0b0a11",
+   "fg": "#ebf6f5",
+   "muted": "#929197",
+   "accent": "#2cd9cd",
+   "accent2": "#d98383",
+   "surface": "#1b1a25"
   },
   "fonts": {
    "display": "Syne",
@@ -2581,11 +2624,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#5ff0e0",
-   "#ff7a5c",
-   "#e8f06a",
-   "#ff6fc0",
-   "#7fa8ff"
+   "#2cd9cd",
+   "#d98383",
+   "#9298da",
+   "#8e8135",
+   "#efb4e9",
+   "#1e799c"
   ],
   "tags": [
    "night",
@@ -2600,15 +2644,15 @@
    }
   ]
  },
- "news-package": {
+ "bulletin-slides": {
   "description": "Charcoal and yellow broadcast panels with numbered headlines. Slide each story in, state it and clear it.",
   "colors": {
-   "bg": "#121417",
-   "fg": "#f4f1e8",
-   "muted": "#a9aeb5",
-   "accent": "#f2cf1d",
-   "accent2": "#6fb0e0",
-   "surface": "#22262c"
+   "bg": "#15161a",
+   "fg": "#f6f4eb",
+   "muted": "#919295",
+   "accent": "#f1cf44",
+   "accent2": "#61befc",
+   "surface": "#25272e"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -2617,11 +2661,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f2cf1d",
-   "#6fb0e0",
-   "#d8b30c",
-   "#e0573f",
-   "#8a929c"
+   "#f1cf44",
+   "#61befc",
+   "#d480a8",
+   "#139676",
+   "#ffb79e",
+   "#6e61ac"
   ],
   "tags": [
    "news",
@@ -2630,15 +2675,15 @@
    "dark"
   ]
  },
- "newsreel": {
+ "matinee-bulletin": {
   "description": "A scratched black and white cinema bulletin with dated captions. Use short shots, a brisk voice and iris endings.",
   "colors": {
-   "bg": "#121110",
-   "fg": "#f3eee4",
-   "muted": "#a9a49a",
-   "accent": "#d8d0bf",
-   "accent2": "#b8a888",
-   "surface": "#2a2825"
+   "bg": "#171613",
+   "fg": "#f5f3ef",
+   "muted": "#94928f",
+   "accent": "#d8d0c0",
+   "accent2": "#d0cabd",
+   "surface": "#2a2722"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -2647,11 +2692,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#d8d0bf",
-   "#b8a888",
-   "#8a857a",
-   "#6a665e",
-   "#ece6da"
+   "#d8d0c0",
+   "#d0cabd",
+   "#8c857b",
+   "#635d53",
+   "#b1aa9f",
+   "#e4ddd2"
   ],
   "tags": [
    "history",
@@ -2674,15 +2720,15 @@
    }
   ]
  },
- "one-bit-dither": {
+ "two-tone-dots": {
   "description": "Only black and white, with shade made from dots. Use hard silhouettes, strong light and square type.",
   "colors": {
-   "bg": "#060606",
-   "fg": "#ffffff",
-   "muted": "#a8a8a8",
-   "accent": "#ffffff",
-   "accent2": "#c8c8c8",
-   "surface": "#1c1c1c"
+   "bg": "#0a0a0a",
+   "fg": "#f3f3f3",
+   "muted": "#929292",
+   "accent": "#f3f3f3",
+   "accent2": "#c4c4c4",
+   "surface": "#1b1b1b"
   },
   "fonts": {
    "display": "Press Start 2P",
@@ -2691,11 +2737,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffffff",
-   "#c8c8c8",
-   "#6e6e6e",
-   "#8f8f8f",
-   "#444444"
+   "#f3f3f3",
+   "#c4c4c4",
+   "#868686",
+   "#5d5d5d",
+   "#ababab",
+   "#dedede"
   ],
   "tags": [
    "retro",
@@ -2710,15 +2757,15 @@
    }
   ]
  },
- "one-line": {
+ "unbroken-line": {
   "description": "A single thin line on cream that never lifts and turns from one picture into the next. Add one red touch.",
   "colors": {
-   "bg": "#f3efe4",
-   "fg": "#26221e",
-   "muted": "#6f675c",
-   "accent": "#b8322a",
-   "accent2": "#55606a",
-   "surface": "#e4ded2"
+   "bg": "#f3eee6",
+   "fg": "#051f33",
+   "muted": "#63605c",
+   "accent": "#a9352f",
+   "accent2": "#495d6f",
+   "surface": "#e4ddd1"
   },
   "fonts": {
    "display": "Caveat",
@@ -2727,11 +2774,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b8322a",
-   "#55606a",
-   "#c9a36a",
-   "#8a8278",
-   "#7a8a6a"
+   "#a9352f",
+   "#495d6f",
+   "#87bb7c",
+   "#9c6ba7",
+   "#b38b41",
+   "#62d3cc"
   ],
   "tags": [
    "poetic",
@@ -2740,15 +2788,15 @@
    "light"
   ]
  },
- "oscilloscope-math": {
+ "beam-tube": {
   "description": "Green beams tracing curves on a dark tube, with formulas beside them. Add one term at a time and watch the wave change.",
   "colors": {
-   "bg": "#020a03",
-   "fg": "#e6ffec",
-   "muted": "#7fb890",
-   "accent": "#4dff88",
-   "accent2": "#ffb547",
-   "surface": "#0b2412"
+   "bg": "#031108",
+   "fg": "#eef6ef",
+   "muted": "#8a968d",
+   "accent": "#6ad987",
+   "accent2": "#e3a850",
+   "surface": "#0e2316"
   },
   "fonts": {
    "display": "JetBrains Mono",
@@ -2757,11 +2805,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#4dff88",
-   "#ffb547",
-   "#8dffb0",
-   "#5fd0e0",
-   "#c8e86a"
+   "#6ad987",
+   "#e3a850",
+   "#9d92e1",
+   "#b7617d",
+   "#67dcfe",
+   "#a65438"
   ],
   "tags": [
    "maths",
@@ -2780,15 +2829,15 @@
    }
   ]
  },
- "paper-lantern": {
+ "lamplit-paper": {
   "description": "Layers of cut paper in blue with lamps behind them. Slide the layers at different speeds and light the windows.",
   "colors": {
-   "bg": "#00133b",
-   "fg": "#f3ead2",
-   "muted": "#a9b8e0",
-   "accent": "#ffc878",
-   "accent2": "#7f9be8",
-   "surface": "#162654"
+   "bg": "#061a42",
+   "fg": "#f8f2eb",
+   "muted": "#8293b0",
+   "accent": "#e9b363",
+   "accent2": "#9fb1f1",
+   "surface": "#122c5f"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -2797,11 +2846,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffc878",
-   "#7f9be8",
-   "#d0584a",
-   "#536295",
-   "#c8a070"
+   "#e9b363",
+   "#9fb1f1",
+   "#63b096",
+   "#a76a87",
+   "#88d8f2",
+   "#68763a"
   ],
   "tags": [
    "night",
@@ -2816,15 +2866,15 @@
    }
   ]
  },
- "paper-popup": {
+ "card-theatre": {
   "description": "A pop-up book of card trees, clouds and houses with visible folds. Turn the page and let the scene stand up.",
   "colors": {
-   "bg": "#fbefd3",
-   "fg": "#2d241e",
-   "muted": "#6b5a48",
-   "accent": "#c22f28",
-   "accent2": "#28782d",
-   "surface": "#fffaf0"
+   "bg": "#f8eccf",
+   "fg": "#162017",
+   "muted": "#666051",
+   "accent": "#ac302b",
+   "accent2": "#1d6c31",
+   "surface": "#eadbb7"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -2833,12 +2883,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c22f28",
-   "#28782d",
-   "#ffd23f",
-   "#4aa3e0",
-   "#e8a33a",
-   "#9a6a3a"
+   "#ac302b",
+   "#1d6c31",
+   "#f2ca42",
+   "#0390a2",
+   "#ac8f39",
+   "#e6a4df"
   ],
   "tags": [
    "kids",
@@ -2857,15 +2907,15 @@
    }
   ]
  },
- "papercut-red": {
+ "winter-papercut": {
   "description": "Red cut paper over a blue winter night with gold lamps and swirling clouds. Unfold patterns from the middle.",
   "colors": {
-   "bg": "#0d1126",
-   "fg": "#fff1d6",
-   "muted": "#b3b2d6",
-   "accent": "#ff5a4a",
-   "accent2": "#ffcf7a",
-   "surface": "#303c74"
+   "bg": "#131433",
+   "fg": "#fbf1ef",
+   "muted": "#8d91a9",
+   "accent": "#fb624f",
+   "accent2": "#f3c264",
+   "surface": "#22254d"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -2874,11 +2924,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff5a4a",
-   "#ffcf7a",
-   "#b8191b",
-   "#6e74aa",
-   "#f2a65a"
+   "#fb624f",
+   "#f3c264",
+   "#bd413f",
+   "#7278e4",
+   "#e0b7ff",
+   "#047e83"
   ],
   "tags": [
    "festival",
@@ -2897,15 +2948,15 @@
    }
   ]
  },
- "pen-plotter": {
+ "plotter-arm": {
   "description": "Brown ink contours drawn by a machine on kraft paper, with the pen in view. Finish a layer before the next begins.",
   "colors": {
-   "bg": "#e7dfcc",
-   "fg": "#2a2824",
-   "muted": "#655c4c",
-   "accent": "#a3341f",
-   "accent2": "#1a4c5f",
-   "surface": "#d3c6a6"
+   "bg": "#e9e1cb",
+   "fg": "#111f25",
+   "muted": "#5c584d",
+   "accent": "#9f4231",
+   "accent2": "#056480",
+   "surface": "#dbd0b5"
   },
   "fonts": {
    "display": "JetBrains Mono",
@@ -2914,11 +2965,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a3341f",
-   "#1a4c5f",
-   "#937057",
-   "#c19a7c",
-   "#5f7a5a"
+   "#9f4231",
+   "#056480",
+   "#ad5b27",
+   "#da9347",
+   "#ae8c52",
+   "#7cd0c0"
   ],
   "tags": [
    "map",
@@ -2933,15 +2985,15 @@
    }
   ]
  },
- "pictogram-motion": {
-  "description": "White symbols on flat teal with bold sans headings and one yellow object. Make signs act out the story.",
+ "walking-signs": {
+  "description": "White symbols on flat blue with bold sans headings and one yellow object. Make signs act out the story.",
   "colors": {
-   "bg": "#00544c",
-   "fg": "#fbf6ec",
-   "muted": "#a9d6cb",
-   "accent": "#f2ba1d",
-   "accent2": "#9fe0cf",
-   "surface": "#0b7f70"
+   "bg": "#17397b",
+   "fg": "#f6f3eb",
+   "muted": "#9bb5e3",
+   "accent": "#f2ce59",
+   "accent2": "#4dc6e1",
+   "surface": "#224c9e"
   },
   "fonts": {
    "display": "Inter",
@@ -2950,11 +3002,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f2ba1d",
-   "#9fe0cf",
-   "#e9eee3",
-   "#ff8a6a",
-   "#5aa18a"
+   "#f2ce59",
+   "#4dc6e1",
+   "#c387bd",
+   "#b6675b",
+   "#99dea7",
+   "#576bab"
   ],
   "tags": [
    "city",
@@ -2963,15 +3016,15 @@
    "dark"
   ]
  },
- "pip-simulation": {
+ "blob-crowd": {
   "description": "Crowds of soft round blobs that sort themselves into charts. Change one rule and run it again.",
   "colors": {
-   "bg": "#ece6da",
-   "fg": "#262a3b",
-   "muted": "#62636e",
-   "accent": "#b8325a",
-   "accent2": "#3357cc",
-   "surface": "#ffffff"
+   "bg": "#e2ebf2",
+   "fg": "#142019",
+   "muted": "#595e62",
+   "accent": "#7944ab",
+   "accent2": "#006c45",
+   "surface": "#cedbe5"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -2980,12 +3033,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b8325a",
-   "#3357cc",
-   "#8b67d6",
-   "#f2604a",
-   "#f6be45",
-   "#4fbf8f"
+   "#7944ab",
+   "#006c45",
+   "#e2966a",
+   "#238bb5",
+   "#c8758f",
+   "#cec069"
   ],
   "tags": [
    "simulation",
@@ -2994,15 +3047,15 @@
    "light"
   ]
  },
- "pixel-rpg": {
+ "tile-quest": {
   "description": "A 16-bit role-playing game with tiled halls, dialogue boxes and a small hero. Move on the grid and print text letter by letter.",
   "colors": {
-   "bg": "#181a30",
-   "fg": "#ffffff",
-   "muted": "#a3afd0",
-   "accent": "#2ce8f5",
-   "accent2": "#ffb06a",
-   "surface": "#3a4466"
+   "bg": "#1d1a3a",
+   "fg": "#ebf6f8",
+   "muted": "#8f90a8",
+   "accent": "#32d3f2",
+   "accent2": "#e3a669",
+   "surface": "#2e2b55"
   },
   "fonts": {
    "display": "Press Start 2P",
@@ -3011,12 +3064,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#2ce8f5",
-   "#ffb06a",
-   "#e43b44",
-   "#0099db",
-   "#ead4aa",
-   "#f6757a"
+   "#32d3f2",
+   "#e3a669",
+   "#ba8ac4",
+   "#608f56",
+   "#ffb3bd",
+   "#596ba8"
   ],
   "tags": [
    "game",
@@ -3031,15 +3084,15 @@
    }
   ]
  },
- "pop-art": {
-  "description": "Repeated objects in yellow, blue and red with fat outlines and price tags. Change the colours on each beat.",
+ "price-tag-pop": {
+  "description": "Repeated objects in blue and red on pink with fat outlines and price tags. Change the colours on each beat.",
   "colors": {
-   "bg": "#ffd23a",
-   "fg": "#1d2330",
-   "muted": "#4a4632",
-   "accent": "#b0211a",
-   "accent2": "#14487c",
-   "surface": "#fff1c0"
+   "bg": "#f8bdd8",
+   "fg": "#261919",
+   "muted": "#634653",
+   "accent": "#194cb1",
+   "accent2": "#91343a",
+   "surface": "#eea9c9"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -3048,11 +3101,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#b0211a",
-   "#14487c",
-   "#19558d",
-   "#f3eedc",
-   "#de9f38"
+   "#194cb1",
+   "#91343a",
+   "#83bd76",
+   "#a4771c",
+   "#09a6ad",
+   "#dfa5ec"
   ],
   "tags": [
    "advert",
@@ -3067,15 +3121,15 @@
    }
   ]
  },
- "precise-mechanism": {
-  "description": "Gears and linkages in ochre, teal and lilac on warm white. Colour each moving part and turn it slowly.",
+ "coloured-gears": {
+  "description": "Gears and linkages in violet, teal and rose on warm white. Colour each moving part and turn it slowly.",
   "colors": {
-   "bg": "#f3f0ea",
-   "fg": "#25282d",
-   "muted": "#6a645b",
-   "accent": "#926000",
-   "accent2": "#2f7862",
-   "surface": "#e4dfd6"
+   "bg": "#f4f1ed",
+   "fg": "#12201c",
+   "muted": "#646360",
+   "accent": "#7249ac",
+   "accent2": "#026b55",
+   "surface": "#e5e1d9"
   },
   "fonts": {
    "display": "Inter",
@@ -3084,12 +3138,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#926000",
-   "#2f7862",
-   "#e6b94f",
-   "#8a97d4",
-   "#79b09f",
-   "#c8604a"
+   "#7249ac",
+   "#026b55",
+   "#db9b66",
+   "#b2657e",
+   "#519acb",
+   "#b5c87a"
   ],
   "tags": [
    "engineering",
@@ -3098,15 +3152,15 @@
    "light"
   ]
  },
- "printed-long-take": {
+ "scraped-horizon": {
   "description": "White lines scratched from black with a low gold sun and red dots. Travel sideways in one unbroken shot.",
   "colors": {
-   "bg": "#16171b",
-   "fg": "#ede5cd",
-   "muted": "#aaa58f",
-   "accent": "#dfa443",
-   "accent2": "#e8695c",
-   "surface": "#2b2c31"
+   "bg": "#1a1816",
+   "fg": "#f8f3eb",
+   "muted": "#94928f",
+   "accent": "#e9b35a",
+   "accent2": "#d58679",
+   "surface": "#2d2925"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -3115,11 +3169,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#dfa443",
-   "#e8695c",
-   "#c4332b",
-   "#c9c3ab",
-   "#8a8a80"
+   "#e9b35a",
+   "#d58679",
+   "#5da9cd",
+   "#9170a9",
+   "#9fdcab",
+   "#077f7a"
   ],
   "tags": [
    "nature",
@@ -3134,15 +3189,15 @@
    }
   ]
  },
- "rubber-hose": {
+ "noodle-arms": {
   "description": "A 1930s black and white cartoon with noodle arms and dancing kitchenware. Bounce everything on the music.",
   "colors": {
-   "bg": "#1a1917",
-   "fg": "#f4f1ea",
-   "muted": "#aba79d",
-   "accent": "#f1eee6",
-   "accent2": "#c4c1b8",
-   "surface": "#33312e"
+   "bg": "#1b1b19",
+   "fg": "#f4f3f1",
+   "muted": "#93928f",
+   "accent": "#d6d0c6",
+   "accent2": "#cecac2",
+   "surface": "#2e2c28"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -3151,11 +3206,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f1eee6",
-   "#c4c1b8",
-   "#8a877f",
-   "#6e6b64",
-   "#dcd8cc"
+   "#d6d0c6",
+   "#cecac2",
+   "#89867e",
+   "#605d56",
+   "#adaba3",
+   "#e1ded6"
   ],
   "tags": [
    "cartoon",
@@ -3178,15 +3234,15 @@
    }
   ]
  },
- "satellite-briefing": {
+ "orbit-night": {
   "description": "The Earth at night from orbit with thin white labels. Close in on one place and compare the years.",
   "colors": {
-   "bg": "#030507",
-   "fg": "#f2f5f6",
-   "muted": "#96a3ac",
-   "accent": "#ffbe55",
-   "accent2": "#a9d2ff",
-   "surface": "#141a22"
+   "bg": "#060911",
+   "fg": "#f8f2eb",
+   "muted": "#8f929a",
+   "accent": "#e9b363",
+   "accent2": "#86b9ee",
+   "surface": "#141926"
   },
   "fonts": {
    "display": "Inter",
@@ -3195,11 +3251,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffbe55",
-   "#a9d2ff",
-   "#625849",
-   "#6fb08a",
-   "#e0695a"
+   "#e9b363",
+   "#86b9ee",
+   "#c389af",
+   "#4e906e",
+   "#feb6a9",
+   "#68763a"
   ],
   "tags": [
    "earth",
@@ -3218,15 +3275,15 @@
    }
   ]
  },
- "scifi-toon": {
+ "portal-lab": {
   "description": "A bright lab sitcom with thick outlines, green portals and odd aliens. Keep takes fast and faces blunt.",
   "colors": {
-   "bg": "#103a34",
-   "fg": "#fffaf2",
-   "muted": "#a5cfc0",
-   "accent": "#7dff6a",
-   "accent2": "#ff7fd0",
-   "surface": "#1d574c"
+   "bg": "#144039",
+   "fg": "#eff6ee",
+   "muted": "#9ab5ae",
+   "accent": "#80d677",
+   "accent2": "#e68dc0",
+   "surface": "#1d574d"
   },
   "fonts": {
    "display": "Archivo Black",
@@ -3235,12 +3292,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#7dff6a",
-   "#ff7fd0",
-   "#52e0e0",
-   "#f2c9a0",
-   "#ff6a5a",
-   "#ffd84a"
+   "#80d677",
+   "#e68dc0",
+   "#53a7df",
+   "#b26e30",
+   "#c9c2ff",
+   "#01807b"
   ],
   "tags": [
    "cartoon",
@@ -3249,15 +3306,15 @@
    "dark"
   ]
  },
- "scratch-film": {
+ "scraped-reel": {
   "description": "Pictures scraped into black film with teal, red and yellow dye. Let the marks jitter and the colour pulse with the sound.",
   "colors": {
-   "bg": "#0a0908",
-   "fg": "#fff4dc",
-   "muted": "#b8a47a",
-   "accent": "#1fc3ab",
-   "accent2": "#ffc81c",
-   "surface": "#1c1917"
+   "bg": "#0d0b09",
+   "fg": "#ebf6f3",
+   "muted": "#94918f",
+   "accent": "#02dcbe",
+   "accent2": "#ecc663",
+   "surface": "#1f1b17"
   },
   "fonts": {
    "display": "Caveat",
@@ -3266,11 +3323,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#1fc3ab",
-   "#ffc81c",
-   "#ff5a48",
-   "#46d65a",
-   "#5f9fff"
+   "#02dcbe",
+   "#ecc663",
+   "#b48ad4",
+   "#bb6263",
+   "#96d3fe",
+   "#587b2d"
   ],
   "tags": [
    "experimental",
@@ -3293,15 +3351,15 @@
    }
   ]
  },
- "security-xray": {
+ "baggage-scan": {
   "description": "Bags and machines in false colour, with orange for organic, green for mixed and blue for metal. Box the item and give the verdict.",
   "colors": {
-   "bg": "#070d17",
-   "fg": "#f2f6fa",
-   "muted": "#8fa0b0",
-   "accent": "#ff9a3a",
-   "accent2": "#6bdc2e",
-   "surface": "#141c25"
+   "bg": "#0b121d",
+   "fg": "#faf2eb",
+   "muted": "#8d939c",
+   "accent": "#ffa753",
+   "accent2": "#8cc777",
+   "surface": "#192333"
   },
   "fonts": {
    "display": "Inter",
@@ -3310,11 +3368,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff9a3a",
-   "#6bdc2e",
-   "#4f93ff",
-   "#ffd84a",
-   "#e8574a"
+   "#ffa753",
+   "#8cc777",
+   "#9196e5",
+   "#0590a2",
+   "#feafd4",
+   "#7e6f04"
   ],
   "tags": [
    "safety",
@@ -3329,15 +3388,15 @@
    }
   ]
  },
- "shadow-puppet": {
+ "leather-shadows": {
   "description": "Pierced leather figures against a glowing amber screen. Move them on rods, side on, with a crowd at the bottom.",
   "colors": {
-   "bg": "#1a0806",
-   "fg": "#fdeec8",
-   "muted": "#c7a878",
-   "accent": "#ffb84a",
-   "accent2": "#e0604a",
-   "surface": "#3f1609"
+   "bg": "#200b03",
+   "fg": "#f9f2eb",
+   "muted": "#a08e86",
+   "accent": "#f5ae4b",
+   "accent2": "#db846e",
+   "surface": "#361a0d"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -3346,11 +3405,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffb84a",
-   "#e0604a",
-   "#e7cd92",
-   "#7fae96",
-   "#a58150"
+   "#f5ae4b",
+   "#db846e",
+   "#51aad2",
+   "#936eae",
+   "#99dea7",
+   "#00807b"
   ],
   "tags": [
    "folklore",
@@ -3369,15 +3429,15 @@
    }
   ]
  },
- "silent-film": {
+ "title-card-comedy": {
   "description": "A 1920s comedy in silver grey with framed title cards. Tell it with gesture and cut to a card for speech.",
   "colors": {
-   "bg": "#12100e",
-   "fg": "#ece5d5",
-   "muted": "#a59e8e",
-   "accent": "#cfc7b6",
-   "accent2": "#b8b0a0",
-   "surface": "#2a2520"
+   "bg": "#151411",
+   "fg": "#f6f3ef",
+   "muted": "#94928f",
+   "accent": "#c7bcaa",
+   "accent2": "#bcb3a5",
+   "surface": "#28251f"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -3386,11 +3446,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#cfc7b6",
-   "#b8b0a0",
-   "#8f887a",
-   "#6a645a",
-   "#f6f0e2"
+   "#c7bcaa",
+   "#bcb3a5",
+   "#8d8578",
+   "#645d51",
+   "#b2aa9d",
+   "#e5ddcf"
   ],
   "tags": [
    "vintage",
@@ -3413,15 +3474,15 @@
    }
   ]
  },
- "silhouette-rhythm": {
+ "sunset-figures": {
   "description": "Black figures against a wide sunset in pink and orange. Match wingbeats and footsteps to the tempo.",
   "colors": {
-   "bg": "#2b0f26",
-   "fg": "#fff3e4",
-   "muted": "#e0b0b4",
-   "accent": "#fbb876",
-   "accent2": "#ff7f86",
-   "surface": "#5a1f42"
+   "bg": "#3a142c",
+   "fg": "#faf2eb",
+   "muted": "#a98b9b",
+   "accent": "#faa95e",
+   "accent2": "#d88289",
+   "surface": "#542240"
   },
   "fonts": {
    "display": "Syne",
@@ -3430,11 +3491,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#fbb876",
-   "#ff7f86",
-   "#fdeba5",
-   "#ed5f6a",
-   "#9c3957"
+   "#faa95e",
+   "#d88289",
+   "#ffd078",
+   "#d96a7b",
+   "#9a3b6e",
+   "#aa68ba"
   ],
   "tags": [
    "nature",
@@ -3449,15 +3511,15 @@
    }
   ]
  },
- "silkscreen-poster": {
+ "squeegee-poster": {
   "description": "A night travel poster in navy, gold and cream with large flat shapes. Build it one ink at a time.",
   "colors": {
-   "bg": "#1b1f34",
-   "fg": "#f3ead8",
-   "muted": "#b7b2a6",
-   "accent": "#f5c978",
-   "accent2": "#e8866a",
-   "surface": "#27325b"
+   "bg": "#20204c",
+   "fg": "#f7f3eb",
+   "muted": "#9296b6",
+   "accent": "#f4cb73",
+   "accent2": "#d08b70",
+   "surface": "#313169"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -3466,11 +3528,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f5c978",
-   "#e8866a",
-   "#3c6e9e",
-   "#9a88ae",
-   "#8e897e"
+   "#f4cb73",
+   "#d08b70",
+   "#6ba6cf",
+   "#976fa0",
+   "#98dcb7",
+   "#97596d"
   ],
   "tags": [
    "travel",
@@ -3485,15 +3548,15 @@
    }
   ]
  },
- "sketchnote": {
+ "doodle-notes": {
   "description": "A notebook spread of doodles, banners and yellow highlighter. Add one small drawing for each point.",
   "colors": {
-   "bg": "#fbfaf6",
-   "fg": "#23211d",
-   "muted": "#5b5852",
-   "accent": "#8f5f00",
-   "accent2": "#2f5f9a",
-   "surface": "#fff0b8"
+   "bg": "#f8f9f4",
+   "fg": "#241921",
+   "muted": "#696966",
+   "accent": "#2c5dbe",
+   "accent2": "#823d75",
+   "surface": "#e8e9e0"
   },
   "fonts": {
    "display": "Caveat",
@@ -3502,11 +3565,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#8f5f00",
-   "#2f5f9a",
-   "#f5c63c",
-   "#d9694a",
-   "#6f9a5a"
+   "#2c5dbe",
+   "#823d75",
+   "#a2b563",
+   "#b46b40",
+   "#1ba7a1",
+   "#fba0ae"
   ],
   "tags": [
    "notes",
@@ -3521,15 +3585,15 @@
    }
   ]
  },
- "spreadsheet": {
+ "cell-pictures": {
   "description": "A film drawn in coloured cells with headers and formulas in view. Fill ranges to make bars, people and skylines.",
   "colors": {
-   "bg": "#ffffff",
-   "fg": "#2b2b27",
-   "muted": "#66665f",
-   "accent": "#1a7a43",
-   "accent2": "#2a2f9c",
-   "surface": "#ecebe6"
+   "bg": "#fdfdfd",
+   "fg": "#162017",
+   "muted": "#6b6869",
+   "accent": "#5d4dbe",
+   "accent2": "#0b6d32",
+   "surface": "#efeced"
   },
   "fonts": {
    "display": "Inter",
@@ -3538,12 +3602,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#1a7a43",
-   "#2a2f9c",
-   "#ffd98a",
-   "#c9d9f5",
-   "#d9534a",
-   "#8f6fc0"
+   "#5d4dbe",
+   "#0b6d32",
+   "#e89172",
+   "#018fad",
+   "#c175a8",
+   "#daba61"
   ],
   "tags": [
    "office",
@@ -3552,15 +3616,15 @@
    "light"
   ]
  },
- "spy-titles": {
+ "cutout-chase": {
   "description": "1960s title cards in brick red and black with cut-out runners. Slide thick type across and turn bars into scenery.",
   "colors": {
-   "bg": "#8a2113",
-   "fg": "#fdf3dc",
-   "muted": "#f3c9b2",
-   "accent": "#ffd27a",
-   "accent2": "#ffb59a",
-   "surface": "#6a180d"
+   "bg": "#721c19",
+   "fg": "#f7f3eb",
+   "muted": "#e2a69f",
+   "accent": "#f3cc6b",
+   "accent2": "#e8a17a",
+   "surface": "#922924"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -3569,11 +3633,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffd27a",
-   "#ffb59a",
-   "#e2a52a",
-   "#d23a22",
-   "#d9ccae"
+   "#f3cc6b",
+   "#e8a17a",
+   "#71a3d6",
+   "#3d9278",
+   "#edb5e7",
+   "#9c5762"
   ],
   "tags": [
    "thriller",
@@ -3592,15 +3657,15 @@
    }
   ]
  },
- "stained-glass": {
+ "leaded-window": {
   "description": "Deep blue, ruby and gold panes in black lead inside a dark church. Let sunlight move across the window.",
   "colors": {
-   "bg": "#0b0b10",
-   "fg": "#e9dcc0",
-   "muted": "#a39a88",
-   "accent": "#eab640",
-   "accent2": "#7fa2ff",
-   "surface": "#1c1c24"
+   "bg": "#0b0d16",
+   "fg": "#f7f3eb",
+   "muted": "#90929a",
+   "accent": "#fbc959",
+   "accent2": "#95b1fd",
+   "surface": "#1a1d2b"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -3609,11 +3674,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#eab640",
-   "#7fa2ff",
-   "#2a52b0",
-   "#c22a36",
-   "#3f9a48"
+   "#fbc959",
+   "#95b1fd",
+   "#406ec6",
+   "#bb4a50",
+   "#2b984e",
+   "#e28338"
   ],
   "tags": [
    "history",
@@ -3632,15 +3698,15 @@
    }
   ]
  },
- "stick-explainer": {
-  "description": "Plain stick figures on warm white with one orange red. Ask a question, act it out, then answer it.",
+ "stick-answers": {
+  "description": "Plain stick figures on warm white with one strong red. Ask a question, act it out, then answer it.",
   "colors": {
-   "bg": "#f3f0ea",
-   "fg": "#24242c",
-   "muted": "#6a665e",
-   "accent": "#c0371a",
-   "accent2": "#3f5f8a",
-   "surface": "#e2ddd2"
+   "bg": "#f4f1ed",
+   "fg": "#161d27",
+   "muted": "#656360",
+   "accent": "#a93628",
+   "accent2": "#305a99",
+   "surface": "#e5e1d9"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -3649,11 +3715,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c0371a",
-   "#3f5f8a",
-   "#f4c3b4",
-   "#9c978c",
-   "#d9a53a"
+   "#a93628",
+   "#305a99",
+   "#87bb7c",
+   "#9c6ba7",
+   "#28a5ab",
+   "#e1b66e"
   ],
   "tags": [
    "explainer",
@@ -3662,15 +3729,15 @@
    "light"
   ]
  },
- "swiss-motion": {
-  "description": "Grey ground, red circle and tight black sans on a visible grid. Let type and blocks move along the same lines.",
+ "sliding-grid": {
+  "description": "Grey ground, blue circle and tight black sans on a visible grid. Let type and blocks move along the same lines.",
   "colors": {
-   "bg": "#eae9e5",
-   "fg": "#111111",
-   "muted": "#5c5b55",
-   "accent": "#c80510",
-   "accent2": "#111111",
-   "surface": "#cfcec9"
+   "bg": "#ecebe8",
+   "fg": "#191a34",
+   "muted": "#62605d",
+   "accent": "#1657d5",
+   "accent2": "#5a5b5d",
+   "surface": "#dedad4"
   },
   "fonts": {
    "display": "Inter",
@@ -3679,11 +3746,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c80510",
-   "#111111",
-   "#e30613",
-   "#8a897f",
-   "#3f5f8a"
+   "#1657d5",
+   "#5a5b5d",
+   "#cda62d",
+   "#059583",
+   "#d46b8f",
+   "#ffa383"
   ],
   "tags": [
    "design",
@@ -3692,15 +3760,15 @@
    "light"
   ]
  },
- "teardown": {
+ "lifted-layers": {
   "description": "A product pulled into floating layers on black with fine leader lines. Name each layer as it leaves.",
   "colors": {
-   "bg": "#0d0e10",
-   "fg": "#fff1e2",
-   "muted": "#a2a5aa",
-   "accent": "#f0764a",
-   "accent2": "#d9b46a",
-   "surface": "#232528"
+   "bg": "#100f12",
+   "fg": "#fbf1ed",
+   "muted": "#929195",
+   "accent": "#ffa47a",
+   "accent2": "#e6c77c",
+   "surface": "#211f25"
   },
   "fonts": {
    "display": "Inter",
@@ -3709,11 +3777,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f0764a",
-   "#d9b46a",
-   "#c9d3e0",
-   "#5f9ab0",
-   "#8a8f98"
+   "#ffa47a",
+   "#e6c77c",
+   "#71a3d6",
+   "#3d9278",
+   "#edb5e7",
+   "#5d793e"
   ],
   "tags": [
    "product",
@@ -3728,15 +3797,15 @@
    }
   ]
  },
- "telestrator": {
+ "coach-marks": {
   "description": "Match footage with yellow arrows, spotlights and freeze frames. Stop the play, draw the reason and run it on.",
   "colors": {
-   "bg": "#0b1a12",
-   "fg": "#fbfaf6",
-   "muted": "#a3b8aa",
-   "accent": "#ffd400",
-   "accent2": "#3fd8ff",
-   "surface": "#17301f"
+   "bg": "#0b2214",
+   "fg": "#f5f4eb",
+   "muted": "#87978c",
+   "accent": "#ecd146",
+   "accent2": "#34c8e6",
+   "surface": "#183624"
   },
   "fonts": {
    "display": "Bebas Neue",
@@ -3745,11 +3814,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffd400",
-   "#3fd8ff",
-   "#ff5a50",
-   "#f2ecdd",
-   "#5fbf6a"
+   "#ecd146",
+   "#34c8e6",
+   "#ce81b5",
+   "#7377c3",
+   "#ffb79e",
+   "#178357"
   ],
   "tags": [
    "sport",
@@ -3758,15 +3828,15 @@
    "dark"
   ]
  },
- "text-flash-cuts": {
+ "one-word-cuts": {
   "description": "Red, black and white frames that cut on single words. Hold one beat longer on the line that hurts.",
   "colors": {
-   "bg": "#0a0a0c",
-   "fg": "#f2efe8",
-   "muted": "#9b9890",
-   "accent": "#ff4256",
-   "accent2": "#d8d4cc",
-   "surface": "#26262a"
+   "bg": "#0d0a0c",
+   "fg": "#fbf0f1",
+   "muted": "#949193",
+   "accent": "#fe5872",
+   "accent2": "#beb2a9",
+   "surface": "#1f1a1d"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -3775,11 +3845,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff4256",
-   "#d8d4cc",
-   "#d4162b",
-   "#8d8a84",
-   "#6f7f9a"
+   "#fe5872",
+   "#beb2a9",
+   "#08b0d4",
+   "#549246",
+   "#d3bdfe",
+   "#7e6f00"
   ],
   "tags": [
    "anime",
@@ -3788,15 +3859,15 @@
    "dark"
   ]
  },
- "thermal-camera": {
+ "heat-view": {
   "description": "Heat in violet, orange and pale yellow against cold blue black. Show what the eye misses, then measure it.",
   "colors": {
-   "bg": "#0b0720",
-   "fg": "#fff6e0",
-   "muted": "#a99ac8",
-   "accent": "#ffb070",
-   "accent2": "#d86aff",
-   "surface": "#340770"
+   "bg": "#14082d",
+   "fg": "#faf2ec",
+   "muted": "#928eaa",
+   "accent": "#fea75a",
+   "accent2": "#d998e8",
+   "surface": "#251847"
   },
   "fonts": {
    "display": "Inter",
@@ -3805,11 +3876,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffb070",
-   "#d86aff",
-   "#ff5a3a",
-   "#ffe28a",
-   "#52098c"
+   "#fea75a",
+   "#d998e8",
+   "#01b6af",
+   "#778a2c",
+   "#a3cffe",
+   "#a84d5e"
   ],
   "tags": [
    "science",
@@ -3824,15 +3896,15 @@
    }
   ]
  },
- "tilt-shift": {
+ "toy-traffic": {
   "description": "A busy toy town seen from above with a thin band in focus. Speed the traffic up and keep the camera still.",
   "colors": {
-   "bg": "#211935",
-   "fg": "#f4f4f0",
-   "muted": "#b3aec6",
-   "accent": "#f2c230",
-   "accent2": "#7fc0e8",
-   "surface": "#36516a"
+   "bg": "#2b1f3f",
+   "fg": "#f7f3eb",
+   "muted": "#9b94ac",
+   "accent": "#f5cc62",
+   "accent2": "#71bdf1",
+   "surface": "#3f2f59"
   },
   "fonts": {
    "display": "Space Grotesk",
@@ -3841,11 +3913,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f2c230",
-   "#7fc0e8",
-   "#e8604a",
-   "#4fae7a",
-   "#be8364"
+   "#f5cc62",
+   "#71bdf1",
+   "#c786b2",
+   "#44926c",
+   "#ffb5a9",
+   "#6e64a3"
   ],
   "tags": [
    "city",
@@ -3864,15 +3937,15 @@
    }
   ]
  },
- "transit-map": {
+ "station-lines": {
   "description": "Coloured lines at clean angles with white stations on pale paper. Grow the network and ride one line through it.",
   "colors": {
-   "bg": "#f3efe6",
-   "fg": "#1b1c1e",
-   "muted": "#5f5c55",
-   "accent": "#c8002a",
-   "accent2": "#00649a",
-   "surface": "#e2dccf"
+   "bg": "#f1eee7",
+   "fg": "#26191a",
+   "muted": "#62605d",
+   "accent": "#2059cb",
+   "accent2": "#983141",
+   "surface": "#e3ddd3"
   },
   "fonts": {
    "display": "Inter",
@@ -3881,12 +3954,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#c8002a",
-   "#00649a",
-   "#82bf25",
-   "#fcd600",
-   "#461d84",
-   "#0094d8"
+   "#2059cb",
+   "#983141",
+   "#7ebe70",
+   "#a77600",
+   "#0da6ad",
+   "#e2a2f0"
   ],
   "tags": [
    "city",
@@ -3895,15 +3968,15 @@
    "light"
   ]
  },
- "ukiyoe": {
+ "carved-waves": {
   "description": "A woodblock print with indigo waves, flat colour and visible paper grain. Move the cut layers past each other.",
   "colors": {
-   "bg": "#ece0c3",
-   "fg": "#213757",
-   "muted": "#5f5e55",
-   "accent": "#ad3d28",
-   "accent2": "#465b72",
-   "surface": "#d9c7a0"
+   "bg": "#e8ddc4",
+   "fg": "#1c2f46",
+   "muted": "#5d584b",
+   "accent": "#a63933",
+   "accent2": "#435c7e",
+   "surface": "#dacdae"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -3912,12 +3985,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ad3d28",
-   "#465b72",
-   "#7a5a2a",
-   "#e9a27c",
-   "#6f7a58",
-   "#818d94"
+   "#a63933",
+   "#435c7e",
+   "#986603",
+   "#f99263",
+   "#34a4aa",
+   "#0069a0"
   ],
   "tags": [
    "japan",
@@ -3934,15 +4007,15 @@
    }
   ]
  },
- "urban-sketch": {
+ "kerbside-sketch": {
   "description": "Ink lines and loose washes of green and blue drawn on the spot. Let the wash run past the line.",
   "colors": {
-   "bg": "#f5eede",
-   "fg": "#2e2622",
-   "muted": "#6a5d52",
-   "accent": "#a84f3a",
-   "accent2": "#4f6a35",
-   "surface": "#e6e0c8"
+   "bg": "#f3ead9",
+   "fg": "#172016",
+   "muted": "#646057",
+   "accent": "#974933",
+   "accent2": "#416639",
+   "surface": "#e5dac3"
   },
   "fonts": {
    "display": "Caveat",
@@ -3951,12 +4024,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a84f3a",
-   "#4f6a35",
-   "#8ea6c4",
-   "#e2c46a",
-   "#b58fb0",
-   "#6f8a55"
+   "#974933",
+   "#416639",
+   "#98a9db",
+   "#428e92",
+   "#ad82a8",
+   "#d0bc86"
   ],
   "tags": [
    "city",
@@ -3975,15 +4048,15 @@
    }
   ]
  },
- "vintage-collage": {
+ "torn-scraps": {
   "description": "Torn stamps, engravings and coloured paper stuck on cream. Drop each scrap with a small shadow and a turn.",
   "colors": {
-   "bg": "#ecdfc2",
-   "fg": "#221c17",
-   "muted": "#655a48",
-   "accent": "#a1401d",
-   "accent2": "#1f625e",
-   "surface": "#f6eedb"
+   "bg": "#eadabf",
+   "fg": "#10201e",
+   "muted": "#5c5446",
+   "accent": "#9a421c",
+   "accent2": "#046961",
+   "surface": "#ddcaa8"
   },
   "fonts": {
    "display": "Playfair Display",
@@ -3992,12 +4065,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#a1401d",
-   "#1f625e",
-   "#e1ab3b",
-   "#2f5d8c",
-   "#c8463f",
-   "#b49d78"
+   "#9a421c",
+   "#046961",
+   "#aaa2de",
+   "#838545",
+   "#bb7c9a",
+   "#8ac6f0"
   ],
   "tags": [
    "history",
@@ -4016,15 +4089,15 @@
    }
   ]
  },
- "visual-investigation": {
-  "description": "Evidence on black with frames, times and a sparing orange red. Put two sources side by side and mark where they agree.",
+ "evidence-wall": {
+  "description": "Evidence on black with frames, times and a sparing red. Put two sources side by side and mark where they agree.",
   "colors": {
-   "bg": "#0b0c0e",
-   "fg": "#eceae4",
-   "muted": "#9aa0a7",
-   "accent": "#ff5f45",
-   "accent2": "#bdb8aa",
-   "surface": "#1b1e22"
+   "bg": "#0d0d0f",
+   "fg": "#fbf1ef",
+   "muted": "#919295",
+   "accent": "#fb6254",
+   "accent2": "#d4caaf",
+   "surface": "#1d1e23"
   },
   "fonts": {
    "display": "Inter",
@@ -4033,11 +4106,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ff5f45",
-   "#bdb8aa",
-   "#6fa0c0",
-   "#d9b46a",
-   "#6a7077"
+   "#fb6254",
+   "#d4caaf",
+   "#53a7df",
+   "#329568",
+   "#e0b7ff",
+   "#047e83"
   ],
   "tags": [
    "investigation",
@@ -4052,15 +4126,15 @@
    }
   ]
  },
- "watercolor": {
+ "wet-wash": {
   "description": "Wet washes of green and blue on textured paper with small serif notes. Let colour bloom before the detail lands.",
   "colors": {
-   "bg": "#f1e9da",
-   "fg": "#1f1b19",
-   "muted": "#5f6257",
-   "accent": "#2f5a45",
-   "accent2": "#9a4a24",
-   "surface": "#dfdcc8"
+   "bg": "#eee9dc",
+   "fg": "#261915",
+   "muted": "#605d57",
+   "accent": "#047062",
+   "accent2": "#7f4c3a",
+   "surface": "#dfd9c7"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -4069,12 +4143,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#2f5a45",
-   "#9a4a24",
-   "#3f7fa8",
-   "#8fbf5a",
-   "#cda35f",
-   "#7f9a6c"
+   "#047062",
+   "#7f4c3a",
+   "#aaa4d4",
+   "#828453",
+   "#649ab5",
+   "#ddadcc"
   ],
   "tags": [
    "nature",
@@ -4093,15 +4167,15 @@
    }
   ]
  },
- "white-model": {
+ "plaster-model": {
   "description": "A plain architectural model in raking light with data projected on it. Keep the model still and change the light.",
   "colors": {
-   "bg": "#24252c",
-   "fg": "#f5f1ec",
-   "muted": "#b3aaa3",
-   "accent": "#ffa13d",
-   "accent2": "#7fc4ff",
-   "surface": "#3f3d41"
+   "bg": "#232428",
+   "fg": "#f9f2eb",
+   "muted": "#98989b",
+   "accent": "#efaf67",
+   "accent2": "#86b9ee",
+   "surface": "#36363d"
   },
   "fonts": {
    "display": "Inter",
@@ -4110,11 +4184,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#ffa13d",
-   "#7fc4ff",
-   "#cab3a0",
-   "#6fdcff",
-   "#9c8f89"
+   "#efaf67",
+   "#86b9ee",
+   "#6daf8c",
+   "#a36c90",
+   "#cdd08e",
+   "#9b595a"
   ],
   "tags": [
    "architecture",
@@ -4129,15 +4204,15 @@
    }
   ]
  },
- "woodcut": {
+ "gouged-snow": {
   "description": "Carved black and cream snow scenes with one lamp of orange. Make shade from gouges and hold still between moves.",
   "colors": {
-   "bg": "#111111",
-   "fg": "#efe8d8",
-   "muted": "#a9a294",
-   "accent": "#f0854f",
-   "accent2": "#d8c29c",
-   "surface": "#2a2622"
+   "bg": "#151313",
+   "fg": "#fbf1ed",
+   "muted": "#959190",
+   "accent": "#fea475",
+   "accent2": "#c5b191",
+   "surface": "#292423"
   },
   "fonts": {
    "display": "Cormorant Garamond",
@@ -4146,11 +4221,12 @@
    "hand": "Caveat"
   },
   "series": [
-   "#f0854f",
-   "#d8c29c",
-   "#c8502a",
-   "#8d8d8d",
-   "#6b5238"
+   "#fea475",
+   "#c5b191",
+   "#62a6d5",
+   "#44926c",
+   "#e7b6f2",
+   "#9c556c"
   ],
   "tags": [
    "winter",

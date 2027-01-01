@@ -4,7 +4,7 @@ use anyhow::{bail, Context, Result};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::path::PathBuf;
+use std::{collections::BTreeMap, path::PathBuf};
 
 /// One edit. Path parts are object keys, list indexes or item ids.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -116,6 +116,25 @@ fn apply_one(root: &mut Value, op: &Op) -> Result<()> {
     Ok(())
 }
 
+/// The first locked item that two versions of a project do not share.
+pub fn broken_lock(old: &Value, new: &Value) -> Option<String> {
+    fn walk(v: &Value, path: String, out: &mut BTreeMap<String, Value>) {
+        match v {
+            Value::Object(o) => {
+                if o.get("locked") == Some(&json!(true)) { out.insert(path.clone(), v.clone()); }
+                for (k, x) in o { walk(x, format!("{path}.{k}"), out) }
+            }
+            Value::Array(a) => for (i, x) in a.iter().enumerate() { walk(x, format!("{path}.{}", x.get("id").and_then(Value::as_str).map_or(i.to_string(), String::from)), out) },
+            _ => {}
+        }
+    }
+    // Other parts hold free-form data, where a column may happen to be called "locked".
+    let all = |r: &Value| { let mut m = BTreeMap::new(); for k in ["scenes", "characters", "audio"] { walk(&r[k], k.into(), &mut m) } m };
+    let now = all(new);
+    all(old).into_iter().find(|(k, v)| now.get(k) != Some(v)).map(|x| x.0)
+}
+const LOCKED: &str = "is locked, so only a person can change it. It can be unlocked in the studio";
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Revision {
     pub n: usize,
@@ -129,8 +148,13 @@ impl Loaded {
         let before: Vec<String> = self.check().into_iter().filter(|i| i.severity == Severity::Error).map(|i| i.message).collect();
         let mut next = self.clone();
         for op in ops {
+            if let (true, Op::Move { path, .. }) = (self.guarded, op) {
+                let (a, i) = item(&mut next.raw, path)?;
+                if a[i]["locked"] == true { bail!("{path} {LOCKED}") }
+            }
             apply_one(&mut next.raw, op)?;
         }
+        if let Some(p) = self.guarded.then(|| broken_lock(&self.raw, &next.raw)).flatten() { bail!("{p} {LOCKED}") }
         let issues = next.check();
         if let Some(e) = issues.iter().find(|i| i.severity == Severity::Error && !before.contains(&i.message)) {
             bail!("edit rejected: {}{}", if e.path.is_empty() { String::new() } else { format!("{}: ", e.path) }, e.message);
@@ -147,6 +171,10 @@ impl Loaded {
     }
     /// Saves the project and records the new state as a revision.
     pub fn commit(&self, label: &str) -> Result<usize> {
+        // Also covers writing the whole file and going back to a revision.
+        if self.guarded {
+            if let Some(p) = Loaded::open(&self.dir).ok().and_then(|old| broken_lock(&old.raw, &self.raw)) { bail!("{p} {LOCKED}") }
+        }
         let mut h = self.history();
         std::fs::create_dir_all(self.hist())?;
         // Keep the state on disk recoverable before the first tracked change.
@@ -191,5 +219,17 @@ mod tests {
         assert_eq!(l.raw, keep, "a failed edit must not change anything");
         l.edit(&[Op::Remove { path: "scenes.b.layers.t".into() }, Op::Insert { path: "scenes.b.layers".into(), value: json!({"id":"s","type":"shape"}), index: None }]).unwrap();
         assert_eq!(l.raw["scenes"][0]["layers"][0]["id"], "s");
+    }
+    #[test]
+    fn a_guarded_project_keeps_what_is_locked() {
+        let mut l = Loaded::new(std::env::temp_dir(), json!({"scenes":[{"id":"a","duration":2,"layers":[{"id":"t","type":"text","text":"Hi","locked":true},{"id":"u","type":"text","text":"Ho"}]}]})).unwrap();
+        let s = |p: &str, v: Value| Op::Set { path: p.into(), value: v };
+        l.guarded = true;
+        for bad in [s("scenes.a.layers.t.text", json!("x")), s("scenes.a.layers.0.locked", json!(false)), s("scenes.a.layers", json!([])), Op::Remove { path: "scenes.a".into() }, Op::Move { path: "scenes.a.layers.0".into(), index: 1 }] {
+            assert!(l.edit(std::slice::from_ref(&bad)).unwrap_err().to_string().contains("scenes.a.layers."), "{bad:?}");
+        }
+        l.edit(&[s("scenes.a.layers.u.text", json!("x")), s("scenes.a.duration", json!(3)), Op::Move { path: "scenes.a.layers.u".into(), index: 0 }]).unwrap();
+        l.guarded = false;
+        l.edit(&[s("scenes.a.layers.t.locked", json!(false)), s("scenes.a.layers.t.text", json!("x"))]).unwrap();
     }
 }

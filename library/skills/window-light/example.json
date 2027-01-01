@@ -1,0 +1,309 @@
+{
+ "params": {
+  "wall": {
+   "default": "#b9a78c",
+   "about": "Colour of the wall"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 24,
+    "camera": {
+     "pos": [
+      0.4,
+      1.5,
+      5.0
+     ],
+     "target": [
+      0.1,
+      1.15,
+      0
+     ],
+     "fov": 36
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#5a6270",
+     "horizon": "#707888",
+     "ground": "#30302f",
+     "sun": 0,
+     "ambient": 0.4
+    },
+    "lights": [
+     {
+      "kind": "spot",
+      "pos": [
+       [
+        [
+         0,
+         -6.6
+        ],
+        [
+         6,
+         -6.0
+        ]
+       ],
+       5.2,
+       5.4
+      ],
+      "target": [
+       0.2,
+       1.2,
+       -0.8
+      ],
+      "intensity": 900,
+      "size": 0.05,
+      "angle": 26,
+      "color": "#ffdcae"
+     }
+    ],
+    "materials": {
+     "floor": {
+      "color": "#a89a86",
+      "roughness": 0.8
+     },
+     "vase": {
+      "color": "#c9bfae",
+      "roughness": 0.35,
+      "coat": 0.3
+     },
+     "ball": {
+      "color": "#d9893b",
+      "roughness": 0.4
+     },
+     "block": {
+      "color": "#6d7f78",
+      "roughness": 0.7
+     },
+     "wall": {
+      "color": "{{wall}}",
+      "roughness": 0.95
+     },
+     "frame": {
+      "color": "#222222",
+      "roughness": 1
+     }
+    },
+    "objects": [
+     {
+      "id": "floor",
+      "shape": "plane",
+      "material": "floor"
+     },
+     {
+      "id": "vase",
+      "shape": "lathe",
+      "material": "vase",
+      "profile": [
+       [
+        0.35,
+        0
+       ],
+       [
+        0.62,
+        0.35
+       ],
+       [
+        0.7,
+        0.8
+       ],
+       [
+        0.42,
+        1.35
+       ],
+       [
+        0.26,
+        1.6
+       ],
+       [
+        0.34,
+        1.8
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "shape": "sphere",
+      "size": [
+       0.38,
+       1,
+       1
+      ],
+      "pos": [
+       1.15,
+       0.38,
+       0.5
+      ],
+      "material": "ball"
+     },
+     {
+      "id": "block",
+      "shape": "box",
+      "size": [
+       0.42,
+       0.42,
+       0.42
+      ],
+      "pos": [
+       -1.25,
+       0.42,
+       0.2
+      ],
+      "rot": [
+       0,
+       28,
+       0
+      ],
+      "round": 0.04,
+      "material": "block"
+     },
+     {
+      "id": "wall",
+      "shape": "box",
+      "size": [
+       8,
+       5,
+       0.1
+      ],
+      "pos": [
+       0,
+       4,
+       -1.5
+      ],
+      "material": "wall"
+     },
+     {
+      "id": "shutter",
+      "shape": "group",
+      "pos": [
+       -3.2,
+       3.5,
+       2.6
+      ],
+      "rot": [
+       0,
+       -50.9,
+       0
+      ],
+      "material": "frame",
+      "children": [
+       {
+        "id": "board",
+        "shape": "box",
+        "size": [
+         3,
+         3,
+         0.05
+        ],
+        "material": "frame"
+       },
+       {
+        "id": "hole00",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         -0.25,
+         0.56,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       },
+       {
+        "id": "hole01",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         0.25,
+         0.56,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       },
+       {
+        "id": "hole10",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         -0.25,
+         0.0,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       },
+       {
+        "id": "hole11",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         0.25,
+         0.0,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       },
+       {
+        "id": "hole20",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         -0.25,
+         -0.56,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       },
+       {
+        "id": "hole21",
+        "shape": "box",
+        "size": [
+         0.2,
+         0.23,
+         0.2
+        ],
+        "pos": [
+         0.25,
+         -0.56,
+         0
+        ],
+        "op": "subtract",
+        "material": "frame"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

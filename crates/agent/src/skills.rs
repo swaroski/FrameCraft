@@ -134,7 +134,7 @@ impl Registry {
         r
     }
     pub fn get(&self, id: &str) -> Result<&Skill> {
-        self.skills.get(id).with_context(|| { let near = self.search(id, None, 4); format!("no skill \"{id}\".{}", if near.is_empty() { String::new() } else { format!(" Close: {}", near.iter().map(|s| s.0.id.as_str()).collect::<Vec<_>>().join(", ")) }) })
+        self.skills.get(id).or_else(|| self.skills.get(vf_core::library::renamed(id))).with_context(|| { let near = self.search(id, None, 4); format!("no skill \"{id}\".{}", if near.is_empty() { String::new() } else { format!(" Close: {}", near.iter().map(|s| s.0.id.as_str()).collect::<Vec<_>>().join(", ")) }) })
     }
     /// Ranks skills for a request. Rare words count more than common ones.
     pub fn search(&self, q: &str, category: Option<&str>, limit: usize) -> Vec<(&Skill, f64)> {

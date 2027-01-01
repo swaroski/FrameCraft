@@ -1,10 +1,10 @@
 // Side panels, the property inspector and the export dialog. Forms are built from the project schema
 // and the model registry, so new fields and models need no change here.
-import { S, $, h, btn, run, api, job, attempt, toast, edit, at, select, seek, scene, catalog, draw, drawJobs, jobList, reload, check, colorOf, frameUrl } from './app.js'
+import { holding, S, $, h, btn, run, api, job, attempt, toast, edit, at, select, seek, scene, catalog, draw, drawJobs, jobList, reload, check, colorOf, frameUrl } from './app.js'
 
 let schema = null
 export const loadSchema = () => run('project_schema').then(s => { schema = s; if (S.project && S.raw) draw() }).catch(() => {})
-const redraw = () => $('.side')?.replaceWith(panels())
+const redraw = () => holding(() => $('.side')?.replaceWith(panels()))
 const cache = {}
 /** Loads once, then draws the panel again. */
 function need(key, load) {
@@ -33,6 +33,46 @@ export function picker(ready, none, changed) {
     h('label', { htmlFor: 'dw' }, 'Written by'), h('select', { id: 'dw', onchange: e => { localStorage.setItem('director', e.target.value); changed() } }, h('option', { value: '', selected: !who }, none), models(ready).map(c => h('option', { value: c.id, selected: c.id === who }, c.name))),
     ...(director.named(who) ? [h('label', { htmlFor: 'dm' }, 'Model'), h('input', { id: 'dm', value: localStorage.getItem('model:' + who) || (lm.using === who && lm.model) || '', placeholder: 'model name', onchange: e => localStorage.setItem('model:' + who, e.target.value.trim()) })] : []))
 }
+// A proposal: edits the director suggests. Nothing is saved until the person keeps them.
+const last = p => p.split('.').at(-1)
+/** Groups edits by the item they change. Edits inside a new item belong to that item, since they need it. */
+function groups(ops) {
+  const out = new Map(), made = []
+  for (const op of ops) {
+    const p = op.op === 'insert' && op.value?.id ? `${op.path}.${op.value.id}` : op.op === 'duplicate' ? `${op.path.slice(0, op.path.lastIndexOf('.'))}.${op.id}` : op.path
+    const key = made.find(m => `${p}.`.startsWith(m + '.')) || p.match(/^(scenes\.[^.]+(\.layers\.[^.]+)*|characters\.[^.]+|audio\.tracks\.[^.]+|[^.]+)/)[0]
+    if (p === key && ['insert', 'duplicate'].includes(op.op)) made.push(key)
+    if (!out.has(key)) out.set(key, [])
+    out.get(key).push(op)
+  }
+  return [...out]
+}
+/** The edits still ticked, in their order. */
+export const chosen = () => { const off = new Set(groups(S.proposal.ops).filter(([k]) => S.proposal.off.has(k)).flatMap(g => g[1])); return S.proposal.ops.filter(o => !off.has(o)) }
+const brief = v => { const t = typeof v === 'string' ? v : JSON.stringify(v); return t.length > 70 ? t.slice(0, 67) + '...' : t }
+function words(op, key) {
+  const f = op.path === key ? '' : op.path.startsWith(key + '.') ? op.path.slice(key.length + 1) : '', was = at(op.path)
+  if (op.op === 'set') return `${f || 'value'}: ${was === undefined ? brief(op.value) : `${brief(was)} to ${brief(op.value)}`}`
+  if (op.op === 'insert') return `add ${op.value?.name || op.value?.type || op.value?.id || brief(op.value)}${f ? ` to ${f}` : ''}`
+  if (op.op === 'remove') return f ? `remove ${f}` : 'remove it'
+  if (op.op === 'move') return `move to place ${op.index + 1}`
+  return `copy of ${last(op.path)}`
+}
+const place = k => { const p = k.split('.'); return p[0] === 'scenes' && p.length > 2 ? `${last(k)} in ${p[1]}` : p[0] === 'scenes' && p[1] ? `scene ${p[1]}` : last(k) }
+function proposal() {
+  const P = S.proposal, G = groups(P.ops), n = G.filter(([k]) => !P.off.has(k)).length
+  const done = text => { S.chat.push({ text }); localStorage.setItem('chat:' + S.project, JSON.stringify(S.chat.slice(-60))) }
+  const keep = async () => {
+    const ops = chosen()
+    // Cleared first, so the redraw after saving does not apply the edits twice.
+    S.proposal = null
+    if (await edit(ops, P.message.slice(0, 80))) { done(n === G.length ? 'Kept.' : `Kept ${n} of ${G.length} changes.`); draw() } else { S.proposal = P; draw() }
+  }
+  const look = k => { const id = k.startsWith('scenes.') && k.split('.')[1], s = id && S.out.scenes.find(s => s.id === id); P.show = true; if (s) { S.time = s.start + s.duration * .6; P.look = null } else P.look = id && at(k) === undefined ? id : null; draw() }
+  return h('section', { className: 'prop st', 'aria-label': 'Proposed changes' }, h('h2', {}, 'Proposed changes'),
+    h('div', { className: 'list' }, G.map(([k, ops]) => h('div', { className: 'li' }, h('input', { type: 'checkbox', checked: !P.off.has(k), 'aria-label': `Keep the change to ${place(k)}`, onchange: e => { e.target.checked ? P.off.delete(k) : P.off.add(k); draw() } }), h('button', { type: 'button', style: { flex: 1, textAlign: 'left', minWidth: 0 }, onclick: () => look(k) }, place(k), h('small', {}, ops.map(o => words(o, k)).join('\n')))))),
+    h('div', { className: 'row' }, btn(n === G.length ? 'Keep' : `Keep ${n} of ${G.length}`, keep, { cls: 'go', off: !n }), btn('Discard', () => { S.proposal = null; done('Discarded.'); draw() }, { cls: 'q' })))
+}
 export function director() {
   const ready = need('doctor', () => run('doctor'))
   const say = attempt(async e => {
@@ -40,16 +80,29 @@ export function director() {
     const t = $('textarea', e.target), m = t.value.trim()
     if (!m) return
     const put = x => { S.chat.push(x); localStorage.setItem('chat:' + S.project, JSON.stringify(S.chat.slice(-60))) }
+    const project = S.project
+    S.draft = ''
     put({ me: true, text: m }); S.thinking = true; draw()
-    try { const r = await job('direct', { project: S.project, message: m, focus: S.sel || undefined, ...director.chosen(who) }); put({ text: r.note.text + (r.note.applied ? `\n${r.note.applied} change${r.note.applied === 1 ? '' : 's'} made.` : '\nNothing was changed.') + (r.note.rejected?.length ? `\nRefused: ${r.note.rejected.join('; ')}` : '') }); S.rev = null; await reload() } catch (x) { put({ text: x.message }) } finally { S.thinking = false; draw() }
+    try {
+      const r = await job('direct', { project, message: m, focus: S.sel || undefined, propose: true, ...director.chosen(who) })
+      // The answer may come after another film was opened.
+      if (S.project !== project) return
+      put({ text: r.note.text + (r.ops.length ? '' : '\nNothing to change.') + (r.note.rejected?.length ? `\nRefused: ${r.note.rejected.join('; ')}` : '') })
+      if (r.ops.length) {
+        S.proposal = { message: m, ops: r.ops, off: new Set(), show: true, look: null }
+        const ids = r.ops.map(o => o.path.match(/^scenes\.([^.]+)/)?.[1]).filter(Boolean), s = S.out.scenes.find(s => ids.includes(s.id))
+        if (s && !ids.includes(scene())) S.time = s.start + s.duration * .6
+      }
+    } catch (x) { if (S.project === project) put({ text: x.message }) } finally { S.thinking = false; draw() }
   })
-  const q = h('textarea', { rows: 3, placeholder: 'Make the second scene calmer and move the title up', 'aria-label': 'Ask for a change', onkeydown: e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit() } } })
+  const q = h('textarea', { rows: 3, value: S.draft, oninput: e => { S.draft = e.target.value }, placeholder: 'Make the second scene calmer and move the title up', 'aria-label': 'Ask for a change', onkeydown: e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit() } } })
   const choices = models(ready), who = director.who(ready)
   const off = ready && !choices.length
   return [h('h2', {}, 'Director'),
     off ? h('div', { className: 'st' }, h('p', { className: 'hint' }, 'The director needs a language model. Install Claude Code, Codex or Gemini CLI and sign in, or set a key for Claude, OpenAI, Gemini or OpenRouter. Then start the studio again.'), h('p', { className: 'hint' }, 'You can also work from your own agent: run `video connect codex` and its changes appear here at once.')) : h('p', { className: 'hint' }, S.sel ? `Working on ${S.sel.split('.').at(-1)}.` : 'Select something to talk about it, or ask about the whole film.'), choices.length > 0 && picker(ready, 'Choose a model', draw),
     h('div', { className: 'chat', role: 'log' }, S.chat.map(m => h('p', { className: m.me ? 'me' : '' }, m.text)), S.thinking && h('p', { className: 'hint' }, 'Thinking')),
-    h('form', { className: 'st', onsubmit: say }, q, h('div', { className: 'row' }, h('button', { className: 'b go', disabled: !who || S.thinking }, 'Ask')))]
+    S.proposal && proposal(),
+    h('form', { className: 'st', onsubmit: say }, q, h('div', { className: 'row' }, h('button', { className: 'b go', disabled: !who || S.thinking || !!S.proposal, title: S.proposal ? 'Keep or discard the proposed changes first' : null }, 'Ask')))]
 }
 
 function skills() {
@@ -140,19 +193,20 @@ function generate() {
   if (!reg) return wait(T)
   const names = Object.keys(reg.models).sort((a, b) => reg.models[b].ready - reg.models[a].ready || (reg.providers[reg.models[b].provider]?.kind === 'builtin') - (reg.providers[reg.models[a].provider]?.kind === 'builtin') || a.localeCompare(b))
   const k = S.model && reg.models[S.model] ? S.model : names[0], m = reg.models[k]
-  const field = (n, p) => p.enum?.length ? h('select', { name: n }, h('option', { value: '' }, ''), p.enum.map(o => h('option', { value: o, selected: o === p.default }, String(o)))) : p.type === 'boolean' ? h('input', { type: 'checkbox', name: n, checked: !!p.default }) : h('input', { name: n, type: ['number', 'integer'].includes(p.type) ? 'number' : 'text', step: p.type === 'integer' ? 1 : 'any', min: p.min, max: p.max, value: p.default ?? '', required: p.required })
+  const field = (n, p) => p.enum?.length ? h('select', { name: n }, h('option', { value: '' }, n === 'p:aspect_ratio' ? 'Same as the film' : ''), p.enum.map(o => h('option', { value: o, selected: o === p.default && n !== 'p:aspect_ratio' }, String(o)))) : p.type === 'boolean' ? h('input', { type: 'checkbox', name: n, checked: !!p.default }) : h('input', { name: n, type: ['number', 'integer'].includes(p.type) ? 'number' : 'text', step: p.type === 'integer' ? 1 : 'any', min: p.min, max: p.max, value: p.default ?? '', required: p.required })
+  const cost = (r, s) => { const c = m.prices?.[r] != null ? m.prices[r] * (s || 1) : Object.keys(m.prices || {}).length ? null : m.cost; return c > 0 ? `About $${+c.toFixed(3)}` : '' }
   const send = attempt(async e => {
     e.preventDefault()
     const d = new FormData(e.target), params = {}, inputs = {}
     for (const [n, p] of Object.entries(m.params)) { const v = d.get('p:' + n); if (p.type === 'boolean') params[n] = v === 'on'; else if (v) params[n] = ['number', 'integer'].includes(p.type) ? +v : v }
-    for (const n of Object.keys(m.inputs)) { const v = d.get('i:' + n); if (v) inputs[n] = v }
+    for (const n of Object.keys(m.inputs)) { const v = d.get('i:' + n); if (v) inputs[n] = v === 'film' ? `film@${S.time.toFixed(3)}` : v }
     const asset = d.get('asset') || undefined
     toast('Started. You can keep working.')
     try { const r = await job('generate', { project: S.project, model: k, prompt: d.get('prompt') || '', params, inputs, asset }); toast(`Finished ${r.asset || r.file}`) } finally { delete cache['gen:' + S.project]; redraw() }
   })
-  const f = h('form', { className: 'st', onsubmit: send }, h('textarea', { name: 'prompt', rows: 3, placeholder: m.task === 'speech' ? 'Text to speak' : 'Describe it', 'aria-label': 'Prompt' }),
-    h('div', { className: 'f' }, Object.entries(m.inputs).flatMap(([n, p]) => [h('label', { title: p.about }, n), h('select', { name: 'i:' + n, required: p.required }, h('option', { value: '' }, p.required ? 'Choose an asset' : 'None'), Object.keys(S.raw.assets || {}).map(a => h('option', { value: a }, a)))]), Object.entries(m.params).flatMap(([n, p]) => { const e = field('p:' + n, p); e.title = p.about || ''; return [h('label', { title: p.about }, n), e] }), h('label', {}, 'Save as'), h('input', { name: 'asset', placeholder: 'asset id', pattern: '[A-Za-z0-9_\\-]+' })),
-    h('div', { className: 'row' }, h('button', { className: 'b go', disabled: !m.ready }, 'Generate'), h('span', { className: 'hint' }, m.cost != null && m.cost > 0 ? `About $${m.cost} each` : m.ready ? '' : `Set the key for ${m.provider} first`)))
+  const f = h('form', { className: 'st', onsubmit: send, oninput: e => { const d = new FormData(e.currentTarget); if (m.ready) e.currentTarget.querySelector('.row .hint').textContent = cost(d.get('p:resolution'), +d.get('p:duration')) } }, h('textarea', { name: 'prompt', rows: 3, placeholder: m.task === 'speech' ? 'Text to speak' : 'Describe it', 'aria-label': 'Prompt' }),
+    h('div', { className: 'f' }, Object.entries(m.inputs).flatMap(([n, p]) => [h('label', { title: p.about }, n), h('select', { name: 'i:' + n, required: p.required }, h('option', { value: '' }, p.required ? 'Choose an asset' : 'None'), p.kind === 'image' && h('option', { value: 'film' }, 'The film at the playhead'), Object.keys(S.raw.assets || {}).map(a => h('option', { value: a }, a)))]), Object.entries(m.params).flatMap(([n, p]) => { const e = field('p:' + n, p); e.title = p.about || ''; return [h('label', { title: p.about }, n), e] }), h('label', {}, 'Save as'), h('input', { name: 'asset', placeholder: 'asset id', pattern: '[A-Za-z0-9_\\-]+' })),
+    h('div', { className: 'row' }, h('button', { className: 'b go', disabled: !m.ready }, 'Generate'), h('span', { className: 'hint' }, m.ready && cost(m.params.resolution?.default, m.params.duration?.default) || (m.ready ? '' : `Set the key for ${m.provider} first`))))
   return [T, h('select', { 'aria-label': 'Model', onchange: e => { S.model = e.target.value; redraw() } }, names.map(n => h('option', { value: n, selected: n === k }, `${n} (${reg.models[n].task}${reg.models[n].ready ? '' : ', not set up'})`))), h('p', { className: 'hint' }, m.about), f,
     past?.generations?.length ? [h('h2', {}, 'Earlier'), h('div', { className: 'list' }, past.generations.map(g => h('div', { className: 'li' }, h('span', {}, g.request.prompt || g.request.model, h('small', { className: g.status === 'failed' ? 'err' : '' }, g.status === 'failed' ? g.error : `${g.request.model}, ${g.output || g.status}`)))))] : null]
 }
@@ -191,7 +245,7 @@ function props() {
   if (node === undefined) return film()
   const type = node.type, id = path.split('.').at(-1)
   const set = (k, v) => edit([v === undefined ? { op: 'remove', path: `${path}.${k}` } : { op: 'set', path: `${path}.${k}`, value: v }], `${id} ${k}`)
-  const keys = Object.keys(node).filter(k => !['id', 'type', 'layers', 'skills', 'objects', 'speech', 'sfx'].includes(k)).sort((a, b) => (FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99))
+  const keys = Object.keys(node).filter(k => !['id', 'type', 'layers', 'skills', 'objects', 'speech', 'sfx', 'locked'].includes(k)).sort((a, b) => (FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99))
   const spare = Object.keys(d).filter(k => node[k] === undefined && !['id', 'type', 'layers', 'locked'].includes(k)).sort()
   const rows = keys.flatMap(k => field(k, node[k], resolve(d[k]), v => set(k, v)))
   const chips = path.split('.').filter((_, i) => i % 2 === 1)
@@ -200,8 +254,10 @@ function props() {
     spare.length > 0 && h('select', { 'aria-label': 'Add a property', onchange: e => { const k = e.target.value; if (k) set(k, blank(k, resolve(d[k]))) } }, h('option', { value: '' }, 'Add a property'), spare.map(k => h('option', { value: k, title: resolve(d[k])?.description }, k))),
     lists(path, node),
     h('div', { className: 'row wrap' }, path.startsWith('scenes.') && path.split('.').length === 2 && [btn('Add text', () => addLayer(path, { id: 'text', type: 'text', text: 'New text', size: 90 })), btn('Add shape', () => addLayer(path, { id: 'shape', type: 'shape', shape: 'rect', width: 400, height: 240, fill: 'accent' }))],
+      'locked' in d && lock(path, node, true),
       btn('Duplicate', () => { let n = 2; const up = path.slice(0, -id.length - 1); while (at(`${up}.${id}-${n}`) !== undefined) n++; edit([{ op: 'duplicate', path, id: `${id}-${n}` }], 'Duplicate ' + id) }, { cls: 'q', off: !path.startsWith('scenes.') }), btn('Delete', () => { S.sel = null; edit([{ op: 'remove', path }], 'Delete ' + id) }, { cls: 'q' }))]
 }
+const lock = (path, node, text) => btn(node.locked ? 'Unlock' : 'Lock', () => edit([node.locked ? { op: 'remove', path: path + '.locked' } : { op: 'set', path: path + '.locked', value: true }], `${node.locked ? 'Unlock' : 'Lock'} ${last(path)}`), { icon: node.locked ? 'lock' : 'unlock', text, cls: 'q', on: node.locked ? true : null, title: node.locked ? 'Unlock, so AI may change this again' : 'Lock, so AI and automatic repair leave this alone' })
 function addLayer(path, v) { let n = 1; while (at(`${path}.layers.${v.id}${n > 1 ? n : ''}`)) n++; if (n > 1) v.id += n; edit([{ op: 'insert', path: path + '.layers', value: v }], 'Add ' + v.id).then(ok => ok && select(`${path}.layers.${v.id}`)) }
 const blank = (k, s) => { const o = options(s); if (o) return o[0]; if (s?.default != null && s.default !== '') return s.default; const t = [].concat(s?.type || [])[0]; return /colou?r|fill/i.test(k) ? 'accent' : ['in', 'out'].includes(k) ? { preset: 'fade' } : k === 'loop' ? { preset: 'float' } : t === 'number' || t === 'integer' ? 0 : t === 'boolean' ? true : t === 'array' ? [] : t === 'object' ? {} : t === 'string' ? '' : 0 }
 let uid = 0
@@ -235,7 +291,7 @@ function layers() {
   const s = scene(), raw = s && at('scenes.' + s)
   if (!raw) return h('p', { className: 'hint' }, 'No scene selected.')
   const row = (y, p, depth, i, n) => [h('div', { className: 'li' + (S.sel === p ? ' on' : ''), style: { paddingLeft: 8 + depth * 14 + 'px' } }, h('i', { className: 'dot', style: { '--k': colorOf(y.type) } }), h('button', { type: 'button', style: { flex: 1, textAlign: 'left', minWidth: 0 }, onclick: () => { S.sel = p; draw() } }, y.id, h('small', {}, y.type)),
-    btn('Move up', () => edit([{ op: 'move', path: p, index: i + 1 }], 'Order'), { icon: 'up', cls: 'q', off: i === n - 1 }), btn('Move down', () => edit([{ op: 'move', path: p, index: i - 1 }], 'Order'), { icon: 'down', cls: 'q', off: i === 0 }), btn(y.hidden ? 'Show' : 'Hide', () => edit([{ op: 'set', path: p + '.hidden', value: !y.hidden }], y.hidden ? 'Show' : 'Hide'), { icon: y.hidden ? 'off' : 'eye', cls: 'q' })),
+    btn('Move up', () => edit([{ op: 'move', path: p, index: i + 1 }], 'Order'), { icon: 'up', cls: 'q', off: i === n - 1 }), btn('Move down', () => edit([{ op: 'move', path: p, index: i - 1 }], 'Order'), { icon: 'down', cls: 'q', off: i === 0 }), lock(p, y), btn(y.hidden ? 'Show' : 'Hide', () => edit([{ op: 'set', path: p + '.hidden', value: !y.hidden }], y.hidden ? 'Show' : 'Hide'), { icon: y.hidden ? 'off' : 'eye', cls: 'q' })),
   ...(y.layers || []).map((c, j, a) => row(c, `${p}.layers.${c.id}`, depth + 1, j, a.length)).reverse()]
   const v = raw.layers || []
   return [h('h2', {}, `Layers of ${raw.name || s}`), h('div', { className: 'list' }, v.map((y, i) => row(y, `scenes.${s}.layers.${y.id}`, 0, i, v.length)).reverse()), !v.length && h('p', { className: 'hint' }, 'This scene is empty.')]

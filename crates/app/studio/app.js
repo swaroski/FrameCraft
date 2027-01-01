@@ -1,10 +1,10 @@
 // FrameCraft studio. The project file on disk is the only source of truth: every change is an edit
 // operation sent to the server, and changes made elsewhere (an editor, an agent) appear here.
 import { icon } from './icons.js'
-import { panels, inspector, exportDialog, loadSchema, dialog, director, picker } from './panels.js'
+import { panels, inspector, exportDialog, loadSchema, dialog, director, picker, chosen } from './panels.js'
 import { timeline, placeHead } from './timeline.js'
 
-export const S = { project: null, raw: null, stamp: null, out: null, sel: null, time: 0, view: 'edit', side: 'director', tab: 'props', zoom: 60, fit: true, jobs: [], undo: [], redo: [], preview: null, chat: [], cat: {}, report: null, playing: false }
+export const S = { project: null, raw: null, stamp: null, out: null, sel: null, time: 0, view: 'edit', side: 'director', tab: 'props', zoom: 60, fit: true, jobs: [], undo: [], redo: [], preview: null, chat: [], draft: '', proposal: null, cat: {}, report: null, playing: false }
 export const $ = (q, e = document) => e.querySelector(q)
 export function h(tag, props = {}, ...kids) {
   const e = document.createElement(tag)
@@ -63,7 +63,7 @@ async function watch() {
 
 // Project --------------------------------------------------------------
 export async function open(project) {
-  Object.assign(S, { project, shown: null, raw: null, out: null, sel: null, time: 0, undo: [], redo: [], preview: null, report: null, fit: true, view: 'edit' })
+  Object.assign(S, { project, shown: null, raw: null, out: null, sel: null, time: 0, undo: [], redo: [], preview: null, draft: '', proposal: null, report: null, fit: true, view: 'edit' })
   S.chat = JSON.parse(localStorage.getItem('chat:' + project) || '[]')
   history.replaceState(null, '', '#' + encodeURIComponent(project))
   await reload()
@@ -137,10 +137,15 @@ async function showFrame() {
   screen.classList.add('wait')
   const t = S.time
   try {
-    const r = await api(frameUrl({ time: t, width: Math.min(1600, Math.round(screen.clientWidth * Math.min(devicePixelRatio, 1.5)) || 640) }))
-    const x = r.headers.get('x-frame')
-    info = x ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x), c => c.charCodeAt(0)))) : null
-    const u = URL.createObjectURL(await r.blob())
+    const width = Math.min(1600, Math.round(screen.clientWidth * Math.min(devicePixelRatio, 1.5)) || 640)
+    let blob
+    if (S.proposal?.show && chosen().length) { info = null; blob = await proposed(t, width) } else {
+      const r = await api(frameUrl({ time: t, width }))
+      const x = r.headers.get('x-frame')
+      info = x ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x), c => c.charCodeAt(0)))) : null
+      blob = await r.blob()
+    }
+    const u = URL.createObjectURL(blob)
     // Redrawing the page reuses the last picture until the next one is ready.
     if (S.shown) URL.revokeObjectURL(S.shown)
     S.shown = u
@@ -151,6 +156,12 @@ async function showFrame() {
   screen.classList.remove('wait')
   hits()
   if (again) { again = false; showFrame() }
+}
+/** The frame as it would be with the ticked changes. Times count from the scene, because a change may move its start. */
+async function proposed(t, width) {
+  const s = sceneAt(t), look = S.proposal.look
+  const r = await run('inspect_frame', { project: S.project, ops: chosen(), layers: false, width, ...(look ? { scene: look } : { scene: s?.id, time: t - (s?.start || 0) }) })
+  return new Blob([Uint8Array.from(atob(r.images[0].png), c => c.charCodeAt(0))], { type: 'image/png' })
 }
 function hits() {
   const screen = $('.screen')
@@ -195,6 +206,7 @@ function orbit(ev, p, node) {
   el.onpointerup = () => { el.onpointermove = el.onpointerup = null; if (q) edit([{ op: 'set', path: p + '.camera.pos', value: q }], 'Orbit camera') }
 }
 export function seek(t, quiet) {
+  if (S.proposal && !quiet) S.proposal.look = null
   S.time = Math.max(0, Math.min(t, Math.max(0, (S.out?.duration || 0) - .001)))
   const v = $('.screen video')
   if (v && !quiet) v.currentTime = S.time
@@ -232,12 +244,19 @@ export const play = attempt(async () => {
 function stop() { S.playing = false; const v = $('.screen video'); if (v) v.hidden = true; drawTransport(); showFrame() }
 
 // Drawing --------------------------------------------------------------
+/** A redraw can come while someone types to the director or ticks a box, so the cursor goes back where it was. */
+export function holding(redraw) {
+  const own = '.pane textarea, .prop input', from = document.activeElement, on = from?.matches(own)
+  redraw()
+  const to = on && [...document.querySelectorAll(own)].find(e => e.getAttribute('aria-label') === from.getAttribute('aria-label'))
+  if (to) { to.focus({ preventScroll: true }); if (to.tagName === 'TEXTAREA') to.setSelectionRange(from.selectionStart, from.selectionEnd) }
+}
 export function draw() {
   if (!S.project) return home()
   const app = $('#app')
   const keep = Object.fromEntries(['.pane', '.ins', '.time', '.board', '.chat'].map(q => [q, $(q, app)]).filter(x => x[1]).map(([q, e]) => [q, [e.scrollLeft, e.scrollTop]]))
   const main = S.view === 'edit' ? stage() : S.view === 'board' ? board() : code()
-  app.replaceChildren(h('div', { className: 'shell' }, top(), panels(), ...main, inspector(), h('section', { className: 'time', 'aria-label': 'Timeline' }, timeline())))
+  holding(() => app.replaceChildren(h('div', { className: 'shell' }, top(), panels(), ...main, inspector(), h('section', { className: 'time', 'aria-label': 'Timeline' }, timeline()))))
   for (const [q, [x, y]] of Object.entries(keep)) { const e = $(q, app); if (e) { e.scrollLeft = x; e.scrollTop = y } }
   fitScreen(); placeHead()
   if (S.view === 'edit') showFrame()
@@ -260,7 +279,8 @@ export const check = attempt(async (e, fix) => {
   try { const r = await job('check', { project: S.project, fix: !!fix }); S.report = r.report || r; if (fix) toast(r.after > r.before ? `Score rose from ${r.before} to ${r.after}` : 'Nothing could be repaired automatically'); if (fix) await reload() } finally { S.checking = false; draw() }
 })
 function stage() {
-  return [h('section', { className: 'stage', 'aria-label': 'Picture' }, h('div', { className: 'screen' }, h('img', { alt: 'Current frame', src: S.shown }))), transport()]
+  return [h('section', { className: 'stage', 'aria-label': 'Picture' }, h('div', { className: 'screen' }, h('img', { alt: S.proposal?.show ? 'Proposed frame' : 'Current frame', src: S.shown })),
+    S.proposal && h('div', { className: 'versus', role: 'group', 'aria-label': 'Compare' }, [['Now', false], ['Proposed', true]].map(([l, v]) => btn(l, () => { S.proposal.show = v; draw() }, { cls: 'q', on: S.proposal.show === v })))), transport()]
 }
 function transport() {
   const fps = S.out?.output?.fps || 30

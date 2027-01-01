@@ -25,7 +25,7 @@ A project is a folder with a `project.json`. The other files are media, data, sc
 
 A style sets the palette, the type and the finish. The layers still have to draw the picture, so `chalk` gives you a green board and a hand-drawn typeface, and you add the drawings.
 
-Every style has a skill with the same name, such as `ukiyoe` or `stained-glass`. It is that style's own opening picture, with your title on it: `video skills apply ukiyoe my-film`. When you make a film from a brief and choose a style, it opens with that picture.
+Every style has a skill with the same name, such as `carved-waves` or `leaded-window`. It is that style's own opening picture, with your title on it: `video skills apply carved-waves my-film`. When you make a film from a brief and choose a style, it opens with that picture. Projects that use a style name from version 0.2 or earlier, such as `ukiyoe`, still open and take the new colours.
 
 To use a company's own look, give FrameCraft its `DESIGN.md`, the file [Open CoDesign](https://github.com/OpenCoworkAI/open-codesign) and other design tools keep a brand in:
 
@@ -37,10 +37,10 @@ This fills `brand.colors` and `brand.fonts` on top of the style. Layers can use 
 
 ## Stickers
 
-`video catalog stickers` lists 101 small drawings, such as `food-coffee` and `business-rocket`. Add one to the project with its licence filled in, then show it with an image layer:
+`video catalog stickers` lists 147 small drawings, such as `coffee-mug` and `rocket`. Add one to the project with its licence filled in, then show it with an image layer:
 
 ```sh
-video assets add cup --sticker food-coffee --project my-film
+video assets add cup --sticker coffee-mug --project my-film
 ```
 
 ```json

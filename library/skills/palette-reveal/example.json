@@ -1,0 +1,387 @@
+{
+ "params": {
+  "name1": {
+   "default": "Ink",
+   "about": "Name of colour 1"
+  },
+  "color1": {
+   "default": "#14213d",
+   "about": "Hex code of colour 1"
+  },
+  "text1": {
+   "default": "#ffffff",
+   "about": "Text colour that reads on colour 1"
+  },
+  "name2": {
+   "default": "Clay",
+   "about": "Name of colour 2"
+  },
+  "color2": {
+   "default": "#c8553d",
+   "about": "Hex code of colour 2"
+  },
+  "text2": {
+   "default": "#ffffff",
+   "about": "Text colour that reads on colour 2"
+  },
+  "name3": {
+   "default": "Sand",
+   "about": "Name of colour 3"
+  },
+  "color3": {
+   "default": "#edd9b4",
+   "about": "Hex code of colour 3"
+  },
+  "text3": {
+   "default": "#1b1b1b",
+   "about": "Text colour that reads on colour 3"
+  },
+  "name4": {
+   "default": "Moss",
+   "about": "Name of colour 4"
+  },
+  "color4": {
+   "default": "#588157",
+   "about": "Hex code of colour 4"
+  },
+  "text4": {
+   "default": "#ffffff",
+   "about": "Text colour that reads on colour 4"
+  },
+  "name5": {
+   "default": "Chalk",
+   "about": "Name of colour 5"
+  },
+  "color5": {
+   "default": "#f6f3ec",
+   "about": "Hex code of colour 5"
+  },
+  "text5": {
+   "default": "#1b1b1b",
+   "about": "Text colour that reads on colour 5"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "strip1",
+    "type": "shape",
+    "shape": "rect",
+    "x": 192,
+    "y": [
+     [
+      0.0,
+      1640
+     ],
+     [
+      0.7,
+      540,
+      "outCubic"
+     ]
+    ],
+    "width": 386,
+    "height": 1082,
+    "fill": "{{color1}}",
+    "role": "decor"
+   },
+   {
+    "id": "n1",
+    "type": "text",
+    "text": "{{name1}}",
+    "size": 58,
+    "x": 42,
+    "y": 900,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 310,
+    "weight": 600,
+    "color": "{{text1}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.9
+    }
+   },
+   {
+    "id": "h1",
+    "type": "text",
+    "text": "{{color1}}",
+    "size": 32,
+    "x": 42,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "uppercase": true,
+    "color": "{{text1}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.05
+    }
+   },
+   {
+    "id": "strip2",
+    "type": "shape",
+    "shape": "rect",
+    "x": 576,
+    "y": [
+     [
+      0.15,
+      1640
+     ],
+     [
+      0.85,
+      540,
+      "outCubic"
+     ]
+    ],
+    "width": 386,
+    "height": 1082,
+    "fill": "{{color2}}",
+    "role": "decor"
+   },
+   {
+    "id": "n2",
+    "type": "text",
+    "text": "{{name2}}",
+    "size": 58,
+    "x": 426,
+    "y": 900,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 310,
+    "weight": 600,
+    "color": "{{text2}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.05
+    }
+   },
+   {
+    "id": "h2",
+    "type": "text",
+    "text": "{{color2}}",
+    "size": 32,
+    "x": 426,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "uppercase": true,
+    "color": "{{text2}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.2
+    }
+   },
+   {
+    "id": "strip3",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960,
+    "y": [
+     [
+      0.3,
+      1640
+     ],
+     [
+      1.0,
+      540,
+      "outCubic"
+     ]
+    ],
+    "width": 386,
+    "height": 1082,
+    "fill": "{{color3}}",
+    "role": "decor"
+   },
+   {
+    "id": "n3",
+    "type": "text",
+    "text": "{{name3}}",
+    "size": 58,
+    "x": 810,
+    "y": 900,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 310,
+    "weight": 600,
+    "color": "{{text3}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.2
+    }
+   },
+   {
+    "id": "h3",
+    "type": "text",
+    "text": "{{color3}}",
+    "size": 32,
+    "x": 810,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "uppercase": true,
+    "color": "{{text3}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.35
+    }
+   },
+   {
+    "id": "strip4",
+    "type": "shape",
+    "shape": "rect",
+    "x": 1344,
+    "y": [
+     [
+      0.44999999999999996,
+      1640
+     ],
+     [
+      1.15,
+      540,
+      "outCubic"
+     ]
+    ],
+    "width": 386,
+    "height": 1082,
+    "fill": "{{color4}}",
+    "role": "decor"
+   },
+   {
+    "id": "n4",
+    "type": "text",
+    "text": "{{name4}}",
+    "size": 58,
+    "x": 1194,
+    "y": 900,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 310,
+    "weight": 600,
+    "color": "{{text4}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.35
+    }
+   },
+   {
+    "id": "h4",
+    "type": "text",
+    "text": "{{color4}}",
+    "size": 32,
+    "x": 1194,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "uppercase": true,
+    "color": "{{text4}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.5
+    }
+   },
+   {
+    "id": "strip5",
+    "type": "shape",
+    "shape": "rect",
+    "x": 1728,
+    "y": [
+     [
+      0.6,
+      1640
+     ],
+     [
+      1.2999999999999998,
+      540,
+      "outCubic"
+     ]
+    ],
+    "width": 386,
+    "height": 1082,
+    "fill": "{{color5}}",
+    "role": "decor"
+   },
+   {
+    "id": "n5",
+    "type": "text",
+    "text": "{{name5}}",
+    "size": 58,
+    "x": 1578,
+    "y": 900,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 310,
+    "weight": 600,
+    "color": "{{text5}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.5
+    }
+   },
+   {
+    "id": "h5",
+    "type": "text",
+    "text": "{{color5}}",
+    "size": 32,
+    "x": 1578,
+    "y": 970,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "font": "mono",
+    "uppercase": true,
+    "color": "{{text5}}",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.65
+    }
+   }
+  ]
+ }
+}

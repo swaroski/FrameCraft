@@ -1,0 +1,231 @@
+{
+ "params": {
+  "heard": {
+   "default": "{muted|um, can you,} move the {muted|uh, the} dentist to Friday",
+   "about": "The words as spoken. Wrap the parts to drop in {muted|...}",
+   "slot": "body"
+  },
+  "meant": {
+   "default": "Move the dentist to Friday",
+   "about": "The same request, cleaned up",
+   "slot": "title"
+  },
+  "result": {
+   "default": "Dentist, Friday 10:30",
+   "about": "What was done"
+  },
+  "detail": {
+   "default": "Moved from Wednesday",
+   "about": "What changed"
+  }
+ },
+ "project": {
+  "style": "forest",
+  "brand": {
+   "colors": {
+    "bg": "#eef0e4",
+    "fg": "#1d2a22",
+    "muted": "#7d877e",
+    "accent": "#c2410c",
+    "surface": "#ffffff"
+   }
+  }
+ },
+ "scene": {
+  "duration": 8,
+  "layers": [
+   {
+    "id": "bars",
+    "type": "group",
+    "x": "50%",
+    "y": "50%",
+    "repeat": 41,
+    "role": "decor",
+    "layers": [
+     {
+      "id": "bar",
+      "type": "shape",
+      "shape": "rect",
+      "x": "w/2+(i-20)*(w>h?40:22)",
+      "y": "h*0.27",
+      "width": "w>h?16:10",
+      "height": "14+(smoothstep(0.3,0.6,t)*(1-smoothstep(3.2,3.5,t)))*(h*0.34)*(0.12+0.88*abs(noise(t*5+i*0.43,3)))*gauss((i-20)/10)*(0.75+0.5*noise(t*2.3,8))",
+      "fill": "accent",
+      "radius": 7,
+      "role": "decor"
+     }
+    ],
+    "opacity": [
+     [
+      3.3,
+      1
+     ],
+     [
+      3.8,
+      0.35
+     ]
+    ]
+   },
+   {
+    "id": "heard",
+    "type": "text",
+    "text": "{{heard}}",
+    "x": "50%",
+    "y": "54%",
+    "size": 70,
+    "font": "body",
+    "width": "86%",
+    "maxLines": 2,
+    "color": "fg",
+    "lineHeight": 1.35,
+    "in": {
+     "preset": "fade",
+     "duration": 0.3,
+     "by": "word",
+     "stagger": 0.26,
+     "delay": 0.4
+    },
+    "end": 4.9,
+    "out": {
+     "preset": "fade",
+     "duration": 0.35
+    },
+    "portrait": {
+     "size": 62,
+     "width": "84%",
+     "maxLines": 4
+    }
+   },
+   {
+    "id": "meant",
+    "type": "text",
+    "text": "{{meant}}",
+    "x": "50%",
+    "y": "54%",
+    "size": 136,
+    "width": "88%",
+    "maxLines": 2,
+    "weight": 700,
+    "start": 4.9,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.5
+    },
+    "portrait": {
+     "size": 104,
+     "maxLines": 3,
+     "y": "50%"
+    }
+   },
+   {
+    "id": "card",
+    "type": "group",
+    "start": 5.6,
+    "in": {
+     "preset": "popSoft",
+     "duration": 0.5
+    },
+    "layers": [
+     {
+      "id": "plate",
+      "type": "shape",
+      "shape": "rect",
+      "x": "50%",
+      "y": "77%",
+      "width": 860,
+      "height": 180,
+      "fill": "surface",
+      "radius": 24,
+      "role": "decor",
+      "effects": [
+       {
+        "type": "shadow",
+        "y": 8,
+        "blur": 24,
+        "color": "#1d2a2226"
+       }
+      ]
+     },
+     {
+      "id": "dot",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "w/2-345",
+      "y": "77%",
+      "width": 84,
+      "height": 84,
+      "fill": "#2f7d4f",
+      "role": "decor"
+     },
+     {
+      "id": "tick",
+      "type": "shape",
+      "shape": "check",
+      "x": "w/2-345",
+      "y": "77%",
+      "width": 42,
+      "height": 42,
+      "role": "decor",
+      "fill": "#00000000",
+      "stroke": {
+       "color": "#ffffff",
+       "width": 8,
+       "trimEnd": [
+        [
+         0.3,
+         0
+        ],
+        [
+         0.7,
+         1,
+         "outCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "text",
+      "text": "{{result}}",
+      "x": "w/2-270",
+      "y": "h*0.77-28",
+      "size": 50,
+      "font": "body",
+      "weight": 700,
+      "width": 650,
+      "maxLines": 1,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left"
+     },
+     {
+      "id": "detail",
+      "type": "text",
+      "text": "{{detail}}",
+      "x": "w/2-270",
+      "y": "h*0.77+34",
+      "size": 36,
+      "font": "body",
+      "color": "#5d6a60",
+      "width": 650,
+      "maxLines": 1,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "at": 5.7,
+    "name": "pop",
+    "gain": -8
+   }
+  ]
+ }
+}

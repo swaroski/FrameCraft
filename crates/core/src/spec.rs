@@ -133,6 +133,8 @@ spec! {
         voice: Option<String>,
         /// Speaking speed.
         rate: f64 = 1.0,
+        /// Models, agents and automatic repair leave a locked item as it is.
+        locked: bool = false,
     }
     Component {
         description: String,
@@ -143,6 +145,8 @@ spec! {
     Scene {
         id: String,
         name: String,
+        /// Models, agents and automatic repair leave a locked item as it is.
+        locked: bool = false,
         /// Seconds. Omit to fit the scene to its speech.
         duration: Option<f64>,
         /// Seconds added after speech when the duration is automatic.
@@ -201,6 +205,8 @@ spec! {
     }
     AudioTrack {
         id: String,
+        /// Models, agents and automatic repair leave a locked item as it is.
+        locked: bool = false,
         /// "music" (generated score), "ambience" (generated) or "file".
         kind: TrackKind,
         /// Generator preset for music or ambience.
@@ -863,6 +869,7 @@ spec! {
         /// Ignore the scene camera.
         fixed: bool = false,
         hidden: bool = false,
+        /// Models, agents and automatic repair leave a locked item as it is.
         locked: bool = false,
         /// "decor" layers are skipped by readability checks.
         role: Option<String>,

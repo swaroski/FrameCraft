@@ -58,6 +58,22 @@ video create "Why bridges sway" --with openai --model MODEL_NAME
 
 `video doctor` shows which of these are ready. In the studio, choose one at the top of the Director panel.
 
+### Approve edits first
+
+The studio lists the edits a model suggests and saves only the ones you keep. `video direct` saves straight away. To get the same list from a script, set `propose`:
+
+```sh
+video call direct '{"project": "bridges", "message": "Make the title bigger", "propose": true}'
+```
+
+The answer has the edits in `ops`. Pass them to `inspect_frame` to see the result, and to `edit_project` to save them.
+
+### Lock what is finished
+
+Press the lock on a layer, or select a scene, character or sound track and press Lock. This sets `"locked": true` in the project. `create`, `direct`, `check --fix` and every MCP tool then refuse to change, move or remove that item, or to unlock it. Locking a scene also locks its layers.
+
+You can still change locked items yourself in the studio, with the `video` commands and through the REST API. An agent that runs `video edit` in a terminal counts as you, so connect it over MCP if you rely on locks.
+
 Claude Code, Codex and Gemini CLI run in an empty temporary folder, without permission to change files. Your use counts towards your plan with that provider.
 
 To use Claude's API, sign in or set a key:

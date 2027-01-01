@@ -1,0 +1,483 @@
+{
+ "params": {
+  "title": {
+   "default": "How the bridge fell",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Four drawings, one answer",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "engineers-pinboard"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "rules",
+    "type": "shape",
+    "shape": "path",
+    "raw": true,
+    "x": 0,
+    "y": 0,
+    "d": "M-300,-420L-300,1500M-180,-420L-180,1500M-60,-420L-60,1500M60,-420L60,1500M180,-420L180,1500M300,-420L300,1500M420,-420L420,1500M540,-420L540,1500M660,-420L660,1500M780,-420L780,1500M900,-420L900,1500M1020,-420L1020,1500M1140,-420L1140,1500M1260,-420L1260,1500M1380,-420L1380,1500M1500,-420L1500,1500M1620,-420L1620,1500M1740,-420L1740,1500M1860,-420L1860,1500M1980,-420L1980,1500M2100,-420L2100,1500M2220,-420L2220,1500M-300,-420L2300,-420M-300,-300L2300,-300M-300,-180L2300,-180M-300,-60L2300,-60M-300,60L2300,60M-300,180L2300,180M-300,300L2300,300M-300,420L2300,420M-300,540L2300,540M-300,660L2300,660M-300,780L2300,780M-300,900L2300,900M-300,1020L2300,1020M-300,1140L2300,1140M-300,1260L2300,1260M-300,1380L2300,1380",
+    "fill": "#00000000",
+    "role": "decor",
+    "stroke": {
+     "color": "fg/8",
+     "width": 2
+    }
+   },
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "a",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "p",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1120.0,
+        "y": 305.0,
+        "width": 560,
+        "height": 350,
+        "fill": "#ffffff",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/25",
+         "width": 2
+        }
+       },
+       {
+        "id": "bridge",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M880,380H1360M920,380V440M1320,380V440M880,380C960,240 1040,240 1120,380C1200,240 1280,240 1360,380",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "accent2",
+         "width": 6,
+         "trimEnd": [
+          [
+           0.6,
+           0
+          ],
+          [
+           2,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "hang",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M900,380L900,352.8M928,380L928,318.3M956,380L956,291.9M984,380L984,277.3M1012,380L1012,276.3M1040,380L1040,289.1M1068,380L1068,313.9M1096,380L1096,347.6M1124,380L1124,374.5M1152,380L1152,337.3M1180,380L1180,305.8M1208,380L1208,284.1M1236,380L1236,275.1M1264,380L1264,280.1M1292,380L1292,298.4M1320,380L1320,327.5M1348,380L1348,363.6",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "accent2",
+         "width": 2.5
+        },
+        "opacity": [
+         [
+          1.6,
+          0
+         ],
+         [
+          2.4000000000000004,
+          1
+         ]
+        ]
+       },
+       {
+        "id": "dim",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M880,200L1360,200M880,186L880,214M1360,186L1360,214",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/60",
+         "width": 3,
+         "trimEnd": [
+          [
+           1.5,
+           0
+          ],
+          [
+           2.2,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       }
+      ],
+      "rotation": -1.5,
+      "start": 0.1,
+      "in": {
+       "preset": "fade",
+       "duration": 0.9
+      }
+     },
+     {
+      "id": "b",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "p",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1635.0,
+        "y": 410.0,
+        "width": 330,
+        "height": 400,
+        "fill": "#ffffff",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/25",
+         "width": 2
+        }
+       },
+       {
+        "id": "beam",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1520,300H1750V340H1660V500H1750V540H1520V500H1610V340H1520Z",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg",
+         "width": 6,
+         "trimEnd": [
+          [
+           0.9,
+           0
+          ],
+          [
+           2.3,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "crack",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1600,400L1640,414L1618,430L1668,446",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "accent",
+         "width": 7,
+         "trimEnd": [
+          [
+           2.2,
+           0
+          ],
+          [
+           2.8,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       }
+      ],
+      "rotation": 2,
+      "start": 0.4,
+      "in": {
+       "preset": "fade",
+       "duration": 0.9
+      }
+     },
+     {
+      "id": "c",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "p",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1170.0,
+        "y": 730.0,
+        "width": 420,
+        "height": 340,
+        "fill": "#ffffff",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/25",
+         "width": 2
+        }
+       },
+       {
+        "id": "ax",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1010,600V850H1340",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg",
+         "width": 4,
+         "trimEnd": [
+          [
+           1,
+           0
+          ],
+          [
+           1.6,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "curve",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1010,850C1100,840 1160,800 1200,700C1230,620 1260,620 1330,840",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "accent",
+         "width": 7,
+         "trimEnd": [
+          [
+           1.6,
+           0
+          ],
+          [
+           2.8,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       }
+      ],
+      "rotation": 1,
+      "start": 0.7,
+      "in": {
+       "preset": "fade",
+       "duration": 0.9
+      }
+     },
+     {
+      "id": "d",
+      "type": "group",
+      "role": "decor",
+      "layers": [
+       {
+        "id": "p",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1640.0,
+        "y": 800.0,
+        "width": 360,
+        "height": 240,
+        "fill": "surface",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/25",
+         "width": 2
+        }
+       },
+       {
+        "id": "t",
+        "type": "shape",
+        "shape": "path",
+        "raw": true,
+        "x": 0,
+        "y": 0,
+        "d": "M1490,730L1780,730M1490,766L1740,766M1490,802L1790,802M1490,838L1670,838",
+        "fill": "#00000000",
+        "role": "decor",
+        "stroke": {
+         "color": "fg/45",
+         "width": 6,
+         "trimEnd": [
+          [
+           1.2,
+           0
+          ],
+          [
+           2,
+           1,
+           "inOutCubic"
+          ]
+         ]
+        }
+       }
+      ],
+      "rotation": -2,
+      "start": 1,
+      "in": {
+       "preset": "fade",
+       "duration": 0.9
+      }
+     },
+     {
+      "id": "thread",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1120,150L1640,232L1170,580L1640,700",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "accent",
+       "width": 5,
+       "trimEnd": [
+        [
+         2.6,
+         0
+        ],
+        [
+         3.8,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "pins",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M1106,150a14,14 0 1,1 28,0a14,14 0 1,1 -28,0ZM1626,232a14,14 0 1,1 28,0a14,14 0 1,1 -28,0ZM1156,580a14,14 0 1,1 28,0a14,14 0 1,1 -28,0ZM1626,700a14,14 0 1,1 28,0a14,14 0 1,1 -28,0Z",
+      "fill": "accent",
+      "role": "decor",
+      "opacity": [
+       [
+        1.2,
+        0
+       ],
+       [
+        1.6,
+        1
+       ]
+      ]
+     }
+    ],
+    "portrait": {
+     "scale": 1.02,
+     "x": -266,
+     "y": 1649
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 120,
+    "y": 560,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 104,
+    "width": 640,
+    "lineHeight": 1.02,
+    "maxLines": 3,
+    "start": 0.5,
+    "in": {
+     "preset": "rise",
+     "duration": 0.9
+    },
+    "weight": 700,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 122,
+     "width": "86%",
+     "maxLines": 2
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "body",
+    "x": 120,
+    "y": 560,
+    "anchor": [
+     0,
+     -0.35
+    ],
+    "align": "left",
+    "size": 40,
+    "width": 640,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "weight": 600,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      -0.35
+     ],
+     "align": "center",
+     "size": 40,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

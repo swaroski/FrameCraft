@@ -1,0 +1,301 @@
+{
+ "params": {
+  "mark": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z M26 0 A26 26 0 1 0 -26 0 A26 26 0 1 0 26 0 Z",
+   "about": "SVG path of the mark"
+  },
+  "brand": {
+   "default": "#1f6f54",
+   "about": "Brand colour"
+  },
+  "paper": {
+   "default": "#f3eee2",
+   "about": "Light colour"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 28,
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -1.0
+       ],
+       [
+        6,
+        0.8,
+        "inOutSine"
+       ]
+      ],
+      2.4,
+      6.2
+     ],
+     "target": [
+      0,
+      0.7,
+      0
+     ],
+     "fov": 32
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#cfc8bc",
+     "horizon": "#e4ddd0",
+     "ground": "#8a8378",
+     "sun": 0,
+     "ambient": 0.55
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -3.5,
+       5,
+       3
+      ],
+      "target": [
+       0,
+       0.6,
+       0
+      ],
+      "intensity": 75,
+      "size": 1.8,
+      "color": "#fff3e0"
+     },
+     {
+      "kind": "area",
+      "pos": [
+       4,
+       3,
+       2
+      ],
+      "target": [
+       0,
+       0.6,
+       0
+      ],
+      "intensity": 16,
+      "size": 2,
+      "color": "#dce8ff"
+     }
+    ],
+    "materials": {
+     "table": {
+      "color": "#d9d0c0",
+      "roughness": 0.85
+     },
+     "brand": {
+      "color": "{{brand}}",
+      "roughness": 0.55
+     },
+     "paper": {
+      "color": "{{paper}}",
+      "roughness": 0.7
+     }
+    },
+    "objects": [
+     {
+      "id": "table",
+      "shape": "plane",
+      "material": "table"
+     },
+     {
+      "id": "box",
+      "shape": "box",
+      "size": [
+       0.8,
+       0.8,
+       0.45
+      ],
+      "pos": [
+       -1.35,
+       0.8,
+       -0.3
+      ],
+      "rot": [
+       0,
+       16,
+       0
+      ],
+      "round": 0.02,
+      "material": "brand"
+     },
+     {
+      "id": "boxmark",
+      "shape": "extrude",
+      "d": "{{mark}}",
+      "scale": 0.5,
+      "size": [
+       1,
+       1,
+       0.02
+      ],
+      "pos": [
+       -1.22598,
+       0.85,
+       0.14219800000000005
+      ],
+      "rot": [
+       0,
+       16,
+       0
+      ],
+      "material": "paper"
+     },
+     {
+      "id": "cup",
+      "shape": "lathe",
+      "profile": [
+       [
+        0.3,
+        0
+       ],
+       [
+        0.44,
+        1.05
+       ]
+      ],
+      "pos": [
+       0.35,
+       0,
+       -0.2
+      ],
+      "material": "paper"
+     },
+     {
+      "id": "lid",
+      "shape": "cylinder",
+      "size": [
+       0.47,
+       0.05,
+       0
+      ],
+      "pos": [
+       0.35,
+       1.1,
+       -0.2
+      ],
+      "round": 0.02,
+      "material": "brand"
+     },
+     {
+      "id": "cupmark",
+      "shape": "extrude",
+      "d": "{{mark}}",
+      "scale": 0.26,
+      "size": [
+       1,
+       1,
+       0.05
+      ],
+      "pos": [
+       0.35,
+       0.58,
+       0.18
+      ],
+      "rot": [
+       7.6,
+       0,
+       0
+      ],
+      "material": "brand"
+     },
+     {
+      "id": "card1",
+      "shape": "box",
+      "size": [
+       0.62,
+       0.012,
+       0.38
+      ],
+      "pos": [
+       1.75,
+       0.012,
+       0.75
+      ],
+      "rot": [
+       0,
+       -14,
+       0
+      ],
+      "material": "paper"
+     },
+     {
+      "id": "c1mark",
+      "shape": "extrude",
+      "d": "{{mark}}",
+      "scale": 0.24,
+      "size": [
+       1,
+       1,
+       0.02
+      ],
+      "pos": [
+       1.75,
+       0.022,
+       0.75
+      ],
+      "rot": [
+       -90,
+       0,
+       14
+      ],
+      "material": "brand"
+     },
+     {
+      "id": "card2",
+      "shape": "box",
+      "size": [
+       0.62,
+       0.38,
+       0.014
+      ],
+      "pos": [
+       1.7,
+       0.42,
+       -0.1
+      ],
+      "rot": [
+       -12,
+       -10,
+       0
+      ],
+      "round": 0.005,
+      "material": "brand"
+     },
+     {
+      "id": "c2mark",
+      "shape": "extrude",
+      "d": "{{mark}}",
+      "scale": 0.24,
+      "size": [
+       1,
+       1,
+       0.02
+      ],
+      "pos": [
+       1.7,
+       0.43,
+       -0.085
+      ],
+      "rot": [
+       -12,
+       -10,
+       0
+      ],
+      "material": "paper"
+     }
+    ]
+   }
+  ]
+ }
+}

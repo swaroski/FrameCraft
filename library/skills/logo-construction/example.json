@@ -1,0 +1,718 @@
+{
+ "params": {
+  "mark": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z M26 0 A26 26 0 1 0 -26 0 A26 26 0 1 0 26 0 Z",
+   "about": "SVG path of the mark"
+  },
+  "note": {
+   "default": "Two circles, one square",
+   "about": "What the geometry is",
+   "slot": "body"
+  }
+ },
+ "project": {
+  "style": "blueprint"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "grid",
+    "type": "group",
+    "x": 0,
+    "y": 0,
+    "anchor": [
+     0,
+     0
+    ],
+    "layers": [
+     {
+      "id": "v-4",
+      "type": "shape",
+      "shape": "line",
+      "x": 480,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.8,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v-3",
+      "type": "shape",
+      "shape": "line",
+      "x": 600,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.15000000000000002,
+         0
+        ],
+        [
+         0.75,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v-2",
+      "type": "shape",
+      "shape": "line",
+      "x": 720,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         0.7,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v-1",
+      "type": "shape",
+      "shape": "line",
+      "x": 840,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.65,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v0",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.6,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v1",
+      "type": "shape",
+      "shape": "line",
+      "x": 1080,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.65,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v2",
+      "type": "shape",
+      "shape": "line",
+      "x": 1200,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         0.7,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v3",
+      "type": "shape",
+      "shape": "line",
+      "x": 1320,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.15000000000000002,
+         0
+        ],
+        [
+         0.75,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "v4",
+      "type": "shape",
+      "shape": "line",
+      "x": 1440,
+      "y": 480,
+      "points": [
+       [
+        0,
+        -400
+       ],
+       [
+        0,
+        400
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.8,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h-3",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 120,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.15000000000000002,
+         0
+        ],
+        [
+         0.75,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h-2",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 240,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         0.7,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h-1",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 360,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.65,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h0",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 480,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.6,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h1",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 600,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.65,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h2",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 720,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.1,
+         0
+        ],
+        [
+         0.7,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     },
+     {
+      "id": "h3",
+      "type": "shape",
+      "shape": "line",
+      "x": 960,
+      "y": 840,
+      "points": [
+       [
+        -560,
+        0
+       ],
+       [
+        560,
+        0
+       ]
+      ],
+      "stroke": {
+       "color": "accent2",
+       "width": 2,
+       "trimEnd": [
+        [
+         0.15000000000000002,
+         0
+        ],
+        [
+         0.75,
+         1,
+         "outCubic"
+        ]
+       ]
+      },
+      "opacity": 0.55,
+      "role": "decor"
+     }
+    ],
+    "opacity": [
+     [
+      4.2,
+      1
+     ],
+     [
+      4.8,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "type": "shape",
+    "shape": "arc",
+    "x": 960,
+    "y": 480,
+    "width": 480,
+    "height": 480,
+    "startAngle": 180,
+    "sweep": [
+     [
+      0.8,
+      0
+     ],
+     [
+      1.8,
+      360,
+      "inOutCubic"
+     ]
+    ],
+    "stroke": {
+     "color": "accent",
+     "width": 4
+    },
+    "role": "decor",
+    "opacity": [
+     [
+      4.2,
+      1
+     ],
+     [
+      4.8,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "type": "shape",
+    "shape": "arc",
+    "x": 960,
+    "y": 480,
+    "width": 156,
+    "height": 156,
+    "startAngle": 0,
+    "sweep": [
+     [
+      1.1,
+      0
+     ],
+     [
+      2.1,
+      360,
+      "inOutCubic"
+     ]
+    ],
+    "stroke": {
+     "color": "accent",
+     "width": 4
+    },
+    "role": "decor",
+    "opacity": [
+     [
+      4.2,
+      1
+     ],
+     [
+      4.8,
+      0.25
+     ]
+    ]
+   },
+   {
+    "id": "line",
+    "type": "shape",
+    "shape": "path",
+    "d": "{{mark}}",
+    "x": 960,
+    "y": 480,
+    "scale": 3,
+    "stroke": {
+     "color": "fg",
+     "width": 2,
+     "trimEnd": [
+      [
+       1.8,
+       0
+      ],
+      [
+       3,
+       1,
+       "inOutCubic"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "fill",
+    "type": "shape",
+    "shape": "path",
+    "d": "{{mark}}",
+    "x": 960,
+    "y": 480,
+    "scale": 3,
+    "fill": "fg",
+    "opacity": [
+     [
+      3,
+      0
+     ],
+     [
+      3.6,
+      0.92
+     ]
+    ]
+   },
+   {
+    "id": "note",
+    "type": "text",
+    "text": "{{note}}",
+    "size": 48,
+    "x": 960,
+    "y": 980,
+    "width": 1500,
+    "font": "body",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 3.5
+    }
+   }
+  ]
+ }
+}

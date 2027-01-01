@@ -87,11 +87,15 @@ pub fn style(name: &str, text: &str) -> String {
     let st = library::styles();
     if st.contains_key(name) { return name.into() }
     let (n, q) = (words(name), words(text));
+    let old = name.to_lowercase().replace(|c: char| !c.is_alphanumeric(), "-");
+    if library::renamed(&old) != old { return library::renamed(&old).into() }
     // A style's description is only compared with the asked-for name. In a whole brief, words such as "light" or "small" match by accident.
     let score = |k: &str, s: &library::Style| {
         let hits = |v: &[String], of: &str| words(of).iter().filter(|w| v.contains(w)).count();
         let tags = s.tags.join(" ");
-        8 * hits(&n, k) + 4 * hits(&n, &tags) + 2 * hits(&n, &s.description) + 2 * hits(&q, k) + hits(&q, &tags.replace("light", "").replace("dark", ""))
+        // The older names are plainer, such as "pixel". A brief is compared with those alone, since "rim light" or "heat view" would match by accident.
+        let plain = library::old_names().iter().find(|o| o.1 == k).map_or(k, |o| o.0);
+        8 * hits(&n, &format!("{k} {plain}")) + 4 * hits(&n, &tags) + 2 * hits(&n, &s.description) + 2 * hits(&q, plain) + hits(&q, &tags.replace("light", "").replace("dark", ""))
     };
     st.iter().map(|(k, s)| (score(k, s), std::cmp::Reverse(k))).max().filter(|x| x.0 > 0).map(|x| x.1.0.clone()).unwrap_or("midnight".into())
 }
@@ -241,7 +245,7 @@ mod tests {
     use super::*;
     #[test]
     fn styles_are_found_by_loose_names() {
-        for (n, k) in [("stained glass", "stained-glass"), ("ukiyo-e", "ukiyoe"), ("art deco", "art-deco"), ("Japanese woodblock", "ukiyoe"), ("16-bit pixel", "pixel-rpg"), ("80s anime", "cel-anime-80s"), ("noir", "noir")] { assert_eq!(style(n, ""), k, "{n}") }
+        for (n, k) in [("stained glass", "leaded-window"), ("ukiyo-e", "carved-waves"), ("art deco", "grand-foyer"), ("Japanese woodblock", "carved-waves"), ("16-bit pixel", "tile-quest"), ("80s anime", "night-cels"), ("noir", "noir")] { assert_eq!(style(n, ""), k, "{n}") }
         assert_eq!(style("", "How black holes bend light"), "midnight");
     }
     #[test]
@@ -250,8 +254,8 @@ mod tests {
         let brief = |style: Option<&str>| Brief { prompt: "A film about the sea".into(), style: style.map(String::from), ..Default::default() };
         let first = |b: Brief| plan(&b, &reg).unwrap().beats.remove(0);
         let b = first(brief(Some("ukiyo-e")));
-        assert_eq!(b.skill, "ukiyoe");
+        assert_eq!(b.skill, "carved-waves");
         assert_eq!(b.settings.iter().map(|s| (s.name.as_str(), s.value.as_str())).collect::<Vec<_>>(), [("title", "Sea"), ("line", "")]);
-        assert_ne!(first(brief(None)).skill, "ukiyoe");
+        assert_ne!(first(brief(None)).skill, "carved-waves");
     }
 }

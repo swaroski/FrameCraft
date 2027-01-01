@@ -1,0 +1,173 @@
+{
+ "params": {
+  "old": {
+   "default": "M-80 80 L-80 -80 L80 -80 L80 80 Z",
+   "about": "SVG path of the old mark"
+  },
+  "new": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z",
+   "about": "SVG path of the new mark"
+  },
+  "from": {
+   "default": "1987",
+   "about": "First year"
+  },
+  "to": {
+   "default": "2026",
+   "about": "Year of the new mark"
+  },
+  "line": {
+   "default": "Same roots, new leaf",
+   "about": "Closing line",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "swiss"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "mark",
+    "type": "shape",
+    "shape": "path",
+    "d": "{{old}}",
+    "morphTo": "{{new}}",
+    "morph": [
+     [
+      1.5,
+      0
+     ],
+     [
+      2.8,
+      1,
+      "inOutCubic"
+     ]
+    ],
+    "x": 960,
+    "y": 420,
+    "scale": [
+     [
+      0,
+      2.6
+     ],
+     [
+      0.5,
+      2.8,
+      "outBack"
+     ],
+     [
+      1.5,
+      2.8
+     ],
+     [
+      2.1,
+      2.5,
+      "inOutSine"
+     ],
+     [
+      2.9,
+      2.9,
+      "outBack"
+     ]
+    ],
+    "fill": "accent",
+    "opacity": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "before",
+    "type": "text",
+    "text": "{{from}}",
+    "size": 84,
+    "x": 960,
+    "y": [
+     [
+      1.9,
+      780
+     ],
+     [
+      2.2,
+      740,
+      "inCubic"
+     ]
+    ],
+    "font": "mono",
+    "weight": 700,
+    "opacity": [
+     [
+      0.2,
+      0
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1.9,
+      1
+     ],
+     [
+      2.2,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "after",
+    "type": "text",
+    "text": "{{to}}",
+    "size": 84,
+    "x": 960,
+    "y": [
+     [
+      2.2,
+      820
+     ],
+     [
+      2.6,
+      780,
+      "outCubic"
+     ]
+    ],
+    "font": "mono",
+    "weight": 700,
+    "opacity": [
+     [
+      2.2,
+      0
+     ],
+     [
+      2.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "size": 64,
+    "x": 960,
+    "y": 930,
+    "width": 1500,
+    "maxLines": 1,
+    "in": {
+     "preset": "rise",
+     "duration": 0.6,
+     "delay": 3.2,
+     "by": "word"
+    }
+   }
+  ]
+ }
+}

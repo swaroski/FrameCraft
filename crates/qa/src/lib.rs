@@ -20,7 +20,7 @@ use vf_render::{Mark, Pixmap, Probe, Quality};
 /// Every check, for documentation and tools.
 pub const CHECKS: &[(&str, &str)] = &[
     ("text.clipped", "Text runs outside the picture"), ("text.margin", "Text sits too close to the edge"), ("text.small", "Text is too small to read on a phone"), ("text.contrast", "Text does not stand out from what is behind it"), ("text.overlap", "Two texts cover each other"), ("text.reading", "Text leaves before it can be read"), ("text.crowded", "Too many words on screen at once"), ("text.repeated", "The same words appear again and again"),
-    ("layout.align", "Elements almost line up"), ("layout.hierarchy", "Nothing on screen leads"), ("brand.color", "A colour outside the brand set (strict projects)"), ("character.cut", "A character's head is outside the picture"), ("character.side", "Two characters swap sides between scenes"), ("character.look", "A character changes size sharply between scenes"),
+    ("layout.align", "Elements almost line up"), ("layout.hierarchy", "Nothing on screen leads"), ("look.generic", "Most scenes share one layout, entrance or length, the usual sign of a film left on defaults"), ("brand.color", "A colour outside the brand set (strict projects)"), ("character.cut", "A character's head is outside the picture"), ("character.side", "Two characters swap sides between scenes"), ("character.look", "A character changes size sharply between scenes"),
     ("chart.values", "Drawn lengths do not match the data"), ("motion.jump", "An element teleports between frames"), ("camera.fast", "The camera moves too fast to follow"), ("picture.empty", "A frame is a single flat colour"), ("picture.black", "Black frames inside the video"), ("picture.frozen", "Nothing moves for a long time"), ("picture.flicker", "Brightness flickers from frame to frame"), ("safety.flash", "More than three flashes in a second"),
     ("audio.silent", "The mix has no sound"), ("audio.loudness", "The mix misses its loudness target"), ("audio.clipping", "Samples reach the limit"), ("audio.masked", "Music or effects cover the speech"), ("speech.cut", "A scene ends before its speech"), ("speech.fast", "Speech is too fast"), ("speech.overlap", "Two lines are spoken at once"), ("speech.engine", "No voice engine is installed"),
     ("caption.speed", "A caption is too fast to read"), ("caption.order", "Caption times are out of order"), ("brief.duration", "The length differs from the brief"), ("brief.format", "The shape differs from the brief"), ("render.failed", "A frame could not be drawn"), ("file.frames", "The file has missing frames"), ("file.audio", "The file's sound is missing or the wrong length"), ("a11y.alt", "A picture has no description"),
@@ -39,7 +39,7 @@ pub struct Report {
     pub seconds: f64,
 }
 fn group(code: &str) -> &'static str {
-    match code.split('.').next().unwrap_or_default() { "text" | "caption" => "text", "layout" | "brand" | "chart" => "layout", "picture" | "render" | "file" | "safety" => "picture", "motion" | "camera" => "motion", "audio" | "speech" => "audio", "character" | "brief" => "story", _ => "project" }
+    match code.split('.').next().unwrap_or_default() { "text" | "caption" => "text", "layout" | "look" | "brand" | "chart" => "layout", "picture" | "render" | "file" | "safety" => "picture", "motion" | "camera" => "motion", "audio" | "speech" => "audio", "character" | "brief" => "story", _ => "project" }
 }
 impl Report {
     pub fn new(mut issues: Vec<Issue>, samples: usize, seconds: f64) -> Self {
@@ -172,6 +172,7 @@ pub fn check(l: &Loaded, p: &Production, log: Log) -> Report {
     }
     scenes(p, &ss, &mut out);
     repeats(&ss, &p.project.scenes.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), &mut out);
+    generic(p, &ss, &mut out);
     timing(l, p, &mut out);
     audio(l, p, &mut out);
     brief(l, p, &mut out);
@@ -190,6 +191,36 @@ fn repeats(ss: &[Sample], ids: &[&str], out: &mut Vec<Issue>) {
         let i = twice.map(|x| *x.0).unwrap_or(*by.keys().next().unwrap());
         out.push(Issue::new(Warning, "text.repeated", format!("scenes.{}", ids[i]), if twice.is_some() { format!("\"{t}\" is shown more than once in this scene") } else { format!("\"{t}\" is shown in {} scenes", by.len()) }));
     }
+}
+
+/// Habits of a film nobody made choices for. Four scenes is the fewest that can show a habit.
+/// MINIMAL: compares the largest text, entrances and lengths only; compare whole pictures if films slip through.
+fn generic(p: &Production, ss: &[Sample], out: &mut Vec<Issue>) {
+    let most = |n: usize, of: usize| n >= 4 && n * 5 >= of * 4;
+    let mut note = |m: String| out.push(Issue::new(Warning, "look.generic", "scenes", m));
+    let (w, h) = (p.project.output.width as f32, p.project.output.height as f32);
+    let mut lead: BTreeMap<usize, &Mark> = BTreeMap::new();
+    for s in ss {
+        for m in s.marks.iter().filter(|m| m.kind == "text" && !m.moving && m.opacity > 0.5 && !matches!(m.role.as_str(), "decor" | "caption") && !m.text.trim().is_empty()) {
+            if lead.get(&s.scene).is_none_or(|b| m.size > b.size) { lead.insert(s.scene, m); }
+        }
+    }
+    let same = |a: &Mark, b: &Mark| {
+        let mid = |m: &Mark, i: usize| (m.bbox[i] + m.bbox[i + 2]) / 2.0;
+        ((mid(a, 0) - mid(b, 0)).abs() < w * 0.03 || (a.bbox[0] - b.bbox[0]).abs() < w * 0.01) && (mid(a, 1) - mid(b, 1)).abs() < h * 0.05 && (a.size / b.size - 1.0).abs() < 0.25
+    };
+    let n = lead.values().map(|a| lead.values().filter(|b| same(a, b)).count()).max().unwrap_or(0);
+    if most(n, p.project.scenes.len()) { note(format!("the main text sits in the same place at the same size in {n} of {} scenes; vary the layout", p.project.scenes.len())) }
+
+    let (mut all, mut by) = (0, BTreeMap::<&str, (usize, HashSet<usize>)>::new());
+    for (i, s) in p.project.scenes.iter().enumerate() {
+        s.walk(&mut |l| if let Some(m) = l.common.r#in.as_ref().filter(|_| l.common.role.as_deref() != Some("decor")) { all += 1; let e = by.entry(&m.preset).or_default(); e.0 += 1; e.1.insert(i); });
+    }
+    if let Some((k, (n, _))) = by.iter().find(|(_, (n, at))| n * 10 >= all * 9 && most(at.len(), p.project.scenes.len())) { note(format!("{n} of {all} entrances are \"{k}\"; choose each one for what it shows")) }
+
+    let len: Vec<f64> = p.slots.iter().map(|k| k.dur).collect();
+    let n = len.iter().map(|a| len.iter().filter(|b| (*a - **b).abs() < 0.05).count()).max().unwrap_or(0);
+    if most(n, len.len()) { note(format!("{n} of {} scenes last equally long; let the content set the pace", len.len())) }
 }
 
 fn moment(l: &Loaded, p: &Production, s: &Sample, scene: &str, [w, h, short]: [f32; 3], add: &mut dyn FnMut(Severity, &str, &str, String, Vec<Op>)) {
@@ -496,6 +527,7 @@ pub struct Correction {
 /// Repairs what the checks can repair. Every round is a revision, and a round that lowers the score is undone.
 pub fn correct(l: &mut Loaded, o: &Options, b: &Budget, log: Log, cancel: &AtomicBool) -> Result<Correction> {
     let t0 = Instant::now();
+    l.guarded = true;
     let look = |l: &Loaded| -> Result<Report> { Ok(check(l, &Production::prepare(l, o, log)?, log)) };
     let mut best = look(l)?;
     let (before, mut rounds) = (best.score, vec![]);
@@ -574,6 +606,19 @@ mod tests {
             run(&l).issues.iter().any(|i| i.code == "text.clipped")
         };
         assert!(clipped(Value::Null) && !clipped(json!(2)));
+    }
+    #[test]
+    fn films_left_on_defaults_are_called_generic() {
+        let film = |vary: bool| {
+            let scenes: Vec<Value> = ["One", "Two", "Three", "Four"].iter().enumerate().map(|(i, t)| {
+                let k = if vary { i } else { 0 };
+                let preset = ["fadeUp", "rise", "fade", "popSoft"][k];
+                json!({"id": format!("s{i}"), "duration": 2.0 + k as f64 * 0.5, "layers": [{"id": "t", "type": "text", "text": t, "size": 120, "y": 200 + k * 110, "in": {"preset": preset}}]})
+            }).collect();
+            let (_d, l) = project(json!({"output": {"width": 1280, "height": 720}, "scenes": scenes}));
+            run(&l).issues.iter().filter(|i| i.code == "look.generic").count()
+        };
+        assert_eq!((film(false), film(true)), (3, 0));
     }
     #[test]
     fn clean_projects_score_high() {

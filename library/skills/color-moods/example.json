@@ -1,0 +1,531 @@
+{
+ "params": {
+  "mood1": {
+   "default": "Warm",
+   "about": "Mood of the first palette"
+  },
+  "mood2": {
+   "default": "Calm",
+   "about": "Mood of the second palette"
+  },
+  "mood3": {
+   "default": "Bold",
+   "about": "Mood of the third palette"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "room0",
+    "type": "group",
+    "x": 318,
+    "y": [
+     [
+      0.3,
+      600
+     ],
+     [
+      1.0,
+      540,
+      "outCubic"
+     ]
+    ],
+    "clip": [
+     636,
+     1080
+    ],
+    "layers": [
+     {
+      "id": "wall",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 420,
+      "width": 640,
+      "height": 860,
+      "fill": "#f2cfa4",
+      "role": "decor"
+     },
+     {
+      "id": "floor",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 960,
+      "width": 640,
+      "height": 260,
+      "fill": "#a65f3c",
+      "role": "decor"
+     },
+     {
+      "id": "lamp",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1080,
+      "y": 280,
+      "width": 190,
+      "height": 190,
+      "fill": "#ffb347",
+      "role": "decor"
+     },
+     {
+      "id": "back",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 710,
+      "width": 400,
+      "height": 170,
+      "fill": "#c8553d",
+      "radius": 36,
+      "role": "decor"
+     },
+     {
+      "id": "seat",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 795,
+      "width": 460,
+      "height": 120,
+      "fill": "#c8553d",
+      "radius": 30,
+      "role": "decor"
+     },
+     {
+      "id": "legs",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 862,
+      "width": 400,
+      "height": 18,
+      "fill": "#a65f3c",
+      "role": "decor"
+     },
+     {
+      "id": "stem",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 690,
+      "width": 10,
+      "height": 220,
+      "fill": "#6b705c",
+      "role": "decor"
+     },
+     {
+      "id": "leaf1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1175,
+      "y": 600,
+      "width": 80,
+      "height": 150,
+      "fill": "#6b705c",
+      "rotation": -28,
+      "role": "decor"
+     },
+     {
+      "id": "leaf2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1235,
+      "y": 580,
+      "width": 80,
+      "height": 170,
+      "fill": "#6b705c",
+      "rotation": 24,
+      "role": "decor"
+     },
+     {
+      "id": "pot",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 840,
+      "width": 90,
+      "height": 100,
+      "fill": "#ffb347",
+      "radius": 10,
+      "role": "decor"
+     }
+    ],
+    "opacity": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.7,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "l0",
+    "type": "text",
+    "text": "{{mood1}}",
+    "size": 64,
+    "x": 318,
+    "y": 960,
+    "width": 560,
+    "weight": 600,
+    "color": "#ffffff",
+    "plate": {
+     "color": "#1b1b1b",
+     "padX": 30,
+     "padY": 14,
+     "radius": 10
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.8
+    }
+   },
+   {
+    "id": "room1",
+    "type": "group",
+    "x": 960,
+    "y": [
+     [
+      1.0,
+      600
+     ],
+     [
+      1.7,
+      540,
+      "outCubic"
+     ]
+    ],
+    "clip": [
+     636,
+     1080
+    ],
+    "layers": [
+     {
+      "id": "wall",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 420,
+      "width": 640,
+      "height": 860,
+      "fill": "#cfe0e3",
+      "role": "decor"
+     },
+     {
+      "id": "floor",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 960,
+      "width": 640,
+      "height": 260,
+      "fill": "#7fa0a8",
+      "role": "decor"
+     },
+     {
+      "id": "lamp",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1080,
+      "y": 280,
+      "width": 190,
+      "height": 190,
+      "fill": "#f3efe0",
+      "role": "decor"
+     },
+     {
+      "id": "back",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 710,
+      "width": 400,
+      "height": 170,
+      "fill": "#4f7c8a",
+      "radius": 36,
+      "role": "decor"
+     },
+     {
+      "id": "seat",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 795,
+      "width": 460,
+      "height": 120,
+      "fill": "#4f7c8a",
+      "radius": 30,
+      "role": "decor"
+     },
+     {
+      "id": "legs",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 862,
+      "width": 400,
+      "height": 18,
+      "fill": "#7fa0a8",
+      "role": "decor"
+     },
+     {
+      "id": "stem",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 690,
+      "width": 10,
+      "height": 220,
+      "fill": "#6c9a8b",
+      "role": "decor"
+     },
+     {
+      "id": "leaf1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1175,
+      "y": 600,
+      "width": 80,
+      "height": 150,
+      "fill": "#6c9a8b",
+      "rotation": -28,
+      "role": "decor"
+     },
+     {
+      "id": "leaf2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1235,
+      "y": 580,
+      "width": 80,
+      "height": 170,
+      "fill": "#6c9a8b",
+      "rotation": 24,
+      "role": "decor"
+     },
+     {
+      "id": "pot",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 840,
+      "width": 90,
+      "height": 100,
+      "fill": "#f3efe0",
+      "radius": 10,
+      "role": "decor"
+     }
+    ],
+    "opacity": [
+     [
+      1.0,
+      0
+     ],
+     [
+      1.4,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "l1",
+    "type": "text",
+    "text": "{{mood2}}",
+    "size": 64,
+    "x": 960,
+    "y": 960,
+    "width": 560,
+    "weight": 600,
+    "color": "#ffffff",
+    "plate": {
+     "color": "#1b1b1b",
+     "padX": 30,
+     "padY": 14,
+     "radius": 10
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.5
+    }
+   },
+   {
+    "id": "room2",
+    "type": "group",
+    "x": 1602,
+    "y": [
+     [
+      1.7,
+      600
+     ],
+     [
+      2.4,
+      540,
+      "outCubic"
+     ]
+    ],
+    "clip": [
+     636,
+     1080
+    ],
+    "layers": [
+     {
+      "id": "wall",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 420,
+      "width": 640,
+      "height": 860,
+      "fill": "#3a1a6e",
+      "role": "decor"
+     },
+     {
+      "id": "floor",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 960,
+      "width": 640,
+      "height": 260,
+      "fill": "#1b0d3a",
+      "role": "decor"
+     },
+     {
+      "id": "lamp",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1080,
+      "y": 280,
+      "width": 190,
+      "height": 190,
+      "fill": "#ffd60a",
+      "role": "decor"
+     },
+     {
+      "id": "back",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 710,
+      "width": 400,
+      "height": 170,
+      "fill": "#ff2e74",
+      "radius": 36,
+      "role": "decor"
+     },
+     {
+      "id": "seat",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 795,
+      "width": 460,
+      "height": 120,
+      "fill": "#ff2e74",
+      "radius": 30,
+      "role": "decor"
+     },
+     {
+      "id": "legs",
+      "type": "shape",
+      "shape": "rect",
+      "x": 920,
+      "y": 862,
+      "width": 400,
+      "height": 18,
+      "fill": "#1b0d3a",
+      "role": "decor"
+     },
+     {
+      "id": "stem",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 690,
+      "width": 10,
+      "height": 220,
+      "fill": "#19d3c5",
+      "role": "decor"
+     },
+     {
+      "id": "leaf1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1175,
+      "y": 600,
+      "width": 80,
+      "height": 150,
+      "fill": "#19d3c5",
+      "rotation": -28,
+      "role": "decor"
+     },
+     {
+      "id": "leaf2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1235,
+      "y": 580,
+      "width": 80,
+      "height": 170,
+      "fill": "#19d3c5",
+      "rotation": 24,
+      "role": "decor"
+     },
+     {
+      "id": "pot",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1205,
+      "y": 840,
+      "width": 90,
+      "height": 100,
+      "fill": "#ffd60a",
+      "radius": 10,
+      "role": "decor"
+     }
+    ],
+    "opacity": [
+     [
+      1.7,
+      0
+     ],
+     [
+      2.1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "text",
+    "text": "{{mood3}}",
+    "size": 64,
+    "x": 1602,
+    "y": 960,
+    "width": 560,
+    "weight": 600,
+    "color": "#ffffff",
+    "plate": {
+     "color": "#1b1b1b",
+     "padX": 30,
+     "padY": 14,
+     "radius": 10
+    },
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 2.2
+    }
+   }
+  ]
+ }
+}

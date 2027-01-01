@@ -1,0 +1,138 @@
+{
+ "params": {
+  "surface": {
+   "default": "#c9b8a0",
+   "about": "Colour of the surface"
+  },
+  "words": {
+   "default": "Made by hand",
+   "about": "Words over the texture",
+   "slot": "title"
+  }
+ },
+ "project": {
+  "style": "noir"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 28,
+    "camera": {
+     "pos": [
+      0,
+      0,
+      4.2
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "fov": 38
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#14130f",
+     "horizon": "#1a1814",
+     "ground": "#060608",
+     "sun": 0,
+     "ambient": 0.12
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       [
+        [
+         0,
+         -3.6
+        ],
+        [
+         6,
+         -1.6,
+         "inOutSine"
+        ]
+       ],
+       [
+        [
+         0,
+         1.6
+        ],
+        [
+         6,
+         2.2
+        ]
+       ],
+       0.75
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": [
+       [
+        0,
+        0
+       ],
+       [
+        1.2,
+        26,
+        "inOutSine"
+       ]
+      ],
+      "size": 0.35,
+      "color": "#ffe0b5"
+     }
+    ],
+    "materials": {
+     "wall": {
+      "color": "{{surface}}",
+      "roughness": 0.95,
+      "pattern": "noise",
+      "color2": "{{surface}}",
+      "scale": 0.15,
+      "bump": 0.4
+     }
+    },
+    "objects": [
+     {
+      "id": "wall",
+      "shape": "box",
+      "size": [
+       4,
+       2.6,
+       0.3
+      ],
+      "pos": [
+       0,
+       0,
+       -0.3
+      ],
+      "displace": 0.09,
+      "displaceScale": 0.35,
+      "material": "wall"
+     }
+    ]
+   },
+   {
+    "id": "words",
+    "type": "text",
+    "text": "{{words}}",
+    "size": 130,
+    "x": 960,
+    "y": 540,
+    "width": 1400,
+    "color": "#fff8ec",
+    "in": {
+     "preset": "focusPull",
+     "duration": 1.1,
+     "delay": 2.4
+    }
+   }
+  ]
+ }
+}

@@ -144,18 +144,19 @@ fn fits(b: &Board, brief: &Brief) -> Result<()> {
     if n as f64 > d * 2.3 { bail!("the narration has {n} words, too many for {d} seconds; use {} or fewer, in fewer beats if needed", (d * 2.0) as usize) }
     Ok(())
 }
-/// Applies what is valid and reports the rest.
-fn apply(l: &mut Loaded, edits: &[Edit]) -> (usize, Vec<String>) {
+/// Applies what is valid, leaves locked items alone and reports what was refused.
+fn apply(l: &mut Loaded, edits: &[Edit]) -> (Vec<Op>, Vec<String>) {
+    l.guarded = true;
     let mut bad = vec![];
-    let mut n = 0;
+    let mut good = vec![];
     for e in edits.iter().take(80) {
         // Models may shape the film, not decide what programs run on this computer.
         let risky = e.path.starts_with("assets.") || [r#""type":"command""#, r#""type":"blender""#, r#""type":"web""#].iter().any(|k| e.value.replace(' ', "").contains(k));
         let was = l.raw.clone();
-        let r = if risky { Err(anyhow::anyhow!("models may not add files or programs")) } else { op(e).and_then(|o| l.edit(&[o])).and_then(|_| sounds(&l.raw).inspect_err(|_| l.raw = was)) };
-        match r { Ok(_) => n += 1, Err(x) => bad.push(format!("{} {}: {x:#}", e.op, e.path)) }
+        let r = if risky { Err(anyhow::anyhow!("models may not add files or programs")) } else { op(e).and_then(|o| { l.edit(std::slice::from_ref(&o))?; sounds(&l.raw).inspect_err(|_| l.raw = was)?; Ok(o) }) };
+        match r { Ok(o) => good.push(o), Err(x) => bad.push(format!("{} {}: {x:#}", e.op, e.path)) }
     }
-    (n, bad)
+    (good, bad)
 }
 
 /// Compact description of layer types, from the same types that parse projects.
@@ -205,6 +206,7 @@ pub fn reference(kinds: Option<&[&str]>) -> String {
 const FORMAT: &str = r##"FrameCraft projects are JSON. Positions are pixels or percent on the canvas, from the top left; a layer's x and y default to the centre. Times are scene seconds, or "cue:mark" for a [mark] in the narration.
 Any number may be a constant, a list of keyframes [[seconds, value, "ease"]] or an expression such as "960 + 40*sin(t*2)" with t, p (0..1), dur, w, h, i, n. Colours are names from the style (bg, fg, muted, accent, accent2, surface), hex, or name/percent for transparency.
 Entrances and exits: "in": {"preset": "rise", "duration": 0.7, "by": "word"}. Edits address items by id: scenes.<scene>.layers.<layer>.<field>. "set" writes a field, "insert" adds an item to a list and takes the list's path. An edit that breaks validation is rejected.
+The person locked every item with "locked": true. Leave it exactly as it is; edits to it are refused.
 A cue works only when that scene's narration holds the mark: "cue:sea" needs "[sea]sea". Add the mark first.
 Layers inside a group use canvas positions too. The group's own x and y default to w/2 and h/2, which leave its layers where they are.
 Sound effects belong to a scene: insert {"at": 1.2, "name": "whoosh", "gain": -6} into scenes.<scene>.sfx. audio.tracks holds only long beds, such as {"id": "sea", "kind": "ambience", "preset": "ocean", "start": 0, "end": 8, "gain": -20}."##;
@@ -268,7 +270,7 @@ impl Crew<'_> {
                 if st.done.contains(&r.id) || late(self) || st.cost() >= self.limits.cost { continue }
                 self.say(format!("{} is working", r.title));
                 match self.ask::<Changes>(&mut st, dir, r, vec![Part::Text(self.context(&l, brief))]) {
-                    Ok(c) => { let (applied, rejected) = apply(&mut l, &c.edits); if applied > 0 { l.commit(&format!("{}: {}", r.title, c.note))?; } st.notes.push(Note { role: r.id.clone(), text: c.note, applied, rejected }) }
+                    Ok(c) => { let (ops, rejected) = apply(&mut l, &c.edits); let applied = ops.len(); if applied > 0 { l.commit(&format!("{}: {}", r.title, c.note))?; } st.notes.push(Note { role: r.id.clone(), text: c.note, applied, rejected }) }
                     // One specialist failing should not lose the film.
                     Err(e) => vf_media::warn(self.log, format!("{}: {e:#}", r.title)),
                 }
@@ -331,24 +333,25 @@ impl Crew<'_> {
         let q = vf_qa::check(l, &p, self.log);
         parts.push(Part::Text(format!("Automatic checks scored {}: {}\n\nReview the frames against the brief.", q.score, serde_json::to_string(&q.issues.iter().take(20).collect::<Vec<_>>())?)));
         let v: Review = self.ask(st, dir, r, parts)?;
-        let (applied, rejected) = apply(l, &v.edits);
+        let (ops, rejected) = apply(l, &v.edits);
+        let applied = ops.len();
         vf_qa::remember(l, &json!({"kind": "review", "composition": v.composition, "hierarchy": v.hierarchy, "continuity": v.continuity, "promptAdherence": v.prompt_adherence, "polish": v.polish, "note": v.note, "edits": applied}))?;
         if applied > 0 { l.commit(&format!("Review: {}", v.note))?; }
         st.notes.push(Note { role: r.id.clone(), text: v.note, applied, rejected });
         st.save(dir)?;
         Ok(applied)
     }
-    /// A request in plain words becomes a few edits.
-    pub fn direct(&self, l: &mut Loaded, message: &str, focus: Option<&str>) -> Result<Note> {
+    /// A request in plain words becomes a few edits. With `propose` they are returned and not saved.
+    pub fn direct(&self, l: &mut Loaded, message: &str, focus: Option<&str>, propose: bool) -> Result<(Note, Vec<Op>)> {
         let dir = l.dir.clone();
         let mut st = State::load(&dir).unwrap_or_default();
         let r = roles().iter().find(|r| r.id == "director").context("no director role")?;
         let brief = st.brief.clone();
         let ask = format!("Request: {message}\n{}Change only what the request needs.", focus.map(|f| format!("The person has selected {f}.\n")).unwrap_or_default());
         let c: Changes = self.ask(&mut st, &dir, r, vec![Part::Text(self.context(l, &brief)), Part::Text(ask)])?;
-        let (applied, rejected) = apply(l, &c.edits);
-        if applied > 0 { l.commit(message)?; }
-        Ok(Note { role: r.id.clone(), text: c.note, applied, rejected })
+        let (ops, rejected) = apply(l, &c.edits);
+        if !ops.is_empty() && !propose { l.commit(message)?; }
+        Ok((Note { role: r.id.clone(), text: c.note, applied: ops.len(), rejected }, ops))
     }
 }
 
@@ -376,7 +379,7 @@ mod tests {
         let mut l = Loaded::new(std::env::temp_dir(), json!({"version": 2, "title": "a", "scenes": [{"id": "a", "duration": 2, "layers": []}]})).unwrap();
         let e = |path: &str, value: &str| Edit { op: "insert".into(), path: path.into(), value: value.into() };
         let (n, bad) = apply(&mut l, &[e("scenes.a.sfx", r#"{"at": 1, "name": "whoosh"}"#), e("scenes.a.sfx", r#"{"at": 1, "name": "kaboom"}"#), e("audio.tracks.-", r#"{"id": "s", "kind": "ambience", "preset": "ocean"}"#), e("audio.tracks", r#"{"id": "m", "kind": "music", "preset": "polka-metal"}"#)]);
-        assert_eq!((n, bad.len()), (2, 2), "{bad:?}");
+        assert_eq!((n.len(), bad.len()), (2, 2), "{bad:?}");
         assert_eq!((l.raw["scenes"][0]["sfx"].as_array().unwrap().len(), l.raw["audio"]["tracks"].as_array().unwrap().len()), (1, 1));
         let b = |n: usize| Board { beats: vec![board::Beat { narration: "[a]word ".repeat(n), ..Default::default() }], ..Default::default() };
         let brief = |script: Option<&str>| Brief { duration: Some(20.0), script: script.map(String::from), ..Default::default() };

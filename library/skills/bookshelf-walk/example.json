@@ -1,0 +1,1450 @@
+{
+ "params": {
+  "title": {
+   "default": "The Salt Road",
+   "about": "Title on the cover of the chosen book",
+   "slot": "title"
+  },
+  "author": {
+   "default": "Ines Falk",
+   "about": "Author, or a short line",
+   "slot": "body"
+  },
+  "book1": {
+   "default": "Night Trains",
+   "about": "Spine of a book we pass"
+  },
+  "book2": {
+   "default": "Small Gardens",
+   "about": "Spine of a book we pass"
+  },
+  "book3": {
+   "default": "On Maps",
+   "about": "Spine of a book we pass"
+  },
+  "cover": {
+   "default": "#12555a",
+   "about": "Colour of the chosen book"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 7.5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 16,
+    "bloom": 0.2,
+    "alt": "A walk along a shelf of books until one slides out and shows its cover",
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -9.3
+       ],
+       [
+        3.2,
+        -0.438,
+        "inOutSine"
+       ],
+       [
+        5,
+        0.762,
+        "inOutSine"
+       ]
+      ],
+      [
+       [
+        0,
+        7.5
+       ],
+       [
+        5,
+        7.05,
+        "inOutSine"
+       ]
+      ],
+      [
+       [
+        0,
+        9.3
+       ],
+       [
+        3.2,
+        12.6,
+        "inOutSine"
+       ],
+       [
+        5,
+        12.0,
+        "inOutSine"
+       ]
+      ]
+     ],
+     "target": [
+      [
+       [
+        0,
+        -6.6
+       ],
+       [
+        3.2,
+        0.612,
+        "inOutSine"
+       ]
+      ],
+      6.9,
+      0
+     ],
+     "fov": "w>h?36:52",
+     "aperture": [
+      [
+       3.2,
+       0.06
+      ],
+      [
+       4.6,
+       0.21
+      ]
+     ],
+     "focus": [
+      [
+       0,
+       9.0
+      ],
+      [
+       3.2,
+       11.1
+      ],
+      [
+       4.6,
+       5.55
+      ]
+     ]
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#d9c7ad",
+     "horizon": "#8a7660",
+     "ground": "#3d3128",
+     "sun": 0,
+     "ambient": 0.5
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       -12,
+       16.2,
+       15
+      ],
+      "target": [
+       0,
+       6,
+       0
+      ],
+      "intensity": 765,
+      "size": 3.6,
+      "color": "#ffe2b8"
+     },
+     {
+      "kind": "area",
+      "pos": [
+       6.612,
+       10.5,
+       15
+      ],
+      "target": [
+       0.612,
+       6.9,
+       1.8
+      ],
+      "intensity": [
+       [
+        2.8,
+        90
+       ],
+       [
+        4.4,
+        198
+       ]
+      ],
+      "size": 2.7,
+      "color": "#fff0da"
+     }
+    ],
+    "materials": {
+     "c1": {
+      "color": "#8c2f39",
+      "roughness": 0.95
+     },
+     "c2": {
+      "color": "#274c5e",
+      "roughness": 0.95
+     },
+     "c3": {
+      "color": "#d8a441",
+      "roughness": 0.95
+     },
+     "c4": {
+      "color": "#e9dfc9",
+      "roughness": 0.95
+     },
+     "c5": {
+      "color": "#3f5b43",
+      "roughness": 0.95
+     },
+     "c6": {
+      "color": "#b9603a",
+      "roughness": 0.95
+     },
+     "c7": {
+      "color": "#22252e",
+      "roughness": 0.95
+     },
+     "wood": {
+      "color": "#6e472b",
+      "color2": "#4a2d1a",
+      "pattern": "wood",
+      "scale": 2.1,
+      "roughness": 0.55
+     },
+     "foil": {
+      "color": "#f1d9a0",
+      "metal": 0.4,
+      "roughness": 0.4
+     },
+     "hero": {
+      "color": "{{cover}}",
+      "roughness": 0.95
+     },
+     "pages": {
+      "color": "#f3ead6",
+      "roughness": 0.9
+     }
+    },
+    "objects": [
+     {
+      "id": "back",
+      "shape": "box",
+      "size": [
+       3.76,
+       2.6,
+       0.05
+      ],
+      "pos": [
+       -2.82,
+       7.2,
+       -1.5
+      ],
+      "material": "wood",
+      "scale": 3
+     },
+     {
+      "id": "shelf0",
+      "shape": "box",
+      "size": [
+       3.76,
+       0.05,
+       0.52
+      ],
+      "pos": [
+       -2.82,
+       0.03,
+       0
+      ],
+      "material": "wood",
+      "round": 0.01,
+      "scale": 3
+     },
+     {
+      "id": "shelf1",
+      "shape": "box",
+      "size": [
+       3.76,
+       0.05,
+       0.52
+      ],
+      "pos": [
+       -2.82,
+       4.83,
+       0
+      ],
+      "material": "wood",
+      "round": 0.01,
+      "scale": 3
+     },
+     {
+      "id": "shelf2",
+      "shape": "box",
+      "size": [
+       3.76,
+       0.05,
+       0.52
+      ],
+      "pos": [
+       -2.82,
+       9.63,
+       0
+      ],
+      "material": "wood",
+      "round": 0.01,
+      "scale": 3
+     },
+     {
+      "id": "shelf3",
+      "shape": "box",
+      "size": [
+       3.76,
+       0.05,
+       0.52
+      ],
+      "pos": [
+       -2.82,
+       14.43,
+       0
+      ],
+      "material": "wood",
+      "round": 0.01,
+      "scale": 3
+     },
+     {
+      "id": "books0",
+      "shape": "group",
+      "pos": [
+       -12.075,
+       6.723,
+       0.255
+      ],
+      "material": "c4",
+      "children": [
+       {
+        "id": "b0",
+        "shape": "box",
+        "size": [
+         0.14,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         -0.435,
+         -0.021,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "b1",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         -0.183,
+         -0.056,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c7"
+       },
+       {
+        "id": "b2",
+        "shape": "box",
+        "size": [
+         0.18,
+         0.63,
+         0.42
+        ],
+        "pos": [
+         0.109,
+         0.049,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c2"
+       },
+       {
+        "id": "t2",
+        "shape": "extrude",
+        "text": "{{book1}}",
+        "font": "display",
+        "size": [
+         0.5,
+         0.075,
+         0.012
+        ],
+        "pos": [
+         0.109,
+         0.049,
+         0.34
+        ],
+        "rot": [
+         0,
+         0,
+         -90
+        ],
+        "material": "foil"
+       },
+       {
+        "id": "b3",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         0.401,
+         -0.021,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c1"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "books1",
+      "shape": "group",
+      "pos": [
+       -8.814,
+       6.771,
+       0.255
+      ],
+      "material": "c4",
+      "children": [
+       {
+        "id": "b4",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.474,
+         0.043,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "b5",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         -0.262,
+         -0.037,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "b6",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         0.01,
+         -0.072,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c7"
+       },
+       {
+        "id": "b7",
+        "shape": "box",
+        "size": [
+         0.18,
+         0.63,
+         0.42
+        ],
+        "pos": [
+         0.362,
+         0.033,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "t7",
+        "shape": "extrude",
+        "text": "{{book2}}",
+        "font": "display",
+        "size": [
+         0.5,
+         0.075,
+         0.012
+        ],
+        "pos": [
+         0.362,
+         0.033,
+         0.34
+        ],
+        "rot": [
+         0,
+         0,
+         -90
+        ],
+        "material": "foil"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "books2",
+      "shape": "group",
+      "pos": [
+       -5.352,
+       6.732,
+       0.0
+      ],
+      "material": "c1",
+      "children": [
+       {
+        "id": "b8",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.5,
+         0.056,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "b9",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         -0.268,
+         -0.059,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "b10",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -0.016,
+         0.016,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "b11",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         0.236,
+         -0.059,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "b12",
+        "shape": "box",
+        "size": [
+         0.18,
+         0.63,
+         0.42
+        ],
+        "pos": [
+         0.548,
+         0.046,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "books3",
+      "shape": "group",
+      "pos": [
+       -2.088,
+       6.777,
+       0.255
+      ],
+      "material": "foil",
+      "children": [
+       {
+        "id": "t12",
+        "shape": "extrude",
+        "text": "{{book3}}",
+        "font": "display",
+        "size": [
+         0.5,
+         0.075,
+         0.012
+        ],
+        "pos": [
+         -0.54,
+         0.031,
+         0.34
+        ],
+        "rot": [
+         0,
+         0,
+         -90
+        ],
+        "material": "foil"
+       },
+       {
+        "id": "b13",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -0.228,
+         0.001,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "b14",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         0.004,
+         -0.074,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "b15",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.236,
+         0.041,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "b16",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         0.528,
+         0.001,
+         -0.085
+        ],
+        "round": 0.012,
+        "material": "c4"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "books4",
+      "shape": "group",
+      "pos": [
+       3.264,
+       6.69,
+       0.0
+      ],
+      "material": "c6",
+      "children": [
+       {
+        "id": "b18",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         -0.544,
+         -0.01,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "b19",
+        "shape": "box",
+        "size": [
+         0.12,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         -0.292,
+         -0.045,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "b20",
+        "shape": "box",
+        "size": [
+         0.14,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.02,
+         0.07,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       },
+       {
+        "id": "b21",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         0.292,
+         0.03,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "b22",
+        "shape": "box",
+        "size": [
+         0.1,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         0.564,
+         -0.045,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "books5",
+      "shape": "group",
+      "pos": [
+       6.708,
+       6.624,
+       0.0
+      ],
+      "material": "c7",
+      "children": [
+       {
+        "id": "b23",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         -0.312,
+         0.012,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c7"
+       },
+       {
+        "id": "b24",
+        "shape": "box",
+        "size": [
+         0.14,
+         0.56,
+         0.42
+        ],
+        "pos": [
+         0.0,
+         0.012,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "b25",
+        "shape": "box",
+        "size": [
+         0.16,
+         0.525,
+         0.42
+        ],
+        "pos": [
+         0.312,
+         -0.023,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "low0",
+      "shape": "group",
+      "pos": [
+       -9.81,
+       1.944,
+       0.0
+      ],
+      "material": "c7",
+      "children": [
+       {
+        "id": "r0_0",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -1.12,
+         0.012,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c7"
+       },
+       {
+        "id": "r0_1",
+        "shape": "box",
+        "size": [
+         0.29,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -0.608,
+         0.012,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "r0_2",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.024,
+         0.052,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "r0_3",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         0.576,
+         0.012,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "r0_4",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.5,
+         0.42
+        ],
+        "pos": [
+         1.128,
+         -0.088,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c7"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "low1",
+      "shape": "group",
+      "pos": [
+       -1.218,
+       1.938,
+       0.0
+      ],
+      "material": "c6",
+      "children": [
+       {
+        "id": "r0_5",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -1.184,
+         0.014,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "r0_6",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.632,
+         0.054,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       },
+       {
+        "id": "r0_7",
+        "shape": "box",
+        "size": [
+         0.29,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.0,
+         0.054,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "r0_8",
+        "shape": "box",
+        "size": [
+         0.29,
+         0.5,
+         0.42
+        ],
+        "pos": [
+         0.592,
+         -0.086,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       },
+       {
+        "id": "r0_9",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.55,
+         0.42
+        ],
+        "pos": [
+         1.224,
+         -0.036,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "low2",
+      "shape": "group",
+      "pos": [
+       6.165,
+       2.01,
+       0.0
+      ],
+      "material": "c3",
+      "children": [
+       {
+        "id": "r0_10",
+        "shape": "box",
+        "size": [
+         0.29,
+         0.55,
+         0.42
+        ],
+        "pos": [
+         -0.605,
+         -0.06,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       },
+       {
+        "id": "r0_11",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.027,
+         0.03,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "r0_12",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.579,
+         0.03,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c2"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "high0",
+      "shape": "group",
+      "pos": [
+       -9.306,
+       11.514,
+       0.0
+      ],
+      "material": "c6",
+      "children": [
+       {
+        "id": "r2_0",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -1.168,
+         0.022,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "r2_1",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -0.576,
+         0.022,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "r2_2",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.016,
+         0.062,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       },
+       {
+        "id": "r2_3",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.5,
+         0.42
+        ],
+        "pos": [
+         0.608,
+         -0.078,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c2"
+       },
+       {
+        "id": "r2_4",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.55,
+         0.42
+        ],
+        "pos": [
+         1.12,
+         -0.028,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c3"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "high1",
+      "shape": "group",
+      "pos": [
+       -1.386,
+       11.568,
+       0.0
+      ],
+      "material": "c1",
+      "children": [
+       {
+        "id": "r2_5",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -1.008,
+         0.044,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c1"
+       },
+       {
+        "id": "r2_6",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         -0.496,
+         0.004,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "r2_7",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.024,
+         0.044,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c2"
+       },
+       {
+        "id": "r2_8",
+        "shape": "box",
+        "size": [
+         0.29,
+         0.6,
+         0.42
+        ],
+        "pos": [
+         0.488,
+         0.004,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "r2_9",
+        "shape": "box",
+        "size": [
+         0.25,
+         0.5,
+         0.42
+        ],
+        "pos": [
+         1.04,
+         -0.096,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c7"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "high2",
+      "shape": "group",
+      "pos": [
+       6.174,
+       11.595,
+       0.0
+      ],
+      "material": "c6",
+      "children": [
+       {
+        "id": "r2_10",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.888,
+         0.035,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c6"
+       },
+       {
+        "id": "r2_11",
+        "shape": "box",
+        "size": [
+         0.33,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         -0.216,
+         0.035,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c4"
+       },
+       {
+        "id": "r2_12",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.64,
+         0.42
+        ],
+        "pos": [
+         0.336,
+         0.035,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c5"
+       },
+       {
+        "id": "r2_13",
+        "shape": "box",
+        "size": [
+         0.21,
+         0.5,
+         0.42
+        ],
+        "pos": [
+         0.768,
+         -0.105,
+         0.0
+        ],
+        "round": 0.012,
+        "material": "c2"
+       }
+      ],
+      "scale": 3
+     },
+     {
+      "id": "hero",
+      "shape": "box",
+      "size": [
+       0.19,
+       0.64,
+       0.45
+      ],
+      "pos": [
+       0.612,
+       6.96,
+       [
+        [
+         2.9,
+         0
+        ],
+        [
+         4.3,
+         5.1,
+         "inOutCubic"
+        ]
+       ]
+      ],
+      "rot": [
+       0,
+       [
+        [
+         3.9,
+         0
+        ],
+        [
+         5.2,
+         -90,
+         "inOutCubic"
+        ]
+       ],
+       0
+      ],
+      "round": 0.014,
+      "material": "hero",
+      "scale": 3
+     }
+    ]
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": "50%",
+    "y": "38%",
+    "size": 116,
+    "width": 540,
+    "maxLines": 3,
+    "lineHeight": 1.05,
+    "weight": 700,
+    "color": "#f6ead0",
+    "start": 5.2,
+    "in": {
+     "preset": "fade",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "author",
+    "type": "text",
+    "text": "{{author}}",
+    "x": "50%",
+    "y": "72%",
+    "size": 44,
+    "font": "body",
+    "width": 540,
+    "maxLines": 1,
+    "color": "#f6ead0",
+    "start": 5.5,
+    "in": {
+     "preset": "fade",
+     "duration": 0.5
+    }
+   }
+  ]
+ }
+}

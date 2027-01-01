@@ -1,0 +1,492 @@
+{
+ "params": {
+  "mark": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z M26 0 A26 26 0 1 0 -26 0 A26 26 0 1 0 26 0 Z",
+   "about": "SVG path of the mark"
+  },
+  "name": {
+   "default": "Fernway",
+   "about": "Brand name",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Gardens for small places",
+   "about": "Brand line",
+   "slot": "body"
+  },
+  "color1": {
+   "default": "#1f6f54",
+   "about": "Main colour"
+  },
+  "color2": {
+   "default": "#f2a65a",
+   "about": "Second colour"
+  },
+  "color3": {
+   "default": "#12221c",
+   "about": "Dark colour"
+  },
+  "paper": {
+   "default": "#f7f4ec",
+   "about": "Light colour"
+  },
+  "font": {
+   "default": "display",
+   "about": "Font family or role"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "logo",
+    "type": "group",
+    "x": 590,
+    "y": 350,
+    "scale": [
+     [
+      0,
+      0.92
+     ],
+     [
+      0.5,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 1060,
+      "height": 580,
+      "fill": "{{color1}}",
+      "radius": 28,
+      "role": "decor"
+     },
+     {
+      "id": "m",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 710,
+      "y": 540,
+      "scale": 2,
+      "fill": "{{paper}}"
+     },
+     {
+      "id": "n",
+      "type": "text",
+      "text": "{{name}}",
+      "size": 130,
+      "x": 920,
+      "y": 540,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "width": 520,
+      "maxLines": 1,
+      "weight": 700,
+      "font": "{{font}}",
+      "color": "{{paper}}"
+     }
+    ]
+   },
+   {
+    "id": "type",
+    "type": "group",
+    "x": 1510,
+    "y": 350,
+    "scale": [
+     [
+      0.35,
+      0.92
+     ],
+     [
+      0.85,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      0.35,
+      0
+     ],
+     [
+      0.75,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 700,
+      "height": 580,
+      "fill": "{{paper}}",
+      "radius": 28,
+      "role": "decor"
+     },
+     {
+      "id": "aa",
+      "type": "text",
+      "text": "Aa",
+      "size": 300,
+      "x": 960,
+      "y": 490,
+      "font": "{{font}}",
+      "weight": 700,
+      "color": "{{color3}}"
+     },
+     {
+      "id": "abc",
+      "type": "text",
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "size": 30,
+      "x": 960,
+      "y": 730,
+      "font": "{{font}}",
+      "width": 600,
+      "color": "{{color3}}"
+     }
+    ]
+   },
+   {
+    "id": "c1",
+    "type": "group",
+    "x": 190,
+    "y": 850,
+    "scale": [
+     [
+      0.7,
+      0.92
+     ],
+     [
+      1.2,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      0.7,
+      0
+     ],
+     [
+      1.1,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 260,
+      "height": 340,
+      "fill": "{{color1}}",
+      "radius": 28,
+      "role": "decor"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "type": "group",
+    "x": 490,
+    "y": 850,
+    "scale": [
+     [
+      0.85,
+      0.92
+     ],
+     [
+      1.35,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      0.85,
+      0
+     ],
+     [
+      1.25,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 260,
+      "height": 340,
+      "fill": "{{color2}}",
+      "radius": 28,
+      "role": "decor"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "type": "group",
+    "x": 790,
+    "y": 850,
+    "scale": [
+     [
+      1,
+      0.92
+     ],
+     [
+      1.5,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      1,
+      0
+     ],
+     [
+      1.4,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 260,
+      "height": 340,
+      "fill": "{{color3}}",
+      "radius": 28,
+      "role": "decor"
+     }
+    ]
+   },
+   {
+    "id": "pattern",
+    "type": "group",
+    "x": 1120,
+    "y": 850,
+    "opacity": [
+     [
+      1.2,
+      0
+     ],
+     [
+      1.6,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 320,
+      "height": 340,
+      "fill": "{{color2}}",
+      "radius": 28,
+      "role": "decor"
+     },
+     {
+      "id": "p00",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 853,
+      "y": 427,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 0,
+      "role": "decor"
+     },
+     {
+      "id": "p01",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 960,
+      "y": 427,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 90,
+      "role": "decor"
+     },
+     {
+      "id": "p02",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 1067,
+      "y": 427,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 0,
+      "role": "decor"
+     },
+     {
+      "id": "p10",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 853,
+      "y": 540,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 90,
+      "role": "decor"
+     },
+     {
+      "id": "p11",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 960,
+      "y": 540,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 0,
+      "role": "decor"
+     },
+     {
+      "id": "p12",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 1067,
+      "y": 540,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 90,
+      "role": "decor"
+     },
+     {
+      "id": "p20",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 853,
+      "y": 653,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 0,
+      "role": "decor"
+     },
+     {
+      "id": "p21",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 960,
+      "y": 653,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 90,
+      "role": "decor"
+     },
+     {
+      "id": "p22",
+      "type": "shape",
+      "shape": "path",
+      "d": "{{mark}}",
+      "x": 1067,
+      "y": 653,
+      "scale": 0.5,
+      "fill": "{{color3}}",
+      "rotation": 0,
+      "role": "decor"
+     }
+    ]
+   },
+   {
+    "id": "words",
+    "type": "group",
+    "x": 1590,
+    "y": 850,
+    "scale": [
+     [
+      1.4,
+      0.92
+     ],
+     [
+      1.9,
+      1,
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      1.4,
+      0
+     ],
+     [
+      1.7999999999999998,
+      1
+     ]
+    ],
+    "layers": [
+     {
+      "id": "bg",
+      "type": "shape",
+      "shape": "rect",
+      "x": 960,
+      "y": 540,
+      "width": 540,
+      "height": 340,
+      "fill": "{{color3}}",
+      "radius": 28,
+      "role": "decor"
+     },
+     {
+      "id": "l",
+      "type": "text",
+      "text": "{{line}}",
+      "size": 56,
+      "x": 960,
+      "y": 540,
+      "width": 430,
+      "maxLines": 3,
+      "font": "{{font}}",
+      "color": "{{paper}}"
+     }
+    ]
+   }
+  ]
+ }
+}

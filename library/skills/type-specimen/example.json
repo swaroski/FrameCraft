@@ -1,0 +1,130 @@
+{
+ "params": {
+  "font": {
+   "default": "Cormorant Garamond",
+   "about": "Font family or role"
+  },
+  "name": {
+   "default": "Cormorant",
+   "about": "Name as you want it written",
+   "slot": "title"
+  },
+  "use": {
+   "default": "Headlines and pull quotes",
+   "about": "What the font is for",
+   "slot": "body"
+  }
+ },
+ "project": {
+  "style": "editorial"
+ },
+ "scene": {
+  "duration": 5.5,
+  "layers": [
+   {
+    "id": "big",
+    "type": "text",
+    "text": "Aa",
+    "size": 740,
+    "x": 530,
+    "y": 510,
+    "font": "{{font}}",
+    "color": "accent",
+    "width": 960,
+    "in": {
+     "preset": "rise",
+     "duration": 0.9,
+     "delay": 0
+    }
+   },
+   {
+    "id": "rule",
+    "type": "shape",
+    "shape": "rect",
+    "x": 1020,
+    "y": 540,
+    "width": 4,
+    "height": [
+     [
+      0.6,
+      0
+     ],
+     [
+      1.2999999999999998,
+      820,
+      "outCubic"
+     ]
+    ],
+    "fill": "fg",
+    "role": "decor"
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "text": "{{name}}",
+    "size": 150,
+    "x": 1090,
+    "y": 240,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 760,
+    "maxLines": 1,
+    "font": "{{font}}",
+    "weight": 600,
+    "in": {
+     "preset": "rise",
+     "duration": 0.6,
+     "delay": 0.8
+    }
+   },
+   {
+    "id": "use",
+    "type": "text",
+    "text": "{{use}}",
+    "size": 50,
+    "x": 1096,
+    "y": 360,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 740,
+    "maxLines": 1,
+    "font": "{{font}}",
+    "color": "muted",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.1
+    }
+   },
+   {
+    "id": "abc",
+    "type": "text",
+    "text": "ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n0123456789 &?!",
+    "size": 70,
+    "x": 1096,
+    "y": 690,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "width": 760,
+    "font": "{{font}}",
+    "lineHeight": 1.25,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 1.5,
+     "by": "line",
+     "stagger": 0.15
+    }
+   }
+  ]
+ }
+}

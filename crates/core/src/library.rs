@@ -52,6 +52,14 @@ pub fn styles() -> &'static BTreeMap<String, Style> {
     static S: OnceLock<BTreeMap<String, Style>> = OnceLock::new();
     S.get_or_init(|| file("styles.json"))
 }
+/// Names that styles and their skills had in version 0.2 and earlier, which saved projects can still hold, and the present ones.
+pub fn old_names() -> &'static BTreeMap<String, String> {
+    static S: OnceLock<BTreeMap<String, String>> = OnceLock::new();
+    S.get_or_init(|| file("renamed.json"))
+}
+pub fn renamed(name: &str) -> &str {
+    old_names().get(name).map_or(name, String::as_str)
+}
 pub fn presets() -> &'static BTreeMap<String, Preset> {
     static S: OnceLock<BTreeMap<String, Preset>> = OnceLock::new();
     S.get_or_init(|| file("motion.json"))
@@ -174,6 +182,9 @@ mod tests {
                 assert!(s.fonts.contains_key(f), "style {n} lacks font {f}");
             }
             assert!(s.series.len() >= 5);
+        }
+        for (old, new) in old_names() {
+            assert!(!styles().contains_key(old) && styles().contains_key(new) && DIR.get_dir(format!("skills/{new}")).is_some(), "{old} became {new}");
         }
         for (n, s) in stickers() {
             // The renderer has no fonts for SVG text, and would leave it out without a word.

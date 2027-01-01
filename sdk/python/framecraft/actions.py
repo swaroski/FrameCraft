@@ -122,15 +122,16 @@ class Actions:
         """
         return self._call("write_project", False, {"project": project, "content": content, "base": base})
 
-    def direct(self, project: str = "", *, message: Optional[str] = None, focus: Optional[str] = None, director: Optional[str] = None, model: Optional[str] = None, max_cost: Optional[float] = None, on_progress: Optional[Callable[[dict], None]] = None) -> Any:
+    def direct(self, project: str = "", *, message: Optional[str] = None, focus: Optional[str] = None, director: Optional[str] = None, model: Optional[str] = None, max_cost: Optional[float] = None, propose: Optional[bool] = None, on_progress: Optional[Callable[[dict], None]] = None) -> Any:
         """Ask the configured language model to make a targeted change to a project.
         
         message: The change you want, in plain words.
         focus: Path of the selected item, such as scenes.intro.layers.title
         director: Who writes: claude, openai, gemini, openrouter, claude-code, codex, gemini-cli, local or command. Omit for the configured one.
         model: Model name for that provider.
+        propose: Return the edits as `ops` without saving them. Save the ones you want with edit_project.
         """
-        return self._call("direct", True, {"project": project, "message": message, "focus": focus, "director": director, "model": model, "maxCost": max_cost}, on_progress)
+        return self._call("direct", True, {"project": project, "message": message, "focus": focus, "director": director, "model": model, "maxCost": max_cost, "propose": propose}, on_progress)
 
     def history(self, project: str = "") -> Any:
         """List revisions of a project.
@@ -159,7 +160,7 @@ class Actions:
         """
         return self._call("check", True, {"project": project, "fix": fix, "iterations": iterations, "seconds": seconds, "target": target, "file": file, "variant": variant, "locale": locale}, on_progress)
 
-    def inspect_frame(self, project: str = "", *, time: Optional[float] = None, frame: Optional[int] = None, scene: Optional[str] = None, width: Optional[int] = None, full: Optional[bool] = None, layers: Optional[bool] = None, variant: Optional[str] = None, locale: Optional[str] = None) -> Any:
+    def inspect_frame(self, project: str = "", *, time: Optional[float] = None, frame: Optional[int] = None, scene: Optional[str] = None, width: Optional[int] = None, full: Optional[bool] = None, layers: Optional[bool] = None, ops: Optional[list] = None, variant: Optional[str] = None, locale: Optional[str] = None) -> Any:
         """Render one frame and list what is on it with positions.
         
         time: Seconds.
@@ -168,9 +169,10 @@ class Actions:
         width: Picture width in pixels.
         full: Full samples and motion blur.
         layers: List what is drawn, with its position.
+        ops: Show the frame as it would be after these edits. Nothing is saved.
         variant: Named size from output.variants.
         """
-        return self._call("inspect_frame", False, {"project": project, "time": time, "frame": frame, "scene": scene, "width": width, "full": full, "layers": layers, "variant": variant, "locale": locale})
+        return self._call("inspect_frame", False, {"project": project, "time": time, "frame": frame, "scene": scene, "width": width, "full": full, "layers": layers, "ops": ops, "variant": variant, "locale": locale})
 
     def storyboard(self, project: str = "", *, scene: Optional[str] = None, count: Optional[int] = None, width: Optional[int] = None, variant: Optional[str] = None, locale: Optional[str] = None) -> Any:
         """Render evenly spread stills of the film or one scene.
@@ -206,7 +208,7 @@ class Actions:
         """Copy a file or a built-in sticker into the project and register it with its licence and source.
         
         id: Id used in layers. Defaults to the sticker's.
-        sticker: A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in.
+        sticker: A built-in drawing from `catalog` stickers, such as coffee-mug. Its licence is filled in.
         file: File on this computer; it is copied into the project.
         data: File content as base64, with `name`.
         name: File name when sending data.
@@ -246,7 +248,7 @@ class Actions:
     def generate(self, project: str = "", *, model: Optional[str] = None, prompt: Optional[str] = None, params: Optional[dict] = None, inputs: Optional[dict] = None, max_cost: Optional[float] = None, asset: Optional[str] = None, on_progress: Optional[Callable[[dict], None]] = None) -> Any:
         """Generate an image, video, voice, music, sound or 3D model with a registered model and keep it with its settings. The same request returns the stored result.
         
-        inputs: Input name to asset id or project file, including earlier results.
+        inputs: Input name to asset id or project file, including earlier results. Write film@12.5 for the film's own picture at 12.5 seconds. A clip given as a picture lends its last frame, or its first one for `end`.
         max_cost: Refuse when the known price is higher.
         asset: Add the result to the project's assets under this id.
         """

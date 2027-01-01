@@ -25,7 +25,7 @@
 <a href="library/skills/isometric-build/SKILL.md"><img src="docs/gallery/readme/isometric-build.webp" width="33%" alt="Small buildings rising on a tile"></a><a href="library/skills/globe-spin/SKILL.md"><img src="docs/gallery/readme/globe-spin.webp" width="33%" alt="A globe turning to a city"></a><a href="library/skills/crowd-cheer/SKILL.md"><img src="docs/gallery/readme/crowd-cheer.webp" width="33%" alt="A cheering crowd"></a>
 </p>
 
-<p align="center">Nine of the 324 ready-made shots. <a href="docs/GALLERY.md">See them all</a></p>
+<p align="center">Nine of the 351 ready-made shots. <a href="docs/GALLERY.md">See them all</a></p>
 
 <br>
 
@@ -50,9 +50,9 @@ One word changes the colours, the type and the finish of a whole film.
 Every style has an opening picture of its own. Ask for the style and your film starts with it, carrying your title.
 
 <p align="center">
-<a href="library/skills/ukiyoe/SKILL.md"><img src="docs/gallery/readme/ukiyoe.webp" width="33%" alt="A printed wave curling over a small mountain and a red sun"></a><a href="library/skills/stained-glass/SKILL.md"><img src="docs/gallery/readme/stained-glass.webp" width="33%" alt="A rose window lit from behind"></a><a href="library/skills/woodcut/SKILL.md"><img src="docs/gallery/readme/woodcut.webp" width="33%" alt="A carved cabin with one lit window in the snow"></a>
-<a href="library/skills/manga-panels/SKILL.md"><img src="docs/gallery/readme/manga-panels.webp" width="33%" alt="Slanted comic panels with staring eyes and speed lines"></a><a href="library/skills/hologram-hud/SKILL.md"><img src="docs/gallery/readme/hologram-hud.webp" width="33%" alt="A turning wireframe globe"></a><a href="library/skills/silhouette-rhythm/SKILL.md"><img src="docs/gallery/readme/silhouette-rhythm.webp" width="33%" alt="Birds crossing a low sun above reeds"></a>
-<a href="library/skills/midcentury-toon/SKILL.md"><img src="docs/gallery/readme/midcentury-toon.webp" width="33%" alt="A flat 1950s cat among starbursts"></a><a href="library/skills/firefly-pointillism/SKILL.md"><img src="docs/gallery/readme/firefly-pointillism.webp" width="33%" alt="Small lights gathering into a butterfly"></a><a href="library/skills/kino-montage/SKILL.md"><img src="docs/gallery/readme/kino-montage.webp" width="33%" alt="A red wedge driving into a black circle"></a>
+<a href="library/skills/carved-waves/SKILL.md"><img src="docs/gallery/readme/carved-waves.webp" width="33%" alt="A printed wave curling over a small mountain and a red sun"></a><a href="library/skills/leaded-window/SKILL.md"><img src="docs/gallery/readme/leaded-window.webp" width="33%" alt="A rose window lit from behind"></a><a href="library/skills/gouged-snow/SKILL.md"><img src="docs/gallery/readme/gouged-snow.webp" width="33%" alt="A carved cabin with one lit window in the snow"></a>
+<a href="library/skills/slanted-panels/SKILL.md"><img src="docs/gallery/readme/slanted-panels.webp" width="33%" alt="Slanted comic panels with staring eyes and speed lines"></a><a href="library/skills/wireframe-deck/SKILL.md"><img src="docs/gallery/readme/wireframe-deck.webp" width="33%" alt="A turning wireframe globe"></a><a href="library/skills/sunset-figures/SKILL.md"><img src="docs/gallery/readme/sunset-figures.webp" width="33%" alt="Birds crossing a low sun above reeds"></a>
+<a href="library/skills/loose-fifties/SKILL.md"><img src="docs/gallery/readme/loose-fifties.webp" width="33%" alt="A flat 1950s cat among starbursts"></a><a href="library/skills/firefly-field/SKILL.md"><img src="docs/gallery/readme/firefly-field.webp" width="33%" alt="Small lights gathering into a butterfly"></a><a href="library/skills/slanted-wedge/SKILL.md"><img src="docs/gallery/readme/slanted-wedge.webp" width="33%" alt="A red wedge driving into a black circle"></a>
 </p>
 
 <br>
@@ -126,6 +126,8 @@ video studio
 
 The studio opens in your browser. It edits the same file as your agent, so you can take over at any point and hand it back.
 
+When you ask the Director for a change, the studio shows the new picture next to a list of edits. Tick the ones you want and press Keep. Until then nothing is saved. Lock a layer, scene, character or sound track, and the Director, automatic repair and agents connected over MCP leave it alone.
+
 <br>
 
 ## Every film is a text file
@@ -165,7 +167,7 @@ The arrow appears when the voice reaches `[pull]`. Change the voice or translate
 | **Output** | MP4, HEVC, WebM, MOV, GIF and PNG, in wide, vertical and square, with subtitles |
 | **For developers** | REST API, MCP server, TypeScript and Python clients, and render workers |
 
-Nothing here needs a paid service. If you want one, [OpenAI, Higgsfield, Replicate and fal](docs/MODELS.md) can add generated pictures and video.
+Nothing here needs a paid service. If you want one, [OpenRouter, OpenAI, Higgsfield, Replicate and fal](docs/MODELS.md) can add generated pictures and video. A video model can film a shot that starts from a frame of your own project.
 
 <br>
 
@@ -177,4 +179,4 @@ Nothing here needs a paid service. If you want one, [OpenAI, Higgsfield, Replica
 
 ## Licence
 
-Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies. The names and colours of 96 styles come from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab), under [its MIT licence](library/styles.LICENSE.txt). The stickers come from [Canvix](https://github.com/mir-ashiq/canvix) by Ashiq Hussain Mir, under [its MIT licence](library/stickers.LICENSE.txt).
+Apache-2.0. Bundled fonts have [their own licences](assets/fonts/LICENSES.md), and [THIRD_PARTY.md](THIRD_PARTY.md) lists the Rust dependencies.

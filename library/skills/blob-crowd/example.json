@@ -1,0 +1,920 @@
+{
+ "params": {
+  "title": {
+   "default": "Who ends up where",
+   "about": "The title, up to 5 words",
+   "slot": "title"
+  },
+  "line": {
+   "default": "Seventy-two small choices",
+   "about": "A short line with it, or empty",
+   "slot": "line"
+  }
+ },
+ "project": {
+  "style": "blob-crowd"
+ },
+ "scene": {
+  "duration": 6,
+  "layers": [
+   {
+    "id": "art",
+    "type": "group",
+    "role": "decor",
+    "layers": [
+     {
+      "id": "base",
+      "type": "shape",
+      "shape": "path",
+      "raw": true,
+      "x": 0,
+      "y": 0,
+      "d": "M800,908L1800,908",
+      "fill": "#00000000",
+      "role": "decor",
+      "stroke": {
+       "color": "fg/40",
+       "width": 5,
+       "trimEnd": [
+        [
+         0.2,
+         0
+        ],
+        [
+         1.2,
+         1,
+         "inOutCubic"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "d0",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "927+20*sin(t*1.10+0)*(1-smoothstep(1.6,2.4,t))+-84*smoothstep(1.60,2.90,t)",
+      "y": "868+18*cos(t*1.00+0)*(1-smoothstep(1.6,2.4,t))+12*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1031+24*sin(t*1.23+1)*(1-smoothstep(1.6,2.4,t))+-150*smoothstep(1.60,2.90,t)",
+      "y": "413+22*cos(t*1.17+1)*(1-smoothstep(1.6,2.4,t))+467*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1120+28*sin(t*1.36+2)*(1-smoothstep(1.6,2.4,t))+-201*smoothstep(1.60,2.90,t)",
+      "y": "522+26*cos(t*1.34+2)*(1-smoothstep(1.6,2.4,t))+358*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d3",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1373+32*sin(t*1.49+3)*(1-smoothstep(1.6,2.4,t))+-416*smoothstep(1.60,2.90,t)",
+      "y": "556+30*cos(t*1.51+3)*(1-smoothstep(1.6,2.4,t))+324*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d4",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1054+36*sin(t*1.62+4)*(1-smoothstep(1.6,2.4,t))+-211*smoothstep(1.60,2.90,t)",
+      "y": "870+18*cos(t*1.68+4)*(1-smoothstep(1.6,2.4,t))+-30*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d5",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1159+20*sin(t*1.75+5)*(1-smoothstep(1.6,2.4,t))+-278*smoothstep(1.60,2.90,t)",
+      "y": "647+22*cos(t*1.00+5)*(1-smoothstep(1.6,2.4,t))+193*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d6",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1481+24*sin(t*1.88+6)*(1-smoothstep(1.6,2.4,t))+-562*smoothstep(1.60,2.90,t)",
+      "y": "236+26*cos(t*1.17+6)*(1-smoothstep(1.6,2.4,t))+604*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d7",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1767+28*sin(t*1.10+7)*(1-smoothstep(1.6,2.4,t))+-810*smoothstep(1.60,2.90,t)",
+      "y": "671+30*cos(t*1.34+7)*(1-smoothstep(1.6,2.4,t))+169*smoothstep(1.60,2.90,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent",
+      "role": "decor"
+     },
+     {
+      "id": "d8",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1175+32*sin(t*1.23+8)*(1-smoothstep(1.6,2.4,t))+-142*smoothstep(1.78,3.08,t)",
+      "y": "640+18*cos(t*1.51+8)*(1-smoothstep(1.6,2.4,t))+240*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d9",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "905+36*sin(t*1.36+9)*(1-smoothstep(1.6,2.4,t))+166*smoothstep(1.78,3.08,t)",
+      "y": "433+22*cos(t*1.68+9)*(1-smoothstep(1.6,2.4,t))+447*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d10",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "803+20*sin(t*1.49+10)*(1-smoothstep(1.6,2.4,t))+306*smoothstep(1.78,3.08,t)",
+      "y": "884+26*cos(t*1.00+10)*(1-smoothstep(1.6,2.4,t))+-4*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d11",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1330+24*sin(t*1.62+11)*(1-smoothstep(1.6,2.4,t))+-183*smoothstep(1.78,3.08,t)",
+      "y": "211+30*cos(t*1.17+11)*(1-smoothstep(1.6,2.4,t))+669*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d12",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1486+28*sin(t*1.75+12)*(1-smoothstep(1.6,2.4,t))+-453*smoothstep(1.78,3.08,t)",
+      "y": "848+18*cos(t*1.34+12)*(1-smoothstep(1.6,2.4,t))+-8*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d13",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1258+32*sin(t*1.88+13)*(1-smoothstep(1.6,2.4,t))+-187*smoothstep(1.78,3.08,t)",
+      "y": "234+22*cos(t*1.51+13)*(1-smoothstep(1.6,2.4,t))+606*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d14",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "829+36*sin(t*1.10+14)*(1-smoothstep(1.6,2.4,t))+280*smoothstep(1.78,3.08,t)",
+      "y": "233+26*cos(t*1.68+14)*(1-smoothstep(1.6,2.4,t))+607*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d15",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1696+20*sin(t*1.23+15)*(1-smoothstep(1.6,2.4,t))+-549*smoothstep(1.78,3.08,t)",
+      "y": "755+30*cos(t*1.00+15)*(1-smoothstep(1.6,2.4,t))+85*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d16",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "858+24*sin(t*1.36+16)*(1-smoothstep(1.6,2.4,t))+175*smoothstep(1.78,3.08,t)",
+      "y": "284+18*cos(t*1.17+16)*(1-smoothstep(1.6,2.4,t))+516*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d17",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1788+28*sin(t*1.49+17)*(1-smoothstep(1.6,2.4,t))+-717*smoothstep(1.78,3.08,t)",
+      "y": "285+22*cos(t*1.34+17)*(1-smoothstep(1.6,2.4,t))+515*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d18",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "882+32*sin(t*1.62+18)*(1-smoothstep(1.6,2.4,t))+227*smoothstep(1.78,3.08,t)",
+      "y": "483+26*cos(t*1.51+18)*(1-smoothstep(1.6,2.4,t))+317*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d19",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1382+36*sin(t*1.75+19)*(1-smoothstep(1.6,2.4,t))+-235*smoothstep(1.78,3.08,t)",
+      "y": "320+30*cos(t*1.68+19)*(1-smoothstep(1.6,2.4,t))+480*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d20",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1294+20*sin(t*1.88+20)*(1-smoothstep(1.6,2.4,t))+-261*smoothstep(1.78,3.08,t)",
+      "y": "287+18*cos(t*1.00+20)*(1-smoothstep(1.6,2.4,t))+473*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d21",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1276+24*sin(t*1.10+21)*(1-smoothstep(1.6,2.4,t))+-205*smoothstep(1.78,3.08,t)",
+      "y": "357+22*cos(t*1.17+21)*(1-smoothstep(1.6,2.4,t))+403*smoothstep(1.78,3.08,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "accent2",
+      "role": "decor"
+     },
+     {
+      "id": "d22",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "866+28*sin(t*1.23+22)*(1-smoothstep(1.6,2.4,t))+357*smoothstep(1.96,3.26,t)",
+      "y": "526+26*cos(t*1.34+22)*(1-smoothstep(1.6,2.4,t))+354*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d23",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1718+32*sin(t*1.36+23)*(1-smoothstep(1.6,2.4,t))+-457*smoothstep(1.96,3.26,t)",
+      "y": "353+30*cos(t*1.51+23)*(1-smoothstep(1.6,2.4,t))+527*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d24",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1075+36*sin(t*1.49+24)*(1-smoothstep(1.6,2.4,t))+224*smoothstep(1.96,3.26,t)",
+      "y": "547+18*cos(t*1.68+24)*(1-smoothstep(1.6,2.4,t))+333*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d25",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1168+20*sin(t*1.62+25)*(1-smoothstep(1.6,2.4,t))+169*smoothstep(1.96,3.26,t)",
+      "y": "212+22*cos(t*1.00+25)*(1-smoothstep(1.6,2.4,t))+668*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d26",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "938+24*sin(t*1.75+26)*(1-smoothstep(1.6,2.4,t))+285*smoothstep(1.96,3.26,t)",
+      "y": "477+26*cos(t*1.17+26)*(1-smoothstep(1.6,2.4,t))+363*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d27",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "938+28*sin(t*1.88+27)*(1-smoothstep(1.6,2.4,t))+323*smoothstep(1.96,3.26,t)",
+      "y": "232+30*cos(t*1.34+27)*(1-smoothstep(1.6,2.4,t))+608*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d28",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "994+32*sin(t*1.10+28)*(1-smoothstep(1.6,2.4,t))+305*smoothstep(1.96,3.26,t)",
+      "y": "599+18*cos(t*1.51+28)*(1-smoothstep(1.6,2.4,t))+241*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d29",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1195+36*sin(t*1.23+29)*(1-smoothstep(1.6,2.4,t))+142*smoothstep(1.96,3.26,t)",
+      "y": "616+22*cos(t*1.68+29)*(1-smoothstep(1.6,2.4,t))+224*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d30",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "875+20*sin(t*1.36+30)*(1-smoothstep(1.6,2.4,t))+348*smoothstep(1.96,3.26,t)",
+      "y": "884+26*cos(t*1.00+30)*(1-smoothstep(1.6,2.4,t))+-84*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d31",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1348+24*sin(t*1.49+31)*(1-smoothstep(1.6,2.4,t))+-87*smoothstep(1.96,3.26,t)",
+      "y": "620+30*cos(t*1.17+31)*(1-smoothstep(1.6,2.4,t))+180*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d32",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "988+28*sin(t*1.62+32)*(1-smoothstep(1.6,2.4,t))+311*smoothstep(1.96,3.26,t)",
+      "y": "219+18*cos(t*1.34+32)*(1-smoothstep(1.6,2.4,t))+581*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d33",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "939+32*sin(t*1.75+33)*(1-smoothstep(1.6,2.4,t))+398*smoothstep(1.96,3.26,t)",
+      "y": "345+22*cos(t*1.51+33)*(1-smoothstep(1.6,2.4,t))+455*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d34",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1789+36*sin(t*1.88+34)*(1-smoothstep(1.6,2.4,t))+-566*smoothstep(1.96,3.26,t)",
+      "y": "434+26*cos(t*1.68+34)*(1-smoothstep(1.6,2.4,t))+326*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d35",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1515+20*sin(t*1.10+35)*(1-smoothstep(1.6,2.4,t))+-254*smoothstep(1.96,3.26,t)",
+      "y": "877+30*cos(t*1.00+35)*(1-smoothstep(1.6,2.4,t))+-117*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d36",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1075+24*sin(t*1.23+36)*(1-smoothstep(1.6,2.4,t))+224*smoothstep(1.96,3.26,t)",
+      "y": "505+18*cos(t*1.17+36)*(1-smoothstep(1.6,2.4,t))+255*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d37",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1281+28*sin(t*1.36+37)*(1-smoothstep(1.6,2.4,t))+56*smoothstep(1.96,3.26,t)",
+      "y": "433+22*cos(t*1.34+37)*(1-smoothstep(1.6,2.4,t))+327*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d38",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1704+32*sin(t*1.49+38)*(1-smoothstep(1.6,2.4,t))+-481*smoothstep(1.96,3.26,t)",
+      "y": "449+26*cos(t*1.51+38)*(1-smoothstep(1.6,2.4,t))+271*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d39",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1515+36*sin(t*1.62+39)*(1-smoothstep(1.6,2.4,t))+-254*smoothstep(1.96,3.26,t)",
+      "y": "569+30*cos(t*1.68+39)*(1-smoothstep(1.6,2.4,t))+151*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d40",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "879+20*sin(t*1.75+40)*(1-smoothstep(1.6,2.4,t))+420*smoothstep(1.96,3.26,t)",
+      "y": "730+18*cos(t*1.00+40)*(1-smoothstep(1.6,2.4,t))+-10*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d41",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1770+24*sin(t*1.88+41)*(1-smoothstep(1.6,2.4,t))+-433*smoothstep(1.96,3.26,t)",
+      "y": "544+22*cos(t*1.17+41)*(1-smoothstep(1.6,2.4,t))+176*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d42",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "835+28*sin(t*1.10+42)*(1-smoothstep(1.6,2.4,t))+388*smoothstep(1.96,3.26,t)",
+      "y": "465+26*cos(t*1.34+42)*(1-smoothstep(1.6,2.4,t))+215*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d43",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1320+32*sin(t*1.23+43)*(1-smoothstep(1.6,2.4,t))+-59*smoothstep(1.96,3.26,t)",
+      "y": "871+30*cos(t*1.51+43)*(1-smoothstep(1.6,2.4,t))+-191*smoothstep(1.96,3.26,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#e2a03a",
+      "role": "decor"
+     },
+     {
+      "id": "d44",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1294+36*sin(t*1.36+44)*(1-smoothstep(1.6,2.4,t))+119*smoothstep(2.14,3.44,t)",
+      "y": "741+18*cos(t*1.68+44)*(1-smoothstep(1.6,2.4,t))+139*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d45",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1377+20*sin(t*1.49+45)*(1-smoothstep(1.6,2.4,t))+74*smoothstep(2.14,3.44,t)",
+      "y": "467+22*cos(t*1.00+45)*(1-smoothstep(1.6,2.4,t))+413*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d46",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "792+24*sin(t*1.62+46)*(1-smoothstep(1.6,2.4,t))+697*smoothstep(2.14,3.44,t)",
+      "y": "382+26*cos(t*1.17+46)*(1-smoothstep(1.6,2.4,t))+498*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d47",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1384+28*sin(t*1.75+47)*(1-smoothstep(1.6,2.4,t))+143*smoothstep(2.14,3.44,t)",
+      "y": "628+30*cos(t*1.34+47)*(1-smoothstep(1.6,2.4,t))+252*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d48",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1678+32*sin(t*1.88+48)*(1-smoothstep(1.6,2.4,t))+-265*smoothstep(2.14,3.44,t)",
+      "y": "421+18*cos(t*1.51+48)*(1-smoothstep(1.6,2.4,t))+419*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d49",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1202+36*sin(t*1.10+49)*(1-smoothstep(1.6,2.4,t))+249*smoothstep(2.14,3.44,t)",
+      "y": "510+22*cos(t*1.68+49)*(1-smoothstep(1.6,2.4,t))+330*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d50",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1511+20*sin(t*1.23+50)*(1-smoothstep(1.6,2.4,t))+-22*smoothstep(2.14,3.44,t)",
+      "y": "739+26*cos(t*1.00+50)*(1-smoothstep(1.6,2.4,t))+101*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d51",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "997+24*sin(t*1.36+51)*(1-smoothstep(1.6,2.4,t))+530*smoothstep(2.14,3.44,t)",
+      "y": "408+30*cos(t*1.17+51)*(1-smoothstep(1.6,2.4,t))+432*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d52",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1414+28*sin(t*1.49+52)*(1-smoothstep(1.6,2.4,t))+-1*smoothstep(2.14,3.44,t)",
+      "y": "406+18*cos(t*1.34+52)*(1-smoothstep(1.6,2.4,t))+394*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d53",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "915+32*sin(t*1.62+53)*(1-smoothstep(1.6,2.4,t))+536*smoothstep(2.14,3.44,t)",
+      "y": "322+22*cos(t*1.51+53)*(1-smoothstep(1.6,2.4,t))+478*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d54",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1342+36*sin(t*1.75+54)*(1-smoothstep(1.6,2.4,t))+147*smoothstep(2.14,3.44,t)",
+      "y": "885+26*cos(t*1.68+54)*(1-smoothstep(1.6,2.4,t))+-85*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d55",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "972+20*sin(t*1.88+55)*(1-smoothstep(1.6,2.4,t))+555*smoothstep(2.14,3.44,t)",
+      "y": "829+30*cos(t*1.00+55)*(1-smoothstep(1.6,2.4,t))+-29*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d56",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1051+24*sin(t*1.10+56)*(1-smoothstep(1.6,2.4,t))+362*smoothstep(2.14,3.44,t)",
+      "y": "664+18*cos(t*1.17+56)*(1-smoothstep(1.6,2.4,t))+96*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d57",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1150+28*sin(t*1.23+57)*(1-smoothstep(1.6,2.4,t))+301*smoothstep(2.14,3.44,t)",
+      "y": "580+22*cos(t*1.34+57)*(1-smoothstep(1.6,2.4,t))+180*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d58",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1243+32*sin(t*1.36+58)*(1-smoothstep(1.6,2.4,t))+246*smoothstep(2.14,3.44,t)",
+      "y": "733+26*cos(t*1.51+58)*(1-smoothstep(1.6,2.4,t))+27*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d59",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1758+36*sin(t*1.49+59)*(1-smoothstep(1.6,2.4,t))+-231*smoothstep(2.14,3.44,t)",
+      "y": "558+30*cos(t*1.68+59)*(1-smoothstep(1.6,2.4,t))+202*smoothstep(2.14,3.44,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#3c9a7b",
+      "role": "decor"
+     },
+     {
+      "id": "d60",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1383+20*sin(t*1.62+60)*(1-smoothstep(1.6,2.4,t))+220*smoothstep(2.32,3.62,t)",
+      "y": "875+18*cos(t*1.00+60)*(1-smoothstep(1.6,2.4,t))+5*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d61",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1071+24*sin(t*1.75+61)*(1-smoothstep(1.6,2.4,t))+570*smoothstep(2.32,3.62,t)",
+      "y": "639+22*cos(t*1.17+61)*(1-smoothstep(1.6,2.4,t))+241*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d62",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1148+28*sin(t*1.88+62)*(1-smoothstep(1.6,2.4,t))+531*smoothstep(2.32,3.62,t)",
+      "y": "648+26*cos(t*1.34+62)*(1-smoothstep(1.6,2.4,t))+232*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d63",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "866+32*sin(t*1.10+63)*(1-smoothstep(1.6,2.4,t))+851*smoothstep(2.32,3.62,t)",
+      "y": "513+30*cos(t*1.51+63)*(1-smoothstep(1.6,2.4,t))+367*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d64",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1363+36*sin(t*1.23+64)*(1-smoothstep(1.6,2.4,t))+240*smoothstep(2.32,3.62,t)",
+      "y": "809+18*cos(t*1.68+64)*(1-smoothstep(1.6,2.4,t))+31*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d65",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1452+20*sin(t*1.36+65)*(1-smoothstep(1.6,2.4,t))+189*smoothstep(2.32,3.62,t)",
+      "y": "801+22*cos(t*1.00+65)*(1-smoothstep(1.6,2.4,t))+39*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d66",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1141+24*sin(t*1.49+66)*(1-smoothstep(1.6,2.4,t))+538*smoothstep(2.32,3.62,t)",
+      "y": "359+26*cos(t*1.17+66)*(1-smoothstep(1.6,2.4,t))+481*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d67",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1569+28*sin(t*1.62+67)*(1-smoothstep(1.6,2.4,t))+148*smoothstep(2.32,3.62,t)",
+      "y": "325+30*cos(t*1.34+67)*(1-smoothstep(1.6,2.4,t))+515*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d68",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1233+32*sin(t*1.75+68)*(1-smoothstep(1.6,2.4,t))+370*smoothstep(2.32,3.62,t)",
+      "y": "267+18*cos(t*1.51+68)*(1-smoothstep(1.6,2.4,t))+533*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d69",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1075+36*sin(t*1.88+69)*(1-smoothstep(1.6,2.4,t))+566*smoothstep(2.32,3.62,t)",
+      "y": "432+22*cos(t*1.68+69)*(1-smoothstep(1.6,2.4,t))+368*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d70",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1366+20*sin(t*1.10+70)*(1-smoothstep(1.6,2.4,t))+313*smoothstep(2.32,3.62,t)",
+      "y": "820+26*cos(t*1.00+70)*(1-smoothstep(1.6,2.4,t))+-20*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     },
+     {
+      "id": "d71",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": "1318+24*sin(t*1.23+71)*(1-smoothstep(1.6,2.4,t))+399*smoothstep(2.32,3.62,t)",
+      "y": "313+30*cos(t*1.17+71)*(1-smoothstep(1.6,2.4,t))+487*smoothstep(2.32,3.62,t)",
+      "width": 34,
+      "height": 34,
+      "fill": "#7f5bc4",
+      "role": "decor"
+     }
+    ],
+    "portrait": {
+     "scale": 1,
+     "x": -220,
+     "y": 1560
+    }
+   },
+   {
+    "id": "title",
+    "type": "text",
+    "text": "{{title}}",
+    "x": 110,
+    "y": 560,
+    "anchor": [
+     0,
+     1
+    ],
+    "align": "left",
+    "size": 116,
+    "width": 620,
+    "lineHeight": 1.02,
+    "maxLines": 3,
+    "start": 0.5,
+    "in": {
+     "preset": "rise",
+     "duration": 0.9
+    },
+    "weight": 700,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      1
+     ],
+     "align": "center",
+     "size": 128,
+     "width": "86%",
+     "maxLines": 2
+    }
+   },
+   {
+    "id": "line",
+    "type": "text",
+    "text": "{{line}}",
+    "font": "body",
+    "x": 110,
+    "y": 560,
+    "anchor": [
+     0,
+     -0.3333333333333333
+    ],
+    "align": "left",
+    "size": 42,
+    "width": 620,
+    "maxLines": 1,
+    "start": 1.1,
+    "in": {
+     "preset": "fade",
+     "duration": 0.8
+    },
+    "color": "accent",
+    "weight": 600,
+    "portrait": {
+     "x": "50%",
+     "y": "21%",
+     "anchor": [
+      0.5,
+      -0.3333333333333333
+     ],
+     "align": "center",
+     "size": 42,
+     "width": "86%"
+    }
+   }
+  ]
+ }
+}

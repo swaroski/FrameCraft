@@ -1,0 +1,392 @@
+{
+ "params": {
+  "words": {
+   "default": "Book a table",
+   "about": "Words shown on both sides",
+   "slot": "title"
+  },
+  "background": {
+   "default": "#f4c95d",
+   "about": "Background on both sides"
+  },
+  "weak": {
+   "default": "#ffffff",
+   "about": "Text colour that fails"
+  },
+  "strong": {
+   "default": "#2b2118",
+   "about": "Text colour that passes"
+  },
+  "weakRatio": {
+   "default": 1.57,
+   "about": "Measured ratio of the failing pair"
+  },
+  "strongRatio": {
+   "default": 10.02,
+   "about": "Measured ratio of the passing pair"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 6.5,
+  "layers": [
+   {
+    "id": "a",
+    "type": "shape",
+    "shape": "rect",
+    "x": 480,
+    "y": 540,
+    "width": 960,
+    "height": 1080,
+    "fill": "{{background}}",
+    "role": "decor"
+   },
+   {
+    "id": "b",
+    "type": "shape",
+    "shape": "rect",
+    "x": 1440,
+    "y": 540,
+    "width": 960,
+    "height": 1080,
+    "fill": "{{background}}",
+    "role": "decor",
+    "opacity": [
+     [
+      2.4,
+      0
+     ],
+     [
+      2.8,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "t1",
+    "type": "text",
+    "text": "{{words}}",
+    "size": 104,
+    "x": 480,
+    "y": 440,
+    "width": 820,
+    "weight": 700,
+    "color": "{{weak}}",
+    "role": "decor",
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0.2
+    }
+   },
+   {
+    "id": "t2",
+    "type": "text",
+    "text": "{{words}}",
+    "size": 104,
+    "x": 1440,
+    "y": 440,
+    "width": 820,
+    "weight": 700,
+    "color": "{{strong}}",
+    "start": 2.6,
+    "in": {
+     "preset": "fadeUp",
+     "duration": 0.6,
+     "delay": 0
+    }
+   },
+   {
+    "id": "chip1",
+    "type": "shape",
+    "shape": "rect",
+    "x": 480,
+    "y": 700,
+    "width": 430,
+    "height": 130,
+    "fill": "#ffffff",
+    "radius": 65,
+    "role": "decor",
+    "scale": [
+     [
+      1.4,
+      0
+     ],
+     [
+      1.9,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      1.4,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "dot1",
+    "type": "shape",
+    "shape": "ellipse",
+    "x": 340,
+    "y": 700,
+    "width": 84,
+    "height": 84,
+    "fill": "#b3261e",
+    "role": "decor",
+    "scale": [
+     [
+      1.5,
+      0
+     ],
+     [
+      2.0,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      1.4,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "sign1",
+    "type": "shape",
+    "shape": "cross",
+    "x": 340,
+    "y": 700,
+    "width": 40,
+    "height": 40,
+    "fill": null,
+    "role": "decor",
+    "scale": [
+     [
+      1.5999999999999999,
+      0
+     ],
+     [
+      2.0999999999999996,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      1.5,
+      0
+     ],
+     [
+      1.6,
+      1
+     ]
+    ],
+    "stroke": {
+     "color": "#ffffff",
+     "width": 9
+    }
+   },
+   {
+    "id": "r1",
+    "type": "text",
+    "text": "# : 1",
+    "size": 58,
+    "x": 530,
+    "y": 700,
+    "font": "body",
+    "weight": 700,
+    "color": "#1b1b1b",
+    "decimals": 1,
+    "value": [
+     [
+      1.4,
+      1
+     ],
+     [
+      2.2,
+      "{{weakRatio}}",
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      1.5,
+      0
+     ],
+     [
+      1.9,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "chip2",
+    "type": "shape",
+    "shape": "rect",
+    "x": 1440,
+    "y": 700,
+    "width": 430,
+    "height": 130,
+    "fill": "#ffffff",
+    "radius": 65,
+    "role": "decor",
+    "scale": [
+     [
+      3.4,
+      0
+     ],
+     [
+      3.9,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      3.4,
+      0
+     ],
+     [
+      3.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "dot2",
+    "type": "shape",
+    "shape": "ellipse",
+    "x": 1300,
+    "y": 700,
+    "width": 84,
+    "height": 84,
+    "fill": "#1f7a4d",
+    "role": "decor",
+    "scale": [
+     [
+      3.5,
+      0
+     ],
+     [
+      4.0,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      3.4,
+      0
+     ],
+     [
+      3.5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "sign2",
+    "type": "shape",
+    "shape": "check",
+    "x": 1300,
+    "y": 700,
+    "width": 40,
+    "height": 40,
+    "fill": null,
+    "role": "decor",
+    "scale": [
+     [
+      3.6,
+      0
+     ],
+     [
+      4.1,
+      1,
+      "outBack"
+     ]
+    ],
+    "opacity": [
+     [
+      3.5,
+      0
+     ],
+     [
+      3.6,
+      1
+     ]
+    ],
+    "stroke": {
+     "color": "#ffffff",
+     "width": 9
+    }
+   },
+   {
+    "id": "r2",
+    "type": "text",
+    "text": "# : 1",
+    "size": 58,
+    "x": 1490,
+    "y": 700,
+    "font": "body",
+    "weight": 700,
+    "color": "#1b1b1b",
+    "decimals": 1,
+    "value": [
+     [
+      3.4,
+      1
+     ],
+     [
+      4.2,
+      "{{strongRatio}}",
+      "outCubic"
+     ]
+    ],
+    "opacity": [
+     [
+      3.5,
+      0
+     ],
+     [
+      3.9,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "rule",
+    "type": "shape",
+    "shape": "rect",
+    "x": 960,
+    "y": 540,
+    "width": 4,
+    "height": 1080,
+    "fill": "#1b1b1b",
+    "role": "decor",
+    "opacity": [
+     [
+      2.4,
+      0
+     ],
+     [
+      2.8,
+      1
+     ]
+    ]
+   }
+  ]
+ }
+}

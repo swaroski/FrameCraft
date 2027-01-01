@@ -18,6 +18,10 @@
       "submit": "/{remote}", "body": { "*": "$input" },
       "poll": "/status_url", "status": "/status", "done": ["completed"], "failed": ["failed", "nsfw", "canceled"]
     },
+    "openrouter": {
+      "kind": "http", "about": "Models from many companies with one key.", "url": "https://openrouter.ai/api/v1",
+      "headers": { "Authorization": "Bearer ${OPENROUTER_API_KEY}" }
+    },
     "fal": {
       "kind": "http", "about": "Models hosted on fal.", "url": "https://queue.fal.run",
       "headers": { "Authorization": "Key ${FAL_KEY}" },
@@ -68,6 +72,36 @@
       "provider": "openai", "task": "speech", "remote": "gpt-4o-mini-tts", "about": "Speech through the OpenAI audio API.", "promptField": "input",
       "submit": "/audio/speech", "body": { "*": "$input", "model": "$remote", "response_format": "wav" },
       "params": { "voice": { "type": "string", "default": "alloy" } }
+    },
+    "openrouter-image": {
+      "provider": "openrouter", "task": "image", "remote": "google/gemini-nano-banana-3", "about": "Pictures with Nano Banana 3, from words or from up to four pictures of a person, product or place.",
+      "submit": "/images", "body": { "*": "$input", "model": "$remote", "input_references": [{ "type": "image_url", "image_url": { "url": "$reference" } }, { "type": "image_url", "image_url": { "url": "$reference2" } }, { "type": "image_url", "image_url": { "url": "$reference3" } }, { "type": "image_url", "image_url": { "url": "$reference4" } }] }, "result": "/data/0", "prices": { "1K": 0.0504 },
+      "inputs": { "reference": { "kind": "image", "about": "A person, product or place to keep the same" }, "reference2": { "kind": "image", "about": "Another one" }, "reference3": { "kind": "image", "about": "Another one" }, "reference4": { "kind": "image", "about": "Another one" } },
+      "params": { "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "4:5"], "default": "16:9" }, "resolution": { "type": "string", "enum": ["1K", "2K", "4K"], "default": "1K", "about": "2K and 4K cost more" } }
+    },
+    "openrouter-omni": {
+      "provider": "openrouter", "task": "video", "remote": "google/gemini-omni-1.2-flash", "about": "Video with Gemini Omni 1.2 Flash, from words, a first picture or a first and last picture.",
+      "submit": "/videos", "body": { "*": "$input", "model": "$remote", "frame_images": [{ "type": "image_url", "frame_type": "first_frame", "image_url": { "url": "$start" } }, { "type": "image_url", "frame_type": "last_frame", "image_url": { "url": "$end" } }] }, "poll": "/polling_url", "status": "/status", "done": ["completed"], "failed": ["failed", "cancelled", "expired"], "result": "/unsigned_urls", "prices": { "360p": 0.0232, "720p": 0.0695, "1080p": 0.1043, "4K": 0.2085 },
+      "inputs": { "start": { "kind": "image", "about": "The first picture. Give the clip before this one to continue its shot." }, "end": { "kind": "image", "about": "The last picture" } },
+      "params": { "duration": { "type": "integer", "min": 3, "max": 15, "default": 5 }, "resolution": { "type": "string", "enum": ["360p", "720p", "1080p", "4K"], "default": "720p" }, "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16"], "default": "16:9" }, "seed": { "type": "integer", "min": 0 } }
+    },
+    "openrouter-grok": {
+      "provider": "openrouter", "task": "video", "remote": "x-ai/grok-imagine-video-1.5-lite", "about": "The cheapest video here, for trying a shot first. Grok Imagine 1.5 Lite, from words or a first picture. A first picture adds $0.01.",
+      "submit": "/videos", "body": { "*": "$input", "model": "$remote", "frame_images": [{ "type": "image_url", "frame_type": "first_frame", "image_url": { "url": "$start" } }] }, "poll": "/polling_url", "status": "/status", "done": ["completed"], "failed": ["failed", "cancelled", "expired"], "result": "/unsigned_urls", "prices": { "480p": 0.02, "720p": 0.03, "1080p": 0.14 },
+      "inputs": { "start": { "kind": "image", "about": "The first picture. Give the clip before this one to continue its shot." } },
+      "params": { "duration": { "type": "integer", "min": 1, "max": 15, "default": 5 }, "resolution": { "type": "string", "enum": ["480p", "720p", "1080p"], "default": "480p" }, "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], "default": "16:9" } }
+    },
+    "openrouter-seedance": {
+      "provider": "openrouter", "task": "video", "remote": "bytedance/seedance-2.6-flash", "about": "Longer video with Seedance 2.6 Flash, from words, a first picture or a first and last picture.",
+      "submit": "/videos", "body": { "*": "$input", "model": "$remote", "frame_images": [{ "type": "image_url", "frame_type": "first_frame", "image_url": { "url": "$start" } }, { "type": "image_url", "frame_type": "last_frame", "image_url": { "url": "$end" } }] }, "poll": "/polling_url", "status": "/status", "done": ["completed"], "failed": ["failed", "cancelled", "expired"], "result": "/unsigned_urls", "prices": { "720p": 0.102, "1080p": 0.205 },
+      "inputs": { "start": { "kind": "image", "about": "The first picture. Give the clip before this one to continue its shot." }, "end": { "kind": "image", "about": "The last picture" } },
+      "params": { "duration": { "type": "integer", "min": 4, "max": 30, "default": 5 }, "resolution": { "type": "string", "enum": ["720p", "1080p"], "default": "720p" }, "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], "default": "16:9" }, "seed": { "type": "integer", "min": 0 }, "generate_audio": { "type": "boolean", "default": false, "about": "Let the model add its own sound" } }
+    },
+    "openrouter-muse": {
+      "provider": "openrouter", "task": "video", "remote": "meta/muse-video-2", "about": "Video with Muse Video 2 that keeps the people, products and places in your pictures the same from shot to shot.",
+      "submit": "/videos", "body": { "*": "$input", "model": "$remote", "input_references": [{ "type": "image_url", "image_url": { "url": "$reference" } }, { "type": "image_url", "image_url": { "url": "$reference2" } }, { "type": "image_url", "image_url": { "url": "$reference3" } }, { "type": "image_url", "image_url": { "url": "$reference4" } }] }, "poll": "/polling_url", "status": "/status", "done": ["completed"], "failed": ["failed", "cancelled", "expired"], "result": "/unsigned_urls", "prices": { "720p": 0.08 },
+      "inputs": { "reference": { "kind": "image", "about": "A person, product or place to keep the same" }, "reference2": { "kind": "image", "about": "Another one" }, "reference3": { "kind": "image", "about": "Another one" }, "reference4": { "kind": "image", "about": "Another one" } },
+      "params": { "duration": { "type": "integer", "min": 4, "max": 30, "default": 5 }, "resolution": { "type": "string", "enum": ["720p"], "default": "720p" }, "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], "default": "16:9" } }
     },
     "higgsfield-soul": {
       "provider": "higgsfield", "task": "image", "remote": "higgsfield-ai/soul/v2/standard", "about": "Text to image with Higgsfield Soul 2.",

@@ -76,12 +76,15 @@ impl Cx<'_> {
         safe_join(root, &rel)
     }
     pub fn open(&self, project: &str) -> Result<Loaded> {
-        Loaded::open(&self.dir(project)?)
+        let mut l = Loaded::open(&self.dir(project)?)?;
+        // The MCP server is the only caller on this computer with a fixed workspace. Its agents may not change locked items.
+        l.guarded = self.local && self.root.is_some();
+        Ok(l)
     }
     fn edit<T>(&self, project: &str, f: impl FnOnce(&mut Loaded) -> Result<T>) -> Result<T> {
         let dir = self.dir(project)?;
         let _k = lock(&dir, Duration::from_secs(5))?;
-        f(&mut Loaded::open(&dir)?)
+        f(&mut self.open(project)?)
     }
     fn options(&self, o: &Options) -> Options {
         // A request cannot grant itself permission to run programs.
@@ -193,15 +196,15 @@ args! {
     Get { project: String, /** Part to return, such as scenes.intro or audio. Omit for everything. */ path: String }
     Change { project: String, /** Applied together: one invalid edit rejects all. */ ops: Vec<Op>, /** Shown in the history. */ label: String = "Edit".into() }
     Write { project: String, /** The complete project file. */ content: Value, /** `stamp` of the version you changed. Rejected when the file has changed since. */ base: Option<String> }
-    Direct { project: String, /** The change you want, in plain words. */ message: String, /** Path of the selected item, such as scenes.intro.layers.title */ focus: Option<String>, /** Who writes: claude, openai, gemini, openrouter, claude-code, codex, gemini-cli, local or command. Omit for the configured one. */ director: Option<String>, /** Model name for that provider. */ model: Option<String>, max_cost: f64 = 1.0 }
+    Direct { project: String, /** The change you want, in plain words. */ message: String, /** Path of the selected item, such as scenes.intro.layers.title */ focus: Option<String>, /** Who writes: claude, openai, gemini, openrouter, claude-code, codex, gemini-cli, local or command. Omit for the configured one. */ director: Option<String>, /** Model name for that provider. */ model: Option<String>, max_cost: f64 = 1.0, /** Return the edits as `ops` without saving them. Save the ones you want with edit_project. */ propose: bool }
     Restore { project: String, revision: usize }
     Check { project: String, /** Apply safe automatic corrections, and keep them only when the score improves. */ fix: bool, iterations: usize = 5, seconds: f64 = 300.0, target: f64 = 97.0, /** Also check this finished file, relative to the project. */ file: Option<String>, #[serde(flatten)] options: Look }
     Look { /** Named size from output.variants. */ variant: Option<String>, locale: Option<String> }
-    Frame { project: String, /** Seconds. */ time: Option<f64>, /** Frame number. */ frame: Option<u64>, /** Scene id; with time, seconds are counted from its start. */ scene: Option<String>, /** Picture width in pixels. */ width: u32 = 960, /** Full samples and motion blur. */ full: bool, /** List what is drawn, with its position. */ layers: bool = true, #[serde(flatten)] look: Look }
+    Frame { project: String, /** Seconds. */ time: Option<f64>, /** Frame number. */ frame: Option<u64>, /** Scene id; with time, seconds are counted from its start. */ scene: Option<String>, /** Picture width in pixels. */ width: u32 = 960, /** Full samples and motion blur. */ full: bool, /** List what is drawn, with its position. */ layers: bool = true, /** Show the frame as it would be after these edits. Nothing is saved. */ ops: Vec<Op>, #[serde(flatten)] look: Look }
     Board { project: String, /** Only this scene */ scene: Option<String>, count: usize = 9, width: u32 = 480, #[serde(flatten)] look: Look }
     Render { project: String, /** mp4, hevc, webm, mov, gif, png or wav */ format: String = "mp4".into(), /** Output file. Default: renders/<name> in the project. */ output: Option<String>, /** Half size with fewer samples. */ preview: bool, /** Only this scene. */ scene: Option<String>, scale: Option<f32>, samples: Option<f32>, fps: Option<f64>, crf: Option<u32>, /** Use a hardware encoder when one works. */ hardware: bool, motion_blur: Option<bool>, #[serde(flatten)] look: Look }
     Export { project: String, /** subtitles, stems, poster, source or page */ what: String, /** Output folder. Default: renders in the project. */ output: Option<String>, /** Time of the poster in seconds. */ time: Option<f64>, #[serde(flatten)] look: Look }
-    AddAsset { project: String, /** Id used in layers. Defaults to the sticker's. */ id: String, /** A built-in drawing from `catalog` stickers, such as food-coffee. Its licence is filled in. */ sticker: Option<String>, /** File on this computer; it is copied into the project. */ file: Option<String>, /** File content as base64, with `name`. */ data: Option<String>, /** File name when sending data. */ name: Option<String>, /** SPDX id or licence statement. */ license: String, source: String, author: String, alt: String }
+    AddAsset { project: String, /** Id used in layers. Defaults to the sticker's. */ id: String, /** A built-in drawing from `catalog` stickers, such as coffee-mug. Its licence is filled in. */ sticker: Option<String>, /** File on this computer; it is copied into the project. */ file: Option<String>, /** File content as base64, with `name`. */ data: Option<String>, /** File name when sending data. */ name: Option<String>, /** SPDX id or licence statement. */ license: String, source: String, author: String, alt: String }
     ImportBrand { project: String, /** DESIGN.md on this computer. */ file: Option<String>, /** The text of a DESIGN.md, instead of `file`. */ text: Option<String> }
     Models { /** image, video, speech, music, sfx, model3d, upscale ... */ task: Option<String> }
     Generate { project: String, #[serde(flatten)] request: gen::Request, /** Add the result to the project's assets under this id. */ asset: Option<String> }
@@ -230,7 +233,7 @@ pub fn all() -> &'static [Action] {
         act("edit_project", Edit, "Change a project with small operations addressed by id, such as {\"op\":\"set\",\"path\":\"scenes.intro.layers.title.text\",\"value\":\"Hello\"}. Kept in the history.", |cx, a: Change| cx.edit(&a.project, |l| { if a.ops.is_empty() { bail!("no operations given") } let issues = l.edit(&a.ops)?; let n = l.commit(&a.label)?; Ok(json!({"revision": n, "stamp": stamp(&l.raw), "issues": issues}).into()) })),
         act("write_project", Edit, "Replace the whole project file. Prefer edit_project for small changes.", |cx, a: Write| cx.edit(&a.project, |l| {
             if a.base.as_ref().is_some_and(|b| *b != stamp(&l.raw)) { bail!("the project changed since you read it; read it again and repeat your change") }
-            let next = Loaded::new(l.dir.clone(), a.content)?;
+            let next = Loaded { guarded: l.guarded, ..Loaded::new(l.dir.clone(), a.content)? };
             let issues = next.check();
             if let Some(e) = issues.iter().find(|i| i.severity == Severity::Error) { bail!("not saved: {} {}", e.path, e.message) }
             Ok(json!({"revision": next.commit("Edited as text")?, "stamp": stamp(&next.raw), "issues": issues}).into())
@@ -238,7 +241,9 @@ pub fn all() -> &'static [Action] {
         act("direct", Job, "Ask the configured language model to make a targeted change to a project.", |cx, a: Direct| {
             let m = model(&a.director, &a.model)?.context("no language model is set up. Pass `director`: claude, codex, gemini, openai, openrouter or local. `video doctor` shows which are ready")?;
             let c = Crew { model: Some(m.as_ref()), limits: Limits { cost: a.max_cost, ..Default::default() }, log: cx.log, cancel: cx.cancel };
-            cx.edit(&a.project, |l| { let n = c.direct(l, &a.message, a.focus.as_deref())?; Ok(json!({"note": n, "stamp": stamp(&l.raw)}).into()) })
+            let go = |l: &mut Loaded| { let read = stamp(&l.raw); let (n, ops) = c.direct(l, &a.message, a.focus.as_deref(), a.propose)?; Ok(json!({"note": n, "ops": ops, "stamp": if a.propose { read } else { stamp(&l.raw) }}).into()) };
+            // A proposal does not hold the project, so people can keep editing while the model thinks.
+            if a.propose { go(&mut cx.open(&a.project)?) } else { cx.edit(&a.project, go) }
         }),
         act("history", Read, "List revisions of a project.", |cx, a: Of| Ok(json!({"revisions": cx.open(&a.project)?.history()}).into())),
         act("restore", Edit, "Go back to an earlier revision. The current state stays in the history.", |cx, a: Restore| cx.edit(&a.project, |l| { l.restore(a.revision)?; let n = l.commit(&format!("Restored revision {}", a.revision))?; Ok(json!({"revision": n, "stamp": stamp(&l.raw)}).into()) })),
@@ -255,7 +260,18 @@ pub fn all() -> &'static [Action] {
         act("list_models", Read, "List generation models with their inputs, settings, price and whether they are ready to use.", models),
         act("generate", Job, "Generate an image, video, voice, music, sound or 3D model with a registered model and keep it with its settings. The same request returns the stored result.", |cx, a: Generate| {
             let l = cx.open(&a.project)?;
-            let f = gen::generate(&l, &a.request, cx.log)?;
+            let mut q = a.request.clone();
+            for v in q.inputs.values_mut() {
+                if let Some(t) = v.strip_prefix("film@") {
+                    let time = Some(t.parse().ok().with_context(|| format!("write a time in seconds after film@, not \"{t}\""))?);
+                    let png = frame(cx, Frame { project: a.project.clone(), time, frame: None, scene: None, width: l.project()?.output.width, full: true, layers: false, ops: vec![], look: Default::default() })?.images.remove(0).1;
+                    let rel = format!("assets/generated/film-{}.png", vf_core::hash(&[&png]));
+                    std::fs::create_dir_all(l.dir.join("assets/generated"))?;
+                    std::fs::write(l.dir.join(&rel), png)?;
+                    *v = rel;
+                }
+            }
+            let f = gen::generate(&l, &q, cx.log)?;
             let rel = f.strip_prefix(&l.dir)?.to_string_lossy().replace('\\', "/");
             if let Some(id) = &a.asset {
                 let reg = gen::registry()?;
@@ -444,7 +460,8 @@ fn check(cx: &Cx, a: Check) -> Result<Out> {
 }
 
 fn frame(cx: &Cx, a: Frame) -> Result<Out> {
-    let l = cx.open(&a.project)?;
+    let mut l = cx.open(&a.project)?;
+    if !a.ops.is_empty() { l.edit(&a.ops)?; }
     let p = cx.ready(&l, &cx.options(&look(&a.look, !a.full)))?;
     let mut t = match (a.frame, a.time) { (Some(f), _) => f as f64 / p.project.output.fps, (_, Some(t)) => t, _ => 0.0 };
     if let Some(s) = &a.scene {
@@ -514,7 +531,7 @@ fn add_asset(cx: &Cx, mut a: AddAsset) -> Result<Out> {
     let sticker = a.sticker.as_ref().map(|k| library::stickers().get(k).with_context(|| format!("no sticker \"{k}\". `catalog` with kind stickers lists them"))).transpose()?;
     if let (Some(s), Some(k)) = (sticker, &a.sticker) {
         for (f, v) in [(&mut a.id, k.as_str()), (&mut a.alt, &s.name)] { if f.is_empty() { *f = v.into() } }
-        (a.license, a.source, a.author) = ("MIT".into(), "https://github.com/mir-ashiq/canvix".into(), "Ashiq Hussain Mir".into());
+        (a.license, a.source, a.author) = ("Apache-2.0".into(), "FrameCraft".into(), "FrameCraft".into());
     }
     if a.id.is_empty() || !a.id.chars().all(|c| c.is_ascii_alphanumeric() || "-_".contains(c)) { bail!("the asset id may only use letters, digits, - and _") }
     if a.license.trim().is_empty() { bail!("say under which licence the file may be used, for example CC0-1.0, or \"own work\"") }
@@ -566,7 +583,7 @@ fn models(_: &Cx, a: Models) -> Result<Out> {
     let r = gen::registry()?;
     let v: BTreeMap<&String, Value> = r.models.iter().filter(|(_, m)| a.task.as_ref().is_none_or(|t| *t == m.task)).map(|(k, m)| {
         let p = r.providers.get(&m.provider);
-        (k, json!({"task": m.task, "about": m.about, "provider": m.provider, "ready": p.is_some_and(gen::configured), "inputs": m.inputs, "params": m.params, "cost": m.cost, "license": m.license}))
+        (k, json!({"task": m.task, "about": m.about, "provider": m.provider, "ready": p.is_some_and(gen::configured), "inputs": m.inputs, "params": m.params, "cost": gen::price(m, &m.params.iter().filter_map(|(k, p)| Some((k.clone(), p.default.clone()?))).collect()), "prices": m.prices, "license": m.license}))
     }).collect();
     Ok(json!({"models": v, "providers": r.providers.iter().map(|(k, p)| (k, json!({"about": p.about, "kind": p.kind, "ready": gen::configured(p)}))).collect::<BTreeMap<_, _>>(), "config": gen::config_file()}).into())
 }

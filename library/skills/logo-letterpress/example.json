@@ -1,0 +1,152 @@
+{
+ "params": {
+  "mark": {
+   "default": "M-80 80 L-80 0 A80 80 0 0 1 0 -80 L80 -80 L80 0 A80 80 0 0 1 0 80 Z M26 0 A26 26 0 1 0 -26 0 A26 26 0 1 0 26 0 Z",
+   "about": "SVG path of the mark"
+  },
+  "paper": {
+   "default": "#ece4d6",
+   "about": "Colour of the paper"
+  }
+ },
+ "project": {
+  "style": "porcelain"
+ },
+ "scene": {
+  "duration": 5,
+  "layers": [
+   {
+    "id": "world",
+    "type": "world",
+    "samples": 32,
+    "camera": {
+     "pos": [
+      [
+       [
+        0,
+        -0.5
+       ],
+       [
+        5,
+        0.4,
+        "inOutSine"
+       ]
+      ],
+      4.4,
+      2.1
+     ],
+     "target": [
+      0,
+      0,
+      0.05
+     ],
+     "fov": 34
+    },
+    "sky": {
+     "kind": "studio",
+     "top": "#6a6660",
+     "horizon": "#8a857c",
+     "ground": "#3a3834",
+     "sun": 0,
+     "ambient": 0.6
+    },
+    "lights": [
+     {
+      "kind": "area",
+      "pos": [
+       [
+        [
+         0,
+         -4
+        ],
+        [
+         5,
+         -2.2,
+         "inOutSine"
+        ]
+       ],
+       1.3,
+       [
+        [
+         0,
+         1
+        ],
+        [
+         5,
+         -2.4,
+         "inOutSine"
+        ]
+       ]
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "intensity": 34,
+      "size": 0.5,
+      "color": "#fff1da"
+     }
+    ],
+    "materials": {
+     "paper": {
+      "color": "{{paper}}",
+      "roughness": 0.95,
+      "pattern": "noise",
+      "color2": "{{paper}}",
+      "scale": 0.12,
+      "bump": 0.6
+     }
+    },
+    "objects": [
+     {
+      "id": "sheet",
+      "shape": "group",
+      "material": "paper",
+      "children": [
+       {
+        "id": "card",
+        "shape": "box",
+        "size": [
+         4,
+         0.1,
+         3
+        ],
+        "pos": [
+         0,
+         -0.1,
+         0
+        ],
+        "round": 0.02,
+        "material": "paper"
+       },
+       {
+        "id": "press",
+        "shape": "extrude",
+        "d": "{{mark}}",
+        "size": [
+         1,
+         1,
+         0.05
+        ],
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         -90,
+         0,
+         0
+        ],
+        "op": "smoothSubtract",
+        "blend": 0.02,
+        "material": "paper"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
